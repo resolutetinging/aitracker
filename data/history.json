@@ -1,5 +1,88 @@
 [
   {
+    "date": "2026-11-29",
+    "is_sunday": true,
+    "hw": [
+      {
+        "title": "印尼回應美國 AI 晶片出口管制的三項措施",
+        "layer": "policy_shift",
+        "body": "印尼回應美國 AI 晶片出口管制的三項措施。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Crypto Briefing",
+        "source": "https://cryptobriefing.com/indonesia-response-us-ai-chip-export-controls/",
+        "headline_only": true,
+        "thin_source": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "JERA與Anthropic、Meta等洽談在東京電廠旁建設AI資料中心",
+        "layer": "CSP/CapEx",
+        "body": "JERA全球執行長兼董事長神野康夫在接受《日經》採訪時透露，JERA正與Anthropic、Meta、Amazon、Microsoft及Google討論於東京地區電廠附近興建AI資料中心。此計畫旨在利用JERA自有電力資源降低資料中心營運成本。相關談判仍在進行中，尚未公布具體投資金額或建設規模。",
+        "impact": "",
+        "rating": "core",
+        "insight": "投資者可關注JERA與AI巨頭的正式合約簽署，屆時將帶動電力與GPU供應鏈需求同步上升。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261127VL212/anthropic-meta-data-infrastructure-electricity.html"
+      },
+      {
+        "title": "Weimob採購5,000張Nvidia RTX PRO 5500顯示卡以支援AI服務",
+        "layer": "CSP/CapEx",
+        "body": "中國雲端商務平台Weimob宣布計畫採購5,000張Nvidia RTX PRO 5500圖形卡，用於自家AI驅動的服務平台，並可能將部分算力以租賃方式提供給客戶。",
+        "impact": "Nvidia的RTX PRO 5500卡需求因Weimob大額採購而上升↑，提升其GPU出貨量。",
+        "rating": "opp",
+        "insight": "Weimob的大規模GPU採購顯示中國本土AI算力需求快速增長，投資者可留意相關GPU供應鏈的出貨變化。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261127VL210/nvidia-rtx-chips-software-production.html"
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關新聞",
+        "layer": "noise",
+        "body": "今日該分類無足夠具體新聞素材可供分析。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "RTX PRO 5500",
+        "full": "Nvidia RTX PRO 5500 顯示卡",
+        "def": "Nvidia 針對專業工作站與AI運算推出的高效能圖形處理器，具備加速深度學習推論的硬體功能。",
+        "why": "Weimob大額採購此卡，直接推動GPU需求上升，影響供應鏈產能與價格。",
+        "category": "hardware"
+      },
+      {
+        "term": "JERA",
+        "full": "Japan Electric Power Development Co., Ltd.",
+        "def": "日本最大的電力生產商，提供電力與能源解決方案，近期積極與AI巨頭合作建置資料中心。",
+        "why": "其電力資源與AI資料中心的結合將改變資料中心能源成本結構，影響電力與算力供應鏈。",
+        "category": "role"
+      },
+      {
+        "term": "Anthropic",
+        "full": "Anthropic PBC",
+        "def": "美國AI初創公司，開發大型語言模型，與多家雲端服務商合作提供AI算力。",
+        "why": "與JERA合作建設資料中心，顯示其在全球AI基礎設施布局的擴張意圖。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI in healthcare market",
+        "full": "Artificial Intelligence in healthcare market",
+        "def": "AI在醫療保健領域的市場規模，涵蓋診斷、臨床工作流程、藥物研發等應用。",
+        "why": "市場規模的擴張顯示AI技術已成為醫療產業的重要驅動力。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": "HW：Nvidia 股價 30% 飆升與美國出口管制凍結共同凸顯政治風險，促使台灣與印尼調整 AI 晶片供應鏈布局。\nCORP：本週JERA與多家AI巨頭洽談東京資料中心，顯示電力與算力結合的投資加速。\n下週看點：留意JERA是否簽署正式建設協議以及Weimob的GPU採購進度。\nAPP：今日無相關AI實際應用進展。\n用戶洞察：今日無具體產品或服務發布資訊。"
+  },
+  {
     "date": "2026-11-28",
     "is_sunday": false,
     "hw": [
@@ -741,169 +824,5 @@
       }
     ],
     "weekly_summary": null
-  },
-  {
-    "date": "2026-11-22",
-    "is_sunday": true,
-    "hw": [
-      {
-        "title": "美國財政部長確認 Nvidia H200 晶片出口限制維持不變",
-        "layer": "policy",
-        "body": "美國財政部長 Scott Bessent 於 2026 年 11 月 20 日在華盛頓表示，針對 Nvidia H200 晶片的現行出口限制將持續執行，且不會再加設遠端運算存取的額外限制。此聲明是在聯邦臨時最終規則已生效後發表，旨在為大學運算叢集與國際研究合規部門提供明確指引。Bessent 強調現有管制已足以維持供應鏈的合規性。",
-        "impact": "下游的 AI 研究機構與雲端服務商將面臨取得高效能 GPU 的障礙，可能轉向其他供應商或降低算力需求。",
-        "rating": "core",
-        "insight": "出口限制維持將抑制 Nvidia H200 在國際市場的供應，提升替代晶片的相對吸引力。",
-        "source_label": "CASRAI",
-        "source": "https://casrai.org/news/bessent-us-nvidia-chip-export-policy-china-holds-remote-access-2026",
-        "chain": [
-          {
-            "label": "Nvidia H200 晶片出口限制維持↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia 相關 AI 伺服器需求↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Nvidia AI 供應鏈承諾 1180 億美元保證金以支援客戶建設 AI 設施",
-        "layer": "finance",
-        "body": "Nvidia 宣布為供應商承諾 3900 億美元，同時提供最高 1180 億美元的財務保證，以協助客戶建置 AI 設施。公司本季資料中心營收達 1076 億美元，較去年同期成長 110%。",
-        "impact": "此筆保證金將促使建築與電力供應商在 AI 設施建置上需求上升，帶動相關建材與電力設備供應量增加。",
-        "rating": "core",
-        "insight": "投資者可關注 Nvidia 透過資金保證擴大 AI 基礎設施供應鏈的成長潛力。",
-        "source_label": "Data Center Knowledge",
-        "source": "https://www.datacenterknowledge.com/data-center-chips/nvidia-ai-surge-comes-with-118-billion-in-guarantees",
-        "chain": [
-          {
-            "label": "Nvidia AI 基礎設施保證金↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC 晶圓產能↑",
-            "type": "up"
-          },
-          {
-            "label": "電力供應商 電力容量↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Nvidia 股價連跌七日 市值縮減約 2.6 萬億美元",
-        "layer": "corp",
-        "body": "Nvidia 股價本週連續七天下跌，單日跌幅達 14%，使公司市值縮減約 2.6 萬億美元。此跌勢為自 2008 年金融危機以來最長的週跌勢。市場對於創辦人黃仁勳未來領導的疑慮加劇了股價下滑。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "觀察 Nvidia 是否會調整資本支出策略，以維持其在 AI 晶片市場的領導地位。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html",
-        "chain": [
-          {
-            "label": "Nvidia 股價連跌七日↓",
-            "type": "down"
-          },
-          {
-            "label": "Nvidia 市值縮減 2.6 萬億美元↓",
-            "type": "down"
-          },
-          {
-            "label": "競爭對手 AMD 市占↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "State Farm 以 Microsoft Copilot 加速核保流程",
-        "layer": "app",
-        "body": "State Farm 透過 Microsoft Copilot 的 agentic AI 協助員工快速取得關鍵資訊以加速核保。此舉將行銷材料從英文翻譯成西班牙文的週期由原本的 12 個月縮短至 24 小時。",
-        "impact": "Microsoft 企業 AI 服務需求 ↑，因金融客戶增加 Copilot 授權；State Farm 的核保速度 ↑，可縮短保單簽發時間；行銷翻譯成本 ↓，提升其在西班牙語市場的競爭力。",
-        "rating": "core",
-        "insight": "AI 助理可顯著提升金融服務效率，值得關注相關授權收入成長。",
-        "source_label": "BizTech Magazine",
-        "source": "https://biztechmagazine.com/article/2026/11/what-financial-services-should-consider-when-measuring-roi-ai",
-        "chain": [
-          {
-            "label": "Microsoft Copilot 加速 State Farm 核保流程↑",
-            "type": "up"
-          },
-          {
-            "label": "State Farm 保單處理時間縮短↑",
-            "type": "up"
-          },
-          {
-            "label": "保險業務成本下降↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "AI 健康應用雖通過 HIPAA 審查仍難被臨床採用",
-        "layer": "app",
-        "body": "健康公司往往需花數月時間建置 AI 健康應用、完成 HIPAA 合規審查並測試功能。即使通過審查，醫師仍習慣手動更新病歷、在不同醫院系統間切換或使用熟悉的工具。",
-        "impact": "健康 IT 供應商的整合需求 ↓，因醫院對獨立 AI 應用的採用意願減弱；醫療機構的工作流程效率 ↓，因仍依賴手動操作；AI 服務提供商的收入增長受限。",
-        "rating": "opp",
-        "insight": "AI 醫療應用的臨床落地關鍵在於與既有系統的深度整合。",
-        "source_label": "South Florida Reporter",
-        "source": "https://southfloridareporter.com/why-ai-health-apps-pass-hipaa-review-and-still-fail-clinical-adoption/",
-        "chain": [
-          {
-            "label": "AI 健康應用 HIPAA 合規↑",
-            "type": "up"
-          },
-          {
-            "label": "臨床醫師採用率低↓",
-            "type": "down"
-          },
-          {
-            "label": "醫院系統整合成本↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "H200",
-        "full": "Nvidia H200 AI 加速器晶片",
-        "def": "Nvidia 針對高效能運算與 AI 工作負載設計的高階加速器晶片，具備多張 GPU 及高速記憶體介面。",
-        "why": "受出口管制影響，其國際供應鏈與市場布局將受到限制。",
-        "category": "hardware"
-      },
-      {
-        "term": "光學交換器",
-        "full": "光子交換器 (Photonics Switch)",
-        "def": "利用光子技術在資料中心內部實現高速、低延遲的資料傳輸，常與 AI 加速器搭配使用。",
-        "why": "Nvidia 的資金保證計畫中包含對光學交換器供應商的投資，顯示其在 AI 基礎建設中的關鍵角色。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI 代理",
-        "full": "Artificial Intelligence Agent",
-        "def": "具備自主學習與決策能力的軟體實體，可在特定任務中執行自動化操作。",
-        "why": "隨著攻擊者利用 AI 代理自動化漏洞利用，對供應鏈安全構成新威脅。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "HIPAA",
-        "full": "Health Insurance Portability and Accountability Act",
-        "def": "美國醫療資訊隱私與安全法規，規範患者資料的保護與傳輸。",
-        "why": "AI 醫療應用必須符合 HIPAA 才能在美國市場合法運營。",
-        "category": "role"
-      },
-      {
-        "term": "Copilot",
-        "full": "Microsoft Copilot",
-        "def": "Microsoft 提供的企業級生成式 AI 助理，整合於 Office 與其他商務應用中。",
-        "why": "作為 agentic AI 平台，可加速資訊檢索與決策流程，成為金融機構提升效率的關鍵工具。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": "HW：美國維持 Nvidia H200 出口限制，同時 Nvidia 提供 1180 億美元保證金以支援 AI 設施建設，雙重政策將同時抑制部分供應並刺激上游產能擴張。\nCORP：Anthropic 以創紀錄 IPO 推動 GPU 需求上升，Nvidia 市值大幅縮減影響供應鏈資本支出。\n下週看點：留意 Nvidia 是否公布新一輪資本支出計畫或調整 AI 晶片路線圖。\nAPP：金融與醫療領域的 AI 應用正從提升內部效率（如翻譯週期從 12 個月縮至 24 小時）轉向解決系統整合挑戰。\n用戶洞察：金融機構與醫療機構皆在探索 AI 效能，但落地障礙仍不同。"
   }
 ]

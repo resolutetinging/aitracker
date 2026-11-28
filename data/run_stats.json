@@ -2,6 +2,485 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 63,
+        "CSP/CapEx": 37,
+        "App/AI": 10,
+        "gnews-chip": 18,
+        "gnews-dc": 22,
+        "gnews-app": 18
+      },
+      "digest_filtered": 1,
+      "after_dedup": 159,
+      "buckets": {
+        "hw": 31,
+        "corp": 110,
+        "app": 14
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4863,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 31,
+          "full_text_total": 5,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5853,
+          "dropped": 19
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4863,
+          "candidates": 110,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 4858,
+          "dropped": 97
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 14,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 14,
+          "partial_cut": 0,
+          "chars_sent": 5995,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 3,
+        "corp": 2,
+        "app": 1
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5086,
+          "completion_tokens": 1776,
+          "total_tokens": 6862
+        },
+        "corp": {
+          "prompt_tokens": 5287,
+          "completion_tokens": 1709,
+          "total_tokens": 6996
+        },
+        "app": {
+          "prompt_tokens": 5142,
+          "completion_tokens": 232,
+          "total_tokens": 5374
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "Nvidia 東南亞出貨凍結測試台灣 AI 伺服器製造對沖",
+          "gate": "downgrade_low_quality",
+          "action": "rating core→opp",
+          "reason": "rating core→opp"
+        },
+        {
+          "section": "hw",
+          "title": "Nvidia 股價 30% 飆升突顯 AI 晶片政治風險",
+          "gate": "remove_cross_item_url_duplicates",
+          "action": "removed",
+          "reason": "removed"
+        },
+        {
+          "section": "hw",
+          "title": "Nvidia 東南亞出貨凍結測試台灣 AI 伺服器製造對沖",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆報導 Nvidia 因美國對東南亞四國的 AI 晶片出口管制而停止伺服器出貨，描述同一事件"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "Semiconductor",
+          "host": "semiengineering.com",
+          "error": "zero_kept",
+          "detail": "items=10 bytes=147824"
+        },
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=76390"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "CSP/CapEx",
+          "host": "www.datacenterknowledge.com",
+          "error": "zero_kept",
+          "detail": "items=50 bytes=80223"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-11-29T00:00:54+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-11-29T00:00:54+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-11-29T00:00:55+08:00"
+        }
+      ],
+      "source_funnel": {
+        "eetimes.com": {
+          "candidates": 6,
+          "dropped_unmatched": 2,
+          "sent": 3
+        },
+        "digitimes.com": {
+          "candidates": 22,
+          "dropped_unmatched": 9,
+          "sent": 11,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 12,
+          "dropped_unmatched": 5,
+          "sent": 3
+        },
+        "cnbc.com": {
+          "candidates": 14,
+          "dropped_unmatched": 5,
+          "sent": 4
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 2
+        },
+        "techcrunch.com": {
+          "candidates": 7,
+          "sent": 3
+        },
+        "theverge.com": {
+          "candidates": 2
+        },
+        "gnews-chip": {
+          "candidates": 18,
+          "sent": 5
+        },
+        "gnews-dc": {
+          "candidates": 22
+        },
+        "gnews-app": {
+          "candidates": 18,
+          "sent": 5
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "technologyreview.com": {
+          "candidates": 1
+        },
+        "tomshardware.com": {
+          "candidates": 6,
+          "dropped_unmatched": 1,
+          "sent": 2
+        },
+        "seekingalpha.com": {
+          "candidates": 2
+        },
+        "msn.com": {
+          "candidates": 1
+        },
+        "finance.biggo.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1
+        },
+        "benzinga.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 2,
+          "dropped_unmatched": 2
+        },
+        "abc17news.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 3,
+          "dropped_unmatched": 3
+        },
+        "應用落地": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "cryptobriefing.com": {
+          "final": 1
+        }
+      },
+      "ddg": 15,
+      "unmatched_dropped": 30,
+      "gnews_decode": {
+        "attempted": 11,
+        "ok": 11,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-11-29T00:00:58+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 7,
+        "thin_summary": 60,
+        "fetch_failed_desc_kept": 2,
+        "fail_reasons": {
+          "http_403": 6,
+          "http_401": 1,
+          "error": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5127,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6597,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4863,
+          "est_prompt_tokens": 5223,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6793,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5197,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6407,
+          "target": 6800
+        }
+      },
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 1,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "headline_only_cards": {
+        "marked": 1,
+        "downgraded": 0,
+        "body_trimmed": 1,
+        "scrubbed": 1
+      },
+      "deepen": {
+        "candidates": 1,
+        "rewritten": 0,
+        "fetch_failed": 1,
+        "llm_failed": 0,
+        "alt_tried": 1,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": []
+      },
+      "desc_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "body_trimmed": 0,
+        "scrubbed": 0
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [
+        {
+          "title": "Nvidia 東南亞出貨凍結測試台灣 AI 伺服器製造對沖",
+          "section": "hw",
+          "action": "removed",
+          "matched_title": "Nvidia 因美國出口管制暫停向東南亞四國出貨伺服器",
+          "reason": "兩篇皆報導 Nvidia 因美國對東南亞四國的 AI 晶片出口管制而停止伺服器出貨，描述同一事件"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 3,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 2,
+        "failed_calls": 0,
+        "checked": 3,
+        "ok": 1,
+        "fixed": 2,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1334,
+          1664
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1337,
+            "completion_tokens": 259,
+            "total_tokens": 1596
+          },
+          {
+            "prompt_tokens": 1648,
+            "completion_tokens": 384,
+            "total_tokens": 2032
+          }
+        ],
+        "items": [
+          {
+            "title": "印尼回應美國 AI 晶片出口管制的三項措施",
+            "verdict": "fix",
+            "returned": {
+              "title": "印尼回應美國 AI 晶片出口管制的三項措施",
+              "body": "印尼回應美國 AI 晶片出口管制的三項措施。"
+            },
+            "reason": "原文僅提供標題，正文中加入了未在標題中提及的具體措施，缺乏原文支撐。",
+            "new_title": "印尼回應美國 AI 晶片出口管制的三項措施"
+          },
+          {
+            "title": "Weimob採購5,000張Nvidia RTX PRO 5500顯示卡以支援AI服務",
+            "verdict": "fix",
+            "returned": {
+              "title": "Weimob採購5,000張Nvidia RTX PRO 5500顯示卡以支援AI服務",
+              "body": "中國雲端商務平台Weimob宣布計畫採購5,000張Nvidia RTX PRO 5500圖形卡，用於自家AI驅動的服務平台，並可能將部分算力以租賃方式提供給客戶。"
+            },
+            "reason": "IMPACT 部分未在原文素材中提及，需刪除。",
+            "new_title": "Weimob採購5,000張Nvidia RTX PRO 5500顯示卡以支援AI服務"
+          }
+        ],
+        "desc_only_sent": 0
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 2,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "weekly_numeric": {
+        "removed_numbers": []
+      },
+      "date": "2026-11-29",
+      "generated_at": "2026-11-29T00:11:02.142012+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 47,
         "CSP/CapEx": 51,
         "App/AI": 21,
@@ -5220,248 +5699,6 @@
       },
       "date": "2026-11-16",
       "generated_at": "2026-11-16T00:07:47.757327+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 67,
-        "CSP/CapEx": 49,
-        "App/AI": 27,
-        "gnews-chip": 22,
-        "gnews-dc": 24,
-        "gnews-app": 14
-      },
-      "digest_filtered": 1,
-      "after_dedup": 184,
-      "buckets": {
-        "hw": 67,
-        "corp": 115,
-        "app": 7
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 8000,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 67,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 5999,
-          "dropped": 54
-        },
-        "corp": {
-          "mode": "slice",
-          "budget": 8000,
-          "candidates": 115,
-          "full_text_total": 5,
-          "full_text_sent": 5,
-          "sent": 10,
-          "partial_cut": 1,
-          "chars_sent": 8000,
-          "dropped": 105
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 7,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 7,
-          "partial_cut": 0,
-          "chars_sent": 3284,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 3,
-        "corp": 2,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5354,
-          "completion_tokens": 2003,
-          "total_tokens": 7357
-        },
-        "corp": {
-          "prompt_tokens": 5835,
-          "completion_tokens": 1527,
-          "total_tokens": 7362
-        },
-        "app": {
-          "prompt_tokens": 4855,
-          "completion_tokens": 1146,
-          "total_tokens": 6001
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "hw",
-          "title": "美國行政部門對 Nvidia AI 晶片對華出口政策分歧",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "皆描述美國政府內部對 Nvidia AI 晶片對華出口政策的爭議與最新調整，屬同一事件"
-        },
-        {
-          "section": "corp",
-          "title": "中國 AI 實驗室使用 Nvidia Blackwell GPU 繞過出口管制",
-          "gate": "dedup_and_freshness_check",
-          "action": "rating core→opp",
-          "reason": "報導的是已發生的技術使用情況，屬於背景說明而非新政策或新行動"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia 創辦人兼執行長辭職引發晶片股輪換",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆在報導 Jensen Huang 突然辭職及其後繼者的任命，屬同一事件"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "unmatched_dropped": 35,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "deepen": {
-        "candidates": 2,
-        "rewritten": 0,
-        "fetch_failed": 2,
-        "llm_failed": 0
-      },
-      "dedup_audit": [
-        {
-          "title": "美國行政部門對 Nvidia AI 晶片對華出口政策分歧",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "Lutnick 暫緩對中國的 Nvidia 晶片銷售限制",
-          "reason": "皆描述美國政府內部對 Nvidia AI 晶片對華出口政策的爭議與最新調整，屬同一事件"
-        },
-        {
-          "title": "Nvidia 創辦人兼執行長辭職引發晶片股輪換",
-          "section": "corp",
-          "action": "removed",
-          "matched_title": "Nvidia 財務長 Colette Kress 受命暫代執行長",
-          "reason": "兩篇皆在報導 Jensen Huang 突然辭職及其後繼者的任命，屬同一事件"
-        },
-        {
-          "title": "中國 AI 實驗室使用 Nvidia Blackwell GPU 繞過出口管制",
-          "section": "corp",
-          "action": "downgraded",
-          "matched_title": null,
-          "reason": "報導的是已發生的技術使用情況，屬於背景說明而非新政策或新行動"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 3,
-        "suspect_cards": 1,
-        "tense_flags": 0,
-        "no_material": 1,
-        "low_coverage": {
-          "checked": 1,
-          "suspect_cards": 1,
-          "skipped_enforce": 1
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "美國晶片出口管制失效 68.7 萬顆晶片流入中國",
-            "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTUhnSFlZWkxONVN6V2JLMDVQdmRaV2pzMWZXN3FsWnhzVERmYWdfUGpjbVFrLWZaYms0Mm5QQ0NXQ2tWRlVGLTk3YV8wUV9aMlJPQlN0VU14ekhfckRWQjkzWl9fa3U0dDNUdWhVS05KTE9QZXhJQVZHcEdrZzg3NmZqSFhFMkFUTTFXNHMwZw?oc=5",
-            "rating": "core",
-            "coverage": "low_coverage",
-            "suspects": [
-              "678000"
-            ],
-            "undetermined": [],
-            "tense_flag": false,
-            "title_suspects": []
-          },
-          {
-            "sec": "corp",
-            "title": "中國 AI 實驗室使用 Nvidia Blackwell GPU 繞過出口管制",
-            "source": "https://www.theregister.com/ai-and-ml/2026/11/13/chinese-ai-labs-are-training-models-on-nvidias-blackwell-despite-export-controls-says-ex-openai-engineer/5309891",
-            "rating": "opp",
-            "coverage": "full",
-            "suspects": [],
-            "undetermined": [
-              "2026年11月13日"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          }
-        ]
-      },
-      "date": "2026-11-15",
-      "generated_at": "2026-11-15T00:07:54.205802+08:00"
     }
   ]
 }
