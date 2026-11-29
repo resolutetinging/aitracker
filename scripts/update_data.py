@@ -353,6 +353,60 @@ MAJOR_PLAYERS_PAT = re.compile(
     re.IGNORECASE
 )
 
+# 11-29 corp 三層平衡（使用者：供應鏈、資本支出、政策都重要，都要）：
+#   route_snippets 依層輪流排序（資本支出→供應鏈→政策→其他，每層內巨頭優先），
+#   讓全文抓取名額與 prompt 裝箱都涵蓋三層；make_prompt 的 corp 規則請 LLM 各層有具體素材時各挑一則。
+#   其他＝融資、產品、人事等；仍保留，只是不再佔滿前段。回復：False 或環境變數 CORP_LAYER_BALANCE=0。
+CORP_LAYER_BALANCE = True
+if os.environ.get('CORP_LAYER_BALANCE', '').strip() == '0':
+    CORP_LAYER_BALANCE = False
+CORP_LAYER_ORDER = ('capex', 'supply', 'policy', 'other')
+CORP_LAYER_PATS = {
+    'policy': re.compile(
+        r'export (?:ban|control|restriction|licen[cs]e)|tariff|sanction|antitrust|regulat|lawsuit|\bsued?\b|'
+        r'\bftc\b|\bdoj\b|commerce department|department of commerce|\bbis\b|white house|congress|senate|'
+        r'\beu\b|european commission|government|ministry|\bban\b|probe|investigation|national security|'
+        r'testif(?:y|ies)|countersuit|(?:pause|halt|suspend)s? (?:on )?(?:\w+ )?shipments|'
+        r'出口管制|關稅|制裁|反壟斷|監管|法規|政府|禁令|調查', re.I),
+    'supply': re.compile(
+        r'supply chain|supplier|shortage|foundry|\bwafer|\bfab\b|packaging|cowos|\bhbm\b|\bdram\b|'
+        r'\bnand\b|memory (?:chip|price|supply)|components?|(?:production|manufacturing) capacity|tsmc|sk ?hynix|micron|'
+        r'供應鏈|供應商|缺貨|短缺|代工|晶圓|封裝|記憶體|產能', re.I),
+    'capex': re.compile(
+        r'capex|capital expenditure|data.?cent(?:er|re)|\bgw\b|\bmw\b|gigawatt|megawatt|power plant|'
+        r'\bgrid\b|electricity|infrastructure|compute (?:deal|contract|capacity)|cloud (?:deal|contract)|'
+        r'spending|build-?out|\blease|資本支出|資料中心|電力|算力|基礎建設', re.I),
+}
+# 摘要階段的資本支出只認明確字詞（spending、infrastructure 在摘要裡太泛，11-29 審查：GTA VI、Anthropic 聲明被誤判）
+_CORP_CAPEX_STRICT = re.compile(r'capex|capital expenditure|data.?cent(?:er|re)|\bgw\b|gigawatt|資本支出|資料中心', re.I)
+
+def _corp_layer(s):
+    """corp 候選的層別：先只看標題（摘要雜訊多），標題判不出再看摘要；
+    政策優先判（出口管制新聞常同時提到晶片），再供應鏈、資本支出，都沒命中＝other。"""
+    # 去掉開頭的 RSS 標籤（如 [CSP/CapEx]），否則標籤字樣會讓每則都判成 capex
+    text = re.sub(r'^\[[^\]]+\]\s*', '', s.split(' | SOURCE_URL:', 1)[0])
+    title = text.split(' — ', 1)[0]
+    for k in ('policy', 'supply', 'capex'):
+        if CORP_LAYER_PATS[k].search(title):
+            return k
+    for k in ('policy', 'supply'):
+        if CORP_LAYER_PATS[k].search(text):
+            return k
+    return 'capex' if _CORP_CAPEX_STRICT.search(text) else 'other'
+
+def balance_corp_layers(items):
+    """依 CORP_LAYER_ORDER 輪流取，每層內維持原順序（巨頭優先）。穩定、決定性。"""
+    queues = {k: [] for k in CORP_LAYER_ORDER}
+    for it in items:
+        queues[_corp_layer(it)].append(it)
+    out, idx = [], 0
+    while len(out) < len(items):
+        for k in CORP_LAYER_ORDER:
+            if idx < len(queues[k]):
+                out.append(queues[k][idx])
+        idx += 1
+    return out
+
 # ── hw / app 桶內排序（讓全文挑選與 6000 字裝箱都先吃到最對題的來源）──
 # 來源鍵：gnews-* 用 label；其餘用 SOURCE_URL 的網域（RSS label 如 "Semiconductor" 多來源共用，
 # 無法區分）。優先級 0=高、1=中（未列者預設）、2=低。分級理由與調整方式：
@@ -492,6 +546,16 @@ def route_snippets(snippets):
             except Exception:
                 pass
     buckets['corp'].sort(key=lambda s: 0 if MAJOR_PLAYERS_PAT.search(s) else 1)
+    if CORP_LAYER_BALANCE:
+        try:
+            buckets['corp'] = balance_corp_layers(buckets['corp'])
+            _cl = {}
+            for _s in buckets['corp']:
+                _k = _corp_layer(_s)
+                _cl[_k] = _cl.get(_k, 0) + 1
+            RUN_STATS['corp_layers'] = {'candidates': _cl}
+        except Exception as e:
+            print(f"  ⚠ corp 分層排序失敗（維持巨頭優先排序）：{e}")
     for cat in ('hw', 'app'):
         buckets[cat] = rank_bucket(buckets[cat], BUCKET_SOURCE_PRIORITY[cat])
     print(f"  → 分類分流：hw {len(buckets['hw'])} / corp {len(buckets['corp'])} / app {len(buckets['app'])} 條"
@@ -1451,7 +1515,7 @@ def snapshot_notes_backup():
 # ══════════════════════════════════════════════════════════════════
 CATEGORY_DESC = {
     'hw':   "hw: AI infrastructure supply chain signals — capacity commitments (CoWoS/HBM/OSAT/fab), strategic supplier decisions, export controls that shift production geography; prioritize financial/strategic signals over technical specifications; NOT GPU architecture analysis, chip benchmark comparisons, or speculative roadmap commentary",
-    'corp': "corp (巨頭角力 — 80/20 選材原則): roughly 80% of items should be moves by globally dominant incumbents (AWS/Amazon, Microsoft/Azure, Google/Alphabet, Meta, Apple, NVIDIA, OpenAI, Anthropic, Oracle, xAI, Tesla, Alibaba, Tencent, ByteDance, Samsung, TSMC, Broadcom, AMD, Intel, SoftBank, CoreWeave) — CSP CapEx, major enterprise AI contracts, vertical-sector deployments, acquisitions, mega-round financing, model commercialization milestones that show where AI is being adopted at scale; the remaining roughly 20% may cover emerging/challenger companies whose moves could realistically shift market share away from those incumbents; a small regional data-center story with no major player involved, under 100MW, or a project that was rejected/abandoned should be rated noise (or simply not selected) unless it carries clear strategic significance; NOT stock prices",
+    'corp': "corp (巨頭角力 — 80/20 選材原則): roughly 80% of items should be moves by globally dominant incumbents (AWS/Amazon, Microsoft/Azure, Google/Alphabet, Meta, Apple, NVIDIA, OpenAI, Anthropic, Oracle, xAI, Tesla, Alibaba, Tencent, ByteDance, Samsung, TSMC, Broadcom, AMD, Intel, SoftBank, CoreWeave) — CSP CapEx, major enterprise AI contracts, vertical-sector deployments, acquisitions, mega-round financing, model commercialization milestones that show where AI is being adopted at scale; the remaining roughly 20% may cover emerging/challenger companies whose moves could realistically shift market share away from those incumbents; a small regional data-center story with no major player involved, under 100MW, or a project that was rejected/abandoned should be rated noise (or simply not selected) unless it carries clear strategic significance; NOT stock prices; LAYER COVERAGE: when the material allows, pick at least one item from each layer — (a) supply chain (foundry, memory, packaging, components, shortages, supplier deals), (b) CapEx & infrastructure (data centers, power, compute/cloud contracts, capex guidance), (c) policy & regulation (export controls, tariffs, antitrust, government actions); never force a layer without concrete material; startup funding rounds with no dominant player involved are lowest priority",
     'app':  "app: real-world AI application advances — deployed products and services across any industry (healthcare, finance, manufacturing, legal, creative, education, logistics), measurable commercial traction, new business models enabled by AI; prefer concrete launched products over research-stage announcements",
 }
 
@@ -5573,6 +5637,12 @@ if __name__ == '__main__':
             try:
                 for _e in _funnel_sent:
                     _funnel_add('sent', _snippet_source_key(_e))
+                if cat == 'corp' and CORP_LAYER_BALANCE:
+                    _sl = {}
+                    for _e in _funnel_sent:
+                        _k = _corp_layer(_e)
+                        _sl[_k] = _sl.get(_k, 0) + 1
+                    RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
             except Exception as _fe:
                 print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
             result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
