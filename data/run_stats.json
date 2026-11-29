@@ -2,6 +2,570 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 50,
+        "CSP/CapEx": 25,
+        "App/AI": 4,
+        "gnews-chip": 22,
+        "gnews-dc": 25,
+        "gnews-app": 15
+      },
+      "digest_filtered": 1,
+      "after_dedup": 145,
+      "buckets": {
+        "hw": 31,
+        "corp": 99,
+        "app": 13
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5250,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 31,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5961,
+          "dropped": 19
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5250,
+          "candidates": 99,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 14,
+          "partial_cut": 0,
+          "chars_sent": 5008,
+          "dropped": 85
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 13,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5780,
+          "dropped": 1
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 4,
+        "corp": 2,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4832,
+          "completion_tokens": 2045,
+          "total_tokens": 6877
+        },
+        "corp": {
+          "prompt_tokens": 5229,
+          "completion_tokens": 1456,
+          "total_tokens": 6685
+        },
+        "app": {
+          "prompt_tokens": 4695,
+          "completion_tokens": 1252,
+          "total_tokens": 5947
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "華為將於 ISSCC 2027 公布自研 HBM 設計",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared"
+        },
+        {
+          "section": "corp",
+          "title": "OpenAI 反訴 Apple 指控其非法施壓供應商",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "hw",
+          "title": "華為將於 ISSCC 2027 公布自研 HBM 設計",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise"
+        },
+        {
+          "section": "hw",
+          "title": "華為將於 ISSCC 2027 公布自研 HBM 設計",
+          "gate": "drop_stale_placeholders",
+          "action": "removed",
+          "reason": "removed"
+        },
+        {
+          "section": "hw",
+          "title": "WinWay 2027 產能翻倍仍無法滿足 AI 需求",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：DigiTimes｜此訊息來自 DigiTimes 報導。"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 2,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "Semiconductor",
+          "host": "semiengineering.com",
+          "error": "zero_kept",
+          "detail": "items=10 bytes=147824"
+        },
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=76390"
+        },
+        {
+          "label": "App/AI",
+          "host": "www.theverge.com",
+          "error": "zero_kept",
+          "detail": "items=10 bytes=31149"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "App/AI",
+          "host": "www.technologyreview.com",
+          "error": "zero_kept",
+          "detail": "items=10 bytes=118938"
+        },
+        {
+          "label": "CSP/CapEx",
+          "host": "www.datacenterknowledge.com",
+          "error": "zero_kept",
+          "detail": "items=50 bytes=80223"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-11-30T00:00:51+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-11-30T00:00:51+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-11-30T00:00:52+08:00"
+        }
+      ],
+      "source_funnel": {
+        "eetimes.com": {
+          "candidates": 4,
+          "dropped_unmatched": 1,
+          "sent": 3
+        },
+        "digitimes.com": {
+          "candidates": 21,
+          "dropped_unmatched": 8,
+          "sent": 7,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 9,
+          "dropped_unmatched": 4,
+          "sent": 3
+        },
+        "cnbc.com": {
+          "candidates": 6,
+          "dropped_unmatched": 2,
+          "sent": 2,
+          "final": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 1,
+          "final": 1
+        },
+        "techcrunch.com": {
+          "candidates": 4,
+          "sent": 4,
+          "final": 1
+        },
+        "gnews-chip": {
+          "candidates": 22,
+          "sent": 8
+        },
+        "gnews-dc": {
+          "candidates": 24,
+          "sent": 1
+        },
+        "gnews-app": {
+          "candidates": 15,
+          "sent": 5
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "tomshardware.com": {
+          "candidates": 9,
+          "dropped_unmatched": 6,
+          "sent": 2
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "msn.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1
+        },
+        "finance.biggo.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "forbes.com": {
+          "candidates": 1
+        },
+        "lapaasvoice.com": {
+          "candidates": 1
+        },
+        "digitaltoday.co.kr": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "incrypted.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 3,
+          "dropped_unmatched": 3
+        },
+        "應用落地": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "primexbt.com": {
+          "final": 1
+        },
+        "theglobeandmail.com": {
+          "final": 1
+        }
+      },
+      "ddg": 15,
+      "corp_layers": {
+        "candidates": {
+          "capex": 43,
+          "supply": 3,
+          "policy": 12,
+          "other": 41
+        },
+        "sent": {
+          "capex": 4,
+          "policy": 3,
+          "supply": 3,
+          "other": 4
+        }
+      },
+      "unmatched_dropped": 28,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-11-30T00:00:55+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 62,
+        "fetch_failed_desc_kept": 3,
+        "fail_reasons": {
+          "http_403": 7,
+          "error": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4916,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6386,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5250,
+          "est_prompt_tokens": 5155,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6725,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4867,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6077,
+          "target": 6800
+        }
+      },
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 3,
+        "rewritten": 0,
+        "fetch_failed": 3,
+        "llm_failed": 0,
+        "alt_tried": 3,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "alt_rejected_domain": [
+          {
+            "host": "shattered.io",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "gate_reasons": {
+        "enforce_desc_only": {
+          "OpenAI 反訴 Apple 指控其非法施壓供應商": "素材只有 RSS 描述，core 上限 opp"
+        }
+      },
+      "desc_only_cards": {
+        "marked": 5,
+        "downgraded": 1,
+        "body_trimmed": 1,
+        "scrubbed": 4
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 5,
+        "validate_impact": 4
+      },
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 7,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 4,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 1,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "WinWay 2027 產能翻倍仍無法滿足 AI 需求",
+            "source": "https://www.digitimes.com/news/a20261127PD222/demand-capacity-2027-supplier-2026.html",
+            "rating": "core",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "WinWay 2027"
+            ]
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 7,
+        "ok": 4,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2036,
+          1500,
+          1827
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1914,
+            "completion_tokens": 521,
+            "total_tokens": 2435
+          },
+          {
+            "prompt_tokens": 1508,
+            "completion_tokens": 658,
+            "total_tokens": 2166
+          },
+          {
+            "prompt_tokens": 1692,
+            "completion_tokens": 476,
+            "total_tokens": 2168
+          }
+        ],
+        "items": [
+          {
+            "title": "Nvidia 東南亞出貨凍結測試台灣 AI 伺服器製造商的對沖策略",
+            "verdict": "fix",
+            "returned": {
+              "title": "Nvidia 東南亞出貨測試台灣 AI 伺服器製造商的對沖策略",
+              "body": "For Taiwan's AI-server manufacturers, Southeast Asia has long represented an industrial hedge against the geopolitical uncertainties surrounding US-China technological competition."
+            },
+            "reason": "標題加入了原文未提及的出貨凍結資訊，需刪除未在 RSS 描述中的事實，並僅保留描述內容。",
+            "new_title": "Nvidia 東南亞出貨測試台灣 AI 伺服器製造商的對沖策略"
+          },
+          {
+            "title": "OpenAI 反訴 Apple 指控其非法施壓供應商",
+            "verdict": "fix",
+            "returned": {
+              "title": "OpenAI 反訴 Apple 指控其非法施壓供應商",
+              "body": "OpenAI 的新反訴指控 Apple ‘非法施壓供應商’——在 Apple 今夏起訴 OpenAI 後，OpenAI 以反訴回擊。"
+            },
+            "reason": "body 包含未在 RSS 描述中出現的細節，需僅保留描述資訊。",
+            "new_title": "OpenAI 反訴 Apple 指控其非法施壓供應商"
+          },
+          {
+            "title": "AI 助力醫院排班減少文書工作",
+            "verdict": "fix",
+            "returned": {
+              "title": "AI 助力醫院排班減少文書工作",
+              "body": "AI 正在協助醫療機構建立排班表，減少臨床人員在文書上的時間。"
+            },
+            "reason": "原文僅提供 RSS 描述，未提及美國公司、多家醫院部署或直接支援臨床工作流程，需刪除未在原文中的資訊。",
+            "new_title": "AI 助力醫院排班減少文書工作"
+          }
+        ],
+        "desc_only_sent": 4
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 3,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "WinWay 2027 產能翻倍仍無法滿足 AI 需求",
+            "action": "sentence_removed:body",
+            "reason": "原文無：DigiTimes｜此訊息來自 DigiTimes 報導。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "date": "2026-11-30",
+      "generated_at": "2026-11-30T00:12:23.434070+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 63,
         "CSP/CapEx": 37,
         "App/AI": 10,
@@ -5470,235 +6034,6 @@
       },
       "date": "2026-11-17",
       "generated_at": "2026-11-17T00:11:20.141514+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 52,
-        "CSP/CapEx": 47,
-        "App/AI": 30,
-        "gnews-chip": 22,
-        "gnews-dc": 22,
-        "gnews-app": 13
-      },
-      "digest_filtered": 1,
-      "after_dedup": 165,
-      "buckets": {
-        "hw": 66,
-        "corp": 112,
-        "app": 6
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 8000,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 66,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5894,
-          "dropped": 54
-        },
-        "corp": {
-          "mode": "slice",
-          "budget": 8000,
-          "candidates": 112,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 13,
-          "partial_cut": 1,
-          "chars_sent": 8000,
-          "dropped": 99
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 6,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 6,
-          "partial_cut": 0,
-          "chars_sent": 3355,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 2,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5264,
-          "completion_tokens": 1382,
-          "total_tokens": 6646
-        },
-        "corp": {
-          "prompt_tokens": 5496,
-          "completion_tokens": 1178,
-          "total_tokens": 6674
-        },
-        "app": {
-          "prompt_tokens": 4148,
-          "completion_tokens": 845,
-          "total_tokens": 4993
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "hw",
-          "title": "Cerebras 獲得 Microsoft 成為客戶，擴大雲端 AI 供應",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "hw",
-          "title": "Cerebras 獲得 Microsoft 成為客戶，擴大雲端 AI 供應",
-          "gate": "downgrade_unsourced",
-          "action": "rating core→noise",
-          "reason": "rating core→noise"
-        },
-        {
-          "section": "hw",
-          "title": "美國國會推動更嚴格 AI 晶片出口管制法案",
-          "gate": "downgrade_low_quality",
-          "action": "rating core→opp",
-          "reason": "rating core→opp"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia 創辦人兼執行長 Jensen Huang 突然辭職",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆報導同一位創辦人 Jensen Huang 辭職及其後繼者 Colette Kress 暫代執行長的事件"
-        },
-        {
-          "section": "app",
-          "title": "全球篩選測試平台市場預估至2030年達 20.1 億美元",
-          "gate": "dedup_and_freshness_check",
-          "action": "rating core→opp",
-          "reason": "內容僅為市場規模預測與產業概況，未涉及新決策或新宣布"
-        },
-        {
-          "section": "hw",
-          "title": "Cerebras 獲得 Microsoft 成為客戶，擴大雲端 AI 供應",
-          "gate": "drop_stale_placeholders",
-          "action": "removed",
-          "reason": "removed"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "unmatched_dropped": 20,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "deepen": {
-        "candidates": 1,
-        "rewritten": 0,
-        "fetch_failed": 1,
-        "llm_failed": 0
-      },
-      "dedup_audit": [
-        {
-          "title": "Nvidia 創辦人兼執行長 Jensen Huang 突然辭職",
-          "section": "corp",
-          "action": "removed",
-          "matched_title": "Nvidia 財務長 Colette Kress 受命暫代執行長",
-          "reason": "兩篇皆報導同一位創辦人 Jensen Huang 辭職及其後繼者 Colette Kress 暫代執行長的事件"
-        },
-        {
-          "title": "全球篩選測試平台市場預估至2030年達 20.1 億美元",
-          "section": "app",
-          "action": "downgraded",
-          "matched_title": null,
-          "reason": "內容僅為市場規模預測與產業概況，未涉及新決策或新宣布"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 2,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 1,
-        "low_coverage": {
-          "checked": 0,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "date": "2026-11-16",
-      "generated_at": "2026-11-16T00:07:47.757327+08:00"
     }
   ]
 }

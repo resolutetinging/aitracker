@@ -1,5 +1,153 @@
 [
   {
+    "date": "2026-11-30",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "WinWay 2027 產能翻倍仍無法滿足 AI 需求",
+        "layer": "capacity",
+        "body": "測試介面供應商 WinWay Technology 表示，2026 前三季累計營收已突破新台幣 100 億元，提前達成目標。公司預計 2027 年產能將翻倍，但仍無法跟上全球 AI、HPC 與 ASIC 的強勁需求。",
+        "impact": "",
+        "rating": "core",
+        "insight": "即使產能翻倍，AI 需求仍超前，供應鏈緊張持續。",
+        "source_label": "DigiTimes",
+        "source": "https://www.digitimes.com/news/a20261127PD222/demand-capacity-2027-supplier-2026.html",
+        "chain": [
+          {
+            "label": "WinWay 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 晶片需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia CEO 黃仁勳將於 12 月 3 日向美國參議院銀行委員會作證",
+        "layer": "export_control",
+        "body": "Nvidia 執行長黃仁勳將於 2026 年 12 月 3 日（星期四）上午 10 時（美東時間）在參議院銀行委員會作唯一證人，說明先進 AI 晶片是否已流入中國。此聽證會聚焦美國對 AI 晶片的出口管制政策。",
+        "impact": "黃仁勳作證可能影響美國對 AI 晶片的出口管制政策。",
+        "rating": "core",
+        "insight": "美國出口管制動向將直接影響 Nvidia 的中國市場出貨。",
+        "source_label": "PrimeXBT",
+        "source": "https://primexbt.com/news/nvidia-ceo-jensen-huang-to-testify-on-ai-chip-export-controls-before-senate-bank/",
+        "chain": [
+          {
+            "label": "Nvidia AI 晶片出口管制↓",
+            "type": "down"
+          },
+          {
+            "label": "美國參議院審查↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 東南亞出貨測試台灣 AI 伺服器製造商的對沖策略",
+        "layer": "shipment_freeze",
+        "body": "For Taiwan's AI-server manufacturers, Southeast Asia has long represented an industrial hedge against the geopolitical uncertainties surrounding US-China technological competition.",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "DigiTimes",
+        "source": "https://www.digitimes.com/news/a20261127VL214/ai-server-capacity-manufacturing-regulation-nvidia-taiwan.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "OpenAI 反訴 Apple 指控其非法施壓供應商",
+        "layer": "policy & regulation",
+        "body": "OpenAI 的新反訴指控 Apple ‘非法施壓供應商’——在 Apple 今夏起訴 OpenAI 後，OpenAI 以反訴回擊。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "SpaceX 於德州 Starbase 資料中心安裝 2.5 億美元 Tesla Megapack 電池",
+        "layer": "CapEx & infrastructure",
+        "body": "SpaceX 在德州 Starbase 資料中心場址安裝價值 2.5 億美元的 Tesla Megapack 電池組。該計畫同時計畫在同一地點開發最高 240 億美元的資料中心與天然氣發電廠。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/spacex-installs-250m-worth-of-tesla-megapack-batteries-at-starbase-data-center-site-in-texas-report/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Pelican AI 合規平台於印度最大銀行上線",
+        "layer": "finance",
+        "body": "Pelican AI Corp.（CSE: PEL）提供的人工智慧驅動合規平台在本週四正式於印度最大銀行上線升級版。該銀行屬於《財富》全球 500 強，使用此平台以加強支付、貿易金融與金融犯罪合規作業。此升級標誌著該微型金融科技公司獲得大型銀行的實際部署驗證。",
+        "impact": "銀行的合規部門因使用即時 AI 分析工具，合規審查流程效率提升。",
+        "rating": "core",
+        "insight": "大型銀行採用 Pelican AI 平台顯示 AI 合規解決方案已突破驗證門檻，將推動相關軟硬體供應鏈需求上升。",
+        "source_label": "The Globe and Mail",
+        "source": "https://www.theglobeandmail.com/investing/markets/indices/TTUT/pressreleases/9044075/fintech-penny-stock-jumps-21-as-india-s-largest-bank-upgrades-compliance-platform/",
+        "chain": [
+          {
+            "label": "Pelican AI 合規平台部署↑",
+            "type": "up"
+          },
+          {
+            "label": "印度最大銀行合規效率↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "AI 助力醫院排班減少文書工作",
+        "layer": "healthcare",
+        "body": "AI 正在協助醫療機構建立排班表，減少臨床人員在文書上的時間。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "CNBC",
+        "source": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "ISSCC",
+        "full": "International Solid-State Circuits Conference",
+        "def": "國際固態電路會議（ISSCC）是全球半導體領域最具影響力的年度技術會議，聚焦最新的電路與系統創新。",
+        "why": "華為選擇在 ISSCC 2027 公布自研 HBM，顯示其技術突破具備國際可見度，可能改變產業供應格局。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "反訴",
+        "full": "法律反訴",
+        "def": "被告在原告提起訴訟後，向法院提出的回擊性訴訟，主張原告的行為違法或侵權。",
+        "why": "OpenAI 以反訴回應 Apple 的指控，顯示 AI 產業的法律風險與供應鏈爭議升溫。",
+        "category": "policy & regulation"
+      },
+      {
+        "term": "合規平台",
+        "full": "Compliance Platform",
+        "def": "利用軟體與人工智慧技術協助金融機構自動化監管合規檢查與報告的系統。",
+        "why": "合規需求升高推動此類平台的市場成長，影響軟硬體供應鏈。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "臨床 AI 排班",
+        "full": "Clinical AI Scheduling",
+        "def": "運用人工智慧演算法自動生成醫護人員排班表，減少手動排程與文書工作。",
+        "why": "提升醫療機構運營效率，帶動相關軟體與雲端服務需求。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-11-29",
     "is_sunday": true,
     "hw": [
@@ -720,107 +868,6 @@
         "def": "在 Walmart 顧客帳號內為 AI 代理開設的專屬空間，用於記錄代理活動與交易紀錄。",
         "why": "提供了使用者隱私保護與交易追蹤的機制，提升 AI 代理服務的信任度。",
         "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-23",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "中國回應美國新 AI 晶片限制措施",
-        "layer": "export_controls",
-        "body": "美國商務部於本週一發布新規則，限制中國企業租用海外資料中心的先進 Nvidia AI 晶片。中國政府於週二表示將採取「必要措施」因應此限制，暗示可能加強本土供應或尋求替代來源。規則亦針對新加坡、馬來西亞、泰國與巴西等國的出貨路徑加強管制。",
-        "impact": "此舉將直接降低 Nvidia 先進 AI 晶片在中國的出貨量 (↓)，迫使中國資料中心供應鏈尋求本土晶片或其他供應商。",
-        "rating": "core",
-        "insight": "美國限制將驅動中國加速本土 AI 晶片供應鏈建置。",
-        "source_label": "globalpost.com",
-        "source": "https://globalpost.com/stories/china-vows-response-to-new-us-ai-chip-restrictions/",
-        "chain": [
-          {
-            "label": "Nvidia AI 晶片 出口↓",
-            "type": "down"
-          },
-          {
-            "label": "中國本土 AI 晶片 產能↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Broadcom AI 加速器訂單遭 Google 縮減",
-        "layer": "AI晶片供應",
-        "body": "Broadcom（NasdaqGS: AVGO）據報導將向 Google 的資料中心供應的 AI 加速器出貨量減少。Google 正在縮減對 Broadcom AI 加速器的訂單，以調整其大規模運算基礎建設需求。此變動將影響 Broadcom 於 AI 相關半導體營收的組合比例。",
-        "impact": "Broadcom 直接面臨 Google 訂單下降，導致其 AI 晶片營收可能出現下滑（↓）。此波動亦可能促使其他資料中心客戶重新評估 AI 加速器供應來源，進一步影響整體 AI 晶片供應鏈格局。",
-        "rating": "core",
-        "insight": "投資者應關注 Broadcom AI 晶片營收的下行風險及其對上游代工需求的衝擊。",
-        "source_label": "Yahoo Finance",
-        "source": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-faces-reported-ai-150805371.html",
-        "chain": [
-          {
-            "label": "Broadcom AI 加速器 訂單↓",
-            "type": "down"
-          },
-          {
-            "label": "Google 資料中心 AI 需求↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "Oracle 推出生命科學 AI 代理與 AI 加強版 Primavera Cloud",
-        "layer": "healthcare",
-        "body": "Oracle (NYSE:ORCL) 公布美國多家醫院系統因 Java 安全漏洞而加速進行補丁作業。於同時，Oracle 正式推出 Life Sciences AI Agents，並將 AI 功能整合至 Primavera Cloud，以支援藥物研發與大型建設專案規劃。",
-        "impact": "此舉直接提升 Oracle 在醫療資訊軟體供應鏈的需求，並加速醫院的藥物研發流程。",
-        "rating": "opp",
-        "insight": "Oracle 以 AI 產品切入生命科學與建設領域，擴大其在高價值企業軟體市場的版圖。",
-        "source_label": "Yahoo Finance",
-        "source": "https://finance.yahoo.com/healthcare/articles/oracle-orcl-hospital-java-patching-180644592.html",
-        "chain": [
-          {
-            "label": "Oracle Life Sciences AI 代理 服務↑",
-            "type": "up"
-          },
-          {
-            "label": "醫院系統 Java 安全補丁需求↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "先進人工智慧晶片",
-        "full": "Advanced Artificial Intelligence Chip",
-        "def": "具備高效能運算與大量記憶體介面的晶片，主要用於大型語言模型與深度學習推論。",
-        "why": "此類晶片是 AI 伺服器的核心，供應限制會直接影響 AI 基礎設施建置。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "出口管制",
-        "full": "Export Control",
-        "def": "政府對特定技術或產品的跨境銷售與轉移設定的限制措施。",
-        "why": "出口管制會改變晶片供應鏈的地理分布與客戶選擇，影響產能配置。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Life Sciences AI Agents",
-        "full": "Oracle 針對生命科學研發所設計的人工智慧代理服務",
-        "def": "一套結合機器學習與資料分析的工具，協助藥物研發團隊自動化實驗設計與結果解讀。",
-        "why": "可縮短新藥開發週期，提升研發效率，對生技供應鏈產生正向拉動。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Primavera Cloud",
-        "full": "Oracle 的雲端建設專案管理平台",
-        "def": "提供 AI 驅動的排程與資源最佳化功能，支援大型基礎建設與工程專案的規劃與執行。",
-        "why": "AI 功能提升專案預測精度，降低建設成本，影響建材與設備供應鏈需求。",
-        "category": "software"
       }
     ],
     "weekly_summary": null
