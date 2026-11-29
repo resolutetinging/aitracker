@@ -88,6 +88,19 @@ if os.environ.get('ENTITY_SCOPE_GATE', '').strip() == '0':
 FUTURE_DATE_GATE = True
 if os.environ.get('FUTURE_DATE_GATE', '').strip() == '0':
     FUTURE_DATE_GATE = False
+# 11-29 比較基準閘門 COMPARE_GATE（數字閘門內）：body 句子寫「較上季／季增」或「年增／較去年」，
+#    原文須有對應的比較基準（QoQ、sequential、previous quarter／YoY、year ago…），否則刪該句。
+#    由來：11-26 Okta 卡原文只有單季數字，卡片自加「較上季」。回復：False 或環境變數 COMPARE_GATE=0。
+COMPARE_GATE = True
+if os.environ.get('COMPARE_GATE', '').strip() == '0':
+    COMPARE_GATE = False
+# 11-29 標題複述閘門 TITLE_ECHO_GATE（流程最後）：卡片 body 只是把標題重講一次、且沒有 impact／insight
+#    → 移除該卡（分類空了補佔位卡）。只有標題素材的卡（清理後 body＝標題直譯句）一律落入此條。
+#    由來：11-29 印尼卡「印尼回應美國 AI 晶片出口管制的三項措施。」使用者回報看不出要表達什麼。
+#    回復：False 或環境變數 TITLE_ECHO_GATE=0。
+TITLE_ECHO_GATE = True
+if os.environ.get('TITLE_ECHO_GATE', '').strip() == '0':
+    TITLE_ECHO_GATE = False
 # B 生成後比對：卡片數字/日期/型號是否出現在所掛 source 的素材原文。
 #    off＝不跑；log＝只寫 run_stats.fact_audit，不改卡片與評級；
 #    enforce＝刪除含疑似補寫的句子，刪完不達標 core→opp，全部句子都疑似則 rating 改 noise（預設）。環境變數 FACT_CHECK_MODE 覆寫。
@@ -3977,7 +3990,7 @@ _NG_ORDINALS = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 's
                 'seventh': 7, 'eighth': 8, 'ninth': 9, 'tenth': 10}
 # 量級三個 group：(中文量級)(英文量級字)(緊接的 k/m/b/t)；_NG_NUM_PAT 與 _NG_RANGE_TAIL 共用，
 # 取值一律走 _ng_scale_from(三個字串)，不依賴 group 編號（11-16 審查 M1：區間曾讀到不存在的 group）
-_NG_SCALE_RE = (r'(?:\s*(千萬|百萬|十億|百億|千億|萬億|兆|億|萬|千(?!瓦))'
+_NG_SCALE_RE = (r'(?:\s*(千萬|百萬|十億|百億|千億|萬億|兆(?!瓦)|億|萬|千(?!瓦))'
                 r'|\s*-?\s*(thousand|million|billion|trillion|bn|mn|tn)\b'
                 r'|(k|m|b|t)(?![a-z]))?')
 _NG_NUM_PAT = re.compile(r'(?<![A-Za-z0-9.])(?<![A-Za-z]-)(\d+(?:\.\d+)?)' + _NG_SCALE_RE, re.I)
@@ -4087,7 +4100,8 @@ def _ng_token_supported(tok, src_norm, src_nums):
     if k == 'num':
         return _ng_num_supported(tok, src_nums)
     if k == 'year':
-        return _ng_year_supported(tok['year'], src_norm)
+        # 11-29：今年年份比照 fact_audit 白名單（11-28 SpaceX 卡「2026 年」誤刪）
+        return tok['year'] == str(NOW.year) or _ng_year_supported(tok['year'], src_norm)
     if k == 'quarter':
         q = tok['q']
         return bool(re.search(r'(?<![a-z0-9])q' + str(q) + r'(?![0-9])', src_norm)
@@ -4151,14 +4165,45 @@ def numbers_contradict(title, body, source_text=None):
                 out.append((a['raw'], b['raw']))
     return out
 
-def _ng_drop_unsupported_sentences(text, source_text):
-    """刪除含無出處數字的句子，回傳 (新文字, 被刪的數字清單)。"""
+_CMP_NUM_TAIL = r'(?:率|幅)?\s*(?:約|達|逾|超過|近)?\s*[0-9０-９]'
+_CMP_CARD = {
+    'q': re.compile(r'較上季|較前季|較上一季|環比'
+                    r'|(?<![0-9０-９本第一二三四上下前每])季(?:增|減|成長|衰退)' + _CMP_NUM_TAIL),
+    'y': re.compile(r'較去年|較上年|較前一年|同比|去年同期'
+                    r'|(?<![0-9０-９今去明本前後每])年(?:增|減|成長|衰退)' + _CMP_NUM_TAIL),
+}
+_CMP_SRC = {
+    'q': re.compile(r'quarter[- ](?:over|on)[- ]quarter|\bq/q\b|\bqoq\b|sequential'
+                    r'|(?:previous|prior|last|preceding|year-earlier) quarter|a quarter (?:ago|earlier)'
+                    r'|(?:from|compared (?:to|with)|vs\.?|versus) (?:the )?(?:q[1-4]\b|\w+ quarter)'
+                    r'|較上季|較前季|季增|季減|環比|上一季|前一季', re.I),
+    'y': re.compile(r'year[- ](?:over|on)[- ]year|\by/y\b|\byoy\b|year[- ](?:ago|earlier)'
+                    r'|a year (?:ago|earlier|before)|(?:previous|prior|last) year'
+                    r'|same (?:period|quarter|month) (?:last|a|of last) year|\bcagr\b|compound annual'
+                    r'|prior[- ]year|year[- ]earlier|(?:from|compared (?:to|with)|vs\.?|versus) (?:19|20)\d\d'
+                    r'|年增|年減|去年|同比|年成長', re.I),
+}
+
+def compare_unsupported(text, source_text):
+    """11-29 C：text 寫了季比／年比，原文卻沒有對應比較基準 → 回傳卡片上的比較詞清單。"""
+    out = []
+    for k, pat in _CMP_CARD.items():
+        m = pat.search(text or '')
+        if m and not _CMP_SRC[k].search(source_text or ''):
+            out.append(re.sub(r'(?:\s|[0-9０-９]|約|達|逾|超過|近)+$', '', m.group(0)))
+    return out
+
+def _ng_drop_unsupported_sentences(text, source_text, check_compare=False):
+    """刪除含無出處數字的句子，回傳 (新文字, 被刪的數字清單)。
+    check_compare：一併刪除「比較基準原文沒有」的句子（numeric_gate 卡片 body 用；週報不用）。"""
     parts = _fa_split_sentences(text or '')
     kept, dropped = [], []
     for p in parts:
         if not p.strip():
             continue
         bad = numbers_unsupported(p, source_text)
+        if check_compare and COMPARE_GATE:
+            bad = bad + [c + '（原文無比較基準）' for c in compare_unsupported(p, source_text)]
         if bad:
             dropped.extend(bad)
         else:
@@ -4195,7 +4240,7 @@ def numeric_gate(data, news_by_cat):
                     removals.append(item)
                     reason = '標題數字無原文出處：' + '、'.join(bad_title)
                 else:
-                    new_body, dropped = _ng_drop_unsupported_sentences(item.get('body') or '', src)
+                    new_body, dropped = _ng_drop_unsupported_sentences(item.get('body') or '', src, check_compare=True)
                     reason = ''
                     if dropped:
                         stats['sentences_dropped'] += 1
@@ -4423,6 +4468,34 @@ def _eg_mentions(text):
             found.append((ent, text[s:e]))
     return found, covered
 
+def _eg_cap_phrases(text, covered):
+    """11-29 B：卡片中連續（以空白相連）的首字母大寫英文詞串，2 詞以上才回傳。
+    別名表已涵蓋的詞、通用詞會切斷詞串（Tesla Megapack → 只剩 Megapack，不成串）。"""
+    runs, cur, last_end = [], [], None
+    for m in _EG_LATIN_TOKEN.finditer(text):
+        tok = m.group(0).rstrip('.-&')
+        e = m.start() + len(tok)
+        ok = (len(tok) >= 2 and tok[0].isupper() and not any(covered[m.start():e])
+              and not _eg_is_generic(tok))
+        if ok and cur and last_end is not None and re.fullmatch(r'[ \t]{1,2}', text[last_end:m.start()]):
+            cur.append((m.start(), e))
+        else:
+            if len(cur) >= 2:
+                runs.append(cur)
+            cur = [(m.start(), e)] if ok else []
+        last_end = e if ok else None
+    if len(cur) >= 2:
+        runs.append(cur)
+    return [text[r[0][0]:r[-1][1]] for r in runs]
+
+def _eg_phrase_in_source(phrase, ctx):
+    k = 'phr:' + phrase.lower()
+    if k not in ctx['cache']:
+        pat = r'(?<![A-Za-z0-9])' + r'[\s\-]*'.join(re.escape(w) for w in phrase.split()) \
+            + r"(?:'s|’s|s|es)?(?![A-Za-z0-9])"
+        ctx['cache'][k] = re.search(pat, ctx['src'], re.I) is not None
+    return ctx['cache'][k]
+
 def entities_unsupported(text, ctx):
     """text 中原文找不到的公司／組織／地點／英文專有名詞清單（空清單＝全部有出處）。"""
     found, covered = _eg_mentions(text)
@@ -4435,6 +4508,14 @@ def entities_unsupported(text, ctx):
             continue
         if not _eg_literal_in_source(tok, ctx):
             bad.append(tok)
+    # 11-29 B：每個詞各自在原文找得到、但整串不在（11-26 SpaceX 卡「Rocket Lab」：rocket、lab 分散出現）
+    # 整串在原文找得到（含 HuggingFace 這類連寫）→ 撤銷逐詞判定
+    for phrase in _eg_cap_phrases(text, covered):
+        words = phrase.split()
+        if _eg_phrase_in_source(phrase, ctx):
+            bad = [x for x in bad if x not in words]
+        elif not any(w in bad for w in words):
+            bad.append(phrase)
     out = []
     for b in bad:
         if b not in out:
@@ -4629,6 +4710,48 @@ def future_dates_in(sentence):
             if _fd_is_future(mo, int(m.group(2)), m.group(3)):
                 out.append(m.group(0))
     return out
+
+def _echo_norm(s):
+    return re.sub(r'[\W_]+', '', s or '').lower()
+
+def body_echoes_title(item):
+    """11-29 E：body 只是標題重講（含只差標點、或六成以上字元雙字組都在標題內且不比標題長 30%）。"""
+    t, b = _echo_norm(item.get('title')), _echo_norm(item.get('body'))
+    if not b:
+        return True
+    if not t:
+        return False
+    if set(re.findall(r'\d+(?:\.\d+)?', b)) - set(re.findall(r'\d+(?:\.\d+)?', t)):
+        return False
+    if b in t or (t in b and len(b) - len(t) < 8):
+        return True
+    bg = {b[i:i + 2] for i in range(len(b) - 1)}
+    tg = {t[i:i + 2] for i in range(len(t) - 1)}
+    return bool(bg) and len(bg & tg) / len(bg) >= 0.6 and len(b) <= len(t) * 1.3
+
+def drop_title_echo_cards(data):
+    """body 只是重講標題、且 impact／insight 皆空的卡 → 移除；分類空了補佔位卡。"""
+    stats = RUN_STATS.setdefault('title_echo_gate', {'runs': 0, 'removed': 0, 'items': []})
+    stats['runs'] += 1
+    for sec in ('hw', 'corp', 'app'):
+        removals = []
+        for item in data.get(sec, []) or []:
+            if not isinstance(item, dict) or _is_placeholder(item):
+                continue
+            if (item.get('impact') or '').strip() or (item.get('insight') or '').strip():
+                continue
+            if body_echoes_title(item):
+                removals.append(item)
+                _gate_reason_set('title_echo_gate', item.get('title'), '內文只重講標題，沒有額外資訊')
+                if len(stats['items']) < 30:
+                    stats['items'].append({'sec': sec, 'title': (item.get('title') or '')[:60],
+                                           'headline_only': bool(item.get('headline_only'))})
+        if removals:
+            stats['removed'] += len(removals)
+            data[sec] = [it for it in data.get(sec, []) if not any(it is r for r in removals)]
+            if not data[sec]:
+                data[sec] = [make_placeholder_item(sec)]
+    return stats
 
 def future_date_gate(data, news_by_cat=None):
     """body／impact／insight 中「未來日期＋無未來語氣」的句子刪除；body 刪光移除該卡（比照 numeric_gate）。
@@ -5613,6 +5736,12 @@ if __name__ == '__main__':
         _run_gate('scrub_desc_only', scrub_desc_only, data)
     except Exception as e:
         print(f"  ⚠ DESC_ONLY 清理失敗（略過，不影響資料生成）：{e}")
+    if TITLE_ECHO_GATE:
+        print("🪞 標題複述閘門（body 只重講標題的卡移除）...")
+        try:
+            _run_gate('title_echo_gate', drop_title_echo_cards, data)
+        except Exception as e:
+            print(f"  ⚠ 標題複述閘門失敗（略過，不影響資料生成）：{e}")
     if data.get('weekly_summary'):
         print("🔢 週報數字出處檢查...")
         try:
