@@ -190,6 +190,13 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .card-body p{margin-bottom:4px;}
 .impact-box{background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:10px 12px;margin-bottom:12px;}
 .impact-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:8px;}
+/* 11-30 背景區塊：比照 impact-box，條列＋每句後附來源連結 */
+.ctx-box ul{margin:0;padding-left:18px;}
+.ctx-box li{font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:3px;}
+.ctx-box li a,.ctx-box .ctx-src{font-size:11px;margin-left:4px;white-space:nowrap;}
+.ctx-box li a{color:var(--hw);text-decoration:none;}
+.ctx-box li a:hover{text-decoration:underline;}
+.ctx-box .ctx-src{color:var(--muted);}
 .impact-chain{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;}
 .cn{border:1px solid var(--border2);border-radius:5px;padding:3px 9px;background:var(--card);color:var(--text2);white-space:nowrap;}
 .cn-up  {border-color:#4a8a6a;color:#2a5a40;background:rgba(74,138,106,.08);}
@@ -894,6 +901,17 @@ function newsCard(item, ptype, showInsight) {
         ? `<div class="impact-box"><div class="impact-title">供應鏈影響鏈</div>
            <div class="impact-chain">${chainHtml(item.chain)}</div></div>`
         : '');
+  // 11-30：背景（context）——daily pipeline 生成，文字全數 _arcEsc、連結只准 http(s)
+  const ctxLis = Array.isArray(item.context) ? item.context.slice(0, 2)
+    .filter(c => c && typeof c.text === 'string' && c.text.trim())
+    .map(c => {
+      const d = (typeof c.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) ? `${+c.date.slice(5,7)}/${+c.date.slice(8,10)} 報導：` : '';  // 日期是報導日，不是事件日
+      const href = (typeof c.source === 'string' && /^https?:\/\//i.test(c.source.trim())) ? c.source.trim() : '';
+      const lbl = _arcEsc(c.source_label || '來源');
+      const link = href ? `<a href="${_arcEsc(href)}" target="_blank" rel="noopener">${lbl}</a>` : `<span class="ctx-src">${lbl}</span>`;
+      return `<li>${_arcEsc(d)}${_arcEsc(c.text)}${link}</li>`;
+    }).join('') : '';
+  const ctxBox = ctxLis ? `<div class="impact-box ctx-box"><div class="impact-title">背景</div><ul>${ctxLis}</ul></div>` : '';
   const insightBox = (showInsight && item.insight)
     ? `<div class="ins-insight" style="margin-bottom:12px;"><div class="ins-insight-label">注意方向</div>${_arcEsc(item.insight)}</div>`
     : '';
@@ -901,7 +919,7 @@ function newsCard(item, ptype, showInsight) {
   // LLM生成內容，未經人工複核，全數比照_arcEsc()escape，防儲存型XSS
   return `<div class="news-card ${ptype}">
     <div class="card-top"><div class="card-title">${_arcEsc(item.title)}</div><span class="tag ${tc}">${_arcEsc(item.layer)}</span>${ratingBadge}</div>
-    <div class="card-body">${fmtBody(item.body)}</div>${eth}${impactBox}${insightBox}${srcFull}
+    <div class="card-body">${fmtBody(item.body)}</div>${ctxBox}${eth}${impactBox}${insightBox}${srcFull}
   </div>`;
 }
 

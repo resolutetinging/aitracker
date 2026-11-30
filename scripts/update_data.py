@@ -55,7 +55,7 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     # 財經媒體
     'wsj.com', 'ft.com', 'nikkei.com', 'barrons.com', 'marketwatch.com', 'economist.com', 'fortune.com',
     'forbes.com', 'businessinsider.com', 'axios.com', 'theinformation.com', 'nytimes.com',
-    'washingtonpost.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'scmp.com', 'asia.nikkei.com',
+    'washingtonpost.com', 'aljazeera.com', 'bbc.com', 'bbc.co.uk', 'theguardian.com', 'scmp.com', 'asia.nikkei.com',
     # 科技／半導體媒體
     'wired.com', 'zdnet.com', 'engadget.com', 'anandtech.com', 'servethehome.com', 'nextplatform.com',
     'hpcwire.com', 'trendforce.com', 'eenewseurope.com', 'electronicsweekly.com', 'semianalysis.com',
@@ -65,9 +65,60 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     'chosun.com', 'koreaherald.com', 'koreajoongangdaily.joins.com', 'joongang.co.kr', 'businesskorea.co.kr',
     'thelec.net', 'koreatimes.co.kr', 'kedglobal.com', 'taipeitimes.com', 'money.udn.com', 'udn.com',
     'cna.com.tw', 'ctee.com.tw', 'technews.tw',
+    # 11-30 第三輪審查補：The Globe and Mail、鉅亨網（zacks.com／tradingview.com 維持排除）
+    'theglobeandmail.com', 'cnyes.com',
 ))
 if os.environ.get('DEEPEN_THIN_CARDS', '').strip() == '0':
     DEEPEN_THIN_CARDS = False
+
+def _env_int(name, default):
+    """讀整數環境變數；沒設或格式錯回 default。"""
+    try:
+        v = os.environ.get(name, '').strip()
+        return int(v) if v else default
+    except Exception:
+        return default
+
+# 11-30 A 補深擴大：薄卡全部進補深（上限 DEEPEN_MAX_CARDS 張，core 優先）；每卡替代來源候選
+#    DEEPEN_ALT_MAX_CANDS_EXPANDED 個；搜尋改為每卡 Google News 最多 DEEPEN_ALT_GN_PER_CARD 組
+#    （原文標題、專有名詞組）＋ ddgs 新聞搜尋（專有名詞組）。仍沿用白名單與同事件比對。
+#    由來：11-30 七張卡四張只有 RSS 一兩句描述。回復：環境變數 DEEPEN_MAX_CARDS=0
+#    （回到舊行為：最多 3 張、每卡 3 個候選、全批 GN 3 組、不用 ddgs）。
+DEEPEN_MAX_CARDS = _env_int('DEEPEN_MAX_CARDS', 8)
+DEEPEN_ALT_MAX_CANDS_EXPANDED = 6
+DEEPEN_ALT_GN_PER_CARD = 2
+DEEPEN_ALT_DDGS_RESULTS = 10
+# 11-30 B 來源權威性查證：卡片來源網域不在可信白名單（也不在 RSS_FEEDS 網域）時，即使有全文
+#    也找可信替代來源，找到就換來源並以其全文重寫；找不到則 rating 上限 opp。
+#    由來：11-30 卡片來源為加密貨幣券商部落格 PrimeXBT 且細節寫錯。回復：環境變數 SOURCE_AUTHORITY_GATE=0。
+SOURCE_AUTHORITY_GATE = _env_int('SOURCE_AUTHORITY_GATE', 1) != 0
+SOURCE_AUTHORITY_MAX_CARDS = 3   # 權威性替代來源搜尋名額（與薄卡補深名額分開，不互相擠佔）
+SOURCE_ALT_DATE_WINDOW = 2       # 替代來源發布日須在原素材發布日 ±2 天內
+# 11-30 官方一級來源（公司新聞室、官方部落格、新聞稿發布平台、政府網站）：視為可信來源，也可當替代來源；
+#    另外網域以 .gov 結尾者一律視為官方來源。
+OFFICIAL_SOURCE_DOMAINS = frozenset((
+    'nvidianews.nvidia.com', 'blogs.nvidia.com', 'nvidia.com', 'tsmc.com', 'pr.tsmc.com',
+    'news.microsoft.com', 'blogs.microsoft.com', 'openai.com', 'anthropic.com', 'blog.google',
+    'googleblog.com', 'abc.xyz', 'aboutamazon.com', 'aws.amazon.com', 'about.fb.com', 'amd.com',
+    'intel.com', 'micron.com', 'news.samsung.com', 'skhynix.com', 'apple.com', 'kioxia.com',
+    'broadcom.com', 'arm.com', 'qualcomm.com', 'oracle.com', 'businesswire.com', 'prnewswire.com',
+    'globenewswire.com', 'sec.gov',
+))
+# 11-30 C 背景補充：core 卡（及有全文的 opp 卡）搜尋同主題近 CONTEXT_LOOKBACK_DAYS 天的相關動態，
+#    最多 CONTEXT_MAX_SENTENCES 句寫入卡片 context 欄位。LLM 只回 {text, quote, material_id}，
+#    程式檢查 quote 為素材原文連續子字串、數字／專有名詞出自素材、不與 body 重複、不是同一事件、
+#    必須中文、不得有推論預測語氣；不符的句子丟掉，全丟光就不加 context。回復：環境變數 CONTEXT_ENRICH=0。
+CONTEXT_ENRICH = _env_int('CONTEXT_ENRICH', 1) != 0
+CONTEXT_MAX_CARDS = 4            # 每次執行最多幾張卡做背景補充（每張 1 次 Groq 呼叫）
+CONTEXT_MAX_SENTENCES = 2
+CONTEXT_LOOKBACK_DAYS = 30       # 搜尋結果只收近 30 天
+CONTEXT_HISTORY_DAYS = 7         # history.json 只看近 7 天其他日期的卡片（save_history 只留 7 天）
+CONTEXT_HISTORY_MAX = 3          # 每卡最多帶幾張歷史卡（重抓其原文全文）當素材
+CONTEXT_WEB_MAX = 2              # 每卡最多帶幾篇搜尋到的全文當素材
+CONTEXT_WEB_FETCH_TRIES = 4      # 每卡最多試抓幾篇搜尋結果
+CONTEXT_WEB_CHARS = 1500         # 每篇搜尋素材送進 prompt 的字數上限
+CONTEXT_MAX_TOKENS = 1500        # 回應只有 2 句 JSON，reasoning low 仍留餘裕
+CONTEXT_TOKEN_BUDGET = 6800      # 單次請求 prompt＋max_tokens 估算上限（免費檔 TPM 8K）
 # 11-24 實體閘門 entity_gate（純程式，不靠 prompt）：body／impact／insight／chain 提到的公司、組織、地點
 #    必須出現在該卡素材原文（中文名以別名表對到英文原文，例：台積電↔TSMC）。找不到 → 刪該句／該 chain 節點
 #    （chain 剩不到 2 個節點整條清空；body 刪光則移除該卡，比照 numeric_gate）。
@@ -684,6 +735,8 @@ def fetch_rss():
                 desc = re.sub(r'<[^>]+>', '', desc)[:200]
                 if title and any(kw in (title+desc).lower() for kw in AI_KEYWORDS):
                     url_part = f" | SOURCE_URL:{link}" if link else ""
+                    _src_el = item.find('source')
+                    _record_meta(link, pub, _host_of(_src_el.get('url', '')) if _src_el is not None else '')
                     snippets.append(f"[{label}] {title} — {desc}{url_part}")
                     kept += 1
             feed_counts[label] = feed_counts.get(label, 0) + kept
@@ -727,6 +780,10 @@ def fetch_ddg():
                 for r in results:
                     link = r.get('url', '')
                     url_part = f" | SOURCE_URL:{link}" if link else ""
+                    try:
+                        _record_meta(link, _ctx_parse_date(r.get('date')))
+                    except Exception:
+                        pass
                     snippets.append(f"[{label}] {r.get('title','')} — {r.get('body','')[:150]}{url_part}")
                 print(f"  DDG '{label}': {len(results)} results")
                 break
@@ -1176,7 +1233,37 @@ def mark_headline_only(entry):
         return entry[:m.end()] + HEADLINE_ONLY_TAG + ' ' + entry[m.end():]
     return HEADLINE_ONLY_TAG + ' ' + entry
 
+# 11-30：素材的發布日（台北日期）與 Google News <source url> 網域，以正規化網址為 key 旁路記錄，
+#    不寫進素材字串（主 prompt 不變）；替代來源日期比對、GN 未解碼時的權威性判斷用。
+_PUB_DATES = {}
+_GN_SRC_HOST = {}
+
+def _record_meta(url, pub=None, src_host=''):
+    """記錄素材發布日與 GN 來源網域；任何錯誤吞掉。"""
+    try:
+        if not url:
+            return
+        key = _norm_url(url)
+        if pub is not None:
+            if isinstance(pub, datetime):
+                if pub.tzinfo is None:
+                    pub = pub.replace(tzinfo=timezone.utc)
+                pub = pub.astimezone(TW).date()
+            _PUB_DATES[key] = pub
+        if src_host:
+            _GN_SRC_HOST[key] = src_host
+    except Exception:
+        pass
+
 def _replace_source_url(entry, new_url):
+    try:
+        m0 = re.search(r'SOURCE_URL:(\S+)', entry)
+        if m0:
+            k0 = _norm_url(m0.group(1))
+            if k0 in _PUB_DATES:
+                _PUB_DATES.setdefault(_norm_url(new_url), _PUB_DATES[k0])
+    except Exception:
+        pass
     return re.sub(r'SOURCE_URL:\S+', lambda _m: 'SOURCE_URL:' + new_url, entry, count=1)
 
 def _would_send_entries(entries, cat):
@@ -1957,6 +2044,12 @@ def _groq_mark(resp=None):
     try:
         _GROQ_STATE['last_end'] = time.time()
         u = getattr(resp, 'usage', None) if resp is not None else None
+        try:
+            tt = getattr(u, 'total_tokens', None) if u is not None else None
+            if isinstance(tt, (int, float)):
+                RUN_STATS['llm_tokens_total'] = RUN_STATS.get('llm_tokens_total', 0) + int(tt)
+        except Exception:
+            pass
         _GROQ_STATE['last_usage'] = ({'prompt_tokens': getattr(u, 'prompt_tokens', None),
                                       'completion_tokens': getattr(u, 'completion_tokens', None),
                                       'total_tokens': getattr(u, 'total_tokens', None)}
@@ -3257,19 +3350,88 @@ def _fa_index_materials(news_by_cat):
                             'desc_only': not full and not headline_only, 'desc': desc}
     return idx
 
+def _deepen_expanded():
+    """11-30：DEEPEN_MAX_CARDS > 0 才啟用補深擴大；設 0 回到舊行為（最多 3 張、每卡 3 候選、全批 GN 3 組）。"""
+    return DEEPEN_MAX_CARDS > 0
+
+def _deepen_strict():
+    """11-30：替代來源日期比對、換源標題檢查是否啟用（補深擴大或權威性檢查任一開啟）。
+    兩者都關時維持舊行為。"""
+    return _deepen_expanded() or SOURCE_AUTHORITY_GATE
+
+def _rss_feed_hosts():
+    """RSS_FEEDS 的網域集合（不含 Google News 搜尋 feed；feeds.* 子網域去掉前綴）。"""
+    hosts = set()
+    for _, u in RSS_FEEDS:
+        h = _host_of(u)
+        if not h or h == 'news.google.com':
+            continue
+        if h.startswith('feeds.'):
+            h = h[len('feeds.'):]
+        hosts.add(h)
+    return hosts
+
+def _source_authoritative(url):
+    """11-30 B：來源網域是否可信（DEEPEN_ALT_ALLOWED_DOMAINS、OFFICIAL_SOURCE_DOMAINS、.gov、RSS_FEEDS 網域，含子網域）。
+    Google News 轉址：有記錄到 RSS <source url> 網域就用它判斷，沒有回 None＝無法判定。"""
+    if not url:
+        return None
+    if is_gnews_url(url):
+        h = _GN_SRC_HOST.get(_norm_url(url))
+        if not h:
+            return None
+        url = 'https://' + h
+    if _alt_domain_allowed(url):
+        return True
+    h = _host_of(url)
+    return bool(h) and any(h == d or h.endswith('.' + d) for d in _rss_feed_hosts())
+
+def _deepen_remove_card(data, sec, item, reason):
+    """11-30 B：移除卡片（分類空了補佔位卡），理由記進 gate_reasons（_run_gate 會寫入 gate_removed）。"""
+    _gate_reason_set('deepen_thin_cards', item.get('title'), reason)
+    data[sec] = [x for x in data.get(sec, []) if x is not item]
+    if not data[sec]:
+        data[sec] = [make_placeholder_item(sec)]
+
+def _title_supported(title, text):
+    """換源標題檢查：標題的數字與公司／專有名詞都要出現在新全文。"""
+    if not (title or '').strip():
+        return False
+    try:
+        return not numbers_unsupported(title, text) and not entities_unsupported(title, _eg_source_ctx(text))
+    except Exception:
+        return False
+
 def deepen_thin_cards(data, news_by_cat):
     """C 補深：對「core/opp、有 http(s) 來源、但素材只有 RSS 短摘要」的卡片補抓全文並只重寫該卡。
-    最多 3 張、core 優先；失敗一律保留原卡並標 thin_source=True。任何錯誤都不中斷主流程。"""
+    11-30 A：薄卡上限 DEEPEN_MAX_CARDS 張（設 0 回到舊上限 3 張）、core 優先；
+    11-30 B：SOURCE_AUTHORITY_GATE 開啟時，來源網域不可信的卡（即使有全文）另佔 SOURCE_AUTHORITY_MAX_CARDS 名額
+    找可信替代來源；找不到（或換源失敗）就移除該卡（寧可少不可錯），不重抓不可信原文重寫。
+    薄卡失敗一律保留原卡並標 thin_source=True。任何錯誤都不中斷主流程。"""
+    expanded = _deepen_expanded()
+    strict = _deepen_strict()
     stats = {'candidates': 0, 'rewritten': 0, 'fetch_failed': 0, 'llm_failed': 0,
              'alt_tried': 0, 'alt_found': 0, 'alt_used': 0, 'alt_sources': []}
+    if expanded:
+        stats.update({'max_cards': DEEPEN_MAX_CARDS, 'thin_total': 0, 'over_limit': 0,
+                      'gn_queries': 0, 'ddgs_queries': 0,
+                      'alt_by_stage': {'materials': 0, 'gnews': 0, 'ddgs': 0}})
+    if strict:
+        stats.update({'alt_rejected_date': 0, 'alt_title_rejected': 0, 'alt_title_kept_old': 0})
+    auth = None
+    if SOURCE_AUTHORITY_GATE:
+        auth = {'checked': 0, 'unknown_host': 0, 'low_authority': 0, 'replaced': 0, 'removed': 0,
+                'removed_unsearched': 0, 'max_cards': SOURCE_AUTHORITY_MAX_CARDS, 'hosts': []}
     alt_state = {}  # 11-24：替代來源搜尋／解碼狀態（全批共用，查詢上限）
     try:
         RUN_STATS['deepen'] = stats
+        if auth is not None:
+            RUN_STATS['source_authority'] = auth
     except Exception:
         pass
     try:
         idx = _fa_index_materials(news_by_cat)
-        cands = []
+        thin_cands, auth_cands = [], []
         for sec in ('hw', 'corp', 'app'):
             for item in data.get(sec, []):
                 if item.get('rating') not in ('core', 'opp') or _is_placeholder(item):
@@ -3278,36 +3440,73 @@ def deepen_thin_cards(data, news_by_cat):
                 if not re.match(r'https?://', url, re.I):
                     continue
                 mat = idx.get(_norm_url(url))
-                if mat is not None and mat.get('full'):
-                    continue
-                cands.append((0 if item.get('rating') == 'core' else 1, sec, item, url,
-                              (mat or {}).get('title')))
-        cands.sort(key=lambda c: c[0])  # 穩定排序：core 優先，其餘維持原順序
-        cands = cands[:3]
+                thin = not (mat is not None and mat.get('full'))
+                low_auth = False
+                if auth is not None:
+                    ok = _source_authoritative(url)
+                    if ok is None:
+                        auth['unknown_host'] += 1
+                    else:
+                        auth['checked'] += 1
+                        if not ok:
+                            low_auth = True
+                            auth['low_authority'] += 1
+                            if len(auth['hosts']) < 20:
+                                auth['hosts'].append(_host_of(url))
+                if thin and not DEEPEN_THIN_CARDS:
+                    thin = False  # 只開權威性檢查時，薄卡不補深
+                c = (0 if item.get('rating') == 'core' else 1, sec, item, url,
+                     (mat or {}).get('title'), thin, low_auth)
+                if low_auth:
+                    auth_cands.append(c)
+                elif thin:
+                    thin_cands.append(c)
+        thin_cands.sort(key=lambda c: c[0])  # 穩定排序：core 優先，其餘維持原順序
+        auth_cands.sort(key=lambda c: c[0])
+        limit = DEEPEN_MAX_CARDS if expanded else 3
+        over = thin_cands[limit:]
+        auth_over = auth_cands[SOURCE_AUTHORITY_MAX_CARDS:]
+        cands = auth_cands[:SOURCE_AUTHORITY_MAX_CARDS] + thin_cands[:limit]
         stats['candidates'] = len(cands)
+        if expanded:
+            stats['thin_total'] = len(thin_cands) + sum(1 for c in auth_cands if c[5])
+            stats['over_limit'] = len(over)
+        for c in auth_over:
+            # 超出權威性名額、沒搜尋替代來源的不可信來源卡：同樣移除（寧可少不可錯）
+            _deepen_remove_card(data, c[1], c[2], '來源網域不可信（超出權威性名額未搜尋）：' + _host_of(c[3]))
+            auth['removed_unsearched'] += 1
         if not cands:
             print("  → 補深：無需補深的薄卡")
             return
-        print(f"  → 補深：{len(cands)} 張卡片只有短摘要，補抓全文重寫…")
-        for _, sec, item, url, mat_title in cands:
-            try:
-                # 11-16：有原文標題就做內文有效性檢查（擋 Google 介紹頁、付費牆廣告）
-                text = fetch_article_text(url, max_chars=2500, title=mat_title)
-            except Exception as e:
-                print(f"  ⚠ 補深抓取例外（保留原卡）：{e}")
-                text = None
+        print(f"  → 補深：{len(cands)} 張卡片只有短摘要或來源不可信，補抓全文重寫…")
+        for _, sec, item, url, mat_title, thin, low_auth in cands:
+            text = None
+            if not low_auth:
+                try:
+                    # 11-16：有原文標題就做內文有效性檢查（擋 Google 介紹頁、付費牆廣告）
+                    text = fetch_article_text(url, max_chars=2500, title=mat_title)
+                except Exception as e:
+                    print(f"  ⚠ 補深抓取例外（保留原卡）：{e}")
+                    text = None
             use_url, alt_label = url, None
-            if not text or len(text) < 300:
-                stats['fetch_failed'] += 1
+            if low_auth or not text or len(text) < 300:
+                if not low_auth:
+                    stats['fetch_failed'] += 1
                 alt = None
-                if DEEPEN_ALT_SOURCE:
+                if DEEPEN_ALT_SOURCE or low_auth:
                     # 11-24：原來源抓不到全文 → 找同一事件、抓得到全文的其他來源
+                    # 11-30 B：來源不可信 → 直接找可信替代來源（不抓不可信原文）
                     stats['alt_tried'] += 1
                     alt = _deepen_find_alt(sec, item, url, mat_title, news_by_cat, data, alt_state)
                 if alt:
                     use_url, text, alt_label = alt
                     stats['alt_found'] += 1
                     print(f"  → 補深：改用替代來源 {_host_of(use_url)}：{item.get('title','')[:40]}")
+                elif low_auth:
+                    auth['removed'] += 1
+                    _deepen_remove_card(data, sec, item, '來源網域不可信且找不到可信替代來源：' + _host_of(url))
+                    print(f"  → 來源權威性：{_host_of(url)} 不可信、無替代來源，移除：{item.get('title','')[:40]}")
+                    continue
                 else:
                     item['thin_source'] = True
                     print(f"  → 補深：全文抓取失敗，標記僅摘要：{item.get('title','')[:40]}")
@@ -3315,7 +3514,8 @@ def deepen_thin_cards(data, news_by_cat):
             try:
                 time.sleep(65)  # 上一次 Groq 呼叫剛結束，避免 TPM 疊加；之後每次之間也等
                 pitem = dict(item, source_label=alt_label) if alt_label else item  # 提示詞用替代來源名
-                new = call_groq(_make_deepen_prompt(pitem, use_url, text))
+                want_title = bool(strict and alt_label)
+                new = call_groq(_make_deepen_prompt(pitem, use_url, text, want_title=want_title))
                 body = (new.get('body') or '').strip() if isinstance(new, dict) else ''
                 impact = new.get('impact', '') if isinstance(new, dict) else ''
                 insight = (new.get('insight') or '').strip() if isinstance(new, dict) else ''
@@ -3327,6 +3527,25 @@ def deepen_thin_cards(data, news_by_cat):
                                    and n.get('type') in ('up', 'down', 'warn', 'neutral')
                                    for n in chain)):
                     raise ValueError('重寫結果欄位缺漏或 body 過短')
+                new_title = None
+                if want_title:
+                    # 11-30：換源標題須出自新全文；新標題不過就沿用舊標題，舊標題也不在新全文就放棄換源
+                    cand_t = (new.get('title') or '').strip() if isinstance(new.get('title'), str) else ''
+                    if cand_t and _title_supported(cand_t, text):
+                        new_title = cand_t
+                    elif _title_supported(item.get('title') or '', text):
+                        stats['alt_title_kept_old'] += 1
+                    else:
+                        stats['alt_title_rejected'] += 1
+                        if low_auth:
+                            auth['removed'] += 1
+                            _deepen_remove_card(data, sec, item, '替代來源與標題不符，放棄換源；原來源不可信：' + _host_of(url))
+                        elif thin:
+                            item['thin_source'] = True
+                        print(f"  → 補深：替代來源與標題的數字／實體不符，放棄換源：{item.get('title','')[:40]}")
+                        continue
+                if new_title:
+                    item['title'] = new_title
                 item['body'] = body
                 if impact.strip():  # 重寫沒給 impact 時保留原內容，不洗成空字串
                     item['impact'] = impact.strip()
@@ -3343,12 +3562,21 @@ def deepen_thin_cards(data, news_by_cat):
                     _ORIG_SOURCES[id(item)] = use_url
                     stats['alt_used'] += 1
                     stats['alt_sources'].append({'orig_host': orig_host, 'alt_host': alt_label})
+                    if low_auth:
+                        auth['replaced'] += 1
                 _swap_to_full_material(news_by_cat, sec, use_url, text)
                 stats['rewritten'] += 1
                 print(f"  ✓ 補深重寫：{item.get('title','')[:40]}")
             except Exception as e:
                 stats['llm_failed'] += 1
-                item['thin_source'] = True
+                if low_auth:
+                    # 有可信替代來源但重寫失敗：原卡仍掛不可信來源 → 移除
+                    auth['removed'] += 1
+                    _deepen_remove_card(data, sec, item, '替代來源重寫失敗；原來源不可信：' + _host_of(url))
+                    print(f"  ⚠ 補深重寫失敗，原來源不可信，移除：{e}")
+                    continue
+                if thin:
+                    item['thin_source'] = True
                 print(f"  ⚠ 補深重寫失敗，保留原卡並標記僅摘要：{e}")
     except Exception as e:
         print(f"  ⚠ 補深流程失敗（不影響資料生成）：{e}")
@@ -3363,9 +3591,14 @@ def _host_of(url):
         return ''
 
 def _alt_domain_allowed(url):
-    """11-25：替代來源網域是否在 DEEPEN_ALT_ALLOWED_DOMAINS（含子網域）。"""
+    """11-25：替代來源網域是否在 DEEPEN_ALT_ALLOWED_DOMAINS（含子網域）。
+    11-30：OFFICIAL_SOURCE_DOMAINS 與 .gov 結尾網域也算。"""
     h = _host_of(url)
-    return bool(h) and any(h == d or h.endswith('.' + d) for d in DEEPEN_ALT_ALLOWED_DOMAINS)
+    if not h:
+        return False
+    if h.endswith('.gov'):
+        return True
+    return any(h == d or h.endswith('.' + d) for d in DEEPEN_ALT_ALLOWED_DOMAINS | OFFICIAL_SOURCE_DOMAINS)
 
 def _alt_reject_domain(url, where):
     """記錄被白名單擋下的替代來源（run_stats.deepen.alt_rejected_domain，最多 20 筆）。"""
@@ -3450,15 +3683,28 @@ def _alt_cands_from_materials(sec, orig_url, orig_title, news_by_cat, exclude_ur
         out.append((m.group(1), _entry_title(e)))
     return out
 
-def _alt_cands_from_gnews(orig_url, orig_title, exclude_urls, state):
+def _alt_cands_from_gnews(orig_url, orig_title, exclude_urls, state, query=None, limit=None):
     """11-24：用卡片原文標題（英文）查 Google News RSS 搜尋，找同一事件的其他報導。
-    沿用 _gnews_get（逾時 GNEWS_TIMEOUT）；遇 429 立即停止本批後續查詢。每呼叫一次計一次查詢。"""
+    沿用 _gnews_get（逾時 GNEWS_TIMEOUT）；遇 429 立即停止本批後續查詢。每呼叫一次計一次查詢。
+    11-30：limit 給定時改為「每卡」上限（state['card_gn']）；query 給定時用它查詢（專有名詞組），
+    同事件比對仍以 orig_title 為準。"""
     import urllib.parse
-    if state.get('queries', 0) >= DEEPEN_ALT_GN_QUERIES or state.get('rate_limited'):
+    if state.get('rate_limited'):
+        return []
+    if limit is None:
+        if state.get('queries', 0) >= DEEPEN_ALT_GN_QUERIES:
+            return []
+    elif state.get('card_gn', 0) >= limit:
         return []
     state['queries'] = state.get('queries', 0) + 1
+    if limit is not None:
+        state['card_gn'] = state.get('card_gn', 0) + 1
+        try:
+            RUN_STATS.setdefault('deepen', {})['gn_queries'] = state['queries']
+        except Exception:
+            pass
     try:
-        q = urllib.parse.quote(re.sub(r'\s+', ' ', orig_title).strip())
+        q = urllib.parse.quote(re.sub(r'\s+', ' ', query or orig_title).strip())
         raw = _gnews_get(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en")
         root = ET.fromstring(raw)
     except GNewsRateLimited:
@@ -3485,13 +3731,109 @@ def _alt_cands_from_gnews(orig_url, orig_title, exclude_urls, state):
             if src_host and not _alt_domain_allowed('https://' + src_host):
                 _alt_reject_domain('https://' + src_host, 'gnews_source')
                 continue
+            try:   # 11-30：候選發布日旁路記錄，供替代來源日期比對
+                state.setdefault('cand_dates', {})[_norm_url(link)] = _ctx_parse_date(it.findtext('pubDate'))
+            except Exception:
+                pass
             out.append((link, t))
     return out
+
+# 11-30：專有名詞查詢組不收的通用詞（標題常見的大寫字首但不具辨識度）
+_PROPER_QUERY_SKIP = frozenset((
+    'ai exclusive breaking update updates analysis opinion report reports watch live says said '
+    'new how why what who when where here this that these those'
+).split())
+
+def _proper_query(title, max_words=6):
+    """11-30：從英文標題抽專有名詞組當搜尋查詢（首字大寫或全大寫的詞、含數字的詞），
+    去停用詞與通用詞，最多 max_words 個；不足 2 個回空字串（查詢太泛，不查）。"""
+    t = _strip_media_suffix(title or '')
+    out, seen = [], set()
+    for w in re.findall(r"[A-Za-z0-9$][A-Za-z0-9$.'\-]*", t):
+        w2 = re.sub(r"(?:'s|’s)$", '', w).strip("'.-")
+        lw = w2.lower()
+        if len(lw) < 2 or lw in _ALT_STOPWORDS or lw in _PROPER_QUERY_SKIP or lw in seen:
+            continue
+        if re.search(r'[0-9$]', w2) or w2[0].isupper():
+            seen.add(lw)
+            out.append(w2)
+        if len(out) >= max_words:
+            break
+    return ' '.join(out) if len(out) >= 2 else ''
+
+def _ddgs_news(query, max_results=10, timelimit='w'):
+    """11-30：ddgs 新聞搜尋（workflow 已 pip install ddgs）；套件不在或任何錯誤回空清單。
+    回傳 [{'title','url','date','source','body'}]（ddgs 原始欄位）。"""
+    try:
+        from ddgs import DDGS
+    except ImportError:
+        try:
+            from duckduckgo_search import DDGS
+        except ImportError:
+            return []
+    try:
+        return list(DDGS().news(query, max_results=max_results, timelimit=timelimit) or [])
+    except Exception as e:
+        print(f"  ⚠ ddgs 新聞搜尋失敗（不影響管線）：{str(e)[:80]}")
+        return []
+
+def _alt_cands_from_ddgs(orig_url, orig_title, exclude_urls, state):
+    """11-30 A：用原文標題的專有名詞組查 ddgs 新聞，找同一事件、可信網域的其他報導。回傳 [(url, title)]。"""
+    q = _proper_query(orig_title)
+    if not q:
+        return []
+    state['ddgs_queries'] = state.get('ddgs_queries', 0) + 1
+    try:
+        RUN_STATS.setdefault('deepen', {})['ddgs_queries'] = state['ddgs_queries']
+    except Exception:
+        pass
+    orig_host = _host_of(orig_url)
+    orig_norm = _norm_url(orig_url)
+    out = []
+    for r in _ddgs_news(q, max_results=DEEPEN_ALT_DDGS_RESULTS, timelimit='w'):
+        if not isinstance(r, dict):
+            continue
+        t = (r.get('title') or '').strip()
+        link = (r.get('url') or r.get('link') or '').strip()
+        if not t or not re.match(r'https?://', link, re.I):
+            continue
+        key = _norm_url(link)
+        if key in exclude_urls or key == orig_norm or _host_of(link) == orig_host:
+            continue
+        if not _alt_same_event(orig_title, t):
+            continue
+        if not is_gnews_url(link) and not _alt_domain_allowed(link):
+            _alt_reject_domain(link, 'ddgs')
+            continue
+        state.setdefault('cand_dates', {})[key] = _ctx_parse_date(r.get('date'))
+        out.append((link, t))
+    return out
+
+def _deepen_stage_hit(stage):
+    try:
+        st = RUN_STATS.setdefault('deepen', {}).setdefault('alt_by_stage', {})
+        k = 'gnews' if stage.startswith('gnews') else stage
+        st[k] = st.get(k, 0) + 1
+    except Exception:
+        pass
+
+def _alt_date_ok(orig_date, cand_url, state):
+    """11-30 A：替代來源發布日須在原素材發布日 ±SOURCE_ALT_DATE_WINDOW 天內。
+    原素材沒有日期 → 放行；原素材有日期但候選拿不到日期 → 拒絕。"""
+    if orig_date is None:
+        return True
+    k = _norm_url(cand_url)
+    cd = (state.get('cand_dates') or {}).get(k) or _PUB_DATES.get(k)
+    if cd is None:
+        return False
+    return abs((cd - orig_date).days) <= SOURCE_ALT_DATE_WINDOW
 
 def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
     """11-24：找替代來源全文。回傳 (alt_url, text, label) 或 None。
     步驟：a 從已抓素材找同事件（rank_bucket 排序）→ b 不足時 Google News 搜尋 → c 逐一抓全文，
     須過 fetch_article_text 的標題關鍵詞／非影片頁判定且 >= 300 字；每張卡最多試 DEEPEN_ALT_MAX_CANDS 個。
+    11-30 A（DEEPEN_MAX_CARDS > 0）：每卡最多 DEEPEN_ALT_MAX_CANDS_EXPANDED 個；搜尋依序為
+    GN 原文標題 → GN 專有名詞組（每卡 GN 共 DEEPEN_ALT_GN_PER_CARD 組）→ ddgs 專有名詞組。
     任何例外回傳 None，不影響主流程。"""
     try:
         if not orig_title:
@@ -3502,18 +3844,32 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                 if isinstance(it, dict) and it is not item and it.get('source'):
                     used.add(_norm_url(it.get('source')))
         state['cards_tried'] = state.get('cards_tried', 0) + 1
+        expanded = _deepen_expanded()
+        max_cands = DEEPEN_ALT_MAX_CANDS_EXPANDED if expanded else DEEPEN_ALT_MAX_CANDS
+        stages = ['gnews', 'gnews_proper', 'ddgs'] if expanded else ['gnews']
+        state['card_gn'] = 0
         cands = _alt_cands_from_materials(sec, orig_url, orig_title, news_by_cat, used)
+        stage = 'materials'
         tried_n = 0
         orig_host = _host_of(orig_url)
-        searched = False
         if 'dec' not in state:
             # 與主流程共用 Google News 解碼計數與熔斷：以 RUN_STATS['gnews_decode'] 為起點
             state['dec'] = dict(RUN_STATS.get('gnews_decode') or {})
         dec_state = state['dec']
+        have = set(_norm_url(c[0]) for c in cands)
+        strict = _deepen_strict()
+        orig_date = _PUB_DATES.get(_norm_url(orig_url))
         while True:
             for cu, ct in cands:
-                if tried_n >= DEEPEN_ALT_MAX_CANDS:
+                if tried_n >= max_cands:
                     return None
+                if strict and not _alt_date_ok(orig_date, cu, state):
+                    try:
+                        st = RUN_STATS.setdefault('deepen', {})
+                        st['alt_rejected_date'] = st.get('alt_rejected_date', 0) + 1
+                    except Exception:
+                        pass
+                    continue
                 tried_n += 1
                 real = cu
                 if is_gnews_url(cu):
@@ -3537,27 +3893,49 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                     text = None
                 # 候選自己的標題已在 fetch_article_text 檢查；再用原卡標題檢查，兩者都過才採用
                 if text and len(text) >= 300 and text_matches_title(text, orig_title):
+                    if expanded:
+                        _deepen_stage_hit(stage)
                     return (real, text, _host_of(real) or '—')
-            if searched or tried_n >= DEEPEN_ALT_MAX_CANDS:
+            if tried_n >= max_cands:
                 return None
-            searched = True
-            have = set(_norm_url(c[0]) for c in cands)
-            cands = [c for c in _alt_cands_from_gnews(orig_url, orig_title, used, state)
-                     if _norm_url(c[0]) not in have]
+            cands = []
+            while stages and not cands:
+                stage = stages.pop(0)
+                if stage == 'gnews':
+                    res = _alt_cands_from_gnews(orig_url, orig_title, used, state,
+                                                limit=DEEPEN_ALT_GN_PER_CARD if expanded else None)
+                elif stage == 'gnews_proper':
+                    q = _proper_query(orig_title)
+                    res = (_alt_cands_from_gnews(orig_url, orig_title, used, state, query=q,
+                                                 limit=DEEPEN_ALT_GN_PER_CARD)
+                           if q and q.lower() != re.sub(r'\s+', ' ', orig_title).strip().lower() else [])
+                else:
+                    res = _alt_cands_from_ddgs(orig_url, orig_title, used, state)
+                cands = [c for c in res if _norm_url(c[0]) not in have]
             if not cands:
                 return None
+            have.update(_norm_url(c[0]) for c in cands)
     except Exception as e:
         print(f"  ⚠ 補深替代來源流程失敗（不影響管線）：{e}")
         return None
 
-def _make_deepen_prompt(item, url, text):
+def _make_deepen_prompt(item, url, text, want_title=False):
+    # 11-30：換源重寫時（want_title）一併回傳標題，標題須出自新全文；want_title=False 時 prompt 與改動前逐字相同
+    if want_title:
+        title_line = (f"Card title (old, from another source): {item.get('title','')}\n"
+                      "Also return \"title\": a zh-TW headline for this article; every number, company and "
+                      "product in it MUST appear in the article text below.\n")
+        out_line = 'Output: {"title":"...","body":"...","impact":"...","insight":"...","chain":[{"label":"...","type":"up"}]}\n'
+    else:
+        title_line = f"Card title (do not change): {item.get('title','')}\n"
+        out_line = 'Output: {"body":"...","impact":"...","insight":"...","chain":[{"label":"...","type":"up"}]}\n'
     return (
         "You are an AI supply chain analyst. Rewrite ONE news card using the full article text below. "
         "Output pure JSON only (start directly with {), no markdown.\n"
-        f"Card title (do not change): {item.get('title','')}\n"
+        + title_line +
         f"Rating: {item.get('rating','')}; source: {item.get('source_label','')} ({url})\n"
         f"FULL ARTICLE TEXT:\n{text}\n\n"
-        'Output: {"body":"...","impact":"...","insight":"...","chain":[{"label":"...","type":"up"}]}\n'
+        + out_line +
         "Rules:\n"
         "- body: 1 to 3 sentences in Traditional Chinese (zh-TW), at least 60 characters if the article supports it; "
         "if the article cannot support that, stay short and do NOT pad with generic reasoning.\n"
@@ -5279,6 +5657,634 @@ def upsert(history, data):
 import html as _html_mod
 
 
+# ══════════════════════════════════════════════════════════════════
+#  11-30 C 背景補充（context）＋ D 薄卡排最後
+#  卡片新欄位 context：[{text, source, source_label, date}]，最多 CONTEXT_MAX_SENTENCES 句。
+#  素材＝(1) ddgs／Google News 搜尋到、白名單網域、抓得到全文的近 30 天文章；
+#        (2) data/history.json 近 14 天其他日期、主題相關的卡片（以其 title＋body 為素材、其 source 為連結）。
+#  LLM 只回事實欄位＋原文引用 {text, quote, material_id}，保留與否由 context_gate 依固定規則決定。
+# ══════════════════════════════════════════════════════════════════
+# 推論／預測／因果評論／傳聞／計畫字眼：背景只收已發生的事實（text 與 quote 都掃）
+# 「傳」單字排除傳喚、傳輸、傳統、宣傳等非傳聞用法
+_CTX_SPECULATIVE = re.compile(
+    r'預計|預期|預估|預料|可能|或將|將會|有望|恐將|恐怕|料將|估計|意味|顯示出|代表著|凸顯|突顯|'
+    r'導致|因此|所以|勢必|未來|看好|看壞|利多|利空|有助於|將使|使得|進而|反映出|'
+    r'(?<![宣流遺上下自])傳(?![喚輸統播送遞奇承真導票球記])|據報|據悉|知情人士|消息人士|擬|計畫|計劃|'
+    r'預定|打算|將於|考慮|洽談')
+# quote 的英文傳聞／計畫字眼（may 只抓小寫，避免誤中月份 May）
+_CTX_RUMOR_EN = re.compile(
+    r'\b(?:reportedly|sources?\s+(?:said|say|says)|people\s+familiar|according\s+to\s+(?:people|sources|a\s+person)|'
+    r'plans?\s+to|planning\s+to|expected\s+to|could|considering|in\s+talks|weighs|weighing|weigh|'
+    r'will|would|is\s+set\s+to|intends?\s+to|aims?\s+to|is\s+poised\s+to|hopes?\s+to|is\s+looking\s+to|'
+    r'allegedly|rumou?red|said\s+to|believed\s+to)\b', re.I)
+_CTX_RUMOR_EN_MAY = re.compile(r'\bmay\b')
+# quote 含明確時間詞 → 丟句（網頁素材日期是報導日，不是事件日，避免時序錯置）
+_CTX_TIME_EN = re.compile(
+    r'\b(?:January|February|March|April|June|July|August|September|October|November|December|'
+    r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\b\.?|\bMay\s+\d|\bin\s+May\b|'
+    r'\b(?:19|20)\d{2}\b|\b(?:last|next|this|past)\s+(?:week|month|year|quarter|monday|tuesday|wednesday|'
+    r'thursday|friday|saturday|sunday)\b|\bearlier\s+this\b|\blater\s+this\b|\bago\b|\byesterday\b|'
+    r'\btomorrow\b|\bon\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|'
+    r'\b(?:today|tonight|recently|currently|now|this\s+morning|this\s+week|'
+    r'monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b', re.I)
+# 11-30 第三輪：語意反轉硬檢。text 有否定詞 → quote 須有英文否定；text 有最高級／首次 → quote 須有對應字。
+#    否定詞排除常見非否定複合詞（無人機、不同…），避免誤殺。
+_CTX_NEG_ZH = re.compile(r'並未|未|沒有|(?<![並])不(?![同斷僅少久過但])|無(?![人線論])')
+_CTX_NEG_EN = re.compile(r"\b(?:not|no|never|without|none|neither|nor)\b|n't\b", re.I)
+_CTX_SUPER_ZH = re.compile(r'首度|首次|首個|首款|首座|最大|最高|最多|最快|最強|唯一|全球第一|史上')
+_CTX_SUPER_EN = re.compile(r'\b(?:first|largest|biggest|highest|most|only|record|top|fastest|greatest)\b', re.I)
+_CTX_TIME_ZH = re.compile(r'\d+\s*月|\d{4}\s*年|去年|今年|明年|上週|上周|上月|上個月|本月|本週|日前|稍早|昨天|昨日|前天|週[一二三四五六日]')
+# 中文標題相關性比對時太泛、不算共同主題的 bigram
+_CTX_GENERIC_BIGRAMS = frozenset(
+    ('美國', '中國', '公司', '宣布', '市場', '產業', '技術', '發布', '推出', '計畫', '資料', '料中',
+     '中心', '晶片', '人工', '工智', '智慧', '科技', '全球', '投資', '億美', '美元', '營收', '成長'))
+CONTEXT_QUOTE_MIN_CHARS = 30
+CONTEXT_DUP_OVERLAP = 0.5        # text 的中文 bigram 有一半以上出現在卡片 body → 視為重述
+_CTX_QUOTE_STOP = frozenset(('company', 'companies', 'firm', 'firms', 'people', 'thing', 'things'))
+
+def _ctx_bigrams(text):
+    return {a + b for a, b in _cjk_bigrams(text or '')}
+
+def _ctx_overlap(a, b):
+    """a 的中文 bigram 中出現在 b 的比例（a 沒有中文 bigram 回 0）。"""
+    ba = _ctx_bigrams(a)
+    if not ba:
+        return 0.0
+    return len(ba & _ctx_bigrams(b)) / len(ba)
+
+def _ctx_norm(s):
+    """引用比對用：還原 HTML 實體、統一引號、壓空白、轉小寫。"""
+    s = _html_unescape(s or '')
+    s = s.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
+    return re.sub(r'\s+', ' ', s).strip().lower()
+
+def _ctx_parse_date(v):
+    """ddgs 的 ISO 日期或 RSS pubDate → 台北時間 date；失敗回 None。"""
+    if not v:
+        return None
+    try:
+        s = str(v).strip()
+        if re.match(r'\d{4}-\d{2}-\d{2}', s):
+            dt = datetime.fromisoformat(s.replace('Z', '+00:00'))
+        else:
+            dt = parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(TW).date()
+    except Exception:
+        return None
+
+def _ctx_entity_keys(text):
+    try:
+        return {ent['key'] for ent, _ in _eg_mentions(text or '')[0]}
+    except Exception:
+        return set()
+
+def _ctx_relevance(card, other):
+    """主題相關分數：共同別名表實體 ×2＋共同英文專有名詞（非實體）＋共同中文標題 bigram（去泛詞）。
+    只有 1 個共同實體（例：都提到 Nvidia）不夠，須再有其他共同詞。"""
+    a = (card.get('title') or '') + ' ' + (card.get('body') or '')
+    b = (other.get('title') or '') + ' ' + (other.get('body') or '')
+    ents = _ctx_entity_keys(a) & _ctx_entity_keys(b)
+    ent_words = {w.lower() for k in ents for w in re.findall(r'[A-Za-z0-9]+', str(k))}
+    la = {w.lower() for w in re.findall(r'(?<![A-Za-z0-9])[A-Z][A-Za-z0-9\-]{2,}', a)}
+    lb = {w.lower() for w in re.findall(r'(?<![A-Za-z0-9])[A-Z][A-Za-z0-9\-]{2,}', b)}
+    latin = (la & lb) - ent_words - _ALT_STOPWORDS - _PROPER_QUERY_SKIP
+    cjk = (_ctx_bigrams(card.get('title')) & _ctx_bigrams(other.get('title'))) - _CTX_GENERIC_BIGRAMS
+    score = 2 * len(ents) + len(latin) + len(cjk)
+    if score < 3 or (len(ents) < 2 and not latin and not cjk):
+        return 0
+    return score
+
+def _ctx_title_latin(t):
+    """標題中的英文專有名詞（首字大寫、3 字以上，去通用詞）。"""
+    return ({w.lower() for w in re.findall(r'(?<![A-Za-z0-9])[A-Z][A-Za-z0-9\-]{2,}', t or '')}
+            - _ALT_STOPWORDS - _PROPER_QUERY_SKIP - _ALT_COMMON)
+
+def _ctx_same_event(card, mat, card_en_title=''):
+    """背景素材是否就是卡片的同一事件：同網址；英文標題 _alt_same_event；中文標題 bigram 重疊 ≥ 一半；
+    或兩邊標題有共同的英文專有名詞（非通用詞），且再有共同別名表實體或中文標題 bigram 重疊 ≥ 0.2
+    （例：「黃仁勳公布Rubin平台細節」與「Nvidia 發表 Rubin 平台」）。"""
+    try:
+        cs = (card.get('source') or '').strip()
+        if cs and mat.get('url') and _norm_url(cs) == _norm_url(mat['url']):
+            return True
+        if card_en_title and mat.get('title_en') and _alt_same_event(card_en_title, mat['title_en']):
+            return True
+        ba, bb = _ctx_bigrams(card.get('title')), _ctx_bigrams(mat.get('title_zh'))
+        ov = len(ba & bb) / min(len(ba), len(bb)) if ba and bb else 0.0
+        if ov >= 0.5:
+            return True
+        ct = (card.get('title') or '') + ' ' + (card_en_title or '')
+        mt = (mat.get('title_zh') or '') + ' ' + (mat.get('title_en') or '')
+        if _ctx_title_latin(ct) & _ctx_title_latin(mt):
+            ents = _ctx_entity_keys(ct + ' ' + (card.get('body') or '')) & _ctx_entity_keys(mt + ' ' + (mat.get('clue_body') or ''))
+            if ents or ov >= 0.2:
+                return True
+    except Exception:
+        return False
+    return False
+
+def _ctx_history_materials(card, history, exclude_urls, stats=None):
+    """history.json 近 CONTEXT_HISTORY_DAYS 天（不含今天）主題相關的卡只當「線索」：只取 core/opp、
+    非 thin_source／desc_only／headline_only、來源可信的卡，重抓其 source 原文全文當素材；抓不到就略過。
+    最多 CONTEXT_HISTORY_MAX 張、試抓最多 CONTEXT_WEB_FETCH_TRIES 次。"""
+    out, seen = [], set(exclude_urls)
+    lo = (NOW.date() - timedelta(days=CONTEXT_HISTORY_DAYS)).isoformat()
+    scored = []
+    for day in history or []:
+        d = str((day or {}).get('date') or '')
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', d) or d >= DATE_STR or d < lo:
+            continue
+        for sec in ('hw', 'corp', 'app'):
+            for c in day.get(sec) or []:
+                if not isinstance(c, dict) or _is_placeholder(c) or c.get('rating') not in ('core', 'opp'):
+                    continue
+                if c.get('thin_source') or c.get('desc_only') or c.get('headline_only'):
+                    continue
+                src = (c.get('source') or '').strip() if isinstance(c.get('source'), str) else ''
+                if not re.match(r'^https?://', src, re.I) or _source_authoritative(src) is not True:
+                    continue
+                s = _ctx_relevance(card, c)
+                if s:
+                    scored.append((s, d, c, src))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)  # 分數高優先，同分新日期優先
+    tries = 0
+    for s, d, c, src in scored:
+        if len(out) >= CONTEXT_HISTORY_MAX or tries >= CONTEXT_WEB_FETCH_TRIES:
+            break
+        key = _norm_url(src)
+        if key in seen:
+            continue
+        seen.add(key)
+        tries += 1
+        try:
+            text = fetch_article_text(src, max_chars=CONTEXT_WEB_CHARS)
+        except Exception:
+            text = None
+        if not text or len(text) < 300:
+            if stats is not None:
+                stats['history_fetch_failed'] = stats.get('history_fetch_failed', 0) + 1
+            continue
+        out.append({'url': src, 'label': (c.get('source_label') or _host_of(src) or '來源'),
+                    'date': d, 'title_en': '', 'title_zh': (c.get('title') or '').strip(),
+                    'clue_body': (c.get('body') or '').strip(), 'text': text, 'kind': 'history'})
+    return out
+
+def _ctx_search_results(query, gstate):
+    """ddgs 新聞（近一個月）為主；ddgs 沒結果才查 Google News（每卡 1 組、遇 429 全批停）。
+    回傳 [{'url','title','date'(date物件或None)}]，Google News 連結待解碼。"""
+    out = []
+    for r in _ddgs_news(query, max_results=10, timelimit='m'):
+        if isinstance(r, dict):
+            out.append({'url': (r.get('url') or r.get('link') or '').strip(),
+                        'title': (r.get('title') or '').strip(),
+                        'date': _ctx_parse_date(r.get('date')), 'src_host': ''})
+    if out or gstate.get('rate_limited'):
+        return out
+    try:
+        import urllib.parse
+        q = urllib.parse.quote(query)
+        raw = _gnews_get(f"https://news.google.com/rss/search?q={q}+when:30d&hl=en-US&gl=US&ceid=US:en")
+        root = ET.fromstring(raw)
+    except GNewsRateLimited:
+        gstate['rate_limited'] = True
+        return out
+    except Exception as e:
+        print(f"  ⚠ 背景搜尋（Google News）失敗（不影響管線）：{str(e)[:80]}")
+        return out
+    for it in root.findall('.//item')[:15]:
+        src_el = it.find('source')
+        out.append({'url': (it.findtext('link') or '').strip(), 'title': (it.findtext('title') or '').strip(),
+                    'date': _ctx_parse_date(it.findtext('pubDate')),
+                    'src_host': _host_of(src_el.get('url', '')) if src_el is not None else ''})
+    return out
+
+def _ctx_web_materials(card, en_title, exclude_urls, stats, gstate):
+    """搜尋同主題（共同專有名詞）、但非同一事件、白名單網域、近 30 天的文章並抓全文，最多 CONTEXT_WEB_MAX 篇。"""
+    q = _proper_query(en_title) if en_title else ''
+    if not q:
+        return []
+    stats['searched'] += 1
+    _, pa = _alt_tokens(en_title)
+    lo = NOW.date() - timedelta(days=CONTEXT_LOOKBACK_DAYS)
+    out, tries, seen = [], 0, set(exclude_urls)
+    for r in _ctx_search_results(q, gstate):
+        if len(out) >= CONTEXT_WEB_MAX or tries >= CONTEXT_WEB_FETCH_TRIES:
+            break
+        url, t, d = r['url'], r['title'], r['date']
+        if not t or not re.match(r'^https?://', url, re.I) or _norm_url(url) in seen:
+            continue
+        if d is None or d < lo or d > NOW.date():
+            continue
+        if _alt_same_event(en_title, t):
+            continue   # 同一事件不是背景
+        _, pb = _alt_tokens(t)
+        if not (pa & pb):
+            continue   # 沒有共同專有名詞，主題不相關
+        if r.get('src_host') and not _alt_domain_allowed('https://' + r['src_host']):
+            continue
+        real = url
+        if is_gnews_url(url):
+            if 'dec' not in gstate:
+                gstate['dec'] = dict(RUN_STATS.get('gnews_decode') or {})
+            real = gnews_decode_limited(url, gstate['dec'])
+            try:
+                RUN_STATS['gnews_decode'] = {k: v for k, v in gstate['dec'].items() if not k.startswith('_')}
+            except Exception:
+                pass
+            if not real or not re.match(r'^https?://', real, re.I):
+                continue
+        if not _alt_domain_allowed(real) or _norm_url(real) in seen:
+            continue
+        tries += 1
+        try:
+            text = fetch_article_text(real, max_chars=CONTEXT_WEB_CHARS, title=t)
+        except Exception:
+            text = None
+        if not text or len(text) < 300:
+            continue
+        seen.add(_norm_url(real))
+        out.append({'url': real, 'label': _host_of(real) or '來源', 'date': d.isoformat(),
+                    'title_en': _strip_media_suffix(t), 'title_zh': '', 'text': text, 'kind': 'web'})
+    return out
+
+_CTX_SYSTEM = "只輸出純JSON，不加任何說明或markdown。全程繁體中文（台灣用語）。"
+
+def _ctx_prompt(card, materials):
+    head = (
+        "你是新聞事實整理員。下面是一張新聞卡（CARD）與編號素材（M1、M2…）。"
+        "請從素材挑出與 CARD 主題相關、但不是 CARD 同一事件的「已發生事實」，"
+        "寫成最多 2 句繁體中文背景。\n"
+        '只輸出 JSON：{"context":[{"text":"...","quote":"...","material_id":"M1"}]}；'
+        '沒有合適的事實就輸出 {"context":[]}。\n'
+        "規則：\n"
+        "- text：1 句繁體中文（台灣用語），只寫素材明確寫出、已經發生的事實；"
+        "禁止推論、預測、評論、因果解釋（不可用預計、可能、意味、導致、因此等字眼）。\n"
+        "- text 不要寫日期（日期由程式另外顯示）；數字、公司、人名、英文專有名詞只能用素材原文出現的寫法。\n"
+        "- quote：從該素材原文逐字複製的連續片段（10～200 字元，不可改字、不可拼接），必須能支撐 text。\n"
+        "- material_id：quote 出自哪個素材（例 M1）。\n"
+        "- 不可重述 CARD 已寫的內容，也不可描述 CARD 的同一事件。\n"
+        + person_name_rule_text() + "\n"
+    )
+    card_txt = (f"CARD 標題：{card.get('title','')}\n"
+                f"CARD 內文：{card.get('body','')}\n素材：\n")
+    mats = ''.join(f"[{m['id']}] 日期：{m['date']}｜來源：{m['label']}\n{m['text']}\n\n" for m in materials)
+    return head + card_txt + mats
+
+def _ctx_estimate(prompt):
+    return estimate_tokens(_CTX_SYSTEM + prompt) + CONTEXT_MAX_TOKENS
+
+def _call_groq_context(prompt):
+    """背景補充用：同模型與 fallback（413 改用 20b）；呼叫前補足與上一個 Groq 請求的 65 秒間隔。回傳解析後 JSON。"""
+    from groq import APIStatusError as GroqAPIStatusError
+    client = Groq(api_key=os.environ['GROQ_API_KEY'])
+    models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    response = None
+    for model in models:
+        try:
+            _groq_wait_window()
+            response = client.chat.completions.create(
+                model=model,
+                reasoning_effort="low",
+                messages=[{"role": "system", "content": _CTX_SYSTEM},
+                          {"role": "user", "content": prompt}],
+                temperature=0.1,
+                max_tokens=CONTEXT_MAX_TOKENS,
+            )
+            _groq_mark(response)
+            break
+        except GroqAPIStatusError as e:
+            _groq_mark(None)
+            if e.status_code == 413 and model != models[-1]:
+                print(f"  → {model} 超出 TPM，背景補充改用備用模型…")
+                continue
+            raise
+    raw = (response.choices[0].message.content or '').strip()
+    if response.choices[0].finish_reason == 'length':
+        raise ValueError(f"背景補充回應被截斷（finish_reason=length，{len(raw)} 字）")
+    if raw.startswith('```'):
+        raw = raw.split('\n', 1)[-1].rsplit('```', 1)[0].strip()
+    raw = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', ' ', raw)
+    return json.loads(raw)
+
+def _ctx_quote_window(quote, text):
+    """quote 在素材中的位置：回傳 quote 所在句前後各 1 句的原文；找不到回 None（正規化空白與引號後比對）。"""
+    sents = [x for x in _fa_split_sentences(_html_unescape(text or '')) if x.strip()]
+    ns = [_ctx_norm(x) for x in sents]
+    joined, starts = '', []
+    for x in ns:
+        starts.append(len(joined) + (1 if joined else 0))
+        joined = (joined + ' ' + x) if joined else x
+    nq = _ctx_norm(quote)
+    pos = joined.find(nq) if nq else -1
+    if pos < 0:
+        return None
+    end = pos + len(nq)
+    hit = [i for i, (st, x) in enumerate(zip(starts, ns)) if st < end and st + len(x) > pos]
+    if not hit:
+        return None
+    lo, hi = max(0, min(hit) - 1), min(len(sents), max(hit) + 2)
+    return ' '.join(sents[lo:hi])
+
+def _ctx_quote_substantive(quote):
+    """quote 去停用詞後須有實質詞：英文實質詞 ≥ 2 個（長度 ≥ 3），或中文字 ≥ 12 個。"""
+    if len(re.findall(r'[一-鿿]', quote or '')) >= 12:
+        return True
+    words = [w.lower() for w in re.findall(r"[A-Za-z0-9$][A-Za-z0-9$.'\-]*", quote or '')]
+    sub = [w for w in words if len(w.strip("'.-")) >= 3 and w not in _ALT_STOPWORDS
+           and w not in _RELEVANCE_STOPWORDS and w not in _CTX_QUOTE_STOP]
+    return len(sub) >= 2
+
+def _ctx_subject(text):
+    """text 的主角：最早出現的別名表實體或英文專有名詞。回傳 ('ent', ent) / ('lit', 字面) / None。"""
+    best = None
+    try:
+        for ent, _ in _eg_mentions(text)[0]:
+            spans = _eg_find(ent, text)
+            if spans:
+                p = min(s for s, _ in spans)
+                if best is None or p < best[0]:
+                    best = (p, ('ent', ent))
+    except Exception:
+        pass
+    _, covered = _eg_mentions(text)
+    for m in _EG_LATIN_TOKEN.finditer(text):
+        tok = m.group(0).rstrip('.-&')
+        if len(tok) < 2 or not re.search(r'[A-Z]', tok) or any(covered[m.start():m.end()]) or _eg_is_generic(tok):
+            continue
+        if best is None or m.start() < best[0]:
+            best = (m.start(), ('lit', tok))
+        break
+    return best[1] if best else None
+
+def _ctx_subject_in(subj, quote):
+    if subj[0] == 'ent':
+        return bool(_eg_find(subj[1], quote))
+    return re.search(r'(?<![A-Za-z0-9])' + re.escape(subj[1]) + r"(?:'s|’s|s)?(?![A-Za-z0-9])", quote, re.I) is not None
+
+def context_gate(card, raw, materials, stats, card_en_title=''):
+    """逐句檢查 LLM 回傳的背景句，回傳保留的 [{text, source, source_label, date}]。
+    materials：{'M1': material dict}。數字／實體／範圍只對「quote 所在句前後各 1 句」比對，不是整篇素材。
+    丟句原因記入 stats['dropped_by_reason']。"""
+    kept = []
+    drops = stats.setdefault('dropped_by_reason', {})
+    body = card.get('body') or ''
+    title = card.get('title') or ''
+    for r in (raw if isinstance(raw, list) else [])[:6]:
+        reason = None
+        text = quote = ''
+        mat = None
+        if not isinstance(r, dict):
+            reason = 'bad_format'
+        else:
+            text = (r.get('text') or '').strip() if isinstance(r.get('text'), str) else ''
+            quote = (r.get('quote') or '').strip() if isinstance(r.get('quote'), str) else ''
+            mat = materials.get(str(r.get('material_id') or '').strip().upper())
+            if not text or not quote:
+                reason = 'bad_format'
+            elif mat is None:
+                reason = 'bad_material'
+        win = None
+        if reason is None:
+            if not re.search(r'[一-鿿]', text) or _not_chinese(text):
+                reason = 'not_chinese'
+            elif len(_ctx_norm(quote)) < CONTEXT_QUOTE_MIN_CHARS or not _ctx_quote_substantive(quote):
+                reason = 'quote_too_weak'
+            else:
+                win = _ctx_quote_window(quote, mat['text'])
+                if win is None:
+                    reason = 'quote_not_in_material'
+        if reason is None:
+            subj = _ctx_subject(text)
+            wctx = _eg_source_ctx(win)
+            if _CTX_SPECULATIVE.search(text) or _CTX_SPECULATIVE.search(quote) \
+                    or _CTX_RUMOR_EN.search(quote) or _CTX_RUMOR_EN_MAY.search(quote):
+                reason = 'speculative'
+            elif _CTX_TIME_EN.search(quote) or _CTX_TIME_ZH.search(quote) or _CTX_TIME_ZH.search(text):
+                reason = 'time_reference'
+            elif _CTX_NEG_ZH.search(text) and not _CTX_NEG_EN.search(quote):
+                reason = 'polarity_mismatch'
+            elif _CTX_SUPER_ZH.search(text) and not _CTX_SUPER_EN.search(quote):
+                reason = 'superlative_unsupported'
+            elif subj is None:
+                reason = 'no_subject'
+            elif not _ctx_subject_in(subj, quote):
+                reason = 'subject_not_in_quote'
+            elif numbers_unsupported(text, win):
+                reason = 'number_unsupported'
+            elif entities_unsupported(text, wctx):
+                reason = 'entity_unsupported'
+            elif scope_expanded(text, wctx):
+                reason = 'scope_expanded'
+            elif numbers_contradict(text, body, source_text=body):
+                reason = 'number_contradict'
+            elif _ctx_same_event(card, mat, card_en_title):
+                reason = 'same_event'
+            elif (_ctx_overlap(text, body) >= CONTEXT_DUP_OVERLAP or _ctx_overlap(text, title) >= 0.6
+                  or any(_ctx_overlap(text, k['text']) >= CONTEXT_DUP_OVERLAP for k in kept)):
+                reason = 'dup_body'
+        if reason:
+            drops[reason] = drops.get(reason, 0) + 1
+            continue
+        # _quote 只供語意查核使用，寫入卡片前移除
+        kept.append({'text': text, 'source': mat['url'], 'source_label': mat['label'], 'date': mat['date'],
+                     '_quote': quote})
+        if len(kept) >= CONTEXT_MAX_SENTENCES:
+            break
+    return kept
+
+
+CONTEXT_SEMANTIC_MAX_TOKENS = 2000
+_CTX_SEM_SYSTEM = "只輸出純JSON陣列，不加任何說明或markdown。全程繁體中文。"
+
+def _ctx_semantic_prompt(batch):
+    head = (
+        "你是事實查核員。下面每一筆有編號、英文原文引用（QUOTE）與中文句子（TEXT）。"
+        "逐筆判斷 TEXT 是否完全被 QUOTE 直接支撐。\n"
+        "判準：TEXT 的主詞、動作、地點、否定、時態、程度（首次、最大等）都必須是 QUOTE 直接寫出的；"
+        "任何一項 QUOTE 沒寫、寫法不同或語意相反，就是 false。不可用常識或推論補足。\n"
+        '只輸出 JSON 陣列，每筆都要回：[{"id":1,"supported":true,"issue":""}]；'
+        "supported 為 false 時 issue 用一句話說明哪一項不符。\n\n"
+    )
+    rows = ''.join(f"[{n}] QUOTE：{q}\nTEXT：{t}\n\n" for n, q, t in batch)
+    return head + rows
+
+def _ctx_semantic_estimate(prompt):
+    return estimate_tokens(_CTX_SEM_SYSTEM + prompt) + CONTEXT_SEMANTIC_MAX_TOKENS
+
+def _call_groq_semantic(prompt):
+    """語意查核用（與背景生成分開的呼叫）：補足 65 秒間隔、413 改用 20b。回傳解析後 JSON。"""
+    from groq import APIStatusError as GroqAPIStatusError
+    client = Groq(api_key=os.environ['GROQ_API_KEY'])
+    models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    response = None
+    for model in models:
+        try:
+            _groq_wait_window()
+            response = client.chat.completions.create(
+                model=model,
+                reasoning_effort="low",
+                messages=[{"role": "system", "content": _CTX_SEM_SYSTEM},
+                          {"role": "user", "content": prompt}],
+                temperature=0.0,
+                max_tokens=CONTEXT_SEMANTIC_MAX_TOKENS,
+            )
+            _groq_mark(response)
+            break
+        except GroqAPIStatusError as e:
+            _groq_mark(None)
+            if e.status_code == 413 and model != models[-1]:
+                print(f"  → {model} 超出 TPM，語意查核改用備用模型…")
+                continue
+            raise
+    raw = (response.choices[0].message.content or '').strip()
+    if response.choices[0].finish_reason == 'length':
+        raise ValueError(f"語意查核回應被截斷（finish_reason=length，{len(raw)} 字）")
+    if raw.startswith('```'):
+        raw = raw.split('\n', 1)[-1].rsplit('```', 1)[0].strip()
+    raw = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', ' ', raw)
+    return json.loads(raw)
+
+def context_semantic_check(sents, stats):
+    """所有通過程式閘門的背景句，分批（每批估算 < CONTEXT_TOKEN_BUDGET）送獨立語意查核。
+    回傳 {id(句子dict): True/False}。只有 supported 為 JSON true 的句子算通過；
+    漏答、格式錯、呼叫失敗＝該批全部不通過（fail closed）。"""
+    sc = stats.setdefault('semantic_check', {'calls': 0, 'checked': 0, 'kept': 0, 'dropped': 0, 'failed': 0})
+    out = {id(k): False for k in sents}
+    if not sents:
+        return out
+    batches, cur = [], []
+    for k in sents:
+        trial = cur + [k]
+        rows = [(i + 1, x.get('_quote', ''), x.get('text', '')) for i, x in enumerate(trial)]
+        if cur and _ctx_semantic_estimate(_ctx_semantic_prompt(rows)) >= CONTEXT_TOKEN_BUDGET:
+            batches.append(cur)
+            cur = [k]
+        else:
+            cur = trial
+    if cur:
+        batches.append(cur)
+    for b in batches:
+        rows = [(i + 1, x.get('_quote', ''), x.get('text', '')) for i, x in enumerate(b)]
+        prompt = _ctx_semantic_prompt(rows)
+        sc['checked'] += len(b)
+        if _ctx_semantic_estimate(prompt) >= CONTEXT_TOKEN_BUDGET:
+            sc['failed'] += 1
+            sc['dropped'] += len(b)
+            continue
+        try:
+            sc['calls'] += 1
+            res = _call_groq_semantic(prompt)
+            if isinstance(res, dict):
+                res = next((v for v in res.values() if isinstance(v, list)), None)
+            if not isinstance(res, list):
+                raise ValueError('語意查核回傳格式錯誤')
+            ans = {}
+            for r in res:
+                if isinstance(r, dict) and isinstance(r.get('id'), int) and not isinstance(r.get('id'), bool):
+                    ans[r['id']] = r.get('supported')
+            if any(n not in ans for n, _, _ in rows):
+                raise ValueError('語意查核漏答')
+            for n, _, _ in rows:
+                ok = ans[n] is True
+                out[id(b[n - 1])] = ok
+                sc['kept' if ok else 'dropped'] += 1
+        except Exception as e:
+            sc['failed'] += 1
+            sc['dropped'] += len(b)
+            print(f"  ⚠ 背景語意查核失敗，該批背景句全部丟棄：{str(e)[:120]}")
+    return out
+
+def enrich_context(data, news_by_cat, history):
+    """C 背景補充：core 卡（及有全文的 opp 卡）最多 CONTEXT_MAX_CARDS 張，每張 1 次 Groq 呼叫。
+    任何失敗都不加 context、不影響卡片與主流程。"""
+    stats = {'candidates': 0, 'searched': 0, 'materials': 0, 'llm_calls': 0, 'llm_failed': 0,
+             'skipped_no_material': 0, 'skipped_budget': 0, 'skipped_untrusted': 0,
+             'history_fetch_failed': 0, 'sentences_kept': 0,
+             'cards_with_context': 0, 'dropped_by_reason': {},
+             'semantic_check': {'calls': 0, 'checked': 0, 'kept': 0, 'dropped': 0, 'failed': 0}}
+    try:
+        RUN_STATS['context_enrich'] = stats
+    except Exception:
+        pass
+    try:
+        idx = _fa_index_materials(news_by_cat)
+        cands, today_urls = [], set()
+        for sec in ('hw', 'corp', 'app'):
+            for item in data.get(sec, []):
+                if not isinstance(item, dict):
+                    continue
+                if isinstance(item.get('source'), str) and item['source'].strip():
+                    today_urls.add(_norm_url(item['source']))
+                if _is_placeholder(item):
+                    continue
+                # 11-30：來源不可信（或無法判定）的卡不給背景
+                if _source_authoritative((item.get('source') or '').strip() if isinstance(item.get('source'), str) else '') is not True:
+                    stats['skipped_untrusted'] += 1
+                    continue
+                mat = _material_for(item, idx)
+                full = bool(mat and mat.get('full')) and not item.get('thin_source')
+                if item.get('rating') == 'core' or (item.get('rating') == 'opp' and full):
+                    cands.append((0 if item.get('rating') == 'core' else 1, sec, item, mat))
+        cands.sort(key=lambda c: c[0])
+        cands = cands[:CONTEXT_MAX_CARDS]
+        stats['candidates'] = len(cands)
+        if not cands:
+            print("  → 背景補充：無符合條件的卡片")
+            return
+        gstate = {}
+        pending = []
+        for _, sec, item, mat in cands:
+            try:
+                en_title = (mat or {}).get('title') or ''
+                pool = _ctx_web_materials(item, en_title, today_urls, stats, gstate)
+                pool += _ctx_history_materials(item, history, today_urls, stats)
+                pool = [m for m in pool if not _ctx_same_event(item, m, en_title)]
+                if not pool:
+                    stats['skipped_no_material'] += 1
+                    continue
+                for i, m in enumerate(pool):
+                    m['id'] = f"M{i + 1}"
+                prompt = _ctx_prompt(item, pool)
+                while pool and _ctx_estimate(prompt) >= CONTEXT_TOKEN_BUDGET:
+                    pool = pool[:-1]
+                    prompt = _ctx_prompt(item, pool)
+                if not pool:
+                    stats['skipped_budget'] += 1
+                    continue
+                stats['materials'] += len(pool)
+                stats['llm_calls'] += 1
+                res = _call_groq_context(prompt)
+                raw = res.get('context') if isinstance(res, dict) else res
+                kept = context_gate(item, raw, {m['id']: m for m in pool}, stats, en_title)
+                if kept:
+                    pending.append((item, kept))
+            except Exception as e:
+                stats['llm_failed'] += 1
+                print(f"  ⚠ 背景補充失敗（不加背景，不影響卡片）：{str(e)[:120]}")
+        # 11-30 第三輪：通過程式閘門的句子再做獨立語意查核（fail closed），只保留 supported===true
+        verdict = context_semantic_check([k for _, ks in pending for k in ks], stats)
+        for item, ks in pending:
+            final = [{kk: vv for kk, vv in k.items() if kk != '_quote'} for k in ks if verdict.get(id(k)) is True]
+            if final:
+                item['context'] = final
+                stats['sentences_kept'] += len(final)
+                stats['cards_with_context'] += 1
+                print(f"  ✓ 背景補充 {len(final)} 句：{item.get('title','')[:40]}")
+    except Exception as e:
+        print(f"  ⚠ 背景補充流程失敗（不影響資料生成）：{e}")
+
+def sort_thin_last(data):
+    """D：各區塊內 thin_source 卡排最後，其他卡相對順序不變。"""
+    for sec in ('hw', 'corp', 'app'):
+        items = data.get(sec)
+        if not isinstance(items, list) or len(items) < 2:
+            continue
+        thin = [i for i in items if isinstance(i, dict) and i.get('thin_source')]
+        if thin:
+            data[sec] = [i for i in items if not (isinstance(i, dict) and i.get('thin_source'))] + thin
+
 def _esc(x):
     """信件HTML插值用：外部來源／LLM文字一律escape。"""
     return _html_mod.escape(str(x if x is not None else ''), quote=True)
@@ -5288,6 +6294,32 @@ def _safe_url(u):
     """href只准http(s)://開頭，其餘回傳空字串（呼叫端改為只顯示文字）。"""
     u = str(u or '').strip()
     return u if re.match(r'^https?://', u, re.I) else ''
+
+def _email_context_box(item):
+    """11-30 E：信件卡片「背景」區塊（body 下、影響分析上）；全部 escape、連結只准 http(s)；禁 position/flex/grid。"""
+    ctx = item.get('context') if isinstance(item, dict) else None
+    if not isinstance(ctx, list) or not ctx:
+        return ''
+    lis = ''
+    for c in ctx[:CONTEXT_MAX_SENTENCES]:
+        if not isinstance(c, dict) or not isinstance(c.get('text'), str) or not c['text'].strip():
+            continue
+        d = c.get('date')
+        # 11-30：日期是素材報導日（不是事件日），顯示為「MM/DD 報導：」
+        md = f"{int(d[5:7])}/{int(d[8:10])} 報導：" if isinstance(d, str) and re.match(r'^\d{4}-\d{2}-\d{2}$', d) else ''
+        url = _safe_url(c.get('source'))
+        lbl = _esc(c.get('source_label') or '來源')
+        if url:
+            link = f' <a href="{_esc(url)}" style="color:#8a6a40;font-size:11px;">{lbl}</a>'
+        else:
+            link = f' <span style="color:#9e9890;font-size:11px;">{lbl}</span>'
+        lis += f'<li style="margin:0 0 3px 0;">{_esc(md)}{_esc(c["text"])}{link}</li>'
+    if not lis:
+        return ''
+    return ('<div style="background:#f0ede9;border-radius:5px;padding:8px 12px;margin-bottom:10px;'
+            'font-size:12px;color:#6a6460;line-height:1.6;">'
+            '<span style="font-size:10px;letter-spacing:0.6px;color:#9e9890;display:block;margin-bottom:4px;">背景</span>'
+            '<ul style="margin:0;padding-left:18px;">' + lis + '</ul></div>')
 
 def send_email(data):
     if DRY_RUN:
@@ -5370,7 +6402,7 @@ def send_email(data):
               </div>
               <div style="font-size:14px;font-weight:700;color:#2c2a28;margin-bottom:8px;line-height:1.4;">{_esc(item["title"])}</div>
               <div style="font-size:13px;color:#4a4744;line-height:1.65;margin-bottom:10px;">{_esc(item["body"])}</div>
-              {impact_box(item)}
+              {_email_context_box(item)}{impact_box(item)}
               {eth}
               {f'<div style="margin-top:10px;font-size:12.5px;color:#3a6860;background:#f0f8f6;padding:8px 12px;border-radius:5px;border-left:2px solid #4a8a6a;">注意方向：{_esc(item["insight"])}</div>' if item.get("insight") else ''}
               {src}
@@ -5727,8 +6759,8 @@ if __name__ == '__main__':
     print("🔗 驗證 source URL...")
     _run_gate('validate_sources', validate_sources, data)
     # 放在 validate_sources 之後：來源已失效（source 被清空）的卡不白抓、也不會只剩一行「僅摘要」
-    if DEEPEN_THIN_CARDS:
-        print("📖 補深薄卡（補抓全文重寫）...")
+    if DEEPEN_THIN_CARDS or SOURCE_AUTHORITY_GATE:
+        print("📖 補深薄卡（補抓全文重寫）／來源權威性查證...")
         _run_gate('deepen_thin_cards', deepen_thin_cards, data, news_by_cat)
     # 11-17 B：放在補深之後——補深成功的卡素材已換成全文，不標 desc_only
     print("🏷 DESC_ONLY 卡片（只有 RSS 描述，core 上限 opp、body 最多 2 句）...")
@@ -5824,6 +6856,19 @@ if __name__ == '__main__':
             _run_gate('title_echo_gate', drop_title_echo_cards, data)
         except Exception as e:
             print(f"  ⚠ 標題複述閘門失敗（略過，不影響資料生成）：{e}")
+    # 11-30 C：放在所有會改寫 body 的閘門之後，背景句以最終 body 判斷是否重述
+    if CONTEXT_ENRICH:
+        print("🧭 背景補充（同主題近期相關動態）...")
+        try:
+            _run_gate('context_enrich', enrich_context, data, news_by_cat, history)
+        except Exception as e:
+            print(f"  ⚠ 背景補充失敗（略過，不影響資料生成）：{e}")
+    # 11-30 D：各區塊內「僅摘要」卡排最後（隨補深擴大開關；DEEPEN_MAX_CARDS=0 時不排序）
+    if _deepen_expanded():
+        try:
+            sort_thin_last(data)
+        except Exception as e:
+            print(f"  ⚠ 薄卡排序失敗（略過，不影響資料生成）：{e}")
     if data.get('weekly_summary'):
         print("🔢 週報數字出處檢查...")
         try:
