@@ -2,6 +2,648 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 44,
+        "CSP/CapEx": 32,
+        "App/AI": 12,
+        "gnews-chip": 21,
+        "gnews-dc": 22,
+        "gnews-app": 22
+      },
+      "digest_filtered": 1,
+      "after_dedup": 148,
+      "buckets": {
+        "hw": 40,
+        "corp": 104,
+        "app": 13
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5259,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 40,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5985,
+          "dropped": 27
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5259,
+          "candidates": 104,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 5209,
+          "dropped": 93
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 13,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5801,
+          "dropped": 1
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 3,
+        "corp": 3,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4990,
+          "completion_tokens": 1778,
+          "total_tokens": 6768
+        },
+        "corp": {
+          "prompt_tokens": 5150,
+          "completion_tokens": 1446,
+          "total_tokens": 6596
+        },
+        "app": {
+          "prompt_tokens": 4763,
+          "completion_tokens": 1241,
+          "total_tokens": 6004
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "app",
+          "title": "歐洲醫療保健 AI 採用深度提升 55% 企業使用多項工具",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：europeanbusinessreview.com"
+        },
+        {
+          "section": "hw",
+          "title": "Compal 與 SemiAnalysis 合作擴大 Nvidia HGX B300 空冷 AI 伺服器部署",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "hw",
+          "title": "Samsung 在德州 Taylor 開始建造第二座先進製程晶圓廠，目標 2030 年量產",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "Samsung 企業級 AI SSD 需求遠超預期",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 第二代代工廠",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "hw",
+          "title": "SK Hynix 計畫於 2026 年底前在俄亥俄州 Intel 校園動工建置 DRAM 晶圓廠",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：亞洲｜該廠將在美國本土生產 DRAM，減少對亞洲供應鏈的依賴。"
+        },
+        {
+          "section": "corp",
+          "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：SMIC｜SMIC 晶片產能↑"
+        },
+        {
+          "section": "corp",
+          "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：Alibaba｜Alibaba Cloud AI 服務成本↓"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 1,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 3,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=76390"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "Semiconductor",
+          "host": "spectrum.ieee.org",
+          "error": "zero_kept",
+          "detail": "items=30 bytes=338380"
+        },
+        {
+          "label": "CSP/CapEx",
+          "host": "www.datacenterknowledge.com",
+          "error": "zero_kept",
+          "detail": "items=50 bytes=80223"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-01T00:00:51+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-01T00:00:51+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-01T00:00:52+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 1
+        },
+        "eetimes.com": {
+          "candidates": 4,
+          "dropped_unmatched": 3
+        },
+        "digitimes.com": {
+          "candidates": 21,
+          "dropped_unmatched": 4,
+          "sent": 15,
+          "final": 6
+        },
+        "theregister.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "cnbc.com": {
+          "candidates": 10,
+          "dropped_unmatched": 3
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 1
+        },
+        "techcrunch.com": {
+          "candidates": 5
+        },
+        "theverge.com": {
+          "candidates": 5
+        },
+        "gnews-chip": {
+          "candidates": 20,
+          "sent": 7
+        },
+        "gnews-dc": {
+          "candidates": 19,
+          "sent": 1
+        },
+        "gnews-app": {
+          "candidates": 22,
+          "sent": 7
+        },
+        "technologyreview.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "tomshardware.com": {
+          "candidates": 4,
+          "dropped_unmatched": 1,
+          "sent": 2
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "msn.com": {
+          "candidates": 2
+        },
+        "finance.biggo.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "ainvest.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "theglobeandmail.com": {
+          "candidates": 1
+        },
+        "chinadaily.com.cn": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "financefeeds.com": {
+          "candidates": 1
+        },
+        "en.sedaily.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 5,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "bernamabiz.com": {
+          "final": 1
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 39,
+          "supply": 7,
+          "policy": 4,
+          "other": 54
+        },
+        "sent": {
+          "policy": 3,
+          "capex": 2,
+          "supply": 3,
+          "other": 3
+        }
+      },
+      "unmatched_dropped": 20,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-01T00:00:55+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 65,
+        "fetch_failed_desc_kept": 0,
+        "fail_reasons": {
+          "http_403": 5,
+          "http_406": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4942,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6412,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5259,
+          "est_prompt_tokens": 5198,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6768,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4895,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6105,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 34879,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 3,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 2,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 6,
+        "rewritten": 1,
+        "fetch_failed": 4,
+        "llm_failed": 0,
+        "alt_tried": 5,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 5,
+        "over_limit": 0,
+        "gn_queries": 10,
+        "ddgs_queries": 5,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 5,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "tietoevry.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "eeas.europa.eu",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tokenpost.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "mysanantonio.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "driveteslacanada.ca",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "kvue.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "finance.biggo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "en.sedaily.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "newelectronics.co.uk",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "dataconomy.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "wccftech.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "t.co",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 8,
+        "unknown_host": 0,
+        "low_authority": 1,
+        "replaced": 0,
+        "removed": 1,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "europeanbusinessreview.com"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "歐洲醫療保健 AI 採用深度提升 55% 企業使用多項工具": "來源網域不可信且找不到可信替代來源：europeanbusinessreview.com"
+        },
+        "enforce_desc_only": {
+          "Compal 與 SemiAnalysis 合作擴大 Nvidia HGX B300 空冷 AI 伺服器部署": "素材只有 RSS 描述，core 上限 opp",
+          "Samsung 在德州 Taylor 開始建造第二座先進製程晶圓廠，目標 2030 年量產": "素材只有 RSS 描述，core 上限 opp",
+          "Samsung 企業級 AI SSD 需求遠超預期": "素材只有 RSS 描述，core 上限 opp",
+          "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 第二代代工廠": "素材只有 RSS 描述，core 上限 opp"
+        }
+      },
+      "desc_only_cards": {
+        "marked": 4,
+        "downgraded": 4,
+        "body_trimmed": 4,
+        "scrubbed": 4
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 4,
+        "validate_impact": 4
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 7,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 4,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 7,
+        "ok": 5,
+        "fixed": 2,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1786,
+          1801,
+          1699
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1757,
+            "completion_tokens": 257,
+            "total_tokens": 2014
+          },
+          {
+            "prompt_tokens": 1742,
+            "completion_tokens": 670,
+            "total_tokens": 2412
+          },
+          {
+            "prompt_tokens": 1629,
+            "completion_tokens": 49,
+            "total_tokens": 1678
+          }
+        ],
+        "items": [
+          {
+            "title": "Samsung 企業級 AI SSD 需求遠超預期",
+            "verdict": "fix",
+            "returned": {
+              "title": "Samsung 企業級 AI SSD 需求遠超預期",
+              "body": "Samsung Electronics 表示，AI 資料中心使用的企業級固態硬碟需求遠超其預期。"
+            },
+            "reason": "BODY 含有未在 RSS 描述中出現的資訊（大型雲端服務供應商與 AI 超級電腦建置），需刪除。",
+            "new_title": "Samsung 企業級 AI SSD 需求遠超預期"
+          },
+          {
+            "title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 第二代代工廠",
+            "verdict": "fix",
+            "returned": {
+              "title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 訂單的代工供應商",
+              "body": "Samsung Electronics 已被視為 Amazon 與 Google 下一代伺服器處理器的潛在代工供應商。"
+            },
+            "reason": "TITLE 與 BODY 含有未在 RSS 描述中出現的資訊（第二代、分散 TSMC 壓力），需調整為僅有描述的內容。",
+            "new_title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 訂單的代工供應商"
+          }
+        ],
+        "desc_only_sent": 4
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 3,
+        "removed": 0,
+        "chain_nodes_dropped": 2,
+        "chains_cleared": 1,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "SK Hynix 計畫於 2026 年底前在俄亥俄州 Intel 校園動工建置 DRAM 晶圓廠",
+            "action": "sentence_removed:body",
+            "reason": "原文無：亞洲｜該廠將在美國本土生產 DRAM，減少對亞洲供應鏈的依賴。",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
+            "action": "chain_node_removed",
+            "reason": "原文無：SMIC｜SMIC 晶片產能↑",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
+            "action": "chain_node_removed",
+            "reason": "原文無：Alibaba｜Alibaba Cloud AI 服務成本↓",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "date": "2026-12-01",
+      "generated_at": "2026-12-01T00:13:50.436198+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 50,
         "CSP/CapEx": 25,
         "App/AI": 4,
@@ -5716,324 +6358,6 @@
       },
       "date": "2026-11-18",
       "generated_at": "2026-11-18T00:14:40.990352+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 52,
-        "CSP/CapEx": 40,
-        "App/AI": 18,
-        "gnews-chip": 23,
-        "gnews-dc": 23,
-        "gnews-app": 15
-      },
-      "digest_filtered": 1,
-      "after_dedup": 159,
-      "buckets": {
-        "hw": 50,
-        "corp": 109,
-        "app": 15
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 4871,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 50,
-          "full_text_total": 5,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5818,
-          "dropped": 38
-        },
-        "corp": {
-          "mode": "slice",
-          "budget": 4871,
-          "candidates": 109,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 6,
-          "partial_cut": 1,
-          "chars_sent": 4871,
-          "dropped": 103
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 15,
-          "full_text_total": 4,
-          "full_text_sent": 3,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 5812,
-          "dropped": 2
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 3,
-        "corp": 1,
-        "app": 2
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5001,
-          "completion_tokens": 1791,
-          "total_tokens": 6792
-        },
-        "corp": {
-          "prompt_tokens": 5097,
-          "completion_tokens": 179,
-          "total_tokens": 5276
-        },
-        "app": {
-          "prompt_tokens": 5030,
-          "completion_tokens": 1375,
-          "total_tokens": 6405
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "app",
-          "title": "醫療 AI 支出2026年升至37億美元",
-          "gate": "dedup_and_freshness_check",
-          "action": "rating core→opp",
-          "reason": "僅報導未來 AI 投資預測，未涉及新決策或新行動，屬於背景說明"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "app": {
-          "core": 0,
-          "opp": 2,
-          "noise": 0
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=76241"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-17T00:00:49+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-17T00:00:54+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-17T00:00:54+08:00"
-        }
-      ],
-      "unmatched_dropped": 19,
-      "gnews_decode": {
-        "attempted": 15,
-        "ok": 15,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "started_at": "2026-11-17T00:00:57+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 8,
-        "thin_summary": 61,
-        "fetch_failed_desc_kept": 4,
-        "fail_reasons": {
-          "http_403": 9,
-          "error": 2,
-          "invalid_text": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5058,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6528,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 4871,
-          "est_prompt_tokens": 5206,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6776,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5058,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6268,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "app": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 1,
-        "downgraded": 0,
-        "scrubbed": 1
-      },
-      "deepen": {
-        "candidates": 3,
-        "rewritten": 0,
-        "fetch_failed": 3,
-        "llm_failed": 0
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "dedup_audit": [
-        {
-          "title": "醫療 AI 支出2026年升至37億美元",
-          "section": "app",
-          "action": "downgraded",
-          "matched_title": null,
-          "reason": "僅報導未來 AI 投資預測，未涉及新決策或新行動，屬於背景說明"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 5,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 3,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 2,
-        "failed_calls": 0,
-        "checked": 5,
-        "ok": 4,
-        "fixed": 1,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1648,
-          882
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1494,
-            "completion_tokens": 315,
-            "total_tokens": 1809
-          },
-          {
-            "prompt_tokens": 927,
-            "completion_tokens": 371,
-            "total_tokens": 1298
-          }
-        ],
-        "items": [
-          {
-            "title": "Zowie 將 AI 客服代理擴展至羅馬尼亞",
-            "verdict": "fix",
-            "returned": {
-              "title": "Zowie 將 AI 客服代理擴展至羅馬尼亞",
-              "body": "Zowie 將 AI 客服代理擴展至羅馬尼亞"
-            },
-            "reason": "原文僅提供標題，正文加入未在標題中出現的資訊，需刪除",
-            "new_title": "Zowie 將 AI 客服代理擴展至羅馬尼亞"
-          }
-        ]
-      },
-      "date": "2026-11-17",
-      "generated_at": "2026-11-17T00:11:20.141514+08:00"
     }
   ]
 }

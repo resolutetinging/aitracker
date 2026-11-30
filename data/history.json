@@ -1,5 +1,188 @@
 [
   {
+    "date": "2026-12-01",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "SK Hynix 計畫於 2026 年底前在俄亥俄州 Intel 校園動工建置 DRAM 晶圓廠",
+        "layer": "capacity_commitment",
+        "body": "SK Hynix 目標於 2026 年底前在美國俄亥俄州 New Albany 的 Intel 半導體園區開始建造 DRAM 晶圓廠。此舉係為取得美國投資稅收優惠。",
+        "impact": "下游伺服器與 PC 製造商可減少進口 DRAM 的物流成本與交期風險，提升產品競爭力 (↑)。",
+        "rating": "core",
+        "insight": "美國本土 DRAM 產能擴張將降低供應鏈脆弱性，提升本地 AI 與資料中心的材料穩定性。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130VL221/sk-hynix-dram-fab-usa-manufacturing.html",
+        "chain": [
+          {
+            "label": "SK Hynix DRAM 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "美國本土 DRAM 供應↑",
+            "type": "up"
+          },
+          {
+            "label": "Intel 半導體園區合作↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Compal 與 SemiAnalysis 合作擴大 Nvidia HGX B300 空冷 AI 伺服器部署",
+        "layer": "strategic_supplier_decision",
+        "body": "Compal 宣布與 SemiAnalysis 合作，將在其 10U SGX30-2 系統中整合 Nvidia HGX B300 空冷 AI 伺服器。此合作旨在擴大 B300 基於空冷技術的 AI 伺服器部署機會。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130PD233/compal-ai-server-cooling-nvidia-partnership-performance.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "Samsung 在德州 Taylor 開始建造第二座先進製程晶圓廠，目標 2030 年量產",
+        "layer": "capacity_commitment",
+        "body": "Samsung Electronics 已在美國德州 Taylor 開始建造其第二座半導體製造廠，預計於 2030 年達到量產。此廠將聚焦先進節點晶圓，因應先進晶片需求超過產能的情況。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130VL213/samsung-texas-fab-investment-production.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
+        "layer": "policy & regulation",
+        "body": "根據李開復（Sinovation Ventures 董事長、01.AI 創辦人）表示，DeepSeek 的運算成本僅為美國前沿模型的 5%~10%，但效能約落後 10%。他指出 DeepSeek 目前算力不足，預計將提升價格並轉向使用中國晶片。",
+        "impact": "成本大幅降低使得 DeepSeek 可能提升對中國晶片的需求，帶動相關半導體供應鏈需求↑。",
+        "rating": "opp",
+        "insight": "投資人可關注中國晶片供應商因 DeepSeek 需求上升而受惠的機會。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130VL215/deepseek-cost-talent-efficiency-openai.html",
+        "chain": []
+      },
+      {
+        "title": "Samsung 企業級 AI SSD 需求遠超預期",
+        "layer": "supply chain",
+        "body": "Samsung Electronics 表示，AI 資料中心使用的企業級固態硬碟需求遠超其預期。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130VL205/samsung-ssd-pcie-demand-data.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 訂單的代工供應商",
+        "layer": "supply chain",
+        "body": "Samsung Electronics 已被視為 Amazon 與 Google 下一代伺服器處理器的潛在代工供應商。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261130VL204/samsung-google-amazon-cpu-demand.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "KPJ Healthcare 計畫擴大 AI、基因組學與價值導向醫療的採用",
+        "layer": "healthcare",
+        "body": "KPJ Healthcare Bhd 在 2025 財政年度表現強勁後，於 6 月 16 日的第 33 屆股東大會上宣布將深化 AI、基因組學與價值導向醫療的應用。公司將在其醫院網路內推動更深度的系統整合與卓越中心建設。此舉旨在提供更個人化且以結果為導向的醫療服務。",
+        "impact": "AI 與基因組學平台供應商需求 ↑，因 KPJ 需要擴充演算法與資料處理能力。醫院內部資訊系統升級需求 ↑，帶動硬體與雲端服務供應鏈的上游需求。",
+        "rating": "opp",
+        "insight": "KPJ 的 AI 與基因組學擴張將推動相關供應鏈的需求增長。",
+        "source_label": "Bernama",
+        "source": "https://www.bernamabiz.com/news.php?id=2569289/",
+        "chain": [
+          {
+            "label": "KPJ Healthcare AI 應用↑",
+            "type": "up"
+          },
+          {
+            "label": "KPJ Healthcare 基因組學服務↑",
+            "type": "up"
+          },
+          {
+            "label": "KPJ Healthcare 醫療價值導向↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "DRAM 晶圓廠",
+        "full": "Dynamic Random-Access Memory 晶圓製造廠",
+        "def": "專門生產動態隨機存取記憶體（DRAM）晶圓的製造設施，提供伺服器與消費電子所需的記憶體供應。",
+        "why": "DRAM 是 AI 與資料中心運算的關鍵記憶體，產能變化直接影響整體算力供應。",
+        "category": "hardware"
+      },
+      {
+        "term": "HGX B300",
+        "full": "Nvidia HGX B300 AI 加速平台",
+        "def": "Nvidia 針對資料中心與 AI 工作負載設計的高效能加速卡平台，支援多卡互聯與空冷散熱。",
+        "why": "HGX B300 為大型 AI 伺服器提供核心算力，其部署量直接關聯到 AI 基礎設施的擴張速度。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "空冷 AI 伺服器",
+        "full": "使用空氣散熱技術的 AI 伺服器",
+        "def": "透過風扇或氣流直接冷卻 AI 加速卡的伺服器，較傳統液冷方案成本更低且部署更靈活。",
+        "why": "空冷方案降低了建置門檻，促進 AI 計算資源在多樣化市場的快速擴散。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI SSD",
+        "full": "Artificial Intelligence Solid-State Drive",
+        "def": "專為 AI 工作負載設計的固態硬碟，提供高吞吐量與低延遲的儲存解決方案。",
+        "why": "AI 訓練與推論需要大量資料快速讀寫，AI SSD 可提升系統效能。",
+        "category": "hardware"
+      },
+      {
+        "term": "HBM5",
+        "full": "High Bandwidth Memory 5",
+        "def": "第五代高頻寬記憶體，提供比前代更高的資料傳輸速率，常用於高效能 AI 加速器。",
+        "why": "提升 AI 加速器的運算效能與能效比，是下一代 AI 晶片的關鍵元件。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "DeepSeek",
+        "full": "DeepSeek AI Model",
+        "def": "由中國新創公司開發的語言模型，以低成本運算為特色，旨在與美國大型模型競爭。",
+        "why": "其成本優勢可能改變 AI 模型的市場定價與採用策略。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 採用率",
+        "full": "Artificial Intelligence Adoption Rate",
+        "def": "指組織或產業中使用人工智慧技術的比例，通常以使用工具或平台的企業數量衡量。",
+        "why": "高採用率顯示市場對 AI 解決方案的需求增長，影響相關供應鏈的產能與投資決策。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "價值導向醫療",
+        "full": "Value‑Based Care",
+        "def": "以患者健康結果與成本效益為核心的醫療模式，鼓勵提供高品質且具成本效益的治療。",
+        "why": "此模式推動醫院採用 AI 與基因組學等技術以提升診斷與治療效率，影響醫療設備與軟體供應鏈。",
+        "category": "role"
+      },
+      {
+        "term": "基因組學",
+        "full": "Genomics",
+        "def": "研究與分析生物體全基因組資訊的科學，常結合 AI 進行資料解析與臨床應用。",
+        "why": "基因組學的商業化需求帶動高效能運算與資料儲存設備的需求，影響半導體與雲端基礎設施供應鏈。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-11-30",
     "is_sunday": false,
     "hw": [
@@ -721,143 +904,6 @@
         "full": "Artificial Intelligence 工具套件",
         "def": "提供企業使用的 AI 應用程式集合，包含自動化分析、語意搜尋與決策支援等功能。",
         "why": "可加速企業導入 AI，提升營運效率與決策品質。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-24",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案",
-        "layer": "financing",
-        "body": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Bloomberg.com",
-        "source": "https://www.bloomberg.com/news/articles/2026-11-23/marlowe-raises-277-million-to-bolster-alternatives-to-nvidia-chips",
-        "headline_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Nvidia董事會恢復黃仁勳為執行長",
-        "layer": "CSP/CapEx",
-        "body": "Nvidia董事會決定恢復黃仁勳為執行長。董事會在決策過程中收到美國政府高層的意見。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DatacenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/nvidia-board-reinstates-jensen-huang-as-ceo/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "AWS於希臘科扎尼規劃300MW資料中心",
-        "layer": "CSP/CapEx",
-        "body": "AWS公開了位於希臘科扎尼的300MW資料中心環境影響評估。該評估揭露了新建設施的規模與能源需求。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DatacenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/details-shared-of-aws-300mw-data-center-in-kozani-greece/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Oracle獲得資金支援OpenAI建設",
-        "layer": "CSP/CapEx",
-        "body": "Oracle宣布其11月的資金募集已完全覆蓋OpenAI建設所需的投資週期。公司表示此輪資金將用於支援OpenAI的基礎設施擴張。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DatacenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/oracle-secures-funding-needed-for-openai-buildout/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Amazon收購Decart AI晶片優化技術",
-        "layer": "CSP/CapEx",
-        "body": "Amazon收購Decart AI晶片優化技術。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Reuters",
-        "source": "https://www.reuters.com/business/retail-consumer/amazon-buy-decarts-ai-chip-optimization-tech-latest-ai-talent-grab-2026-11-23/",
-        "headline_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "Meta Muse 於 Walmart 代理購物服務正式上線",
-        "layer": "shopping",
-        "body": "Walmart 讓 Meta 的 AI 代理 Muse 代替使用者在平台上搜尋並購買黑色星期五優惠。此服務透過 Walmart 先前公布的 Agent Gateway 與 Sparky AI 助手串接，並利用「Agent Profiles」在顧客帳號中開設專屬代理空間。Muse 能在不共享購買歷史的前提下完成交易，為使用者提供即時下單功能。",
-        "impact": "",
-        "rating": "core",
-        "insight": "Meta 與 Walmart 的合作將加速 AI 代理在零售結帳環節的商業化，提升雙方平台黏著度。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/ai-artificial-intelligence/1039874/walmart-agent-gateway-meta-muse-black-friday",
-        "chain": [
-          {
-            "label": "Walmart 電商銷售↑",
-            "type": "up"
-          },
-          {
-            "label": "Meta AI 代理服務收入↑",
-            "type": "up"
-          },
-          {
-            "label": "Amazon 購物 AI 市占↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Marlowe",
-        "full": "Marlowe AI 晶片初創公司",
-        "def": "Marlowe 是一家專注於開發可取代 Nvidia AI 晶片的新創企業，近期完成多億美元融資以加速產品研發。",
-        "why": "其資金規模顯示市場對非 Nvidia AI 晶片的需求增長，可能改變供應鏈格局。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI晶片",
-        "full": "人工智慧專用晶片",
-        "def": "專為深度學習與推論工作負載設計的處理器，提供高效能運算與低功耗特性。",
-        "why": "AI晶片是支撐大型模型訓練與推論的核心硬體，供應鏈波動直接影響AI服務成本與可用性。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "300MW資料中心",
-        "full": "功率為300兆瓦的資料中心",
-        "def": "指單一資料中心的電力需求約為300兆瓦，通常代表數千台伺服器規模的設施。",
-        "why": "此規模的資料中心需要大量硬體與能源供應，對建築、電力與晶片供應鏈產生顯著拉動效應。",
-        "category": "hardware"
-      },
-      {
-        "term": "OpenAI建設",
-        "full": "OpenAI基礎設施擴建計畫",
-        "def": "OpenAI為支援大型語言模型運算所進行的資料中心與硬體基礎設施擴張。",
-        "why": "建設規模擴大將直接提升對高階GPU與雲端資源的需求，牽動整個AI硬體供應鏈。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Agent Gateway",
-        "full": "Agent Gateway",
-        "def": "Walmart 提供的介面，讓第三方 AI 代理能安全存取商品資訊並執行購買行為。",
-        "why": "此技術降低了資料共享壁壘，促進跨平台 AI 代理的商業落地。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Agent Profiles",
-        "full": "Agent Profiles",
-        "def": "在 Walmart 顧客帳號內為 AI 代理開設的專屬空間，用於記錄代理活動與交易紀錄。",
-        "why": "提供了使用者隱私保護與交易追蹤的機制，提升 AI 代理服務的信任度。",
         "category": "ai_technique"
       }
     ],
