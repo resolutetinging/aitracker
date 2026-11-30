@@ -67,6 +67,8 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     'cna.com.tw', 'ctee.com.tw', 'technews.tw',
     # 11-30 第三輪審查補：The Globe and Mail、鉅亨網（zacks.com／tradingview.com 維持排除）
     'theglobeandmail.com', 'cnyes.com',
+    # 11-30 試跑補：馬來西亞國家通訊社 Bernama（含財經站）、The Edge Malaysia
+    'bernama.com', 'bernamabiz.com', 'theedgemalaysia.com',
 ))
 if os.environ.get('DEEPEN_THIN_CARDS', '').strip() == '0':
     DEEPEN_THIN_CARDS = False
@@ -6086,6 +6088,10 @@ def context_gate(card, raw, materials, stats, card_en_title=''):
                 reason = 'dup_body'
         if reason:
             drops[reason] = drops.get(reason, 0) + 1
+            # 11-30 試跑：記丟句樣本供調校（只記前 8 筆、各截 200 字）
+            samples = stats.setdefault('dropped_samples', [])
+            if len(samples) < 8:
+                samples.append({'reason': reason, 'text': text[:200], 'quote': quote[:200]})
             continue
         # _quote 只供語意查核使用，寫入卡片前移除
         kept.append({'text': text, 'source': mat['url'], 'source_label': mat['label'], 'date': mat['date'],
