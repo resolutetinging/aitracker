@@ -109,8 +109,9 @@ OFFICIAL_SOURCE_DOMAINS = frozenset((
 # 11-30 C 背景補充：core 卡（及有全文的 opp 卡）搜尋同主題近 CONTEXT_LOOKBACK_DAYS 天的相關動態，
 #    最多 CONTEXT_MAX_SENTENCES 句寫入卡片 context 欄位。LLM 只回 {text, quote, material_id}，
 #    程式檢查 quote 為素材原文連續子字串、數字／專有名詞出自素材、不與 body 重複、不是同一事件、
-#    必須中文、不得有推論預測語氣；不符的句子丟掉，全丟光就不加 context。回復：環境變數 CONTEXT_ENRICH=0。
-CONTEXT_ENRICH = _env_int('CONTEXT_ENRICH', 1) != 0
+#    必須中文、不得有推論預測語氣；不符的句子丟掉，全丟光就不加 context。
+#    11-30 兩次真 Groq 試跑皆 0 句、語意查核未實際執行過 → 預設關閉，修好素材搜尋並真跑驗過再開（CONTEXT_ENRICH=1）。
+CONTEXT_ENRICH = _env_int('CONTEXT_ENRICH', 0) != 0
 CONTEXT_MAX_CARDS = 4            # 每次執行最多幾張卡做背景補充（每張 1 次 Groq 呼叫）
 CONTEXT_MAX_SENTENCES = 2
 CONTEXT_LOOKBACK_DAYS = 30       # 搜尋結果只收近 30 天
