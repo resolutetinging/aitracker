@@ -3894,6 +3894,14 @@ def _material_for(item, idx):
         src = (orig if isinstance(orig, str) else '').strip()
     return idx.get(_norm_url(src)) if src else None
 
+def _not_chinese(s):
+    """11-30：LLM 回傳文字中文字數不到英文字母數的一半，視為未翻譯（查核 fix 曾直接回傳英文原句當 body）。"""
+    if not isinstance(s, str) or not s.strip():
+        return False
+    cjk = len(re.findall(r'[一-鿿]', s))
+    latin = len(re.findall(r'[A-Za-z]', s))
+    return cjk * 2 < latin
+
 def headline_sentence(item):
     """只有標題素材時的保底 body：中文標題（已是原文標題的直譯）加句號。"""
     t = (item.get('title') or '').strip().rstrip('。.！!？?')
@@ -5038,10 +5046,14 @@ def apply_fact_check_results(batch, results, stats):
                          and nt.strip() == (item.get('title') or '').strip()
                          and not any(isinstance(r.get(f), (str, list)) and r.get(f) != item.get(f)
                                      for f in ('impact', 'insight', 'chain') if f in r))
-            if not (isinstance(nb, str) and nb.strip()) or unchanged:
+            # 11-30：fix 回傳英文（未翻譯）的 title／body 不採用，比照無修正內容處理
+            not_zh = _not_chinese(nb) or _not_chinese(nt)
+            if not_zh:
+                stats['fix_not_chinese'] = stats.get('fix_not_chinese', 0) + 1
+            if not (isinstance(nb, str) and nb.strip()) or unchanged or not_zh:
                 # fix 卻沒給修正內容：只有標題的卡改用標題直譯句＋決定性清理；一般卡降為 opp
                 stats['fix_no_content'] = stats.get('fix_no_content', 0) + 1
-                rec['verdict'] = 'fix_no_content'
+                rec['verdict'] = 'fix_not_chinese' if not_zh else 'fix_no_content'
                 rec['reason'] = str(r.get('reason') or '')[:120]
                 if item.get('headline_only'):
                     item['body'] = headline_sentence(item)
