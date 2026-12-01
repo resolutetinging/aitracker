@@ -739,7 +739,8 @@ def fetch_rss():
                 if title and any(kw in (title+desc).lower() for kw in AI_KEYWORDS):
                     url_part = f" | SOURCE_URL:{link}" if link else ""
                     _src_el = item.find('source')
-                    _record_meta(link, pub, _host_of(_src_el.get('url', '')) if _src_el is not None else '')
+                    _record_meta(link, pub, _host_of(_src_el.get('url', '')) if _src_el is not None else '',
+                                 path='gnews' if label.startswith('gnews') else 'rss')
                     snippets.append(f"[{label}] {title} — {desc}{url_part}")
                     kept += 1
             feed_counts[label] = feed_counts.get(label, 0) + kept
@@ -784,7 +785,7 @@ def fetch_ddg():
                     link = r.get('url', '')
                     url_part = f" | SOURCE_URL:{link}" if link else ""
                     try:
-                        _record_meta(link, _ctx_parse_date(r.get('date')))
+                        _record_meta(link, _ctx_parse_date(r.get('date')), path='ddg')
                     except Exception:
                         pass
                     snippets.append(f"[{label}] {r.get('title','')} — {r.get('body','')[:150]}{url_part}")
@@ -1092,6 +1093,7 @@ def _fetch_article_text_raw(url, max_chars=1100, timeout=6):
         with r:
             raw = r.read(CLEAN_READ_BYTES if CLEAN_BOILERPLATE else 300_000)
         html = raw.decode('utf-8', errors='ignore')
+        _ss_record_page(html, url, r.geturl() if hasattr(r, 'geturl') else '')   # 12-01：頁面發布日（來源新鮮度閘門）
         # 11-18 A：影片頁只有影片簡介（11-18 Fox Business 兩段簡介共 435 字被當全文，漏過 desc_only，
         # 分析寫出原文沒有的推論）。結構性判準：og:type 為 video* 或網址路徑含 /video(s)/ 段，一律視為抓不到內文
         if _is_video_page(url, html):
@@ -1241,12 +1243,14 @@ def mark_headline_only(entry):
 _PUB_DATES = {}
 _GN_SRC_HOST = {}
 
-def _record_meta(url, pub=None, src_host=''):
-    """記錄素材發布日與 GN 來源網域；任何錯誤吞掉。"""
+def _record_meta(url, pub=None, src_host='', path=''):
+    """記錄素材發布日與 GN 來源網域；任何錯誤吞掉。path：來源路徑（rss／gnews／ddg，來源新鮮度閘門記錄用）。"""
     try:
         if not url:
             return
         key = _norm_url(url)
+        if path:
+            _SRC_PATH.setdefault(key, path)
         if pub is not None:
             if isinstance(pub, datetime):
                 if pub.tzinfo is None:
@@ -1268,6 +1272,314 @@ def _replace_source_url(entry, new_url):
     except Exception:
         pass
     return re.sub(r'SOURCE_URL:\S+', lambda _m: 'SOURCE_URL:' + new_url, entry, count=1)
+
+# ── 12-01 來源新鮮度閘門（STALE_SOURCE_DAYS）──
+# 12-01 KPJ Healthcare 卡：DDG 主題搜尋（fetch_ddg 沒有日期過濾，timelimit='w' 也不可靠）帶進 6/16 股東會舊聞，
+# 頁面 article:published_time 寫 16/06/2026 但管線從不讀頁面日期，卡片照常上線。
+# 規則：卡片來源發布日距執行日（台北）超過 STALE_SOURCE_DAYS 天 → 不可用。替代來源（補深／權威性換源）
+# 日期過舊或未知一律拒絕；原始來源過舊移除卡片（分類空了補佔位卡），日期未知沿用現行（只記錄）。
+# 發布日優先序：頁面 meta（article:published_time 等）→ JSON-LD datePublished → 網址內日期 → RSS／GN／DDG 日期 → <time datetime>。
+# 回復：環境變數 STALE_SOURCE_DAYS=0 關閉。
+STALE_SOURCE_DAYS = _env_int('STALE_SOURCE_DAYS', 14)
+STALE_SAMPLE_MAX = 8
+STALE_GATE_FETCH_MAX = 12        # 閘門時對「日期未知」的原始來源補抓頁面判定日期的上限（不呼叫 Groq）
+_PAGE_DATES = {}                 # 正規化網址 → (date, 'meta'／'jsonld'／'time')
+_SRC_PATH = {}                   # 正規化網址 → 'rss'／'gnews'／'ddg'／'alt_*'
+_PAGE_FETCHED = set()           # 已抓過頁面（不論有無日期）的正規化網址，閘門不重抓
+_FEED_DATE_ALIAS = {}            # GN 解碼後網址 → GN pubDate（enrich 換全文時 _PUB_DATES 不會帶過去，這裡另記，不影響替代來源日期比對）
+
+_SS_META_KEYS = ('article:published_time', 'og:article:published_time', 'og:published_time', 'published_time',
+                 'datepublished', 'article.published', 'publishdate', 'publish-date', 'publish_date', 'pubdate',
+                 'parsely-pub-date', 'sailthru.date', 'dc.date.issued', 'dcterms.created', 'dc.date',
+                 'cxenseparse:recs:publishtime', 'article_date_original', 'original-publish-date')
+_SS_META_TAG = re.compile(r'<meta\b[^>]*>', re.I)
+_SS_ATTR = re.compile(r'([\w:.\-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', re.S)
+_SS_JSONLD = re.compile(r'"datePublished"\s*:\s*"([^"]{6,40})"')
+_SS_TIME_TAG = re.compile(r'<time\b[^>]*\bdatetime\s*=\s*["\']([^"\']{6,40})["\']', re.I)
+_SS_MONTHS = {m: i + 1 for i, m in enumerate(('jan', 'feb', 'mar', 'apr', 'may', 'jun',
+                                               'jul', 'aug', 'sep', 'oct', 'nov', 'dec'))}
+
+def _ss_valid(y, mo, dy):
+    """合理日期（近 6 年、不晚於執行日 +1 天）才採用；否則 None。"""
+    from datetime import date
+    try:
+        d = date(int(y), int(mo), int(dy))
+    except (ValueError, TypeError):
+        return None
+    today = NOW.date()
+    if d.year < today.year - 6 or (d - today).days > 1:
+        return None
+    return d
+
+def _ss_parse_date(s):
+    """頁面／feed 日期字串 → date；支援 ISO、RFC 2822、日/月/年（僅不歧義時）、Month D, YYYY、D Month YYYY、YYYYMMDD。"""
+    if not s:
+        return None
+    s = str(s).strip()
+    m = re.match(r'((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})', s)
+    if m:
+        # ISO 帶時區：換算成台北日期；不帶時區直接取日期
+        if re.search(r'T\d', s):
+            try:
+                dt = datetime.fromisoformat(s.replace('Z', '+00:00'))
+                if dt.tzinfo is not None:
+                    dt = dt.astimezone(TW)
+                return _ss_valid(dt.year, dt.month, dt.day)
+            except Exception:
+                pass
+        return _ss_valid(m.group(1), m.group(2), m.group(3))
+    m = re.match(r'(\d{1,2})[/.](\d{1,2})[/.]((?:19|20)\d{2})', s)
+    if m:
+        a, b = int(m.group(1)), int(m.group(2))
+        if a > 12 >= b:
+            return _ss_valid(m.group(3), b, a)
+        if b > 12 >= a:
+            return _ss_valid(m.group(3), a, b)
+        return None   # 01/02/2026 這類日月歧義：視為未知，不猜
+    m = re.match(r'((?:19|20)\d{2})[/.](\d{1,2})[/.](\d{1,2})', s)
+    if m:
+        return _ss_valid(m.group(1), m.group(2), m.group(3))
+    m = re.match(r'((?:19|20)\d{2})(\d{2})(\d{2})(?:\D|$)', s)
+    if m:
+        return _ss_valid(m.group(1), m.group(2), m.group(3))
+    m = re.search(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{2})\b', s)
+    if m and m.group(1)[:3].lower() in _SS_MONTHS:
+        return _ss_valid(m.group(3), _SS_MONTHS[m.group(1)[:3].lower()], m.group(2))
+    m = re.search(r'\b(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+((?:19|20)\d{2})\b', s)
+    if m and m.group(2)[:3].lower() in _SS_MONTHS:
+        return _ss_valid(m.group(3), _SS_MONTHS[m.group(2)[:3].lower()], m.group(1))
+    try:
+        dt = parsedate_to_datetime(s)
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(TW)
+        return _ss_valid(dt.year, dt.month, dt.day)
+    except Exception:
+        return None
+
+def extract_page_pub_date(html):
+    """頁面 HTML → (date, how)；how＝'meta'／'jsonld'／'time'。找不到回 (None, '')。只看前 400KB。"""
+    head = (html or '')[:400_000]
+    try:
+        found = {}
+        for tag in _SS_META_TAG.findall(head):
+            attrs = {}
+            for k, v1, v2 in _SS_ATTR.findall(tag):
+                attrs[k.lower()] = v1 if v1 else v2
+            key = (attrs.get('property') or attrs.get('name') or attrs.get('itemprop') or '').strip().lower()
+            if key in _SS_META_KEYS and key not in found:
+                d = _ss_parse_date(attrs.get('content') or attrs.get('datetime') or '')
+                if d:
+                    found[key] = d
+        for k in _SS_META_KEYS:
+            if k in found:
+                return found[k], 'meta'
+        m = _SS_JSONLD.search(head)
+        if m:
+            d = _ss_parse_date(m.group(1))
+            if d:
+                return d, 'jsonld'
+        m = _SS_TIME_TAG.search(head)
+        if m:
+            d = _ss_parse_date(m.group(1))
+            if d:
+                return d, 'time'
+    except Exception:
+        pass
+    return None, ''
+
+def url_pub_date(url):
+    """網址內日期：/2026/11/30/、2026-11-30、a20261130（8 碼）、/2026/11/（只有年月取月底，保守）。"""
+    from datetime import date
+    import calendar
+    try:
+        from urllib.parse import urlparse
+        p = urlparse(url or '')
+        path = p.path + ('?' + p.query if p.query else '')
+    except Exception:
+        return None
+    m = re.search(r'(?<!\d)((?:19|20)\d{2})[/\-_](\d{1,2})[/\-_](\d{1,2})(?!\d)', path)
+    if m:
+        d = _ss_valid(m.group(1), m.group(2), m.group(3))
+        if d:
+            return d
+    m = re.search(r'(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)', path)
+    if m and int(m.group(1)) >= NOW.year - 5:
+        d = _ss_valid(m.group(1), m.group(2), m.group(3))
+        if d:
+            return d
+    m = re.search(r'/((?:19|20)\d{2})/(\d{1,2})/', path)
+    if m:
+        try:
+            y, mo = int(m.group(1)), int(m.group(2))
+            last = calendar.monthrange(y, mo)[1]
+            d = _ss_valid(y, mo, last)
+            if d is None and 1 <= mo <= 12 and y == NOW.year:
+                d = _ss_valid(y, mo, NOW.day if mo == NOW.month else 1)
+            return d
+        except Exception:
+            return None
+    return None
+
+def _ss_record_page(html, *urls):
+    """_fetch_article_text_raw 抓到頁面時順手記下頁面發布日（任何錯誤吞掉）。"""
+    try:
+        for u in urls:
+            if u:
+                _PAGE_FETCHED.add(_norm_url(u))
+        d, how = extract_page_pub_date(html)
+        if d:
+            for u in urls:
+                if u:
+                    _PAGE_DATES[_norm_url(u)] = (d, how)
+    except Exception:
+        pass
+
+def source_pub_date(url, feed_date=None):
+    """來源發布日 (date, how)。優先序：頁面 meta／JSON-LD → 網址日期 → feed 日期（RSS／GN／DDG，或傳入的 feed_date）
+    → 頁面 <time>。全部拿不到回 (None, '')。"""
+    if not url:
+        return None, ''
+    k = _norm_url(url)
+    page = _PAGE_DATES.get(k)
+    if page and page[1] in ('meta', 'jsonld'):
+        return page
+    ud = url_pub_date(url)
+    if ud:
+        return ud, 'url'
+    fd = feed_date or _PUB_DATES.get(k) or _FEED_DATE_ALIAS.get(k)
+    if fd:
+        return fd, 'feed'
+    if page:
+        return page
+    return None, ''
+
+def source_is_stale(d):
+    """發布日距執行日（台北）超過 STALE_SOURCE_DAYS 天；閘門關閉或日期未知回 False。"""
+    if STALE_SOURCE_DAYS <= 0 or d is None:
+        return False
+    return (NOW.date() - d).days > STALE_SOURCE_DAYS
+
+def _ss_stats():
+    return RUN_STATS.setdefault('stale_source', {
+        'days': STALE_SOURCE_DAYS, 'checked': 0, 'removed': 0, 'unknown_original': 0, 'fetched_for_date': 0,
+        'alt_rejected_stale': 0, 'alt_rejected_unknown': 0, 'by_how': {},
+        'samples': [], 'unknown_samples': [], 'body_old_date': 0, 'body_old_samples': []})
+
+def _ss_sample(key, title, url, d, how, path, note=''):
+    try:
+        st = _ss_stats()
+        lst = st.setdefault(key, [])
+        if len(lst) < STALE_SAMPLE_MAX:
+            lst.append({'title': (title or '')[:200], 'host': _host_of(url), 'date': d.isoformat() if d else '',
+                        'how': how, 'path': path or '?', 'note': (note or '')[:200]})
+    except Exception:
+        pass
+
+def stale_alt_reject(cand_url, real_url, title, state, stage):
+    """替代來源新鮮度：日期過舊或未知 → True（拒絕，嚴格）；閘門關閉回 False。"""
+    if STALE_SOURCE_DAYS <= 0:
+        return False
+    try:
+        feed = (state.get('cand_dates') or {}).get(_norm_url(cand_url)) if cand_url else None
+        d, how = source_pub_date(real_url, feed)
+        path = 'alt_' + (stage or '?')
+        st = _ss_stats()
+        if d is None:
+            st['alt_rejected_unknown'] += 1
+            _ss_sample('samples', title, real_url, None, '', path, '替代來源日期未知，拒絕')
+            return True
+        if source_is_stale(d):
+            st['alt_rejected_stale'] += 1
+            _ss_sample('samples', title, real_url, d, how, path, '替代來源過舊，拒絕')
+            return True
+        _SRC_PATH.setdefault(_norm_url(real_url), path)
+        return False
+    except Exception as e:
+        print(f"  ⚠ 替代來源新鮮度判定失敗（視為日期未知，拒絕）：{e}")
+        return True
+
+def _ss_body_old_dates(text):
+    """內文寫出的明確過去日期（X月Y日／Month D），距執行日超過 STALE_SOURCE_DAYS 天者；只做記錄。"""
+    from datetime import date
+    out = []
+    today = NOW.date()
+    t = (text or '').translate(_NG_FW)
+    hits = [(m.group(1), int(m.group(2)), int(m.group(3)), m.group(0)) for m in _FD_ZH_DATE.finditer(t)]
+    for m in _FD_EN_DATE.finditer(text or ''):
+        try:
+            hits.append((m.group(3), _FA_MONTHS.index(m.group(1)[:3].lower()) + 1, int(m.group(2)), m.group(0)))
+        except ValueError:
+            pass
+    for y, mo, dy, raw in hits:
+        try:
+            d = date(int(y) if y else today.year, mo, dy)
+        except ValueError:
+            continue
+        if not y and d > today:
+            continue   # 沒寫年份且晚於今天：可能指明年或去年，不判
+        if (today - d).days > STALE_SOURCE_DAYS:
+            out.append(raw.strip())
+    return out
+
+def stale_source_gate(data, news_by_cat=None):
+    """卡片來源發布日距執行日超過 STALE_SOURCE_DAYS 天 → 移除（分類空了補佔位卡）。
+    日期未知：補抓頁面（上限 STALE_GATE_FETCH_MAX，Google News 未解碼網址不抓）；仍未知沿用現行（保留、記錄）。
+    內文寫出的過去日期只記錄不刪。"""
+    if STALE_SOURCE_DAYS <= 0:
+        RUN_STATS['stale_source'] = {'days': 0, 'disabled': True}
+        return None
+    st = _ss_stats()
+    fetch_left = STALE_GATE_FETCH_MAX
+    for sec in ('hw', 'corp', 'app'):
+        removals = []
+        for item in data.get(sec, []) or []:
+            if not isinstance(item, dict) or _is_placeholder(item):
+                continue
+            try:
+                title = item.get('title') or ''
+                url = item.get('source') if isinstance(item.get('source'), str) else ''
+                url = (url or '').strip() or (_ORIG_SOURCES.get(id(item)) or '').strip()
+                if not re.match(r'https?://', url, re.I):
+                    continue
+                st['checked'] += 1
+                path = _SRC_PATH.get(_norm_url(url), '')
+                d, how = source_pub_date(url)
+                if (d is None or how in ('feed', 'time')) and _norm_url(url) not in _PAGE_FETCHED \
+                        and fetch_left > 0 and not is_gnews_url(url):
+                    # 頁面日期最可信（DDG 日期常是相對時間換算），沒抓過頁面就補抓一次
+                    fetch_left -= 1
+                    st['fetched_for_date'] += 1
+                    try:
+                        _fetch_article_text_raw(url, 200, 6)
+                    except Exception:
+                        pass
+                    d, how = source_pub_date(url)
+                bodies = ' '.join(x for x in (item.get('body'), item.get('impact'), item.get('insight'))
+                                  if isinstance(x, str))
+                olds = _ss_body_old_dates(bodies)
+                if olds:
+                    st['body_old_date'] += 1
+                    _ss_sample('body_old_samples', title, url, d, how, path, '內文過去日期：' + '、'.join(olds[:3]))
+                if d is None:
+                    st['unknown_original'] += 1
+                    _ss_sample('unknown_samples', title, url, None, '', path)
+                    continue
+                st['by_how'][how] = st['by_how'].get(how, 0) + 1
+                if source_is_stale(d):
+                    removals.append(item)
+                    st['removed'] += 1
+                    age = (NOW.date() - d).days
+                    reason = f"來源發布日 {d.isoformat()}（{how}）距執行日 {DATE_STR} 已 {age} 天：{_host_of(url)}"
+                    _gate_reason_set('stale_source_gate', title, reason)
+                    _ss_sample('samples', title, url, d, how, path or 'original', '原始來源過舊，移除')
+                    print(f"  🗓 來源新鮮度閘門[{sec}] 移除：{title[:30]}｜{reason[:80]}")
+            except Exception as e:
+                print(f"  ⚠ 來源新鮮度閘門單張處理失敗（略過該張）：{e}")
+        if removals:
+            data[sec] = [it for it in data.get(sec, []) if not any(it is r for r in removals)]
+            if not data[sec]:
+                data[sec] = [make_placeholder_item(sec)]
+    return st
 
 def _would_send_entries(entries, cat):
     """試算這一桶目前會送進 LLM 的條目（依送出順序）：三分類都走 _fit_news_context 裝箱（11-17 corp 也改 pack）。
@@ -1329,6 +1641,12 @@ def enrich_with_full_text(buckets, max_fetch=12):
                 fail_reasons[reason] = fail_reasons.get(reason, 0) + 1
         text = cache[url]
         new_url = url_map.get(url, url)
+        try:   # 12-01：GN 解碼後網址沿用 GN pubDate（只給來源新鮮度閘門用，不寫 _PUB_DATES）
+            if new_url != url and _norm_url(url) in _PUB_DATES:
+                _FEED_DATE_ALIAS.setdefault(_norm_url(new_url), _PUB_DATES[_norm_url(url)])
+                _SRC_PATH.setdefault(_norm_url(new_url), _SRC_PATH.get(_norm_url(url), 'gnews'))
+        except Exception:
+            pass
         if text:
             head = s.split(' — ', 1)[0].split(' | SOURCE_URL:', 1)[0]
             _remember_rss_desc(s, url, new_url)
@@ -3873,6 +4191,11 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                     except Exception:
                         pass
                     continue
+                # 12-01：候選 feed 日期已知且過舊 → 不浪費解碼／抓取名額（日期未知的抓完全文後再判）
+                _cfd = (state.get('cand_dates') or {}).get(_norm_url(cu))
+                if _cfd is not None and source_is_stale(source_pub_date(cu, _cfd)[0]):
+                    stale_alt_reject(cu, cu, ct, state, stage)
+                    continue
                 tried_n += 1
                 real = cu
                 if is_gnews_url(cu):
@@ -3896,6 +4219,8 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                     text = None
                 # 候選自己的標題已在 fetch_article_text 檢查；再用原卡標題檢查，兩者都過才採用
                 if text and len(text) >= 300 and text_matches_title(text, orig_title):
+                    if stale_alt_reject(cu, real, ct, state, stage):   # 12-01：替代來源過舊或日期未知 → 拒絕
+                        continue
                     if expanded:
                         _deepen_stage_hit(stage)
                     return (real, text, _host_of(real) or '—')
@@ -6769,6 +7094,13 @@ if __name__ == '__main__':
     if DEEPEN_THIN_CARDS or SOURCE_AUTHORITY_GATE:
         print("📖 補深薄卡（補抓全文重寫）／來源權威性查證...")
         _run_gate('deepen_thin_cards', deepen_thin_cards, data, news_by_cat)
+    # 12-01：來源新鮮度閘門放在補深之後（換源後的來源也檢查）、LLM 查核之前（舊聞卡不浪費 Groq 呼叫）
+    if STALE_SOURCE_DAYS > 0:
+        print(f"🗓 來源新鮮度閘門（來源發布日距執行日 > {STALE_SOURCE_DAYS} 天移除）...")
+        try:
+            _run_gate('stale_source_gate', stale_source_gate, data, news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ 來源新鮮度閘門失敗（略過，不影響資料生成）：{e}")
     # 11-17 B：放在補深之後——補深成功的卡素材已換成全文，不標 desc_only
     print("🏷 DESC_ONLY 卡片（只有 RSS 描述，core 上限 opp、body 最多 2 句）...")
     try:
