@@ -1373,11 +1373,11 @@ def extract_page_pub_date(html):
         for k in _SS_META_KEYS:
             if k in found:
                 return found[k], 'meta'
-        m = _SS_JSONLD.search(head)
-        if m:
-            d = _ss_parse_date(m.group(1))
-            if d:
-                return d, 'jsonld'
+        # 12-01 審查：頁面可能有多個 JSON-LD（相關文章、影片物件），取最新的 datePublished，
+        # 避免抓到別篇舊文日期而誤刪（寧可漏擋不誤刪）
+        _jd = [d for d in (_ss_parse_date(x) for x in _SS_JSONLD.findall(head)) if d]
+        if _jd:
+            return max(_jd), 'jsonld'
         m = _SS_TIME_TAG.search(head)
         if m:
             d = _ss_parse_date(m.group(1))
