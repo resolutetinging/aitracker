@@ -1,5 +1,94 @@
 [
   {
+    "date": "2026-12-02",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Nvidia 執行長黃仁勳向美國議員強調遵守出口管制，警示限制或助華為",
+        "layer": "policy",
+        "body": "黃仁勳於 12 月 1 日向美國議員表示，Nvidia 必須無條件遵守出口管制與國家安全規範。 他警告稱，若對 Nvidia 的出口限制過嚴，可能間接提升華為在 AI 晶片領域的競爭力。",
+        "impact": "若華為因限制受惠，將加速其自研 AI 晶片佈局，對全球 AI 晶片市場競爭格局產生長期影響。",
+        "rating": "core",
+        "insight": "投資者應關注美國出口政策變化對 Nvidia 及其上游 HBM 供應鏈的直接衝擊。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261201VL225/nvidia-ceo-jensen-huang-huawei-security.html",
+        "chain": []
+      }
+    ],
+    "corp": [
+      {
+        "title": "Anthropic 執行長呼籲政府制定 AI 安全法規",
+        "layer": "policy & regulation",
+        "body": "Anthropic 執行長 Dario Amodei 於 2026 年 9 月再次公開呼籲各國政府制定 AI 法規，並提出五項安全原則。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "嚴格的 AI 法規將改變晶片需求結構，安全相關硬體有望受益。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261201PD224/anthropic-ceo-training-2027-development.html",
+        "chain": []
+      }
+    ],
+    "app": [
+      {
+        "title": "FoodMarble 推出結合呼氣測試與 AI 的腸道微生物分析裝置",
+        "layer": "consumer",
+        "body": "FoodMarble 籌得 8.9 百萬美元，提供一款連網的呼氣測試裝置與應用程式，讓使用者在家了解食物對腸道的影響，並同時有供醫療專業人員使用的臨床版設備。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "GB300 NVL72",
+        "full": "Nvidia GB300 NVL72 AI 加速卡",
+        "def": "Nvidia 針對大型語言模型與推論工作負載設計的高效能 GPU 加速卡，支援多節點高速互連。",
+        "why": "此產品是 Nvidia 在 AI 推論市場的關鍵硬體，與供應鏈上下游的 HBM 與封裝需求直接掛鉤。",
+        "category": "hardware"
+      },
+      {
+        "term": "CS-3",
+        "full": "Cerebras CS-3 系統",
+        "def": "Cerebras 開發的 AI 推論系統，結合自家 Wafer‑Scale Engine 晶片與高效能互連，提供大規模模型推論能力。",
+        "why": "與 Nvidia GB300 結合後，可擴大雙方在高階 AI 推論市場的佔有率，影響相關晶圓與封裝供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI 晶片走廊",
+        "full": "Artificial Intelligence Chip Corridor",
+        "def": "指美國主導的 AI 硬體供應鏈，涵蓋先進製程、光刻機、GPU 及相關材料，形成高度相互依賴的產業鏈。",
+        "why": "美國的政策與資金流向會直接影響全球 AI 晶片供應與成本。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "EUV 機台",
+        "full": "Extreme Ultraviolet Lithography Machine",
+        "def": "使用極紫外光進行晶圓製程的高階光刻設備，為 7 奈米以下先進製程的關鍵設備。",
+        "why": "EUV 機台供應量直接限制先進製程晶圓的產能，影響整體半導體供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI 安全原則",
+        "full": "Artificial Intelligence Safety Principles",
+        "def": "Anthropic 提出的五項原則，旨在確保大型 AI 模型的可控性、透明度與倫理合規。",
+        "why": "若被各國立法採納，將成為 AI 晶片與軟體開發的合規基準，改變市場需求。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "呼氣測試裝置",
+        "full": "呼氣測試裝置（Breath-testing device）",
+        "def": "利用感測器偵測使用者呼出的氣體成分，結合 AI 演算法解析腸道微生物活動的硬體產品。",
+        "why": "提供即時、非侵入式的健康數據，促進個人化營養與醫療服務。",
+        "category": "hardware"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-01",
     "is_sunday": false,
     "hw": [
@@ -742,141 +831,6 @@
         "def": "美國國防部對資訊系統安全性的最高授權等級，表示系統能抵禦高度敏感的威脅。",
         "why": "獲得此授權的產品可進入國防與關鍵基礎設施市場，提升商業價值。",
         "category": "role"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-25",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "TSMC 考慮在德州投資 226 億美元建設 2nm 晶圓廠",
-        "layer": "capacity_commitment",
-        "body": "TSMC 正在評估於美國德州興建總投資 226 億美元的半導體製造園區，其中約 140 億美元將用於機械設備採購。此計畫針對 2nm 先進製程，並與亞利桑那州的擴建方案競爭。公司尚未對最終落址作出最終決定。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "美國本土 2nm 產能擴張將加速 AI 晶片供應鏈本地化。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261124VL226/tsmc-texas-arizona-investment-manufacturing.html",
-        "chain": [
-          {
-            "label": "TSMC 2nm 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "美國半導體供應鏈安全↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Micron 加碼台灣與新加坡 HBM 產能以縮小與三星差距",
-        "layer": "capacity_commitment",
-        "body": "Micron 正加速擴建以新加坡與台灣為主的第六代高頻寬記憶體（HBM4）產能。新加坡 HBM 封裝廠首批設備已於 19 日進場，該廠總投資估計約 70 億美元（約 9.4 兆韓元），預計 2027 年上半年開始貢獻產能。業界估計 Micron 年底前 HBM 月投片量約 10 萬片晶圓，約為 Samsung 與 SK hynix 的一半。",
-        "impact": "",
-        "rating": "core",
-        "insight": "Micron 的擴產投資有望縮小與 Samsung 的產能差距，提升其在 AI 記憶體市場的競爭力。",
-        "source_label": "biz.chosun.com",
-        "source": "https://biz.chosun.com/en/en-it/2026/11/24/QUHPICOVNRAN3APHG5LFNDOQUQ/",
-        "chain": [
-          {
-            "label": "HANMI Semiconductor TC Bonder 供應↑",
-            "type": "up"
-          },
-          {
-            "label": "Micron HBM4 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia AI 記憶體供應↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "美國將新加坡雲端公司 Megaspeed 及六家東南亞關聯企業列入實體清單",
-        "layer": "export_control",
-        "body": "美國商務部於週一將新加坡雲端公司 Megaspeed 及其六家東南亞關聯企業列入貿易黑名單，擴大打擊涉嫌將 AI 晶片走私至中國的行為，國會議員與政府官員正密切關注此事。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261124VL222/nvidia-alibaba-probe-entity-list-blacklist.html",
-        "chain": []
-      },
-      {
-        "title": "Apollo 與高盛領投 440 億美元 SpaceX GPU 融資，將購買 Nvidia Vera Rubin 晶片",
-        "layer": "financing",
-        "body": "Apollo 與高盛牽頭為 SpaceX 提供 440 億美元的 GPU 融資，資金將用於採購 Nvidia Vera Rubin 系列 AI 晶片。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DataCenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/apollo-and-goldman-sachs-lead-44bn-spacex-gpu-financing-deal/",
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "app": [
-      {
-        "title": "CDW 推出先進 AI 工具以提升企業採用",
-        "layer": "AI 服務",
-        "body": "CDW 推出先進 AI 工具以提升企業採用。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Zacks Investment Research",
-        "source": "https://www.zacks.com/stock/news/3034348/cdw-launches-advanced-ai-tools-to-boost-enterprise-adoption",
-        "headline_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Vera Rubin",
-        "full": "Nvidia Vera Rubin GPU",
-        "def": "Nvidia Vera Rubin 系列是針對大型 AI 模型訓練與推論設計的高效能 GPU，具備多達數千個 CUDA 核心與大型 HBM 記憶體。",
-        "why": "此系列 GPU 為 AI 超算與太空領域提供關鍵運算資源，資金投入將直接推高其需求。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "MATCH Act",
-        "full": "Multilateral Alignment of Technology Controls on Hardware Act",
-        "def": "美國國會推動的多邊硬體技術管制協調法案，旨在加強對先進半導體與 AI 晶片的出口限制。",
-        "why": "法案通過與否將決定美國與盟國在先進晶片供應鏈上的政策走向，影響全球 AI 硬體布局。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "2nm 製程",
-        "full": "2奈米製程",
-        "def": "指半導體製程節點的尺寸為 2 奈米，屬於目前最先進的製程技術，可提供更高的晶體管密度與效能。",
-        "why": "AI 高階晶片需求大量運算單元，2nm 製程能降低功耗並提升效能，是未來 AI 晶片的關鍵。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI 資料中心",
-        "full": "人工智慧資料中心",
-        "def": "專門部署大量 GPU、TPU 等加速器，以支援大型深度學習模型訓練與推論的設施。",
-        "why": "此類中心對高效能記憶體與先進製程晶片的需求極大，直接影響半導體供應鏈的產能規劃。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI 工具套件",
-        "full": "Artificial Intelligence 工具套件",
-        "def": "提供企業使用的 AI 應用程式集合，包含自動化分析、語意搜尋與決策支援等功能。",
-        "why": "可加速企業導入 AI，提升營運效率與決策品質。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null
