@@ -3966,6 +3966,61 @@ def _alt_same_event(title_a, title_b):
     tb, pb = _alt_tokens(title_b)
     return len(ta & tb) >= 3 and bool(pa & pb)
 
+# 12-02 補找替代來源用的公司名（小寫單詞；不含人名）→ 官網網域（空 tuple＝只用於比對，不開放官網）。
+#    由來：12-02 Nvidia×Cerebras 卡有白名單報導與官網公告，卻因重疊不足 3 詞、官網不在白名單而被刪。
+#    回復：環境變數 ALT_COMPANY_MATCH=0（比對與官網都回到舊行為）。
+ALT_COMPANY_MATCH = _env_int('ALT_COMPANY_MATCH', 1) != 0
+ALT_COMPANY_SITES = {
+    'nvidia': (), 'amd': (), 'intel': (), 'tsmc': (), 'samsung': (), 'micron': (), 'broadcom': (),
+    'qualcomm': (), 'openai': (), 'anthropic': (), 'microsoft': (), 'google': (), 'amazon': (), 'aws': (),
+    'apple': (), 'oracle': (), 'meta': (), 'deepseek': (), 'xai': (), 'foxconn': (), 'hynix': (),
+    'marvell': (), 'vertiv': (), 'supermicro': (), 'cisco': (), 'snowflake': (), 'dell': (), 'ibm': (),
+    'cerebras': ('cerebras.ai',), 'coreweave': ('coreweave.com',), 'groq': ('groq.com',),
+    'asml': ('asml.com',), 'sambanova': ('sambanova.ai',), 'mistral': ('mistral.ai',),
+    'databricks': ('databricks.com',), 'nebius': (),
+}
+# 12-02 少見公司：一天通常只有一則相關新聞，與另一家公司同時出現即具辨識度
+_ALT_COMPANY_RARE = frozenset(('cerebras', 'coreweave', 'sambanova', 'mistral', 'databricks', 'asml',
+                               'marvell', 'vertiv', 'supermicro', 'snowflake'))
+# 12-02 公司路徑的「內容詞」不採計的股價／泛用詞：兩篇只共有這些詞不足以判同一事件
+_ALT_COMPANY_GENERIC = frozenset((
+    'share shares surge surges jump jumps soar soars rise rises fall falls rally investors wall street ceo '
+    'chief executive model models agent agents customers customer business demand revenue earnings '
+    'talks latest today tuesday monday wednesday thursday friday big first next make makes get gets'
+).split())
+
+def _alt_companies(title):
+    """標題中出現的已知公司名（小寫，不分位置）。"""
+    return {w for w in re.findall(r"[a-z0-9]+", re.sub(r"['’]s\b", '', (title or '').lower()))
+            if w in ALT_COMPANY_SITES}
+
+def _alt_same_event_deepen(title_a, title_b):
+    """12-02：補找替代來源專用。舊規則成立即成立；否則公司路徑（符合任一）：
+    a. 舊規則的重疊 >= 3、含已知公司名（補上句首公司名不算專有名詞的漏洞），且共同內容詞 >= 2。
+    b. 共同公司 >= 2 家且至少 1 家是少見公司（_ALT_COMPANY_RARE），且共同內容詞 >= 1。
+    內容詞＝非公司、非停用詞、非高頻詞、非股價泛用詞。12-02 回測：巨頭對巨頭（OpenAI×Microsoft、
+    AWS×Anthropic）同日常有多則不同新聞，b 若不限少見公司約半數誤判，故不放寬。"""
+    if _alt_same_event(title_a, title_b):
+        return True
+    if not ALT_COMPANY_MATCH or not title_a or not title_b:
+        return False
+    shared = _alt_tokens(title_a)[0] & _alt_tokens(title_b)[0]
+    comps = _alt_companies(title_a) & _alt_companies(title_b)
+    content = {w for w in shared if w not in ALT_COMPANY_SITES and w not in _ALT_COMPANY_GENERIC}
+    if len(shared) >= 3 and shared & comps and len(content) >= 2:
+        return True
+    return len(comps) >= 2 and bool(comps & _ALT_COMPANY_RARE) and bool(content)
+
+def _alt_domain_allowed_for(url, orig_title):
+    """12-02：白名單網域，或原文標題提到的公司之官網（ALT_COMPANY_SITES，含子網域）。"""
+    if _alt_domain_allowed(url):
+        return True
+    if not ALT_COMPANY_MATCH:
+        return False
+    h = _host_of(url)
+    return bool(h) and any(h == d or h.endswith('.' + d)
+                           for c in _alt_companies(orig_title) for d in ALT_COMPANY_SITES[c])
+
 def _alt_cands_from_materials(sec, orig_url, orig_title, news_by_cat, exclude_urls):
     """11-24：從本次已抓到的全部素材（hw/corp/app 三桶）找同一事件、不同網域的其他報導。
     回傳 [(url, title)]，依既有 rank_bucket 來源分級排序。Google News 連結（網域未知）可入選，解碼後再比網域。"""
@@ -3985,9 +4040,9 @@ def _alt_cands_from_materials(sec, orig_url, orig_title, news_by_cat, exclude_ur
                 continue
             if not is_gnews_url(u) and _host_of(u) == orig_host:
                 continue
-            if not _alt_same_event(orig_title, _entry_title(entry)):
+            if not _alt_same_event_deepen(orig_title, _entry_title(entry)):
                 continue
-            if not is_gnews_url(u) and not _alt_domain_allowed(u):
+            if not is_gnews_url(u) and not _alt_domain_allowed_for(u, orig_title):
                 _alt_reject_domain(u, 'materials')
                 continue
             seen.add(key)
@@ -4047,9 +4102,9 @@ def _alt_cands_from_gnews(orig_url, orig_title, exclude_urls, state, query=None,
         src_host = _host_of(src_el.get('url', '')) if src_el is not None else ''
         if src_host and src_host == orig_host:
             continue
-        if _alt_same_event(orig_title, t):
+        if _alt_same_event_deepen(orig_title, t):
             # 11-25：Google News 的 <source url> 已知網域就先篩白名單，不浪費解碼與試抓次數
-            if src_host and not _alt_domain_allowed('https://' + src_host):
+            if src_host and not _alt_domain_allowed_for('https://' + src_host, orig_title):
                 _alt_reject_domain('https://' + src_host, 'gnews_source')
                 continue
             try:   # 11-30：候選發布日旁路記錄，供替代來源日期比對
@@ -4121,9 +4176,9 @@ def _alt_cands_from_ddgs(orig_url, orig_title, exclude_urls, state):
         key = _norm_url(link)
         if key in exclude_urls or key == orig_norm or _host_of(link) == orig_host:
             continue
-        if not _alt_same_event(orig_title, t):
+        if not _alt_same_event_deepen(orig_title, t):
             continue
-        if not is_gnews_url(link) and not _alt_domain_allowed(link):
+        if not is_gnews_url(link) and not _alt_domain_allowed_for(link, orig_title):
             _alt_reject_domain(link, 'ddgs')
             continue
         state.setdefault('cand_dates', {})[key] = _ctx_parse_date(r.get('date'))
@@ -4210,7 +4265,7 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                     continue
                 if _host_of(real) == orig_host or _norm_url(real) in used:
                     continue
-                if not _alt_domain_allowed(real):   # 11-25：解碼後的真實網域也要過白名單
+                if not _alt_domain_allowed_for(real, orig_title):   # 11-25：解碼後的真實網域也要過白名單
                     _alt_reject_domain(real, 'decoded')
                     continue
                 try:
