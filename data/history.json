@@ -1,5 +1,144 @@
 [
   {
+    "date": "2026-12-03",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
+        "layer": "capacity_commitments",
+        "body": "DIGITIMES 資深分析師 Jim Hsiao 在台北 Tech Forum 表示，Google 第八代 TPU 供應鏈已在建置，預計 2027 年其高階 AI 伺服器出貨量將超過 Nvidia。此預測基於 Google 正在將自家晶片市場從自有資料中心擴展至外部客戶。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "投資者應關注 Google TPU 供應鏈上游代工與 HBM 供應商的產能動向。",
+        "source_label": "DIGITIMES",
+        "source": "https://www.digitimes.com/news/a20261202VL234/google-tpu-nvidia-shipments-2027.html",
+        "chain": [
+          {
+            "label": "Google TPU 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "Google 高階 AI 伺服器出貨量↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia 高階 AI 伺服器市占↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構",
+        "layer": "supply_chain",
+        "body": "Nvidia 公布其全新 Kyber Galaxy 計算架構，與 SpaceX 共同設計，旨在打造垂直整合的軌道 AI 生態系統。此合作標誌著雙方將在太空資料中心硬體與軟體上同步開發。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "Nvidia 進軍太空 AI 市場，將開啟新供應鏈需求並衝擊傳統資料中心格局。",
+        "source_label": "DIGITIMES",
+        "source": "https://www.digitimes.com/news/a20261202VL219/nvidia-spacex-data-center-hardware-infrastructure.html",
+        "chain": [
+          {
+            "label": "Nvidia Kyber Galaxy 計算架構出貨量↑",
+            "type": "up"
+          },
+          {
+            "label": "SpaceX 衛星資料中心需求↑",
+            "type": "up"
+          },
+          {
+            "label": "競爭對手 AI 加速卡市占↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "AWS 與 OpenAI 擴大合作 部署企業級資安模型",
+        "layer": "capex",
+        "body": "在 AWS 2026 年 re:Invent 大會上，OpenAI 共同創辦人兼執行長 Sam Altman 參與 AWS 執行長 Matt Garman 的主題演講，雙方擴大合作，部署企業級資安模型與工程師支援。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "DIGITIMES",
+        "source": "https://www.digitimes.com/news/a20261202PD226/aws-openai-cybersecurity-partnership-adoption.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "TPU",
+        "full": "Tensor Processing Unit",
+        "def": "Google 自研的 AI 加速晶片，專為深度學習工作負載優化，常與自家資料中心及外部 AI 伺服器結合使用。",
+        "why": "Google 擴大 TPU 出貨量將直接影響先進製程代工與高帶寬記憶體的需求，改變 AI 伺服器供應鏈格局。",
+        "category": "hardware"
+      },
+      {
+        "term": "Fleet Intelligence",
+        "full": "",
+        "def": "Nvidia 提供的雲端晶片身份與位置驗證平台，用於確保 AI 晶片在跨境部署時符合出口管制規範。",
+        "why": "此系統將改變海外雲端營運商的供應鏈流程，增加合規成本與交付時間。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI 伺服器出貨量",
+        "full": "",
+        "def": "指搭載 AI 加速晶片（如 GPU、TPU）的伺服器出貨數量，反映 AI 計算需求的市場規模。",
+        "why": "出貨量變化直接影響晶圓代工、HBM 記憶體與系統整合商的產能配置與營收前景。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Kyber Galaxy",
+        "full": "",
+        "def": "Nvidia 與 SpaceX 共同設計的高階計算架構，針對軌道資料中心的 AI 工作負載進行優化。",
+        "why": "此架構開啟太空 AI 硬體市場，帶動航太級半導體與散熱解決方案需求。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "資安模型",
+        "full": "",
+        "def": "利用機器學習偵測與防禦網路威脅的 AI 模型，能自動分析流量、辨識異常行為。",
+        "why": "AWS 與 OpenAI 的合作將推動企業大規模採用 AI 資安解決方案，提升雲端算力需求。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI 生成模型",
+        "full": "Artificial Intelligence Generative Model",
+        "def": "利用深度學習技術自動產生文字、影像或程式碼的模型，可應用於內容創作與資安偵測。",
+        "why": "生成模型是本次 AWS 與 OpenAI 合作的核心技術，直接影響雲端運算與資安市場。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "價值基礎醫療",
+        "full": "Value‑Based Care",
+        "def": "以患者健康結果與成本效益為衡量指標的醫療服務模式，強調治療成效與資源使用效率。",
+        "why": "KPJ Healthcare 以此模式結合 AI 與基因組，將改變醫療供應鏈的採購與服務結構。",
+        "category": "role"
+      },
+      {
+        "term": "雲端安全模型",
+        "full": "Cloud Security Model",
+        "def": "部署於雲端平台的 AI 驅動資安防護方案，能即時偵測與回應威脅。",
+        "why": "此模型是 AWS 與 OpenAI 合作的主要產品，將影響雲端基礎設施與資安供應鏈。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-02",
     "is_sunday": false,
     "hw": [
@@ -640,197 +779,6 @@
         "def": "透過 AI 演算法將較少使用的記憶頁面搬移至快閃儲存，以降低 DRAM 使用量。",
         "why": "可減少 DRAM 需求，緩解記憶體短缺，同時提升資料中心成本效益。",
         "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-26",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "TSMC 2nm N2 產能佔 Q3 晶圓營收 8％",
-        "layer": "fab",
-        "body": "據 OpenNash 整理的 TSMC 2026 年第三季財報電話會議摘要，2nm N2 製程約貢獻 8% 的晶圓營收；報導指第二季占比約 3%。文章認為此躍升顯示 AI 晶片短缺正快速推動最新製程進入量產。TSMC 自 2025 年第四季起已以高量產模式生產 N2。",
-        "impact": "",
-        "rating": "core",
-        "insight": "投資者可關注 N2 相關設備與材料供應鏈的營收成長。",
-        "source_label": "shattered.io",
-        "source": "https://shattered.io/ai-chip-shortage-tsmc-2nm-8-percent-wafer-revenue-nov-26/",
-        "chain": [
-          {
-            "label": "TSMC 2nm N2 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 晶片需求↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "NVIDIA B300 AI 晶片訂單等待期長達 40 週",
-        "layer": "capacity",
-        "body": "NVIDIA B300 AI 晶片訂單等待期長達 40 週。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "TweakTown",
-        "source": "https://www.tweaktown.com/news/114896/nvidia-b300-ai-chip-orders-face-up-to-a-40-week-wait-while-rtx-60-gpu-production-could-slip-past-2027/index.html?utm_source=rss&utm_medium=feed&utm_campaign=news-mf",
-        "headline_only": true,
-        "thin_source": true
-      },
-      {
-        "title": "華為提供 UnifiedBus 晶片互連技術免費專利授權",
-        "layer": "ip",
-        "body": "華為科技在南京展示的 Atlas 950 SuperPoD 旁宣布，將對其 UnifiedBus 晶片互連技術提供免費專利授權。華為同時成立了專門的半導體與 AI 專利團隊，以吸引海外硬體供應商加入其生態系。此舉旨在降低國際客戶採用華為晶片的授權成本。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "投資者可關注與華為合作的封測與組裝廠的訂單變化。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126VL211/huawei-ascend-patent-ip-nvidia.html",
-        "chain": [
-          {
-            "label": "華為 UnifiedBus 專利授權↑",
-            "type": "up"
-          },
-          {
-            "label": "海外硬體供應商採用↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "塔塔電子啟動阿薩姆晶圓封測廠二期規劃",
-        "layer": "fab",
-        "body": "塔塔電子正為位於印度阿薩姆的半導體組裝與測試廠規劃第二階段，該設施在正式落成前尚未啟用，且被描述為印度首座完整的晶圓封測設施。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126VL205/tata-group-india-fab-chips-packaging-plant-cleanroom.html",
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Amazon Leo 發射 36 顆衛星，但仍難以縮小與 Starlink 的差距",
-        "layer": "衛星通訊",
-        "body": "Amazon Leo 成功發射 36 顆低軌道衛星，搭載歐洲 Ariane 6 火箭。 然而仍難以縮小與 Starlink 的差距。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126PD206/amazon-launch-starlink-commercial-capacity.html",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "SpaceX 獲 FCC 批准部署 100 萬顆軌道資料中心衛星",
-        "layer": "衛星通訊",
-        "body": "美國聯邦通訊委員會於本週三批准 SpaceX 在軌道部署 100 萬顆人工智慧運算衛星，稱為 Starmind 星座，並指出競爭星座亦將使用太陽能延伸美國在 AI 領域的領先。FCC 文件顯示，Amazon 的 Kuiper Systems、Viasat 及美國天文學會皆曾提交反對請願，Amazon 甚至批評 Starmind 為「遠大抱負」而非實際計畫。",
-        "impact": "",
-        "rating": "core",
-        "insight": "投資者可關注衛星製造、發射服務與太陽能供應鏈的成長機會。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html",
-        "chain": [
-          {
-            "label": "SpaceX 衛星製造↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "Okta 推出 AI Agents‑Core 供受規範環境使用",
-        "layer": "app",
-        "body": "Okta 2027 財政年度第二季，年合約價值（ACV）超過 100 萬美元的客戶數成長超過 20%，已超過 600 家。此外，Okta for AI Agents‑Core 已在受規範環境中全面上市，並獲得美國國防部工作負載的 Impact Level 5 授權。",
-        "impact": "",
-        "rating": "core",
-        "insight": "Okta 在高安全需求市場的產品化將帶動其企業收入持續成長。",
-        "source_label": "TradingView",
-        "source": "https://www.tradingview.com/news/zacks:3b18b7fc0094b:0-okta-pushes-for-large-enterprise-adoption-will-it-drive-growth/",
-        "chain": [
-          {
-            "label": "Okta 百萬美元級客戶數↑",
-            "type": "up"
-          },
-          {
-            "label": "美國國防部授權↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Cycode 擴大英國營運以加速企業 AI 程式碼採用",
-        "layer": "app",
-        "body": "Cycode 擴大英國營運以加速企業 AI 程式碼採用。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "VMblog",
-        "source": "https://vmblog.com/news/cycode-expands-uk-operations-as-enterprise-adoption-of-ai-coding-accelerates/",
-        "headline_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "UnifiedBus",
-        "full": "華為 UnifiedBus 晶片互連技術",
-        "def": "一種高效能晶片間互連架構，旨在降低資料傳輸延遲與功耗。",
-        "why": "免費授權可促進國際硬體供應商採用，影響晶圓封測與組裝供應鏈。",
-        "category": "hardware"
-      },
-      {
-        "term": "N2",
-        "full": "TSMC 2nm N2 先進製程",
-        "def": "台積電的第二代 2 奈米製程平台，主要用於高效能 AI 晶片。",
-        "why": "其營收佔比提升顯示 AI 晶片需求驅動先進製程產能擴張。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "B300",
-        "full": "NVIDIA B300 AI 晶片",
-        "def": "NVIDIA 針對資料中心 AI 工作負載設計的高效能加速卡晶片。",
-        "why": "交期長達 40 週顯示先進製程供應緊張，影響整體 AI 硬體供應鏈。",
-        "category": "hardware"
-      },
-      {
-        "term": "快閃儲存",
-        "full": "Flash Storage",
-        "def": "一種使用 NAND 快閃記憶體的儲存技術，具備高速讀寫特性，常用於暫存或替代傳統 DRAM。",
-        "why": "AMD 以此降低 DRAM 需求，直接影響記憶體供應鏈。",
-        "category": "hardware"
-      },
-      {
-        "term": "LEO 衛星",
-        "full": "Low Earth Orbit Satellite",
-        "def": "部署於低地球軌道（約 500 至 2000 公里）的衛星，適合提供低延遲寬頻服務。",
-        "why": "Amazon Leo 與 SpaceX 的星座計畫皆屬此類，關係到全球寬頻基礎建設。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "軌道資料中心衛星",
-        "full": "Orbital Data Center Satellite",
-        "def": "在太空中提供計算與儲存資源的衛星，旨在降低資料傳輸延遲並分散資料中心負載。",
-        "why": "SpaceX 的 100 萬顆提案屬此類，將改變資料中心硬體部署模式。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI Agents‑Core",
-        "full": "Okta 為受規範環境設計的 AI 代理平台",
-        "def": "一套結合身份驗證與 AI 功能的服務，允許企業在高安全要求的場景中部署 AI 代理。",
-        "why": "提供符合政府與軍事安全標準的 AI 解決方案，開啟新市場機會。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Impact Level 5",
-        "full": "美國國防部資訊安全等級 5",
-        "def": "美國國防部對資訊系統安全性的最高授權等級，表示系統能抵禦高度敏感的威脅。",
-        "why": "獲得此授權的產品可進入國防與關鍵基礎設施市場，提升商業價值。",
-        "category": "role"
       }
     ],
     "weekly_summary": null

@@ -2,6 +2,698 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 83,
+        "CSP/CapEx": 53,
+        "App/AI": 32,
+        "gnews-chip": 22,
+        "gnews-dc": 25,
+        "gnews-app": 22
+      },
+      "digest_filtered": 1,
+      "after_dedup": 216,
+      "buckets": {
+        "hw": 65,
+        "corp": 146,
+        "app": 8
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5171,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 65,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5948,
+          "dropped": 53
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5171,
+          "candidates": 146,
+          "full_text_total": 7,
+          "full_text_sent": 3,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5053,
+          "dropped": 134
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 8,
+          "full_text_total": 1,
+          "full_text_sent": 1,
+          "sent": 8,
+          "partial_cut": 0,
+          "chars_sent": 3186,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 2,
+        "corp": 4,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5006,
+          "completion_tokens": 1459,
+          "total_tokens": 6465
+        },
+        "corp": {
+          "prompt_tokens": 5127,
+          "completion_tokens": 2210,
+          "total_tokens": 7337
+        },
+        "app": {
+          "prompt_tokens": 4335,
+          "completion_tokens": 1244,
+          "total_tokens": 5579
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "Nvidia 加強海外 AI 晶片身份與位置檢查以因應美國出口管制",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：therundown.ai"
+        },
+        {
+          "section": "app",
+          "title": "KPJ Healthcare 擴大 AI、基因組與價值基礎醫療的採用",
+          "gate": "stale_source_gate",
+          "action": "removed",
+          "reason": "來源發布日 2026-06-16（meta）距執行日 2026-12-03 已 170 天：bernamabiz.com"
+        },
+        {
+          "section": "corp",
+          "title": "Google 預計 2027 年高階 AI 伺服器出貨量將超越 Nvidia",
+          "gate": "downgrade_cross_item_duplicates",
+          "action": "rating core→opp",
+          "reason": "rating core→opp"
+        },
+        {
+          "section": "corp",
+          "title": "Google 預計 2027 年高階 AI 伺服器出貨量將超越 Nvidia",
+          "gate": "remove_cross_item_url_duplicates",
+          "action": "removed",
+          "reason": "removed"
+        },
+        {
+          "section": "hw",
+          "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
+          "gate": "dedup_and_freshness_check",
+          "action": "rating core→opp",
+          "reason": "內容僅為未來出貨量預測，未涉及當前新決策或新宣布，屬於背景說明"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia 執行長黃仁勳在美國國會否認對華出口違規",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆報導同一場黃仁勳於美國國會的證詞與出口管制相關說明"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構",
+          "gate": "llm_fact_check",
+          "action": "rating core→opp",
+          "reason": "fix 無修正內容：BODY 中加入的「垂直整合的軌道 AI 生態系統」與「太空資料中心硬體與軟體上同步開發」等內容未於原始描述中出現，需刪除。"
+        },
+        {
+          "section": "app",
+          "title": "OpenAI 與 AWS 合作於 Bedrock 推出企業級資安模型與新信用額度",
+          "gate": "llm_fact_check",
+          "action": "removed",
+          "reason": "drop：原文未提及任何名為 GPT‑6 Cyber、GPT‑6 Sol、GPT‑6 Luna 或 GPT‑6.2 Cyber 的模型，也未提及最高 2,500 萬美元的 AWS 信用額度或每家客戶 5 萬美元的領取額度，故卡片內容與原文不"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-03T00:00:55+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-03T00:00:55+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-03T00:00:56+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 8,
+          "dropped_unmatched": 5
+        },
+        "eetimes.com": {
+          "candidates": 7,
+          "dropped_unmatched": 4
+        },
+        "digitimes.com": {
+          "candidates": 19,
+          "dropped_unmatched": 3,
+          "sent": 11,
+          "final": 3
+        },
+        "theregister.com": {
+          "candidates": 14,
+          "dropped_unmatched": 5,
+          "sent": 2
+        },
+        "cnbc.com": {
+          "candidates": 21,
+          "dropped_unmatched": 4
+        },
+        "datacenterdynamics.com": {
+          "candidates": 12,
+          "sent": 2
+        },
+        "techcrunch.com": {
+          "candidates": 14,
+          "sent": 2
+        },
+        "arstechnica.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1
+        },
+        "theverge.com": {
+          "candidates": 9
+        },
+        "gnews-chip": {
+          "candidates": 21,
+          "sent": 5
+        },
+        "gnews-dc": {
+          "candidates": 23
+        },
+        "gnews-app": {
+          "candidates": 22,
+          "sent": 4
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 5,
+          "dropped_unmatched": 2
+        },
+        "datacenterknowledge.com": {
+          "candidates": 5,
+          "sent": 1
+        },
+        "tomshardware.com": {
+          "candidates": 13,
+          "dropped_unmatched": 1,
+          "sent": 3
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1
+        },
+        "forbes.com": {
+          "candidates": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 1
+        },
+        "stocktitan.net": {
+          "candidates": 1
+        },
+        "en.sedaily.com": {
+          "candidates": 1
+        },
+        "taipeitimes.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "note.com": {
+          "candidates": 1
+        },
+        "msn.com": {
+          "candidates": 1
+        },
+        "prosperousamerica.org": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 3
+        },
+        "應用落地": {
+          "candidates": 4,
+          "dropped_unmatched": 3,
+          "sent": 1
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 46,
+          "supply": 6,
+          "policy": 8,
+          "other": 86
+        },
+        "sent": {
+          "other": 5,
+          "supply": 3,
+          "policy": 1,
+          "capex": 3
+        }
+      },
+      "unmatched_dropped": 32,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 13,
+        "failed": 1,
+        "rate_limited": true,
+        "skipped": 1,
+        "skipped_cap": 0,
+        "backoff_count": 1,
+        "backoff_wait_sec": 45,
+        "started_at": "2026-12-03T00:00:59+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 77,
+        "fetch_failed_desc_kept": 1,
+        "fail_reasons": {
+          "error": 1,
+          "http_403": 5
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5034,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6504,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5171,
+          "est_prompt_tokens": 5202,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6772,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4370,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 5580,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 34980,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 4,
+        "rewritten": 1,
+        "fetch_failed": 3,
+        "llm_failed": 0,
+        "alt_tried": 4,
+        "alt_found": 1,
+        "alt_used": 1,
+        "alt_sources": [
+          {
+            "orig_host": "digitimes.com",
+            "alt_host": "openai.com"
+          }
+        ],
+        "max_cards": 8,
+        "thin_total": 3,
+        "over_limit": 0,
+        "gn_queries": 7,
+        "ddgs_queries": 2,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 1,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 3,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "techbuzz.ai",
+            "stage": "decoded"
+          },
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "securities.io",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "dqindia.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "geekwire.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "techrepublic.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "pymnts.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "benzinga.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "itwire.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "thehindubusinessline.com",
+            "stage": "ddgs"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 8,
+        "unknown_host": 0,
+        "low_authority": 1,
+        "replaced": 0,
+        "removed": 1,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "therundown.ai"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "Nvidia 加強海外 AI 晶片身份與位置檢查以因應美國出口管制": "來源網域不可信且找不到可信替代來源：therundown.ai"
+        },
+        "stale_source_gate": {
+          "KPJ Healthcare 擴大 AI、基因組與價值基礎醫療的採用": "來源發布日 2026-06-16（meta）距執行日 2026-12-03 已 170 天：bernamabiz.com"
+        },
+        "numeric_gate": {
+          "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia": "body 數字無原文出處：5、3"
+        },
+        "llm_fact_check": {
+          "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構": "fix 無修正內容：BODY 中加入的「垂直整合的軌道 AI 生態系統」與「太空資料中心硬體與軟體上同步開發」等內容未於原始描述中出現，需刪除。",
+          "OpenAI 與 AWS 合作於 Bedrock 推出企業級資安模型與新信用額度": "drop：原文未提及任何名為 GPT‑6 Cyber、GPT‑6 Sol、GPT‑6 Luna 或 GPT‑6.2 Cyber 的模型，也未提及最高 2,500 萬美元的 AWS 信用額度或每家客戶 5 萬美元的領取額度，故卡片內容與原文不"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 7,
+        "removed": 1,
+        "unknown_original": 0,
+        "fetched_for_date": 0,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 4,
+          "url": 1,
+          "meta": 1,
+          "time": 1
+        },
+        "samples": [
+          {
+            "title": "KPJ Healthcare 擴大 AI、基因組與價值基礎醫療的採用",
+            "host": "bernamabiz.com",
+            "date": "2026-06-16",
+            "how": "meta",
+            "path": "gnews",
+            "note": "原始來源過舊，移除"
+          }
+        ],
+        "unknown_samples": [],
+        "body_old_date": 1,
+        "body_old_samples": [
+          {
+            "title": "KPJ Healthcare 擴大 AI、基因組與價值基礎醫療的採用",
+            "host": "bernamabiz.com",
+            "date": "2026-06-16",
+            "how": "meta",
+            "path": "gnews",
+            "note": "內文過去日期：6 月 16 日"
+          }
+        ]
+      },
+      "desc_only_cards": {
+        "marked": 2,
+        "downgraded": 0,
+        "body_trimmed": 0,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 1,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
+            "reason": "body 數字無原文出處：5、3",
+            "removed": false
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 2,
+        "validate_impact": 2
+      },
+      "dedup_audit": [
+        {
+          "title": "Nvidia 執行長黃仁勳在美國國會否認對華出口違規",
+          "section": "corp",
+          "action": "removed",
+          "matched_title": "Nvidia 執行長黃仁勳向美國議員強調遵守出口管制，警示限制或助華為",
+          "reason": "兩篇皆報導同一場黃仁勳於美國國會的證詞與出口管制相關說明"
+        },
+        {
+          "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
+          "section": "hw",
+          "action": "downgraded",
+          "matched_title": null,
+          "reason": "內容僅為未來出貨量預測，未涉及當前新決策或新宣布，屬於背景說明"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 4,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 1,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
+            "source": "https://www.digitimes.com/news/a20261202VL234/google-tpu-nvidia-shipments-2027.html",
+            "rating": "opp",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "Google 2027"
+            ]
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 4,
+        "ok": 1,
+        "fixed": 1,
+        "dropped": 1,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1408,
+          1565,
+          1796
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1414,
+            "completion_tokens": 64,
+            "total_tokens": 1478
+          },
+          {
+            "prompt_tokens": 1524,
+            "completion_tokens": 700,
+            "total_tokens": 2224
+          },
+          {
+            "prompt_tokens": 1689,
+            "completion_tokens": 147,
+            "total_tokens": 1836
+          }
+        ],
+        "items": [
+          {
+            "title": "AWS 與 OpenAI 擴大合作 部署企業級資安模型",
+            "verdict": "fix",
+            "returned": {
+              "title": "AWS 與 OpenAI 擴大合作 部署企業級資安模型",
+              "body": "在 AWS 2026 年 re:Invent 大會上，OpenAI 共同創辦人兼執行長 Sam Altman 參與 AWS 執行長 Matt Garman 的主題演講，雙方擴大合作，部署企業級資安模型與工程師支援。"
+            },
+            "reason": "BODY 中的「共同宣布」與「將深化合作」等資訊未於 RSS 描述中出現，需僅保留描述所提及的事實。",
+            "new_title": "AWS 與 OpenAI 擴大合作 部署企業級資安模型"
+          },
+          {
+            "title": "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構",
+            "verdict": "fix_not_chinese",
+            "returned": {
+              "title": "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構",
+              "body": "Nvidia 公布全新 Kyber Galaxy 計算架構，與 SpaceX 共同設計。"
+            },
+            "reason": "BODY 中加入的「垂直整合的軌道 AI 生態系統」與「太空資料中心硬體與軟體上同步開發」等內容未於原始描述中出現，需刪除。",
+            "action": "core_to_opp"
+          },
+          {
+            "title": "OpenAI 與 AWS 合作於 Bedrock 推出企業級資安模型與新信用額度",
+            "verdict": "drop",
+            "reason": "原文未提及任何名為 GPT‑6 Cyber、GPT‑6 Sol、GPT‑6 Luna 或 GPT‑6.2 Cyber 的模型，也未提及最高 2,500 萬美元的 AWS 信用額度或每家客戶 5 萬美元的領取額度，故卡片內容與原文不符且無法僅"
+          }
+        ],
+        "desc_only_sent": 1,
+        "fix_not_chinese": 1,
+        "fix_no_content": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 2,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "date": "2026-12-03",
+      "generated_at": "2026-12-03T00:13:25.890276+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 70,
         "CSP/CapEx": 46,
         "App/AI": 27,
@@ -6327,424 +7019,6 @@
       },
       "date": "2026-11-20",
       "generated_at": "2026-11-20T00:12:13.309135+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 67,
-        "CSP/CapEx": 38,
-        "App/AI": 11,
-        "gnews-chip": 23,
-        "gnews-app": 17
-      },
-      "digest_filtered": 1,
-      "after_dedup": 154,
-      "buckets": {
-        "hw": 52,
-        "corp": 92,
-        "app": 11
-      },
-      "news_char_budget": {
-        "hw": 5809,
-        "corp": 4113,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 5755,
-          "candidates": 52,
-          "full_text_total": 4,
-          "full_text_sent": 3,
-          "sent": 10,
-          "partial_cut": 0,
-          "chars_sent": 5731,
-          "dropped": 42
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 4113,
-          "candidates": 92,
-          "full_text_total": 7,
-          "full_text_sent": 1,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 4018,
-          "dropped": 81
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 11,
-          "full_text_total": 1,
-          "full_text_sent": 1,
-          "sent": 9,
-          "partial_cut": 0,
-          "chars_sent": 5885,
-          "dropped": 2
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 3,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5629,
-          "completion_tokens": 1157,
-          "total_tokens": 6786
-        },
-        "corp": {
-          "prompt_tokens": 5309,
-          "completion_tokens": 1560,
-          "total_tokens": 6869
-        },
-        "app": {
-          "prompt_tokens": 6486,
-          "completion_tokens": 314,
-          "total_tokens": 6800
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程",
-          "gate": "enforce_headline_only",
-          "action": "rating core→opp",
-          "reason": "素材只有標題，core 上限 opp"
-        },
-        {
-          "section": "hw",
-          "title": "美國加嚴 AI 晶片出口規則 影響台積電與 ASE 供應鏈",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "hw",
-          "title": "美國加嚴 AI 晶片出口規則 影響台積電與 ASE 供應鏈",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "hw",
-          "title": "美國加嚴 AI 晶片出口規則 影響台積電與 ASE 供應鏈",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 停止向中國出貨美國核准的 AI 晶片",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆報導美國對 Nvidia AI 晶片向中國的出口限制與供應中止，同屬同一政策事件"
-        },
-        {
-          "section": "corp",
-          "title": "Anthropic 考慮提升 IPO 發行規模以因應機構與散戶需求激增",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "皆圍繞 Anthropic 即將上市的規模與投資者安排，屬同一次 IPO 相關事件"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "corp": {
-          "core": 0,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "CSP/CapEx",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=75355"
-        },
-        {
-          "label": "App/AI",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "gnews-dc",
-          "host": "news.google.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-19T00:01:00+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-19T00:01:00+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-19T00:01:00+08:00"
-        }
-      ],
-      "unmatched_dropped": 30,
-      "gnews_decode": {
-        "attempted": 1,
-        "ok": 0,
-        "failed": 1,
-        "rate_limited": true,
-        "skipped": 11,
-        "skipped_cap": 0,
-        "started_at": "2026-11-19T00:01:04+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 13,
-        "thin_summary": 45,
-        "fetch_failed_desc_kept": 4,
-        "fail_reasons": {
-          "decode_failed": 12,
-          "error": 1,
-          "invalid_text": 1,
-          "http_403": 2
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 5809,
-          "est_prompt_tokens": 5288,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6758,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 4113,
-          "est_prompt_tokens": 5220,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6790,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5348,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6558,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": true,
-          "sent": 12,
-          "items": 2,
-          "used": true,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "gate_reasons": {
-        "enforce_headline_only": {
-          "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程": "素材只有標題，core 上限 opp"
-        },
-        "enforce_desc_only": {
-          "美國加嚴 AI 晶片出口規則 影響台積電與 ASE 供應鏈": "素材只有 RSS 描述，core 上限 opp"
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 1,
-        "body_trimmed": 1,
-        "scrubbed": 1
-      },
-      "deepen": {
-        "candidates": 3,
-        "rewritten": 0,
-        "fetch_failed": 3,
-        "llm_failed": 0
-      },
-      "desc_only_cards": {
-        "marked": 2,
-        "downgraded": 1,
-        "body_trimmed": 0,
-        "scrubbed": 2
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 4,
-        "validate_impact": 3
-      },
-      "dedup_audit": [
-        {
-          "title": "Nvidia 停止向中國出貨美國核准的 AI 晶片",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "Nvidia 警告中國 AI 晶片使用者面臨法律風險",
-          "reason": "兩篇皆報導美國對 Nvidia AI 晶片向中國的出口限制與供應中止，同屬同一政策事件"
-        },
-        {
-          "title": "Anthropic 考慮提升 IPO 發行規模以因應機構與散戶需求激增",
-          "section": "corp",
-          "action": "removed",
-          "matched_title": "Anthropic IPO 受多家巨頭共投 260 億美元",
-          "reason": "皆圍繞 Anthropic 即將上市的規模與投資者安排，屬同一次 IPO 相關事件"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 2,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 2,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 2,
-        "failed_calls": 0,
-        "checked": 3,
-        "ok": 0,
-        "fixed": 3,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1357,
-          1432
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1369,
-            "completion_tokens": 240,
-            "total_tokens": 1609
-          },
-          {
-            "prompt_tokens": 1431,
-            "completion_tokens": 485,
-            "total_tokens": 1916
-          }
-        ],
-        "items": [
-          {
-            "title": "美國加嚴 AI 晶片出口規則 影響台積電與 ASE 供應鏈",
-            "verdict": "fix",
-            "returned": {
-              "title": "美國商務部產業與安全局（BIS）收緊 AI 晶片及海外運算存取的限制",
-              "body": "美國商務部產業與安全局（BIS）收緊 AI 晶片及海外運算存取的限制。"
-            },
-            "reason": "原始 RSS 描述未提及對台積電與 ASE 供應鏈的影響，需僅保留描述內容。",
-            "new_title": "美國商務部產業與安全局（BIS）收緊 AI 晶片及海外運算存取的限制"
-          },
-          {
-            "title": "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程",
-            "verdict": "fix",
-            "returned": {
-              "title": "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程——建立在與 Google 的既有合作基礎上",
-              "body": "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程。"
-            },
-            "reason": "卡片內容加入了標題未提及的資訊，需僅保留標題所述事實。",
-            "new_title": "Elementl Power 與 Google Cloud 合作推出 AI 套件，加速核能選址與許可流程——建立在與 G"
-          },
-          {
-            "title": "OpenAI 任命清潔能源負責人以推動永續運營",
-            "verdict": "fix",
-            "returned": {
-              "title": "OpenAI 任命清潔能源負責人",
-              "body": "Nate Sweet 加入團隊。"
-            },
-            "reason": "卡片內容加入了 RSS 描述未提及的資訊，需僅保留描述所述事實。",
-            "new_title": "OpenAI 任命清潔能源負責人"
-          }
-        ],
-        "desc_only_sent": 2
-      },
-      "date": "2026-11-19",
-      "generated_at": "2026-11-19T00:11:14.449138+08:00"
     }
   ]
 }
