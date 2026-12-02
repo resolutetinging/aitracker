@@ -1,0 +1,162 @@
+🚀 開始更新 AI Tracker（2026-12-02）...
+📋 筆記 Gist 快照備份...
+  → DRY_RUN：不寫 data/notes_backup.json
+  → 近三日標題 18 條、來源網址 16 條（NO-REPEAT 用）
+📰 抓取新聞（含近日預過濾、分類分流）...
+  → RSS feeds...
+  RSS Semiconductor(semiengineering.com): 10 items, 7 kept (72h filter)
+  RSS Semiconductor(www.eetimes.com): 10 items, 7 kept (72h filter)
+  RSS Semiconductor(www.digitimes.com): 44 items, 17 kept (72h filter)
+  RSS Semiconductor(www.theregister.com): 50 items, 15 kept (72h filter)
+  RSS Semiconductor(www.cnbc.com): 30 items, 22 kept (72h filter)
+  RSS CSP/CapEx(www.datacenterdynamics.com): 20 items, 16 kept (72h filter)
+  RSS 403 改用完整 UA 重試成功（techcrunch.com）
+  RSS CSP/CapEx(techcrunch.com): 20 items, 15 kept (72h filter)
+  RSS CSP/CapEx(www.cnbc.com): 30 items, 22 kept (72h filter)
+  RSS App/AI(feeds.arstechnica.com): 20 items, 3 kept (72h filter)
+  RSS App/AI(www.theverge.com): 10 items, 8 kept (72h filter)
+  RSS 403 改用完整 UA 重試成功（techcrunch.com）
+  RSS App/AI(techcrunch.com): 20 items, 15 kept (72h filter)
+  RSS failed (venturebeat.com): HTTP 429
+  RSS gnews-chip(news.google.com): 100 items, 23 kept (72h filter)
+  RSS gnews-dc(news.google.com): 100 items, 24 kept (72h filter)
+  RSS gnews-app(news.google.com): 54 items, 20 kept (72h filter)
+  RSS Semiconductor(spectrum.ieee.org): 30 items, 1 kept (72h filter)
+  RSS App/AI(www.technologyreview.com): 10 items, 5 kept (72h filter)
+  RSS CSP/CapEx(www.datacenterknowledge.com): 50 items, 4 kept (72h filter)
+  RSS Semiconductor(www.tomshardware.com): 50 items, 12 kept (72h filter)
+  → RSS 取得 236 條
+  → DuckDuckGo...
+  DDG '產業投資': 5 results
+  DDG '出口管制': 5 results
+  DDG '企業採用': 5 results
+  DDG '應用落地': 5 results
+  → DDG 取得 20 條
+  → 去重後 217 條
+  → 預過濾後剩 217 條
+  → 分類分流：hw 68 / corp 150 / app 15 條（其中 31 條無命中，31 條丟棄）
+  → 已抓取 12 篇完整內文取代薄摘要（三分類輪流分配，非先到先贏）
+  → Google News 解碼：嘗試 9、成功 9；標記 HEADLINE_ONLY：全文失敗 6 條、描述只有標題 84 條
+  → 合計 468 行新聞摘要
+  → 高信號素材 165 條（門檻：3）
+🤖 呼叫 Groq API（hw→corp→app，一分類一次）...
+  → hw 送進 LLM：14/68 條候選（全文 3/3），5991/6000 字，截掉 54 條
+  → hw 完成，3 則
+  → 避開 TPM 限流，休息 65 秒...
+  → corp 送進 LLM：20/150 條候選（全文 4/5），7951/8000 字，截掉 130 條
+  → corp 送進 LLM：12/150 條候選（全文 3/5），4875/4963 字，截掉 138 條
+  → openai/gpt-oss-120b 超出 TPM，切換備用模型…
+  → 使用備用模型 openai/gpt-oss-20b
+  → corp 完成，4 則
+  → 避開 TPM 限流，休息 65 秒...
+  → app 送進 LLM：12/15 條候選（全文 4/4），5925/6000 字，截掉 3 條
+  → app 完成，3 則
+  → 硬體 3 / 巨頭 4 / 應用 3 則
+🏷 HEADLINE_ONLY 卡片（core 上限 opp）...
+🔗 驗證 source URL...
+  ✓ https://www.digitimes.com/news/a20261202VL205/nvidia-foxconn
+  ✓ https://www.digitimes.com/news/a20261202PD200/aspeed-bmc-cap
+  ✓ https://www.digitimes.com/news/a20261202VL207/chips-nvidia-a
+  ✓ https://www.digitimes.com/news/a20261202VL208/google-logisti
+  ✓ 擋爬蟲（HTTP 403）但網址出自當天素材，保留：https://www.datacenterdynamics.com/en/news/nvidia-partners-w
+  ✓ https://www.digitimes.com/news/a20261202VL210/adani-microsof
+  ✓ https://www.theregister.com/off-prem/2026/12/02/huawei-cloud
+  ✓ https://www.unite.ai/nvidia-expands-industrial-ai-across-us-
+  ✓ 擋爬蟲（HTTP 403）但網址出自當天素材，保留：https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-
+  ✓ https://www.bernamabiz.com/news.php?id=2569289/
+📖 補深薄卡（補抓全文重寫）／來源權威性查證...
+  → 補深：7 張卡片只有短摘要或來源不可信，補抓全文重寫…
+  → 補深替代來源：thequantuminsider.com 不在可信網域白名單，跳過
+  → 來源權威性：unite.ai 不可信、無替代來源，移除：NVIDIA 擴大美國工廠與供應鏈的工業 AI 部署
+  ⚠ ddgs 新聞搜尋失敗（不影響管線）：No results found.
+  → 補深：全文抓取失敗，標記僅摘要：Aspeed 確保 OSAT 產能以因應 BMC 需求上升
+  → 補深替代來源：casrai.org 不在可信網域白名單，跳過
+  → 補深替代來源：zaobao.com.sg 不在可信網域白名單，跳過
+  → 補深替代來源：straitstimes.com 不在可信網域白名單，跳過
+  → 補深替代來源：themalaysianreserve.com 不在可信網域白名單，跳過
+  → 補深替代來源：thevibes.com 不在可信網域白名單，跳過
+  → 補深替代來源：thesun.my 不在可信網域白名單，跳過
+  → 補深替代來源：forbesmiddleeast.com 不在可信網域白名單，跳過
+  → 補深：改用替代來源 theedgemalaysia.com：馬來西亞接受美國晶片規則但不限制中國投資者
+  ✓ 補深重寫：馬來西亞接受美國晶片出口規則　但不限制中國投資者
+  → 補深替代來源：haaretz.com 不在可信網域白名單，跳過
+  → 補深替代來源：theenergymag.com 不在可信網域白名單，跳過
+  → 補深替代來源：quiverquant.com 不在可信網域白名單，跳過
+  → 補深替代來源：streetinsider.com 不在可信網域白名單，跳過
+  → 補深替代來源：explainx.ai 不在可信網域白名單，跳過
+  → 補深替代來源：mlq.ai 不在可信網域白名單，跳過
+  → 補深替代來源：tokenpost.com 不在可信網域白名單，跳過
+  → 補深：改用替代來源 nvidianews.nvidia.com：Nvidia 與多家以色列 AI 企業合作，推動 2030 年 200,000+
+  ✓ 補深重寫：NVIDIA 與 Crusoe、Highrise AI、Nebius、SDS A
+  → 補深替代來源：thehindubusinessline.com 不在可信網域白名單，跳過
+  → 補深替代來源：tradingview.com 不在可信網域白名單，跳過
+  → 補深替代來源：thehindubusinessline.com 不在可信網域白名單，跳過
+  → 補深替代來源：newsbytesapp.com 不在可信網域白名單，跳過
+  → 補深：全文抓取失敗，標記僅摘要：阿達尼集團與 Microsoft 合作，在印度 Dholera 建設 AI 資料
+  ✓ 補深重寫：華為雲開始向全球租賃旗艦 GPU 叢集
+  → 補深替代來源：mobihealthnews.com 不在可信網域白名單，跳過
+  → 補深替代來源：app.dealroom.co 不在可信網域白名單，跳過
+  → 補深替代來源：mezha.net 不在可信網域白名單，跳過
+  → 補深替代來源：finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深：全文抓取失敗，標記僅摘要：FoodMarble 以呼氣測試結合 AI 解碼腸道微生物組
+🗓 來源新鮮度閘門（來源發布日距執行日 > 14 天移除）...
+  🗓 來源新鮮度閘門[app] 移除：KPJ Healthcare 推動 AI 與基因組學於醫院系｜來源發布日 2026-06-16（meta）距執行日 2026-12-02 已 169 天：bernamabiz.com
+🏷 DESC_ONLY 卡片（只有 RSS 描述，core 上限 opp、body 最多 2 句）...
+  → DESC_ONLY：3 張卡只有 RSS 描述素材，其中 0 張 core→opp
+🔢 數字閘門（title/body 數字一致且出自原文）...
+  ✂ 數字閘門[hw] 馬來西亞接受美國晶片出口規則　但不限制中國投資者：body 數字無原文出處：610 億
+📉 品質管線（降評低品質條目）...
+🔍 body 品質檢核...
+  → body 品質檢核通過
+🔍 impact 品質檢核（換句話說偵測）...
+  → 1 筆 impact 只是 body 換句話說（無獨立分析）已降級為 opp
+🚨 幻覺 pattern 攔截...
+  → 幻覺 pattern 檢核通過
+🎯 HW 區跑偏偵測...
+🔤 禁句 pattern 攔截...
+🔁 跨條目重複偵測...
+🔗 跨分類同網址重複移除...
+  → 跨分類同網址重複檢核通過
+🔎 body 聲明 LLM 驗證...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 64 秒...
+  → body 驗證失敗（略過）：Unterminated string starting at: line 1 column 421 (char 420)
+🔗 supply chain 品質檢核...
+  → 2 條 chain 不合格，重新生成…
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  ✓ Nvidia 與台積電、緯創、鴻海合作打造 5000 億美元美國 AI 基礎建設
+  ✓ Google 在印度安得拉邦設立 AI 系統組裝工廠
+  → 共修正 2 條
+🔎 impact 因果驗證...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → impact 驗證失敗：Unterminated string starting at: line 1 column 585 (char 584)
+🧠 語意去重/新鮮度檢核...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 語意去重/新鮮度檢核通過
+🔍 主角矛盾偵測...
+  → 主角矛盾檢核通過
+🧹 佔位卡攔截（真實卡存在時移除並存佔位卡）...
+🧾 原文比對稽核（FACT_CHECK_MODE=enforce）...
+  → 原文比對（enforce）：檢查 7 張，疑似補寫 0 張（其中摘要素材 0/3），語氣疑慮 0 張，標題疑似 0 張，無素材 0 張，整張移除 0 張
+🕵 LLM 查核關卡（逐則對照原文）...
+  → 查核 hw：2 則（估 1636＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 查核 corp：4 則（估 2875＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 查核 app：1 則（估 1412＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → LLM 查核：檢查 7 則，ok 3、修正 3、移除 0、漏答 0、超出預算略過 0、呼叫失敗 0
+🔤 查核修正過的卡片重跑既有文字閘門...
+  → 幻覺 pattern 檢核通過
+  → body 品質檢核通過
+🔢 數字閘門（查核修正後再跑一次）...
+🏢 實體閘門（公司／組織／地點須出自原文、數字句範圍不得擴大）...
+  ✂ 實體閘門[hw] Nvidia 在 GTC Washington 會議上提出美：sentence_removed:impact 原文無：亞洲｜下游 AI 伺服器製造商將因供應鏈本土化而縮短交貨時間，提升競爭力，同時降低對亞洲供應鏈的依賴，對其他晶片供應商形成供應鏈壓力
+  ✂ 實體閘門[corp] Google 在印度安得拉邦設立 AI 系統組裝工廠：sentence_removed:impact 原文無：Microsoft、Meta、南亞｜(1) 直接提升印度本土 AI 系統組裝供應鏈，減少對海外組裝廠的依賴；(2) 促進當地零組件供
+📅 未來日期閘門（晚於執行日的日期須有未來語氣）...
+🏷 HEADLINE_ONLY 卡片決定性清理（impact／insight／chain 清空、body 1 句）...
+🏷 DESC_ONLY 卡片決定性清理（impact／insight／chain 清空、body 最多 2 句）...
+🪞 標題複述閘門（body 只重講標題的卡移除）...
+  → DRY_RUN：不寫 data/run_stats.json
+  → data/run_stats.json 已更新
+  → DRY_RUN 結果已寫入 /home/runner/work/aitracker/aitracker/scripts/../dryrun/result_20261202_1419.json
+✅ 完成（DRY_RUN：未寫 data/、未寄信、未推 Notion）
