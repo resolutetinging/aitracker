@@ -1,5 +1,182 @@
 [
   {
+    "date": "2026-12-04",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
+        "layer": "strategic_supplier_decision",
+        "body": "據報導，騰訊、阿里巴巴與字節跳動正將原本採購 Nvidia 晶片的預算改為租用或採購國產 AI 晶片。此舉顯示三大平台正加速本土供應鏈佈局，以降低美國出口管制風險。",
+        "impact": "受限的美國晶片供應促使本土 AI 伺服器廠商提升自有平台採用率，提升本地 AI 基�礎設施的整體佈局。",
+        "rating": "opp",
+        "insight": "投資者應關注本土 AI 晶片廠商的訂單增長與代工廠的產能利用率。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261203PD238/tencent-alibaba-bytedance-ai-chip-nvidia.html",
+        "chain": [
+          {
+            "label": "騰訊 國產 AI 晶片採購↑",
+            "type": "up"
+          },
+          {
+            "label": "阿里巴巴 國產 AI 晶片採購↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制",
+        "layer": "export_control_policy",
+        "body": "美國參議院銀行委員會於 12 月 2 日表示，商務部長 Howard Lutnick 將於 12 月 17 日接受參議員質詢，主題聚焦 Nvidia 晶片出口管制。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261203PD227/nvidia-donald-trump-bloomberg.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "Nvidia 伺服器客戶因合規重新檢查面臨超過八週的出貨延遲",
+        "layer": "supply_chain_disruption",
+        "body": "因美國立法者質疑 Jensen Huang 與疑似中國情報資產的關係，且商務部加強對先進晶片的規範，Nvidia 已通知其伺服器合作夥伴，出貨將因合規重新檢查而延長至八週以上。此延遲影響了多家大型資料中心與雲端服務供應商的部署計畫。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261203VL222/nvidia-jensen-huang-shipments-chips-nikkei.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
+        "layer": "supply chain",
+        "body": "Qualcomm 表示其資料中心晶片需求已超出供應能力，預計 2027 財年將以 50 億美元的目標營收為基礎。Amazon 被預估將貢獻此目標營收的大部分。公司目前正面臨美國本土與海外代工產能不足的挑戰。",
+        "impact": "下游雲端服務商若無法取得足夠晶片，可能轉向其他供應商或延遲資料中心擴建。",
+        "rating": "opp",
+        "insight": "投資者應關注代工產能是否能跟上 Qualcomm 的需求增長，以免供應瓶頸影響營收。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261203VL230/qualcomm-data-center-demand-revenue-chips.html",
+        "chain": [
+          {
+            "label": "Qualcomm 資料中心晶片供應↓",
+            "type": "down"
+          },
+          {
+            "label": "Amazon 資料中心晶片採購↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Meta 計畫向 Crux AI 租用 TPU，金額或達數十億美元",
+        "layer": "capex & infrastructure",
+        "body": "Meta 正在與 AI 基礎設施供應商 Crux AI 談判租用 TPU，交易金額可能高達數十億美元。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261203PD226/meta-google-tpu-capacity.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "參議員 Warren 批評 Nvidia CEO 黃仁勳在中國晶片銷售與特朗普關係",
+        "layer": "policy & regulation",
+        "body": "美國參議員 Elizabeth Warren（D-MA）指責 Nvidia CEO 黃仁勳在中國晶片銷售以及與前總統特朗普的關係上存在問題，並將此議題框架為國家安全與政治風險。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
+        "layer": "app",
+        "body": "此舉顯示公司正從以網站為核心的服務模式，轉向以 AI 信任機制為核心的新商業模型。",
+        "impact": "最終，醫療機構若採用此類 AI 代理人，將驅動醫療資訊系統整合商的服務需求上升。",
+        "rating": "opp",
+        "insight": "投資者可關注提供 AI 代理人運算與安全基礎設施的供應商。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/podcast/1047236/zocdoc-ceo-oliver-kharraz-healthcare-ai-agents-doctors-medical-web-apps",
+        "chain": [
+          {
+            "label": "Zocdoc 網站流量↓",
+            "type": "down"
+          },
+          {
+            "label": "Zocdoc AI 代理人平台使用↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 晶片",
+        "full": "人工智慧專用處理器",
+        "def": "針對深度學習與機器學習工作負載設計的高效能處理器，常具備大量記憶體帶寬與矩陣運算單元。",
+        "why": "AI 晶片是建構大型模型與推論服務的核心硬體，供應鏈變動直接影響資料中心與雲端服務的部署速度。",
+        "category": "hardware"
+      },
+      {
+        "term": "出口許可證",
+        "full": "美國先進晶片出口許可證",
+        "def": "美國商務部工業與安全局對特定高階半導體產品的出口所要求的授權文件，旨在限制技術流向特定國家或實體。",
+        "why": "許可證審批的嚴格程度決定了國際晶片供應的可得性，直接影響供應鏈上游代工與下游伺服器製造商的採購計畫。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "合規重新檢查",
+        "full": "出口合規性重新審核程序",
+        "def": "在出口管制加強後，企業需對已訂購的晶片進行額外的合規性驗證，可能導致出貨延遲。",
+        "why": "此程序會延長供應鏈交付時間，迫使客戶調整採購策略或尋找替代供應來源。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "光互連",
+        "full": "光互連（Optical Interconnect）",
+        "def": "利用光纖或光波導在伺服器與晶片間傳輸資料的技術，具備低延遲與高頻寬特性。",
+        "why": "在 AI 大規模運算與資料中心擴展中，光互連可突破銅線距離限制，提升系統效能。",
+        "category": "hardware"
+      },
+      {
+        "term": "Decart",
+        "full": "Decart 軟體優化平台",
+        "def": "專注於 AI 晶片效能優化的軟體公司，提供編譯與執行時優化技術。",
+        "why": "Amazon 收購 Decart 可加速 Trainium 晶片的軟硬體整合，提升 AWS AI 服務競爭力。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 代理人",
+        "full": "Artificial Intelligence Agent",
+        "def": "利用自然語言或自動化流程，代替使用者與服務平台互動的人工智慧程式。",
+        "why": "在醫療預約等領域可降低使用者對網站的依賴，改變前端服務供應鏈結構。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "安全 AI",
+        "full": "Secure Artificial Intelligence",
+        "def": "在設計與部署過程中加入風險評估、驗證與合規機制，以確保 AI 系統在醫療等高風險領域的安全性。",
+        "why": "醫療資訊高度敏感，安全 AI 的需求直接推動相關硬體與軟體供應鏈的投資。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "企業 AI 採用試點",
+        "full": "Enterprise AI Pilot Adoption",
+        "def": "企業在有限規模內測試與驗證 AI 解決方案的實際效能與商業價值的階段性計畫。",
+        "why": "成功的試點可快速擴大至全公司，帶動雲端算力與硬體需求的顯著增長。",
+        "category": "role"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-03",
     "is_sunday": false,
     "hw": [
@@ -671,114 +848,6 @@
         "def": "搭載高效能晶片與加速器的伺服器，用於執行大規模機器學習模型與推論工作負載。",
         "why": "在AI運算需求快速增長的環境下，AI 伺服器是資料中心升級與算力擴充的關鍵資產。",
         "category": "hardware"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-27",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "SK Hynix 尋求 TSMC 3nm 專業人才開發客製化 HBM",
-        "layer": "capacity_commitment",
-        "body": "SK Hynix 正向具備 TSMC 3nm 製程經驗的工程師招募，以開發客製化高頻寬記憶體（HBM）。此舉顯示 SK Hynix 企圖利用先進 3nm 技術提升 HBM 產能與性能。Micron 同時在韓國加速招聘，支援其亞洲擴張計畫。",
-        "impact": "SK Hynix 需求 TSMC 3nm 專業人才。Micron 在韓國加大招聘。",
-        "rating": "core",
-        "insight": "先進 3nm HBM 研發將推動記憶體供應鏈向更高效能與更緊密的代工合作演進。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126VL224/sk-hynix-tsmc-micron-3nm-hbm.html"
-      },
-      {
-        "title": "Nvidia 因美國出口管制暫停向東南亞四國出貨伺服器",
-        "layer": "export_control",
-        "body": "Nvidia 已停止向馬來西亞、新加坡、泰國與印尼出貨 AI 伺服器，因美國商務部新頒布的出口規則。此暫停的具體持續時間未明，影響了該區域的伺服器供應鏈。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Micron、Samsung、SK Hynix 簽署多年度記憶體供應合約",
-        "layer": "multiyear_supply",
-        "body": "全球三大記憶體晶圓廠 Micron、Samsung 與 SK Hynix 簽訂多年度供應協議，以因應 AI 需求推高的記憶體短缺。合約內容包括在未來數年內提前鎖定產能，確保客戶在需求高峰期取得足夠的 HBM 與 DRAM。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126VL222/sk-hynix-micron-chipmakers-demand-chips.html",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "美國政府施壓 Intel 接受政府持股，相關訴訟文件披露",
-        "layer": "government_investment",
-        "body": "根據訴訟文件顯示，特朗普政府曾透過商務部律師向 Intel 施壓，要求其接受政府持股，並暗示若拒絕將面臨不可預測的後果。Intel 被指在此壓力下考慮讓步。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/trump-administration-pressured-intel-into-accepting-govt-stake-in-company-lawsuit-documents-allege/",
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Samsung 與 DB HiTek 因 AI 晶片需求提升 8 吋代工提價",
-        "layer": "semiconductor",
-        "body": "Samsung 與 DB HiTek 表示，隨著 AI 資料中心對功率晶片的需求激增，使用 8 吋 (200 mm) 晶圓的代工廠已接近滿載，並正尋求進一步提價。兩家公司均指出目前產能已達或接近滿載狀態，且 AI 需求是推動價格上漲的主要因素。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261126VL227/demand-price-samsung-production-capacity.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "本日無相關app新聞",
-        "layer": "",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "多年度供應合約",
-        "full": "Multi-year Supply Agreement",
-        "def": "供應商與客戶簽訂的跨年度供應協議，提前鎖定產能與價格。",
-        "why": "此類合約可降低供應鏈不確定性，確保 AI 計算平台在需求高峰期獲得足夠記憶體。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "DRAM 短缺",
-        "full": "Dynamic Random-Access Memory 短缺",
-        "def": "指全球對 DRAM 記憶體需求超過供應，導致價格上漲與供應緊張的情況。",
-        "why": "資料中心與伺服器對記憶體需求持續增長，供應不足會影響整體運算成本。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "8 吋晶圓",
-        "full": "200 毫米直徑的晶圓",
-        "def": "相較於 12 吋晶圓，8 吋晶圓常用於功率與特殊製程，產能較有限。",
-        "why": "AI 資料中心對功率晶片需求提升，使 8 吋代工產能緊張，影響價格與供應。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI Flash Storage",
-        "full": "利用人工智慧管理快閃儲存的技術",
-        "def": "透過 AI 演算法將較少使用的記憶頁面搬移至快閃儲存，以降低 DRAM 使用量。",
-        "why": "可減少 DRAM 需求，緩解記憶體短缺，同時提升資料中心成本效益。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null
