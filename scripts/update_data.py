@@ -4668,6 +4668,47 @@ def headline_sentence(item):
     t = (item.get('title') or '').strip().rstrip('。.！!？?')
     return (t + '。') if t else ''
 
+def remove_flagged_content(item, reason):
+    """12-03：LLM 查核判 fix 卻沒給可用修正時，依理由決定性刪除被點名的內容（不依賴 LLM 重寫）。
+    1. 理由中「」括住的字句 → 刪除 body／impact／insight 內含該字句的句子
+    2. 理由點名欄位（insight／洞察、impact／影響、chain／連鎖）→ 清空該欄位
+    回傳是否有套用任何刪除；都沒有則由呼叫端退回標題一句。"""
+    reason = reason or ''
+    applied = False
+    norm = lambda t: re.sub(r'\s+', '', t or '')
+    quotes = [norm(q) for q in re.findall(r'「([^」]{4,})」', reason)]
+    quotes = [q for q in quotes if len(q) >= 4]
+    if quotes:
+        for f in ('body', 'impact', 'insight'):
+            v = item.get(f)
+            if not isinstance(v, str) or not v.strip():
+                continue
+            out, changed = [], False
+            for x in re.findall(r'[^。！？!?]+[。！？!?]?', v):
+                if not any(q in norm(x) for q in quotes):
+                    out.append(x); continue
+                # 以逗號分段，只刪含被點名字句的那段；整句都被點名就整句刪
+                end = x[-1] if x[-1] in '。！？!?' else ''
+                body_ = (x[:-1] if end else x).rstrip(' .')
+                parts = re.split(r'[，,]', body_)
+                keep = [c for c in parts if c.strip() and not any(q in norm(c) for q in quotes)]
+                changed = True
+                if keep:
+                    out.append('，'.join(c.strip() for c in keep) + (end or '。'))
+            if changed:
+                item[f] = ''.join(out).strip()
+                applied = True
+    low = reason.lower().replace('supply chain', '')
+    # 只點名欄位還不夠，理由要有刪除意圖（避免「insight 沒問題」這類措辭誤清）
+    intent = any(w in low for w in ('移除', '刪除', '刪掉', '原文沒有', '原文未', '未在原文', '無依據', 'remove', 'delete', 'not in'))
+    for f, keys in (('insight', ('insight', '洞察')), ('impact', ('impact', '影響欄')), ('chain', ('chain', '連鎖', '供應鏈節點'))):
+        if intent and f in item and any(k in low for k in keys) and item.get(f):
+            item[f] = [] if f == 'chain' else ''
+            applied = True
+    if applied and not (item.get('body') or '').strip():
+        item['body'] = headline_sentence(item)
+    return applied
+
 def scrub_headline_only_item(item):
     """只有標題素材的卡（11-16 決定性處理，不依賴 LLM 自律）：impact、insight、chain 一律清空，body 只留 1 句。"""
     if 'impact' in item:
@@ -5825,9 +5866,16 @@ def apply_fact_check_results(batch, results, stats):
                     item['body'] = headline_sentence(item)
                     scrub_desc_only_item(item)
                     rec['action'] = 'desc_scrub'
-                elif item.get('rating') == 'core':
-                    item['rating'] = 'opp'
-                    rec['action'] = 'core_to_opp'
+                else:
+                    # 12-03：一般卡查核判 fix 卻沒給可用修正 → 依理由刪掉被點名的句子／欄位（原本只降級、錯句仍上線）；
+                    # 理由沒點名任何內容才退回標題一句（之後多半被標題複述閘門移除）；core 降 opp
+                    if remove_flagged_content(item, str(r.get('reason') or '')):
+                        rec['action'] = 'flagged_removed'
+                    else:
+                        scrub_headline_only_item(item)
+                        rec['action'] = 'general_scrub'
+                    if item.get('rating') == 'core':
+                        item['rating'] = 'opp'
                 _gate_reason_set('llm_fact_check', item.get('title'), 'fix 無修正內容：' + rec['reason'])
             else:
                 item['title'] = nt.strip()
