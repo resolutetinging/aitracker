@@ -1,5 +1,118 @@
 [
   {
+    "date": "2026-12-05",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "今日無相關晶片新聞",
+        "layer": "",
+        "body": "今日無相關晶片新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "corp": [
+      {
+        "title": "CoreWeave 獲得 34.5 億美元投資級貸款，受 Meta 晶片合約支撐",
+        "layer": "capex",
+        "body": "CoreWeave 已取得金額為 34.5 億美元的投資級貸款。此筆資金來源於對其高需求 AI 工作負載的投資者熱情。貸款以其在 Meta 合約下使用的晶片作為擔保。",
+        "impact": "",
+        "rating": "core",
+        "insight": "大額貸款顯示 AI 計算需求持續強勁，資金將推動上游晶片供應鏈擴產。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261204VL236/loan-meta-chips-demand-nvidia.html",
+        "chain": [
+          {
+            "label": "CoreWeave 貸款↑",
+            "type": "up"
+          },
+          {
+            "label": "Meta 晶片需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "AMD 任命 Jeff Wittich 主導資料中心 GPU 業務",
+        "layer": "supply chain",
+        "body": "AMD 任命 Jeff Wittich 主導資料中心 GPU 業務，新角色將推動 AMD Instinct 路線圖。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "DatacenterDynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/amd-appoints-amperes-jeff-wittich-to-lead-its-data-center-gpu-business/",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "SoftBank 於德州 Rockdale 取得 4,700 英畝土地，規劃大型資料中心園區",
+        "layer": "capex",
+        "body": "SoftBank 已於夏季完成對前冶煉場 4,700 英畝土地的收購，計畫在德州 Rockdale 建置資料中心園區。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "DatacenterDynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/softbank-looks-to-develop-data-center-campus-outside-rockdale-texas/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Amazon 強制 AI 互動玩具取得批准後方可上架",
+        "layer": "零售",
+        "body": "Amazon 宣布所有 AI 互動玩具必須先取得平台批准才能上架銷售。US PIRG Education Fund 報導稱，Amazon 已「相當進展」於移除網站上未獲批准、針對兒童的聊天機器人玩具。此政策要求賣家在商品上架前提交安全防護機制審核，未通過者將被下架。",
+        "impact": "1) 供應鏈上游的玩具製造商需重新設計或加入內容審核流程，導致零件採購與組裝成本可能上升 (↑)。",
+        "rating": "core",
+        "insight": "投資者應關注玩具產業的安全合規成本上升及 AI 晶片需求的波動。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/tech/1049434/amazon-ai-chatbot-toys-removed-safety-concerns",
+        "chain": []
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "股權投資",
+        "full": "Equity Investment",
+        "def": "企業或投資者以取得公司股份的方式，直接投入資金以換取未來的經營或產能權益。",
+        "why": "客戶透過股權投資鎖定晶圓產能，可降低供應鏈不確定性，影響代工廠的產能規劃與收入結構。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "投資級貸款",
+        "full": "Investment‑grade loan",
+        "def": "信用評等達到投資級別的貸款，通常利率較低且風險較低，常用於大型基礎建設或資本支出。",
+        "why": "顯示資金成本與資金來源的可靠性，影響企業擴張速度。",
+        "category": "finance"
+      },
+      {
+        "term": "臨時規則",
+        "full": "Interim rule",
+        "def": "美國商務部在正式法規制定前發布的暫時性限制措施，用於快速應對特定產業風險。",
+        "why": "此規則直接影響先進 AI 晶片的跨境流通，改變全球供應鏈格局。",
+        "category": "policy"
+      },
+      {
+        "term": "Instinct 系列",
+        "full": "AMD Instinct GPU series",
+        "def": "AMD 針對資料中心與高效能運算市場推出的 GPU 產品線，支援 AI 推理與訓練工作負載。",
+        "why": "新領導層的加入預示該系列的加速發展，可能改變市場競爭格局。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI 互動玩具",
+        "full": "Artificial Intelligence 互動玩具",
+        "def": "內建語音或文字聊天模型，能與使用者即時對話的玩具，通常搭配雲端 AI 服務。",
+        "why": "此類產品涉及軟體安全、內容審核與硬體晶片供應，對供應鏈多層面產生影響。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-04",
     "is_sunday": false,
     "hw": [
@@ -780,76 +893,5 @@
       }
     ],
     "weekly_summary": "HW：Nvidia 股價 30% 飆升與美國出口管制凍結共同凸顯政治風險，促使台灣與印尼調整 AI 晶片供應鏈布局。\nCORP：本週JERA與多家AI巨頭洽談東京資料中心，顯示電力與算力結合的投資加速。\n下週看點：留意JERA是否簽署正式建設協議以及Weimob的GPU採購進度。\nAPP：今日無相關AI實際應用進展。\n用戶洞察：今日無具體產品或服務發布資訊。"
-  },
-  {
-    "date": "2026-11-28",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "今日無相關晶片新聞",
-        "layer": "",
-        "body": "今日無相關晶片新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "corp": [
-      {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "app": [
-      {
-        "title": "本日無相關app新聞",
-        "layer": "noise",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": null,
-        "rating": "noise",
-        "insight": "無可供投資參考之AI應用訊息。",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "ARTEX",
-        "full": "AI‑驅動的滲透測試框架",
-        "def": "一個開源的人工智慧工具，用於自動化偵查、憑證攻擊與漏洞利用。",
-        "why": "被駭客利用可加速攻擊流程，對供應鏈安全構成威脅。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Megapack",
-        "full": "Tesla 大型儲能電池系統",
-        "def": "由多顆鋰離子電池模組組成的高容量儲能解決方案，常用於電網備援與大型資料中心。",
-        "why": "提供高密度、快速部署的電力支援，降低資料中心對傳統電網的依賴。",
-        "category": "hardware"
-      },
-      {
-        "term": "虛擬 iPhone",
-        "full": "在雲端模擬的 iPhone 手機環境",
-        "def": "AWS 提供的雲端服務，允許開發者在不擁有實體設備的情況下測試 iOS 應用程式。",
-        "why": "降低開發測試成本，提升雲端平台的服務深度與客戶黏著度。",
-        "category": "software"
-      },
-      {
-        "term": "AI 伺服器",
-        "full": "Artificial Intelligence Server",
-        "def": "搭載高效能晶片與加速器的伺服器，用於執行大規模機器學習模型與推論工作負載。",
-        "why": "在AI運算需求快速增長的環境下，AI 伺服器是資料中心升級與算力擴充的關鍵資產。",
-        "category": "hardware"
-      }
-    ],
-    "weekly_summary": null
   }
 ]
