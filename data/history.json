@@ -1,5 +1,187 @@
 [
   {
+    "date": "2026-12-06",
+    "is_sunday": true,
+    "hw": [
+      {
+        "title": "Nvidia向中國銷售H200晶片引發美國盟友出口管制分歧",
+        "layer": "strategic_supplier_decisions",
+        "body": "美國資深立法者告訴 Nvidia 執行長 Jensen Huang，公司欲將 H200 晶片銷往中國，使盟友在是否與華盛頓同步出口管制上產生阻力，國會正試圖將 ASML 與台積電等公司納入相同的出口管制框架。",
+        "impact": "(1) 受限於美國出口管制，ASML與台積電在高階光刻機與先進製程晶圓的供應可能下降↑，因為需符合更嚴格的銷售條件；",
+        "rating": "core",
+        "insight": "投資者應關注美國出口管制政策對高階光刻機與先進製程供應鏈的直接衝擊。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261205VL204/nvidia-tsmc-asml-ceo-sales.html",
+        "chain": [
+          {
+            "label": "ASML 出口合規壓力↑",
+            "type": "up"
+          },
+          {
+            "label": "台積電 合規成本↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia 中國銷售 H200 晶片↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "美國限制 Nvidia 晶片出口衝擊 Samsung 與 SK Hynix 記憶體需求",
+        "layer": "memory",
+        "body": "美國立法者正加緊對先進 AI 晶片的出口管制，導致亞洲資料中心融資變得更為複雜，並擾亂中國基礎建設投資。此情形使 Samsung Electronics 與 SK Hynix 面臨記憶體需求不均的風險。新聞指出，兩家公司因需求波動可能需調整產能規劃。",
+        "impact": "1) 記憶體需求 ↓，直接削減 Samsung 與 SK Hynix 的出貨量；",
+        "rating": "opp",
+        "insight": "投資者應關注記憶體需求波動對 Samsung、SK Hynix 營收的即時衝擊。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261204VL234/chips-sk-hynix-samsung-nvidia-data.html",
+        "chain": [
+          {
+            "label": "Samsung 記憶體需求波動↓",
+            "type": "down"
+          },
+          {
+            "label": "SK Hynix 記憶體需求波動↓",
+            "type": "down"
+          },
+          {
+            "label": "亞洲資料中心投資不確定性↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 擴大出口合規檢查 要求伺服器製造商接受晶片位置與庫存審核",
+        "layer": "policy",
+        "body": "Nvidia 在 12 月 3 日向美國參議院說明，將其出口合規檢查範圍延伸至直接客戶之外，要求伺服器製造商與資料中心營運商接受晶片位置軟體與現場庫存檢查。此舉旨在確保 AI 晶片不被非法再販。",
+        "impact": "1) Nvidia 供應鏈合規成本 ↑，需投入更多資源於追蹤與驗證；2) 受影響的伺服器製造商出貨流程可能延長，交付時間 ↑，導致客戶部署計畫延遲；",
+        "rating": "core",
+        "insight": "合規新規將提升 Nvidia 供應鏈管理負擔，同時為競爭者創造市場機會。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261204VL235/nvidia-jensen-huang-policy-chips-software.html",
+        "chain": [
+          {
+            "label": "Nvidia 出口合規審核範圍擴大↑",
+            "type": "up"
+          },
+          {
+            "label": "伺服器製造商 合規成本↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 晶片 非法再販風險↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "TSMC 追加 1000 億美元 投資亞利桑那第五座晶圓廠",
+        "layer": "capex",
+        "body": "台積電於本週五在亞利桑那鳳凰城舉行奠基儀式，宣布再投入 1000 億美元，用於第五座晶圓廠的建設，預計將創造 18,000 個直接工作機會，另有 20,000 個間接職位。該廠自 2024 年起已開始生產美國最先進的 AI 晶片，並預計於 2026 年產出超過 1 億顆供應 Apple 產品的 cutting‑edge 晶片。",
+        "impact": "此投資將提升台積電在美國的晶圓產能，因 Apple 依賴此廠的先進晶片，亦將提升 Apple 晶片供應鏈的穩定性↑。",
+        "rating": "core",
+        "insight": "投資擴產顯示台積電在美國市場的布局持續加速，相關客戶如 AMD 與 Apple 受惠明顯，投資者可關注其供應鏈上游與下游的成長機會。",
+        "source_label": "cnbc.com",
+        "source": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+        "chain": [
+          {
+            "label": "TSMC 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "AMD EPYC 供應↑",
+            "type": "up"
+          },
+          {
+            "label": "Apple 晶片 供應↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "Acer Medical 與 AItewan 合作推出台灣首個雲端醫療影像 AI 訂閱平台",
+        "layer": "healthcare",
+        "body": "Acer Medical 與 AItewan BioMedical Technology 在 Microsoft Azure 上共同推出台灣首個雲端醫療影像 AI 訂閱平台。此平台以即時 AI 輔助診斷服務為核心，提供醫院與診所按月訂閱使用。平台於 2026 年 12 月 4 日正式上線，並以 Azure 的彈性運算資源支撐高解析度影像處理需求。",
+        "impact": "此平台直接提升雲端基礎建設供應商（Microsoft Azure）儲存與運算資源使用率↑。",
+        "rating": "core",
+        "insight": "AI 訂閱模式將加速醫療影像硬體與雲端運算資源的同步需求。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261204PD211/acer-medical-medical-launch-taiwan-healthcare.html",
+        "chain": [
+          {
+            "label": "Azure 計算資源需求↑",
+            "type": "up"
+          },
+          {
+            "label": "Acer Medical 訂閱收入↑",
+            "type": "up"
+          },
+          {
+            "label": "AItewan 影像 AI 市佔率↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "H200晶片",
+        "full": "Nvidia的高階AI加速器晶片",
+        "def": "用於資料中心與高效能運算的AI加速器，具備大量運算單元以支援深度學習工作負載。",
+        "why": "因其高效能特性，成為美國出口管制焦點，影響全球AI伺服器供應鏈。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "基板",
+        "full": "AI晶片基板（substrate）",
+        "def": "用於支撐與連接AI晶片的高階封裝基板，具備高速訊號傳輸與散熱功能。",
+        "why": "基板供應的增減會左右AI晶片的封裝技術與產能布局。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "先進 AI 晶片",
+        "full": "Advanced Artificial Intelligence Chip",
+        "def": "具備高算力與低功耗的人工智慧專用處理器，常用於大型模型訓練與推論。",
+        "why": "美國出口管制聚焦於此類晶片，直接影響供應鏈上下游的資金與需求。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "出口合規檢查",
+        "full": "Export Compliance Inspection",
+        "def": "企業為遵守出口管制法規，對產品的出貨地點、庫存與最終使用者進行的審核程序。",
+        "why": "Nvidia 近期擴大此檢查範圍，將改變伺服器製造商的供應鏈流程。",
+        "category": "policy"
+      },
+      {
+        "term": "晶圓代工擴產",
+        "full": "Foundry Capacity Expansion",
+        "def": "代工廠投入資本建設新廠或升級既有產線，以提升晶圓產能。",
+        "why": "TSMC 追加千億美元投資亞利桑那，顯示全球對先進製程的持續需求。",
+        "category": "hardware"
+      },
+      {
+        "term": "醫療影像 AI 訂閱平台",
+        "full": "以雲端方式提供醫療影像 AI 輔助診斷的訂閱服務",
+        "def": "平台結合高效能運算與深度學習模型，讓醫院可按月付費使用 AI 進行影像分析，降低本地硬體投入。",
+        "why": "降低醫療機構導入 AI 的門檻，推動醫療影像自動化與診斷效率提升。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "實體零售 AI 平台",
+        "full": "支援實體店鋪營運的資料與人工智慧平台",
+        "def": "平台利用客流感測、庫存預測與行為分析，為零售租戶提供即時營運洞察與決策建議。",
+        "why": "提升實體零售在數位轉型中的競爭力，減少人力成本並優化庫存管理。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": "HW：Nvidia向中國銷售H200晶片引發美國盟友出口管制分歧，Ibiden投入125億美元於日本新建四座AI晶片基板廠。\nCORP：本週美國出口管制與 Nvidia 合規措施衝擊記憶體與伺服器供應鏈，TSMC 追加千億美元亞利桑那投資。\n下週看點：關注美國商務部對 AI 晶片新規範的細節，特別是對 Samsung 與 SK Hynix 記憶體需求的進一步影響。\nAPP：本週 AI 應用聚焦醫療影像訂閱服務與實體零售智慧平台，顯示 AI 正快速滲透垂直產業。\n用戶洞察：醫療與零售領域的客戶正尋求即時、雲端化的 AI 解決方案以提升效率與服務品質。"
+  },
+  {
     "date": "2026-12-05",
     "is_sunday": false,
     "hw": [
@@ -810,88 +992,5 @@
       }
     ],
     "weekly_summary": null
-  },
-  {
-    "date": "2026-11-29",
-    "is_sunday": true,
-    "hw": [
-      {
-        "title": "印尼回應美國 AI 晶片出口管制的三項措施",
-        "layer": "policy_shift",
-        "body": "印尼回應美國 AI 晶片出口管制的三項措施。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Crypto Briefing",
-        "source": "https://cryptobriefing.com/indonesia-response-us-ai-chip-export-controls/",
-        "headline_only": true,
-        "thin_source": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "JERA與Anthropic、Meta等洽談在東京電廠旁建設AI資料中心",
-        "layer": "CSP/CapEx",
-        "body": "JERA全球執行長兼董事長神野康夫在接受《日經》採訪時透露，JERA正與Anthropic、Meta、Amazon、Microsoft及Google討論於東京地區電廠附近興建AI資料中心。此計畫旨在利用JERA自有電力資源降低資料中心營運成本。相關談判仍在進行中，尚未公布具體投資金額或建設規模。",
-        "impact": "",
-        "rating": "core",
-        "insight": "投資者可關注JERA與AI巨頭的正式合約簽署，屆時將帶動電力與GPU供應鏈需求同步上升。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261127VL212/anthropic-meta-data-infrastructure-electricity.html"
-      },
-      {
-        "title": "Weimob採購5,000張Nvidia RTX PRO 5500顯示卡以支援AI服務",
-        "layer": "CSP/CapEx",
-        "body": "中國雲端商務平台Weimob宣布計畫採購5,000張Nvidia RTX PRO 5500圖形卡，用於自家AI驅動的服務平台，並可能將部分算力以租賃方式提供給客戶。",
-        "impact": "Nvidia的RTX PRO 5500卡需求因Weimob大額採購而上升↑，提升其GPU出貨量。",
-        "rating": "opp",
-        "insight": "Weimob的大規模GPU採購顯示中國本土AI算力需求快速增長，投資者可留意相關GPU供應鏈的出貨變化。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261127VL210/nvidia-rtx-chips-software-production.html"
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關新聞",
-        "layer": "noise",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "RTX PRO 5500",
-        "full": "Nvidia RTX PRO 5500 顯示卡",
-        "def": "Nvidia 針對專業工作站與AI運算推出的高效能圖形處理器，具備加速深度學習推論的硬體功能。",
-        "why": "Weimob大額採購此卡，直接推動GPU需求上升，影響供應鏈產能與價格。",
-        "category": "hardware"
-      },
-      {
-        "term": "JERA",
-        "full": "Japan Electric Power Development Co., Ltd.",
-        "def": "日本最大的電力生產商，提供電力與能源解決方案，近期積極與AI巨頭合作建置資料中心。",
-        "why": "其電力資源與AI資料中心的結合將改變資料中心能源成本結構，影響電力與算力供應鏈。",
-        "category": "role"
-      },
-      {
-        "term": "Anthropic",
-        "full": "Anthropic PBC",
-        "def": "美國AI初創公司，開發大型語言模型，與多家雲端服務商合作提供AI算力。",
-        "why": "與JERA合作建設資料中心，顯示其在全球AI基礎設施布局的擴張意圖。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI in healthcare market",
-        "full": "Artificial Intelligence in healthcare market",
-        "def": "AI在醫療保健領域的市場規模，涵蓋診斷、臨床工作流程、藥物研發等應用。",
-        "why": "市場規模的擴張顯示AI技術已成為醫療產業的重要驅動力。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": "HW：Nvidia 股價 30% 飆升與美國出口管制凍結共同凸顯政治風險，促使台灣與印尼調整 AI 晶片供應鏈布局。\nCORP：本週JERA與多家AI巨頭洽談東京資料中心，顯示電力與算力結合的投資加速。\n下週看點：留意JERA是否簽署正式建設協議以及Weimob的GPU採購進度。\nAPP：今日無相關AI實際應用進展。\n用戶洞察：今日無具體產品或服務發布資訊。"
   }
 ]
