@@ -2,6 +2,707 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 68,
+        "CSP/CapEx": 46,
+        "App/AI": 23,
+        "gnews-chip": 19,
+        "gnews-dc": 24,
+        "gnews-app": 13
+      },
+      "digest_filtered": 1,
+      "after_dedup": 170,
+      "buckets": {
+        "hw": 55,
+        "corp": 107,
+        "app": 14
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4825,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 55,
+          "full_text_total": 6,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5981,
+          "dropped": 43
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4825,
+          "candidates": 107,
+          "full_text_total": 4,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 4721,
+          "dropped": 94
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 14,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 14,
+          "partial_cut": 0,
+          "chars_sent": 5434,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 2,
+        "corp": 4,
+        "app": 3
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5040,
+          "completion_tokens": 1988,
+          "total_tokens": 7028
+        },
+        "corp": {
+          "prompt_tokens": 5261,
+          "completion_tokens": 2354,
+          "total_tokens": 7615
+        },
+        "app": {
+          "prompt_tokens": 4878,
+          "completion_tokens": 1494,
+          "total_tokens": 6372
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "app",
+          "title": "AWS 推出 Greenlight 安全軟體與免費 AI 模型 Ergo 以降低企業成本",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：enterpriseai.economictimes.indiatimes.com"
+        },
+        {
+          "section": "app",
+          "title": "2027 年將迎來代理式 AI 時代",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：ramaonhealthcare.com"
+        },
+        {
+          "section": "app",
+          "title": "Lloyds Banking Group 準備擴大代理式 AI 應用",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：fintechmagazine.com"
+        },
+        {
+          "section": "hw",
+          "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "OCP發布800VDC與液冷AI資料中心新規格",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "TSMC追加1000億美元於亞利桑那晶圓廠建設",
+          "gate": "remove_repeated_stories",
+          "action": "removed",
+          "reason": "removed"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+          "gate": "downgrade_low_quality",
+          "action": "rating core→opp",
+          "reason": "rating core→opp"
+        },
+        {
+          "section": "hw",
+          "title": "Micron 退出手機 3D NAND 市場 專注資料中心 SSD",
+          "gate": "llm_fact_check",
+          "action": "removed",
+          "reason": "drop：卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
+        },
+        {
+          "section": "corp",
+          "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
+          "gate": "recheck_fixed_items",
+          "action": "rating core→opp",
+          "reason": "rating core→opp"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：AWS｜AWS GPU 需求↑"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+          "gate": "entity_gate",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+          "gate": "entity_gate",
+          "action": "removed",
+          "reason": "body 全部句子含原文沒有的實體或範圍擴大：原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75082"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-07T00:00:45+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-07T00:00:46+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-07T00:00:46+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 1
+        },
+        "eetimes.com": {
+          "candidates": 6,
+          "dropped_unmatched": 4,
+          "sent": 2
+        },
+        "digitimes.com": {
+          "candidates": 20,
+          "dropped_unmatched": 4,
+          "sent": 11,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 10,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "cnbc.com": {
+          "candidates": 17,
+          "dropped_unmatched": 5,
+          "sent": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 13,
+          "sent": 2
+        },
+        "techcrunch.com": {
+          "candidates": 14,
+          "sent": 5
+        },
+        "theverge.com": {
+          "candidates": 8,
+          "dropped_unmatched": 3
+        },
+        "gnews-chip": {
+          "candidates": 18,
+          "sent": 6
+        },
+        "gnews-dc": {
+          "candidates": 23
+        },
+        "gnews-app": {
+          "candidates": 13,
+          "sent": 4
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 1
+        },
+        "tomshardware.com": {
+          "candidates": 11,
+          "dropped_unmatched": 4,
+          "sent": 4
+        },
+        "whitehouse.gov": {
+          "candidates": 1
+        },
+        "briefasia.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "note.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "anysilicon.com": {
+          "candidates": 1
+        },
+        "lapaasvoice.com": {
+          "candidates": 1
+        },
+        "sourceability.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 2,
+          "dropped_unmatched": 1,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 5,
+          "dropped_unmatched": 4
+        },
+        "chosun.com": {
+          "final": 1
+        }
+      },
+      "ddg": 13,
+      "corp_layers": {
+        "candidates": {
+          "capex": 41,
+          "supply": 10,
+          "policy": 6,
+          "other": 50
+        },
+        "sent": {
+          "other": 3,
+          "supply": 4,
+          "capex": 3,
+          "policy": 3
+        }
+      },
+      "unmatched_dropped": 28,
+      "gnews_decode": {
+        "attempted": 14,
+        "ok": 14,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-07T00:00:50+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 61,
+        "fetch_failed_desc_kept": 5,
+        "fail_reasons": {
+          "http_403": 7,
+          "invalid_text": 2,
+          "http_405": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5088,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6558,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4825,
+          "est_prompt_tokens": 5190,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6760,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4959,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6169,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 39223,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 4,
+          "opp": 0,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 2,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 2,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 7,
+        "rewritten": 2,
+        "fetch_failed": 3,
+        "llm_failed": 0,
+        "alt_tried": 6,
+        "alt_found": 1,
+        "alt_used": 1,
+        "alt_sources": [
+          {
+            "orig_host": "techcrunch.com",
+            "alt_host": "cnbc.com"
+          }
+        ],
+        "max_cards": 8,
+        "thin_total": 6,
+        "over_limit": 0,
+        "gn_queries": 11,
+        "ddgs_queries": 4,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 1,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 3,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 1,
+        "alt_rejected_domain": [
+          {
+            "host": "gfmag.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "computing.co.uk",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "ffnews.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cdomagazine.tech",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "finance.yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "foxbusiness.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "app.dealroom.co",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "gamesbeat.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "techbuzz.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "explainx.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "azfamily.com",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 9,
+        "unknown_host": 0,
+        "low_authority": 3,
+        "replaced": 0,
+        "removed": 3,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "enterpriseai.economictimes.indiatimes.com",
+          "ramaonhealthcare.com",
+          "fintechmagazine.com"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "AWS 推出 Greenlight 安全軟體與免費 AI 模型 Ergo 以降低企業成本": "來源網域不可信且找不到可信替代來源：enterpriseai.economictimes.indiatimes.com",
+          "2027 年將迎來代理式 AI 時代": "來源網域不可信且找不到可信替代來源：ramaonhealthcare.com",
+          "Lloyds Banking Group 準備擴大代理式 AI 應用": "來源網域不可信且找不到可信替代來源：fintechmagazine.com"
+        },
+        "enforce_desc_only": {
+          "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名": "素材只有 RSS 描述，core 上限 opp",
+          "OCP發布800VDC與液冷AI資料中心新規格": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "llm_fact_check": {
+          "Micron 退出手機 3D NAND 市場 專注資料中心 SSD": "drop：卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
+        },
+        "entity_gate": {
+          "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體": "body 全部句子含原文沒有的實體或範圍擴大：原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 6,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 0,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 3,
+          "meta": 2,
+          "url": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 2,
+        "downgraded": 2,
+        "body_trimmed": 0,
+        "scrubbed": 2
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 2,
+        "validate_impact": 2
+      },
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 5,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 2,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 2,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 1,
+        "fixed": 3,
+        "dropped": 1,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2082,
+          1700
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1977,
+            "completion_tokens": 409,
+            "total_tokens": 2386
+          },
+          {
+            "prompt_tokens": 1698,
+            "completion_tokens": 757,
+            "total_tokens": 2455
+          }
+        ],
+        "items": [
+          {
+            "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
+            "verdict": "fix",
+            "returned": {
+              "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
+              "body": "Nvidia 向阿里巴巴、騰訊、百度與比亞迪等提出 H200 晶片銷售計畫，並列出兩家鮮為人知的中國公司作為伺服器製造商，這兩家公司被一位美國資深立法者形容為「假」OEM。"
+            },
+            "reason": "原文僅提供 RSS 描述，卡片內容加入了未在描述中出現的細節，需僅保留描述資訊。",
+            "new_title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名"
+          },
+          {
+            "title": "Micron 退出手機 3D NAND 市場 專注資料中心 SSD",
+            "verdict": "drop",
+            "reason": "卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
+          },
+          {
+            "title": "OCP發布800VDC與液冷AI資料中心新規格",
+            "verdict": "fix",
+            "returned": {
+              "title": "OCP推出支援800V直流電與液冷的AI資料中心新規格",
+              "body": "此規格為台灣開啟800V直流電與液冷的窗口，因AI運算提升每機架功耗，現有資料中心建築難以改造。"
+            },
+            "reason": "標題與內容加入未在RSS描述中提及的聯合發布資訊，需僅根據描述修正。",
+            "new_title": "OCP推出支援800V直流電與液冷的AI資料中心新規格"
+          },
+          {
+            "title": "AI需求激增致大廠爭奪TSMC晶圓，十月營收升59.7%",
+            "verdict": "fix",
+            "returned": {
+              "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
+              "body": "因AI需求的擔憂，全球大型科技公司正爭奪TSMC的晶圓。"
+            },
+            "reason": "原標題與內文包含未在RSS描述中出現的營收成長數字，需刪除未支撐的資訊。",
+            "new_title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂"
+          }
+        ],
+        "desc_only_sent": 2
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 2,
+        "removed": 1,
+        "chain_nodes_dropped": 1,
+        "chains_cleared": 1,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+            "action": "chain_node_removed",
+            "reason": "原文無：AWS｜AWS GPU 需求↑",
+            "removed": true
+          },
+          {
+            "sec": "corp",
+            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+            "action": "chain_cleared",
+            "reason": "刪節點後剩 1 個，整條清空",
+            "removed": true
+          },
+          {
+            "sec": "corp",
+            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
+            "action": "sentence_removed:body",
+            "reason": "原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。",
+            "removed": true
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "date": "2026-12-07",
+      "generated_at": "2026-12-07T00:13:28.472648+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 77,
         "CSP/CapEx": 48,
         "App/AI": 23,
@@ -7618,354 +8319,6 @@
       },
       "date": "2026-11-24",
       "generated_at": "2026-11-24T00:12:22.458200+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 43,
-        "CSP/CapEx": 37,
-        "App/AI": 9,
-        "gnews-chip": 20,
-        "gnews-dc": 21,
-        "gnews-app": 16
-      },
-      "digest_filtered": 1,
-      "after_dedup": 144,
-      "buckets": {
-        "hw": 39,
-        "corp": 111,
-        "app": 10
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5688,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 39,
-          "full_text_total": 4,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5789,
-          "dropped": 27
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5688,
-          "candidates": 111,
-          "full_text_total": 1,
-          "full_text_sent": 1,
-          "sent": 16,
-          "partial_cut": 0,
-          "chars_sent": 5656,
-          "dropped": 95
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 10,
-          "full_text_total": 7,
-          "full_text_sent": 7,
-          "sent": 10,
-          "partial_cut": 0,
-          "chars_sent": 5975,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 1,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4899,
-          "completion_tokens": 1289,
-          "total_tokens": 6188
-        },
-        "corp": {
-          "prompt_tokens": 5233,
-          "completion_tokens": 700,
-          "total_tokens": 5933
-        },
-        "app": {
-          "prompt_tokens": 4766,
-          "completion_tokens": 984,
-          "total_tokens": 5750
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "hw",
-          "title": "TSMC 因美國出口管制暫停向中國設計公司供貨",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆報導 TSMC 因美國出口管制而暫停向中國客戶供應先進製程晶片"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "semiengineering.com",
-          "error": "zero_kept",
-          "detail": "items=10 bytes=182179"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "CSP/CapEx",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "spectrum.ieee.org",
-          "error": "zero_kept",
-          "detail": "items=30 bytes=342638"
-        },
-        {
-          "label": "App/AI",
-          "host": "www.technologyreview.com",
-          "error": "zero_kept",
-          "detail": "items=10 bytes=101560"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-23T00:00:53+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-23T00:00:53+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-23T00:00:53+08:00"
-        }
-      ],
-      "unmatched_dropped": 19,
-      "gnews_decode": {
-        "attempted": 13,
-        "ok": 13,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-11-23T00:00:56+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 1,
-        "thin_summary": 66,
-        "fetch_failed_desc_kept": 0,
-        "fail_reasons": {
-          "http_403": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4938,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6408,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5688,
-          "est_prompt_tokens": 5202,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6772,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4982,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6192,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 0,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 1,
-        "rewritten": 1,
-        "fetch_failed": 0,
-        "llm_failed": 0
-      },
-      "desc_only_cards": {
-        "marked": 0,
-        "downgraded": 0,
-        "body_trimmed": 0,
-        "scrubbed": 0
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 0,
-        "validate_impact": 0
-      },
-      "dedup_audit": [
-        {
-          "title": "TSMC 因美國出口管制暫停向中國設計公司供貨",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "TSMC 收緊中國 AI 晶片限制 暫停先進製程訂單",
-          "reason": "兩篇皆報導 TSMC 因美國出口管制而暫停向中國客戶供應先進製程晶片"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 3,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 0,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 3,
-        "ok": 3,
-        "fixed": 0,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1660,
-          1643,
-          1638
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1545,
-            "completion_tokens": 42,
-            "total_tokens": 1587
-          },
-          {
-            "prompt_tokens": 1556,
-            "completion_tokens": 42,
-            "total_tokens": 1598
-          },
-          {
-            "prompt_tokens": 1528,
-            "completion_tokens": 107,
-            "total_tokens": 1635
-          }
-        ],
-        "items": [],
-        "desc_only_sent": 0
-      },
-      "date": "2026-11-23",
-      "generated_at": "2026-11-23T00:13:06.325824+08:00"
     }
   ]
 }

@@ -1,5 +1,125 @@
 [
   {
+    "date": "2026-12-07",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
+        "layer": "供應鏈",
+        "body": "Nvidia 向阿里巴巴、騰訊、百度與比亞迪等提出 H200 晶片銷售計畫，並列出兩家鮮為人知的中國公司作為伺服器製造商，這兩家公司被一位美國資深立法者形容為「假」OEM。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261206VL200/nvidia-chips-quanta-oem-alibaba.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
+        "layer": "Supply chain",
+        "body": "因AI需求的擔憂，全球大型科技公司正爭奪TSMC的晶圓。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "AI熱潮推高晶圓需求，TSMC產能成為關鍵瓶頸。",
+        "source_label": "조선일보",
+        "source": "https://www.chosun.com/english/industry-en/2026/12/07/WT6HRHSK7RAVPIBFVE4JWA2DBE/",
+        "chain": [
+          {
+            "label": "AI 需求↑",
+            "type": "up"
+          },
+          {
+            "label": "TSMC CoWoS 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "TSMC 營收↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "OCP推出支援800V直流電與液冷的AI資料中心新規格",
+        "layer": "CapEx & infrastructure",
+        "body": "此規格為台灣開啟800V直流電與液冷的窗口，因AI運算提升每機架功耗，現有資料中心建築難以改造。",
+        "impact": "",
+        "rating": "opp",
+        "insight": "",
+        "source_label": "DIGITIMES",
+        "source": "https://www.digitimes.com/news/a20261203PD228/data-center-taiwan-digitimes-data-2027.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "H200",
+        "full": "Nvidia H200 AI 加速卡",
+        "def": "Nvidia 針對資料中心 AI 工作負載推出的高階加速卡，採用最新的 GPU 架構與高帶寬記憶體。",
+        "why": "其供應鏈涉及先進封測與伺服器 OEM，關係到中國本土 AI 計算資源的布局。",
+        "category": "hardware"
+      },
+      {
+        "term": "3D NAND",
+        "full": "三維堆疊式 NAND 閃存",
+        "def": "將 NAND 記憶體晶片垂直堆疊以提升容量與效能的技術，廣泛應用於手機與 SSD。",
+        "why": "手機 3D NAND 市場的變化直接影響封測廠與上游晶圓代工的出貨量。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "800VDC",
+        "full": "800伏特直流電壓",
+        "def": "在資料中心中使用的高電壓直流電供電標準，可降低能量轉換損耗並提升效率。",
+        "why": "支援高功率AI運算設備的電力需求，成為新一代AI資料中心的關鍵規格。",
+        "category": "hardware"
+      },
+      {
+        "term": "GPU追蹤軟體",
+        "full": "Graphics Processing Unit 追蹤軟體",
+        "def": "Nvidia提供的軟體，用於監控與管理GPU在雲端環境中的使用情況與效能。",
+        "why": "能協助雲端服務商優化資源配置，但若未被大型雲端採用，會限制Nvidia的市場滲透。",
+        "category": "software"
+      },
+      {
+        "term": "AI資料中心規格",
+        "full": "Open Compute Project AI Data Center Specification",
+        "def": "OCP制定的針對AI運算工作負載的資料中心硬體標準，包含800V直流電與液冷系統。",
+        "why": "提供統一的設計框架，促進硬體供應鏈上下游的協同與規模化生產。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "Greenlight",
+        "full": "AWS AI 安全防護軟體",
+        "def": "由 Amazon Web Services 開發的 AI 安全軟體，提供模型防護、資料隱私與合規檢查功能。",
+        "why": "提升 AI 應用的安全性，降低企業因安全漏洞而產生的風險與成本。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Ergo",
+        "full": "AWS 免費 AI 模型",
+        "def": "AWS 針對企業推出的免費 AI 模型，旨在降低模型開發與部署的門檻與成本。",
+        "why": "降低企業使用 AI 的前期投入，促進更廣泛的 AI 採用。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-06",
     "is_sunday": true,
     "hw": [
@@ -849,145 +969,6 @@
         "full": "Artificial Intelligence Adoption Rate",
         "def": "指組織或產業中使用人工智慧技術的比例，通常以使用工具或平台的企業數量衡量。",
         "why": "高採用率顯示市場對 AI 解決方案的需求增長，影響相關供應鏈的產能與投資決策。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-11-30",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "WinWay 2027 產能翻倍仍無法滿足 AI 需求",
-        "layer": "capacity",
-        "body": "測試介面供應商 WinWay Technology 表示，2026 前三季累計營收已突破新台幣 100 億元，提前達成目標。公司預計 2027 年產能將翻倍，但仍無法跟上全球 AI、HPC 與 ASIC 的強勁需求。",
-        "impact": "",
-        "rating": "core",
-        "insight": "即使產能翻倍，AI 需求仍超前，供應鏈緊張持續。",
-        "source_label": "DigiTimes",
-        "source": "https://www.digitimes.com/news/a20261127PD222/demand-capacity-2027-supplier-2026.html",
-        "chain": [
-          {
-            "label": "WinWay 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 晶片需求↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "參議院銀行委員會公告黃仁勳 12 月 3 日出席作證",
-        "layer": "export_control",
-        "body": "根據參議院銀行委員會網站公告，黃仁勳預定 12 月 3 日出席該委員會公開聽證作證。公告在黃仁勳復任 NVIDIA 執行長數小時後發布。該委員會主管出口管制政策，聽證源自兩黨要求黃仁勳就涉嫌中國間諜的婚外情及可能涉入晶片走私作證。",
-        "impact": "聽證結果可能影響美國對 AI 晶片的出口管制政策。",
-        "rating": "core",
-        "insight": "美國出口管制動向將直接影響 Nvidia 的中國市場出貨。",
-        "source_label": "TechCrunch",
-        "source": "https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/",
-        "chain": []
-      },
-      {
-        "title": "Nvidia 東南亞出貨測試台灣 AI 伺服器製造商的對沖策略",
-        "layer": "shipment_freeze",
-        "body": "Nvidia 東南亞出貨測試台灣 AI 伺服器製造商的對沖策略。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DigiTimes",
-        "source": "https://www.digitimes.com/news/a20261127VL214/ai-server-capacity-manufacturing-regulation-nvidia-taiwan.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "OpenAI 反訴 Apple 指控其非法施壓供應商",
-        "layer": "policy & regulation",
-        "body": "OpenAI 的新反訴指控 Apple ‘非法施壓供應商’——在 Apple 今夏起訴 OpenAI 後，OpenAI 以反訴回擊。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "TechCrunch",
-        "source": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "SpaceX 於德州 Starbase 資料中心安裝 2.5 億美元 Tesla Megapack 電池",
-        "layer": "CapEx & infrastructure",
-        "body": "SpaceX 在德州 Starbase 資料中心場址安裝價值 2.5 億美元的 Tesla Megapack 電池組。該計畫同時計畫在同一地點開發最高 240 億美元的資料中心與天然氣發電廠。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/spacex-installs-250m-worth-of-tesla-megapack-batteries-at-starbase-data-center-site-in-texas-report/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "Pelican AI 合規平台於印度最大銀行上線",
-        "layer": "finance",
-        "body": "Pelican AI Corp.（CSE: PEL）提供的人工智慧驅動合規平台在本週四正式於印度最大銀行上線升級版。該銀行屬於《財富》全球 500 強，使用此平台以加強支付、貿易金融與金融犯罪合規作業。此升級標誌著該微型金融科技公司獲得大型銀行的實際部署驗證。",
-        "impact": "銀行的合規部門因使用即時 AI 分析工具，合規審查流程效率提升。",
-        "rating": "core",
-        "insight": "大型銀行採用 Pelican AI 平台顯示 AI 合規解決方案已突破驗證門檻，將推動相關軟硬體供應鏈需求上升。",
-        "source_label": "The Globe and Mail",
-        "source": "https://www.theglobeandmail.com/investing/markets/indices/TTUT/pressreleases/9044075/fintech-penny-stock-jumps-21-as-india-s-largest-bank-upgrades-compliance-platform/",
-        "chain": [
-          {
-            "label": "Pelican AI 合規平台部署↑",
-            "type": "up"
-          },
-          {
-            "label": "印度最大銀行合規效率↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "AI 助力醫院排班減少文書工作",
-        "layer": "healthcare",
-        "body": "AI 正在協助醫療機構建立排班表，減少臨床人員在文書上的時間。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-        "desc_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "ISSCC",
-        "full": "International Solid-State Circuits Conference",
-        "def": "國際固態電路會議（ISSCC）是全球半導體領域最具影響力的年度技術會議，聚焦最新的電路與系統創新。",
-        "why": "華為選擇在 ISSCC 2027 公布自研 HBM，顯示其技術突破具備國際可見度，可能改變產業供應格局。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "反訴",
-        "full": "法律反訴",
-        "def": "被告在原告提起訴訟後，向法院提出的回擊性訴訟，主張原告的行為違法或侵權。",
-        "why": "OpenAI 以反訴回應 Apple 的指控，顯示 AI 產業的法律風險與供應鏈爭議升溫。",
-        "category": "policy & regulation"
-      },
-      {
-        "term": "合規平台",
-        "full": "Compliance Platform",
-        "def": "利用軟體與人工智慧技術協助金融機構自動化監管合規檢查與報告的系統。",
-        "why": "合規需求升高推動此類平台的市場成長，影響軟硬體供應鏈。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "臨床 AI 排班",
-        "full": "Clinical AI Scheduling",
-        "def": "運用人工智慧演算法自動生成醫護人員排班表，減少手動排程與文書工作。",
-        "why": "提升醫療機構運營效率，帶動相關軟體與雲端服務需求。",
         "category": "ai_technique"
       }
     ],
