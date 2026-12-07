@@ -155,6 +155,13 @@ if os.environ.get('COMPARE_GATE', '').strip() == '0':
 TITLE_ECHO_GATE = True
 if os.environ.get('TITLE_ECHO_GATE', '').strip() == '0':
     TITLE_ECHO_GATE = False
+# 12-07 補寫分析 ANALYSIS_FILL（流程最後、背景補充之前）：每張上線的 core／opp 卡「供應鏈影響分析 impact」
+#    與「注意方向 insight」是硬需求。被 11-16 起的防造假清空規則（headline_only／desc_only／LLM 查核／模板清除）
+#    清掉欄位的卡，整批請 LLM 只根據卡片自己的 title＋body 補寫；程式閘門不合格、漏答、Groq 失敗 → 該卡移除。
+#    回復（不補也不移除，回到現況）：False 或環境變數 ANALYSIS_FILL=0。
+ANALYSIS_FILL = True
+if os.environ.get('ANALYSIS_FILL', '').strip() == '0':
+    ANALYSIS_FILL = False
 # B 生成後比對：卡片數字/日期/型號是否出現在所掛 source 的素材原文。
 #    off＝不跑；log＝只寫 run_stats.fact_audit，不改卡片與評級；
 #    enforce＝刪除含疑似補寫的句子，刪完不達標 core→opp，全部句子都疑似則 rating 改 noise（預設）。環境變數 FACT_CHECK_MODE 覆寫。
@@ -5627,6 +5634,219 @@ def drop_title_echo_cards(data):
                 data[sec] = [make_placeholder_item(sec)]
     return stats
 
+# ── 12-07 補寫分析（ANALYSIS_FILL）──────────────────────────────────────────
+AF_CHUNK = 6            # 每次 Groq 呼叫最多幾張卡（TPM 8K 保護；日常 3–6 張＝一次呼叫）
+AF_ITEMS_MAX = 30
+# 12-07：產業通用縮寫不是新增的公司或產品，不必出自內文（只放產業術語，不放任何公司名）
+_AF_GENERIC = {'ai', 'gpu', 'gpus', 'cpu', 'tpu', 'npu', 'asic', 'hbm', 'dram', 'nand', 'ssd', 'cowos',
+               'osat', 'csp', 'capex', 'asp', 'ic', 'pcb', 'abf', 'euv', 'idm', 'oem', 'odm', 'ems',
+               'llm', 'genai', 'api', 'saas', 'roi', 'r&d', 'b2b', 'ip'}
+# 12-07 審查：中文公司／地名不在 title/body（含其英文別名）即不合格；中文數量詞須原字串出現
+_AF_ZH_NAMES = {
+    '台積電': ('台積', 'tsmc'), '三星': ('samsung',), '海力士': ('hynix',), '美光': ('micron',),
+    '輝達': ('nvidia',), '英特爾': ('intel',), '超微': ('amd',), '高通': ('qualcomm',),
+    '博通': ('broadcom',), '鴻海': ('foxconn', 'hon hai'), '廣達': ('quanta',), '緯創': ('wistron',),
+    '英業達': ('inventec',), '和碩': ('pegatron',), '仁寶': ('compal',), '日月光': ('ase',),
+    '聯發科': ('mediatek',), '聯電': ('umc',), '華為': ('huawei',), '中芯': ('smic',),
+    '阿里巴巴': ('阿里', 'alibaba'), '騰訊': ('tencent',), '字節跳動': ('字節', 'bytedance'),
+    '百度': ('baidu',), '小米': ('xiaomi',), '微軟': ('microsoft',), '谷歌': ('google',),
+    '亞馬遜': ('amazon', 'aws'), '蘋果': ('apple',), '甲骨文': ('oracle',), '軟銀': ('softbank',),
+    '特斯拉': ('tesla',), '艾司摩爾': ('asml',), '應用材料': ('applied materials',),
+    '東京威力': ('tokyo electron',), '超微半導體': ('amd',),
+    '中國': ('china', '大陸', '陸廠'), '美國': ('u.s.', 'us', 'united states', '華府', '白宮', '商務部'),
+    '台灣': ('taiwan',), '日本': ('japan',), '韓國': ('korea', '南韓'), '歐洲': ('europe', '歐盟', 'eu'),
+    '印度': ('india',), '越南': ('vietnam',), '墨西哥': ('mexico',), '馬來西亞': ('malaysia',),
+    '德州': ('texas',), '中東': ('middle east', '沙烏地', 'saudi', '阿聯', 'uae'),
+}
+def _af_has(alias, src_l):
+    """英文別名用字邊界比對（避免 ase 命中 increase、us 命中 status）；中文別名用子字串"""
+    if alias.isascii():
+        return re.search(r'(?<![a-z])' + re.escape(alias) + r'(?![a-z])', src_l) is not None
+    return alias in src_l
+
+_AF_ZH_NUM_PAT = re.compile(r'[一二兩三四五六七八九十百千萬億半]+(?:成|倍|家|座|年|季|個月|週|億|萬|%)')
+_AF_STOCK_PAT = re.compile(r'股價|股票|目標價|本益比|股市|漲停|跌停|市值')
+_AF_NUM_PAT = re.compile(r'\d+(?:[.,]\d+)*')
+_AF_LATIN_PAT = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9\-_/.]*[A-Za-z0-9])?')
+
+def _af_missing_fields(item):
+    return [f for f in ('impact', 'insight')
+            if not (item.get(f) if isinstance(item.get(f), str) else '').strip()]
+
+def _af_check_text(field, text, src):
+    """程式閘門：回傳 None 表示合格，否則回傳不合格理由。src＝title＋body。"""
+    if not isinstance(text, str) or not text.strip():
+        return f'{field} 空白'
+    text = text.strip()
+    lo, hi = (20, 200) if field == 'impact' else (10, 100)
+    if not (lo <= len(text) <= hi):
+        return f'{field} 長度 {len(text)} 不在 {lo}–{hi}'
+    src_l = src.lower()
+    src_nc = src_l.replace(',', '')
+    for n in _AF_NUM_PAT.findall(text):
+        n2 = n.rstrip('.,').replace(',', '').lower()
+        # 邊界比對：避免「3」被 body 的「2030」「30」吃掉（12-07 審查）
+        if n2 and not re.search(r'(?<![\d.])' + re.escape(n2) + r'(?![\d])', src_nc):
+            return f'{field} 數字 {n} 不在 title/body'
+    for tok in _AF_LATIN_PAT.findall(text):
+        tok = tok.rstrip('.-_/')
+        if len(tok) < 2:
+            continue
+        if not (tok[0].isupper() or any(c.isdigit() for c in tok)):
+            continue
+        if (tok.lower() not in src_l and tok.lower() not in _AF_GENERIC
+                and not any(zh in src_l for zh, al in _AF_ZH_NAMES.items() if tok.lower() in al)):
+            return f'{field} 英文詞 {tok} 不在 title/body'
+    for zh, alias in _AF_ZH_NAMES.items():
+        if zh in text and zh not in src_l and not any(_af_has(a, src_l) for a in alias):
+            return f'{field} 名稱 {zh} 不在 title/body'
+    for zn in _AF_ZH_NUM_PAT.findall(text):
+        if zn not in src:
+            return f'{field} 數量 {zn} 不在 title/body'
+    if _AF_STOCK_PAT.search(text):
+        return f'{field} 提到股價／股票'
+    for p in FORBIDDEN_PATS:
+        if p.search(text):
+            return f'{field} 命中禁句'
+    return None
+
+def _af_call(prompt, max_tokens):
+    """單次 Groq 呼叫；finish_reason=length 或 JSON 壞一律丟例外（不取殘句）。"""
+    client = Groq(api_key=os.environ['GROQ_API_KEY'])
+    sys_msg = ('你是供應鏈分析編輯，輸出只能是 JSON 物件。只能使用使用者提供的卡片 title 與 body 中的事實，'
+               '不得加入新公司、新數字、新日期、新地名。全程繁體中文（台灣用語）。')
+    models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    response = None
+    for model in models:
+        try:
+            response = client.chat.completions.create(
+                model=model, reasoning_effort="low",
+                messages=[{"role": "system", "content": sys_msg}, {"role": "user", "content": prompt}],
+                temperature=0.2, max_tokens=max_tokens)
+            _groq_mark(response)
+            break
+        except Exception as e:
+            _groq_mark(None)
+            if getattr(e, 'status_code', None) == 413 and model != models[-1]:
+                continue
+            raise
+    ch = response.choices[0]
+    raw = (ch.message.content or '').strip()
+    if ch.finish_reason == 'length':
+        raise ValueError(f"補寫分析回應被截斷（finish_reason=length，{len(raw)} 字元）")
+    if raw.startswith('```'):
+        raw = raw.split('\n', 1)[-1].rsplit('```', 1)[0].strip()
+    raw = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', ' ', raw)
+    return json.loads(raw)
+
+def _af_prompt(chunk):
+    lines = []
+    for n, (sec, item, need) in enumerate(chunk, 1):
+        lines.append(f"[{n}] 需補欄位：{'、'.join(need)}\ntitle：{item.get('title', '')}\nbody：{item.get('body', '')}")
+    return (
+        "以下每張卡片缺少部分分析欄位。請只根據該卡 title 與 body 已有的事實，推論補寫「需補欄位」。\n"
+        "欄位定義：\n"
+        "- impact：供應鏈影響分析，繁體中文 2–3 句（20–200 字），寫上下游影響的方向（用 ↑ 或 ↓）與機制，不提股價。\n"
+        "- insight：注意方向，繁體中文 1 句（10–100 字）的投資觀察。\n"
+        "硬性規則：\n"
+        "1. 只能使用 title／body 中出現的事實；不得加入 title／body 沒有的公司、產品型號、數字、日期、地名；"
+        "文中若出現英文公司或產品名，必須與 title／body 拼法相同。\n"
+        "2. 屬於推論的內容用推論語氣（例如「可能」「若…則」）；不得把推論寫成已發生的事實。\n"
+        "3. 不得提股價、股票、目標價。\n"
+        "4. 只輸出一個 JSON：{\"items\":[{\"id\":1,\"impact\":\"...\",\"insight\":\"...\"}, ...]}；"
+        "id 為卡片編號，每張卡都要回，只含該卡需補的欄位。\n\n"
+        + "\n\n".join(lines))
+
+def fill_missing_analysis(data):
+    """12-07：補寫 core／opp 卡缺的 impact／insight（限用 title＋body 事實）。
+    不合格、漏答、Groq 失敗 → 移除該卡（分區空了補佔位卡）。"""
+    stats = RUN_STATS['analysis_fill'] = {'tried': 0, 'filled': 0, 'removed': 0, 'items': []}
+    if not ANALYSIS_FILL:
+        return stats
+    pending = []
+    for sec in ('hw', 'corp', 'app'):
+        for item in data.get(sec, []) or []:
+            if (isinstance(item, dict) and not _is_placeholder(item)
+                    and item.get('rating') in ('core', 'opp') and _af_missing_fields(item)):
+                pending.append((sec, item, _af_missing_fields(item)))
+    stats['tried'] = len(pending)
+    if not pending:
+        print("  → 沒有缺 impact／insight 的卡，略過")
+        return stats
+    removals = []   # (item, reason)
+
+    def _log(item, result, reason):
+        if len(stats['items']) < AF_ITEMS_MAX:
+            stats['items'].append({'title': (item.get('title') or '')[:60], 'result': result,
+                                   'reason': (reason or '')[:120]})
+    try:
+        for i in range(0, len(pending), AF_CHUNK):
+            chunk = pending[i:i + AF_CHUNK]
+            _groq_wait_window()   # 距上一個 Groq 請求結束 ≥ GROQ_WINDOW_GAP 秒（本次執行第一個呼叫則不等）
+            budget = 300 * len(chunk) + 1500
+            try:
+                res = _af_call(_af_prompt(chunk), budget)
+                rows = res.get('items') if isinstance(res, dict) else None
+                if not isinstance(rows, list):
+                    raise ValueError('回應缺 items 陣列')
+            except Exception as e:
+                msg = f"Groq 失敗：{type(e).__name__}: {e}"[:120]
+                print(f"  ⚠ 補寫分析 {msg}（本批 {len(chunk)} 張移除）")
+                for sec, item, need in chunk:
+                    removals.append((item, msg))
+                continue
+            by_id = {}
+            for r in rows:
+                if isinstance(r, dict):
+                    try:
+                        by_id.setdefault(int(r.get('id')), r)
+                    except (TypeError, ValueError):
+                        pass
+            for n, (sec, item, need) in enumerate(chunk, 1):
+                r = by_id.get(n)
+                if r is None:
+                    removals.append((item, '漏答（回應缺此編號）'))
+                    continue
+                src = (item.get('title') or '') + '\n' + (item.get('body') or '')
+                bad = None
+                new = {}
+                for f in need:
+                    v = r.get(f)
+                    bad = _af_check_text(f, v, src)
+                    if bad:
+                        break
+                    new[f] = v.strip()
+                if bad:
+                    removals.append((item, bad))
+                    continue
+                for f, v in new.items():
+                    if not (item.get(f) if isinstance(item.get(f), str) else '').strip():   # 已有內容不覆蓋
+                        item[f] = v
+                stats['filled'] += 1
+                _log(item, 'filled', '補：' + '、'.join(need))
+    except Exception as e:
+        # 非預期錯誤：尚未判定的待補卡全部視為失敗（硬需求）
+        done = {id(it) for it, _ in removals} | {id(it) for it in (p[1] for p in pending if not _af_missing_fields(p[1]))}
+        for sec, item, need in pending:
+            if id(item) not in done:
+                removals.append((item, f'補寫流程例外：{type(e).__name__}: {e}'[:120]))
+    seen = set()
+    for item, reason in removals:
+        if id(item) in seen:
+            continue
+        seen.add(id(item))
+        _gate_reason_set('analysis_fill', item.get('title'), reason)
+        _log(item, 'removed', reason)
+    stats['removed'] = len(seen)
+    if seen:
+        for sec in ('hw', 'corp', 'app'):
+            lst = data.get(sec, []) or []
+            keep = [it for it in lst if id(it) not in seen]
+            if len(keep) != len(lst):
+                data[sec] = keep if keep else [make_placeholder_item(sec)]
+    print(f"  → 補寫分析：待補 {stats['tried']}、補上 {stats['filled']}、移除 {stats['removed']}")
+    return stats
+
 def future_date_gate(data, news_by_cat=None):
     """body／impact／insight 中「未來日期＋無未來語氣」的句子刪除；body 刪光移除該卡（比照 numeric_gate）。
     不需要素材，所有非佔位卡都檢查（headline_only 卡最後會被 scrub 成標題直譯句，這裡照樣先檢查）。
@@ -7308,6 +7528,18 @@ if __name__ == '__main__':
             _run_gate('title_echo_gate', drop_title_echo_cards, data)
         except Exception as e:
             print(f"  ⚠ 標題複述閘門失敗（略過，不影響資料生成）：{e}")
+    # 12-07：補寫分析放在所有清空／閘門之後（其後只有背景補充、薄卡排序、週報數字檢查，皆不清 impact／insight）
+    if ANALYSIS_FILL:
+        print("✍ 補寫分析（缺 impact／insight 的 core／opp 卡，限用 title＋body 事實；不合格移除）...")
+        try:
+            _run_gate('analysis_fill', fill_missing_analysis, data)
+        except Exception as e:
+            print(f"  ⚠ 補寫分析失敗：{e}；後備掃描移除仍缺欄的 core／opp 卡（硬需求）")
+            for _sec in ('hw', 'corp', 'app'):
+                _keep = [x for x in (data.get(_sec) or []) if not (
+                    isinstance(x, dict) and not _is_placeholder(x) and x.get('rating') in ('core', 'opp')
+                    and not (str(x.get('impact') or '').strip() and str(x.get('insight') or '').strip()))]
+                data[_sec] = _keep or [make_placeholder_item(_sec)]
     # 11-30 C：放在所有會改寫 body 的閘門之後，背景句以最終 body 判斷是否重述
     if CONTEXT_ENRICH:
         print("🧭 背景補充（同主題近期相關動態）...")
