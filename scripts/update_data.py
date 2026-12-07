@@ -6065,12 +6065,22 @@ def load_history():
             return json.load(f)
     return []
 
+def _strip_bad_chars(o):
+    """12-07：LLM 偶爾吐出 U+FFFD（如「基\ufffd礎設施」），遞迴移除，寫檔與寄信前各過一次"""
+    if isinstance(o, str):
+        return o.replace('\ufffd', '')
+    if isinstance(o, list):
+        return [_strip_bad_chars(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _strip_bad_chars(v) for k, v in o.items()}
+    return o
+
 def save_history(history):
     if DRY_RUN:
         print("  → DRY_RUN：不寫 data/history.json")
         return
     history.sort(key=lambda x: x['date'], reverse=True)
-    history = history[:7]
+    history = _strip_bad_chars(history[:7])
     os.makedirs('data', exist_ok=True)
     with open(DATA_PATH, 'w', encoding='utf-8') as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
@@ -7347,6 +7357,7 @@ if __name__ == '__main__':
     except Exception as e:
         print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
 
+    data = _strip_bad_chars(data)
     if DRY_RUN:
         write_dry_run_result(data, news_by_cat)
         print("✅ 完成（DRY_RUN：未寫 data/、未寄信、未推 Notion）")
