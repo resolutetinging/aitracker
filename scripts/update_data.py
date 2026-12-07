@@ -6095,6 +6095,27 @@ def _compact_gist(item):
     item['gist'] = {'main': str(g.get('main') or '')[:120], 'dir': g.get('dir'), 'deg': g.get('deg'),
                     'verified': {k: bool(ver.get(k)) for k in ('main_q', 'deg_q', 'cause_q')}}
 
+def _strip_private_safe(data):
+    """寫檔／寄信前的私有欄位清理（呼叫端失敗即中止）：先走 _strip_private；失敗則保守地逐卡刪掉所有底線開頭欄位
+    （gist 整個拿掉）；仍失敗或仍殘留就丟 RuntimeError，讓 workflow 失敗、不寫 history 不寄信。"""
+    try:
+        _strip_private(data)
+    except Exception as e:
+        print(f"  ⚠ 私有欄位清理失敗：{e}；改用保守清理")
+        try:
+            for sec in ('hw', 'corp', 'app'):
+                for it in (data or {}).get(sec, []) or []:
+                    if isinstance(it, dict):
+                        for k in [k for k in list(it.keys()) if str(k).startswith('_') or k == 'gist']:
+                            del it[k]
+        except Exception as e2:
+            raise RuntimeError(f"保守清理也失敗：{e2}")
+    left = [k for sec in ('hw', 'corp', 'app') for it in (data or {}).get(sec, []) or [] if isinstance(it, dict)
+            for k in it if str(k).startswith('_')]
+    if left:
+        raise RuntimeError(f"私有欄位仍殘留：{sorted(set(map(str, left)))[:5]}")
+    return data
+
 def _strip_private(data):
     """寫檔／寄信前：移除卡片私有欄位、gist 精簡化。回傳 data（原地修改）。"""
     for sec in ('hw', 'corp', 'app'):
@@ -6685,8 +6706,10 @@ def _sub_kept_ids(sub):
     return {id(x) for s in ('hw', 'corp', 'app') for x in sub.get(s, []) or [] if isinstance(x, dict)}
 
 def legacy_inplace(data, items, news_by_cat, stats=None):
-    """A 失敗退路（二審 A1）：對 items 改用舊的就地模式重跑會刪改內容的閘門（等同 main 的行為），
-    LLM 類（validate_impact、LLM 查核）套用判定模式時已存下的結果，不再呼叫 Groq。回傳被移除的卡數。"""
+    """A 失敗退路（二審 A1）：對 items 改用舊的就地模式（等同 main 的行為），不再呼叫 Groq。
+    先套用判定模式時已存下的 LLM 結果（validate_impact 修正版、LLM 查核 fix／drop），
+    再依 main 的順序跑「全部」就地閘門，確保 LLM 帶回的句子也經過同一組清理（複審：LLM 是看未刪句原卡算的）。
+    回傳被移除的卡數。"""
     items = [it for it in items if isinstance(it, dict) and not _is_placeholder(it)]
     if not items:
         return 0
@@ -6700,15 +6723,11 @@ def legacy_inplace(data, items, news_by_cat, stats=None):
                 fn(sub, *a)
             except Exception as e:
                 print(f"  ⚠ 舊就地模式 {getattr(fn, '__name__', fn)} 失敗（略過）：{e}")
-        _run(numeric_gate, news_by_cat)
-        _run(downgrade_forbidden_phrases)
+        # ① 先套 LLM 結果（判定模式時存下的；main 裡這兩步也在就地閘門之間）
         for s in ('hw', 'corp', 'app'):
             for it in sub[s]:
                 if isinstance(it.get('_vi_new'), str) and it.get('rating') in ('core', 'opp'):
                     it['impact'] = it['_vi_new']
-        _run(fix_protagonist_as_competitor)
-        if FACT_CHECK_MODE != 'off':
-            _run(fact_audit, news_by_cat)
         fc_stats = {'ok': 0, 'fixed': 0, 'dropped': 0, 'missing': 0, 'items': []}
         drops = set()
         for s in ('hw', 'corp', 'app'):
@@ -6722,7 +6741,14 @@ def legacy_inplace(data, items, news_by_cat, stats=None):
                         print(f"  ⚠ 舊就地模式套用查核結果失敗（略過該張）：{e}")
         for s in ('hw', 'corp', 'app'):
             sub[s] = [it for it in sub[s] if id(it) not in drops]
-        _run(recheck_fixed_items)
+        # ② 再依 main 順序跑全部就地閘門（套用後的內容也要被清理）
+        _run(numeric_gate, news_by_cat)
+        for fn in (downgrade_low_quality, downgrade_hallucination_patterns, downgrade_hallucinated,
+                   downgrade_forbidden_phrases):
+            _run(fn)
+        _run(fix_protagonist_as_competitor)
+        if FACT_CHECK_MODE != 'off':
+            _run(fact_audit, news_by_cat)
         _run(numeric_gate, news_by_cat)
         if ENTITY_GATE:
             _run(entity_gate, news_by_cat)
@@ -6963,9 +6989,10 @@ def gate_rewrite(data, news_by_cat, recent_titles=None, recent_items=None):
     return stats
 
 def legacy_fallback_all(data, news_by_cat):
-    """gate_rewrite 整段拋例外時的外層後備：所有仍有違規紀錄的卡（不分欄位）套舊就地模式。"""
+    """gate_rewrite 整段拋例外時的外層後備：仍有違規紀錄的卡、以及有 _orig 的卡（已重寫但可能還沒過補齊再驗）
+    一律還原原卡並套舊就地模式。"""
     items = [it for s in ('hw', 'corp', 'app') for it in (data.get(s) or [])
-             if isinstance(it, dict) and not _is_placeholder(it) and _viols(it)]
+             if isinstance(it, dict) and not _is_placeholder(it) and (_viols(it) or isinstance(it.get('_orig'), dict))]
     for it in items:
         if isinstance(it.get('_orig'), dict):
             _restore_orig(it)
@@ -8757,9 +8784,10 @@ if __name__ == '__main__':
         print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
 
     try:
-        _strip_private(data)   # 12-07：移除卡片私有欄位（違規紀錄等）、gist 精簡化，寫檔／寄信前
+        _strip_private_safe(data)   # 12-07：移除卡片私有欄位（違規紀錄等）、gist 精簡化，寫檔／寄信前
     except Exception as e:
-        print(f"  ⚠ 私有欄位清理失敗：{e}")
+        print(f"❌ 私有欄位無法清除，中止寫檔與寄信：{e}")
+        sys.exit(1)
     data = _strip_bad_chars(data)
     if DRY_RUN:
         write_dry_run_result(data, news_by_cat)
