@@ -197,6 +197,14 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .ctx-box li a{color:var(--hw);text-decoration:none;}
 .ctx-box li a:hover{text-decoration:underline;}
 .ctx-box .ctx-src{color:var(--muted);}
+/* 12-07 其他標題（只有標題素材、未做成卡片）：沿用 impact-box 底色與 ctx-box 清單樣式 */
+.oh-box{margin-top:12px;}
+.oh-box .oh-note{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.oh-box ul{margin:0;padding-left:18px;}
+.oh-box li{font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:3px;}
+.oh-box li a{font-size:11px;margin-left:6px;white-space:nowrap;color:var(--hw);text-decoration:none;}
+.oh-box li a:hover{text-decoration:underline;}
+.oh-box .oh-sec{font-size:11px;color:var(--muted);margin-right:4px;}
 .impact-chain{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;}
 .cn{border:1px solid var(--border2);border-radius:5px;padding:3px 9px;background:var(--card);color:var(--text2);white-space:nowrap;}
 .cn-up  {border-color:#4a8a6a;color:#2a5a40;background:rgba(74,138,106,.08);}
@@ -865,6 +873,23 @@ function isNoiseEmpty(item) {
   return !item.body || !item.body.trim();
 }
 function visibleItems(arr) { return (arr || []).filter(i => !isNoiseEmpty(i)); }
+// 12-07：其他標題清單（daily pipeline 把只有標題素材的新聞改放這裡，不做成卡片）。
+// 文字全數 _arcEsc、連結只准 http(s)；sec 指定時只列該分區，不指定列全部（本週記錄用）
+const OH_SEC_LABEL = {hw:'硬體', corp:'巨頭', app:'應用'};
+function otherHeadlinesHtml(d, sec) {
+  const rows = (d && Array.isArray(d.other_headlines) ? d.other_headlines : [])
+    .filter(r => r && typeof r.title === 'string' && r.title.trim() && (!sec || r.sec === sec))
+    .slice(0, 15);
+  if (!rows.length) return '';
+  const lis = rows.map(r => {
+    const href = (typeof r.source === 'string' && /^https?:\/\//i.test(r.source.trim())) ? r.source.trim() : '';
+    const lbl = _arcEsc(r.source_label || '來源');
+    const link = href ? `<a href="${_arcEsc(href)}" target="_blank" rel="noopener">${lbl} →</a>` : `<span class="oh-sec">${lbl}</span>`;
+    const tag = (!sec && OH_SEC_LABEL[r.sec]) ? `<span class="oh-sec">［${OH_SEC_LABEL[r.sec]}］</span>` : '';
+    return `<li>${tag}${_arcEsc(r.title)}${link}</li>`;
+  }).join('');
+  return `<div class="impact-box oh-box"><div class="impact-title">其他標題</div><div class="oh-note">只取得標題、沒有內文素材，未做成分析卡片；請點連結看原文</div><ul>${lis}</ul></div>`;
+}
 function newsGrid(arr, ptype, showInsight) {
   const v = visibleItems(arr);
   return v.length
@@ -1002,7 +1027,7 @@ async function renderHW(d) {
     </div>
 
     <div class="sec-title">本日重點新聞 · ${fmtDate(d.date)}</div>
-    ${newsGrid(d.hw, 'hw')}`;
+    ${newsGrid(d.hw, 'hw')}${otherHeadlinesHtml(d, 'hw')}`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -1028,7 +1053,7 @@ async function renderCorp(d) {
       <div style="font-size:10px;color:var(--muted);margin-top:6px;">${_hwE(ref.corp.capex_note)}</div>
     </div>
     <div class="sec-title">本日重點新聞 · ${fmtDate(d.date)}</div>
-    ${newsGrid(d.corp, 'corp')}`;
+    ${newsGrid(d.corp, 'corp')}${otherHeadlinesHtml(d, 'corp')}`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -1070,7 +1095,7 @@ function renderApp(d) {
     <div class="sec-title">四大技術層面 — 關注框架</div>
     <div class="app-sector-grid">${sectorHtml}</div>
     <div class="sec-title">本日重點新聞 · ${fmtDate(d.date)}</div>
-    ${newsGrid(d.app, 'app')}`;
+    ${newsGrid(d.app, 'app')}${otherHeadlinesHtml(d, 'app')}`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -2820,7 +2845,7 @@ function renderHistory(hist) {
           <span class="hist-toggle" id="ht${i}">▼</span>
         </div>
       </div>
-      <div class="hist-body hidden" id="hb${i}">${noteSection}${auditSection}${ws}${hw}${co}${ap}</div>
+      <div class="hist-body hidden" id="hb${i}">${noteSection}${auditSection}${ws}${hw}${co}${ap}${otherHeadlinesHtml(d)}</div>
     </div>`;
   }).join('');
   document.getElementById('panel-hist').innerHTML = `

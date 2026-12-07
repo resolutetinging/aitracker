@@ -162,6 +162,20 @@ if os.environ.get('TITLE_ECHO_GATE', '').strip() == '0':
 ANALYSIS_FILL = True
 if os.environ.get('ANALYSIS_FILL', '').strip() == '0':
     ANALYSIS_FILL = False
+# 12-07 D＋A＋B（使用者 12-07：品質變差，查證時要花很多時間想在寫什麼；診斷：生成後 34 關中至少 8 關就地刪句改寫，
+#    沒有一關保證整卡讀得通；另有「句句有出處卻主旨抓錯、方向誇大」類閘門攔不到）。三個開關預設開，設 0 回到舊行為：
+#    GIST_FIRST：主生成／補深每卡先回結構欄位 gist（主旨、受影響對象、方向、程度、因果，各附原文引用句），
+#       程式檢查引用句出自素材、標題強詞不超過程度、impact／chain 方向與 gist 一致、因果無引用時 impact 須推論語氣。
+#    GATE_REWRITE：會就地刪句／改寫的閘門改成只記違規；有違規的卡整卡重寫一次（D 格式），重寫後再跑同一組閘門，
+#       仍違規 → title／body 違規移除、只有分析欄違規改 B 主題格式（不再刪句）。
+#    MATERIAL_TIER_FORMAT：desc_only 卡 body 事件一句＋程式依主題產生「為什麼值得關注」；headline_only 不做卡，
+#       改放當日 other_headlines（標題＋連結）。
+GIST_FIRST = _env_int('GIST_FIRST', 1) != 0
+GATE_REWRITE = _env_int('GATE_REWRITE', 1) != 0
+GATE_REWRITE_LLM_RECHECK = _env_int('GATE_REWRITE_LLM_RECHECK', 1) != 0
+MATERIAL_TIER_FORMAT = _env_int('MATERIAL_TIER_FORMAT', 1) != 0
+# 主生成每卡多回 gist 約 130–150 tokens（3 卡約 400），計入預期 completion，新聞字數預算會相應縮減（make_prompt）
+GIST_COMPLETION_EXTRA = _env_int('GIST_COMPLETION_EXTRA', 400)
 # B 生成後比對：卡片數字/日期/型號是否出現在所掛 source 的素材原文。
 #    off＝不跑；log＝只寫 run_stats.fact_audit，不改卡片與評級；
 #    enforce＝刪除含疑似補寫的句子，刪完不達標 core→opp，全部句子都疑似則 rating 改 noise（預設）。環境變數 FACT_CHECK_MODE 覆寫。
@@ -1996,6 +2010,12 @@ DESC_ONLY_RULES = (
     "using only facts in that description (no added scope, region, comparison or trend), rating at most opp\n"
 )
 
+# 12-07 B：MATERIAL_TIER_FORMAT 開啟時 desc_only 卡固定為「事件一句」（impact／insight 由程式依主題產生）
+DESC_ONLY_RULES_TIER = (
+    "- ENTRIES WITH NO TEXT AFTER SOURCE_URL (description only, not [HEADLINE_ONLY]): body is exactly ONE sentence "
+    "stating the event (who did what, key number) using only facts in that description; rating at most opp\n"
+)
+
 BASE_NEWS_CHAR_BUDGET = 3500
 MAX_NEWS_CHAR_BUDGET = 8000
 REFERENCE_BUCKET_SIZE = 30  # hw/app 常態bucket大小
@@ -2253,6 +2273,27 @@ MAIN_TOKEN_CALIBRATION = 0.84
 MAIN_EXPECTED_COMPLETION = {'hw': 1170, 'corp': 1270, 'app': 910}
 MAIN_TOKEN_SAFETY = 300
 
+# 12-07 D 主旨先行：每卡先填 gist（事實欄位＋原文引用句），再依 gist 寫 title/body/impact/insight。
+#    引用句必須逐字抄自素材（程式比對）；dir／deg 只准下列值（程式依此檢查標題用詞、impact／chain 方向）。
+GIST_DIRS = ('up', 'down', 'mixed', 'neutral')
+GIST_DEGREES = ('全面', '部分', '有限', '不確定')
+GIST_ITEM_SCHEMA = ('"gist":{"main":"zh-TW one sentence: who did what","main_q":"verbatim sentence copied from the source",'
+                    '"who":"affected party (company/product/sector)","dir":"up|down|mixed|neutral",'
+                    '"deg":"全面|部分|有限|不確定","deg_q":"verbatim source sentence showing the scope",'
+                    '"cause":"zh-TW: why the event affects who","cause_q":"verbatim source sentence stating the cause, or empty"}')
+GIST_RULES = (
+    "- GIST FIRST: fill gist BEFORE title/body/impact. main_q/deg_q/cause_q are copied verbatim from that entry's "
+    "source text (max 25 words each; never paraphrase, never translate); cause_q is \"\" when the source does not state why. "
+    "dir = direction of the effect on who (mixed = 波動/有增有減); deg = scope (全面 only when the source says all/entirely). "
+    "Then: title wording must not exceed deg (unless deg is 全面, never use 衝擊/重挫/暴跌/停擺/全面/癱瘓/斷供/重創); "
+    "every arrow about who in impact must match dir (mixed → write 波動, no ↑/↓; neutral → no arrow); "
+    "if cause_q is empty, every impact sentence must be hedged (可能/若/或將)\n"
+)
+
+def _main_expected_completion(category):
+    """12-07 D：GIST_FIRST 時每卡多回 gist，預期 completion 加 GIST_COMPLETION_EXTRA（關閉時與舊值相同）。"""
+    return MAIN_EXPECTED_COMPLETION.get(category, 1270) + (GIST_COMPLETION_EXTRA if GIST_FIRST else 0)
+
 def make_prompt(news_context, category, recent_titles=None, avoid_items=None,
                 exclude_entries=None, sent_out=None):
     budget = _category_char_budget(category)
@@ -2263,7 +2304,7 @@ def make_prompt(news_context, category, recent_titles=None, avoid_items=None,
         prompt = _make_prompt_once(news_context, category, recent_titles, avoid_items,
                                    exclude_entries, tmp_sent, char_budget=budget)
         est_prompt = int((sys_tok + estimate_tokens(prompt)) * MAIN_TOKEN_CALIBRATION)
-        est = est_prompt + MAIN_EXPECTED_COMPLETION.get(category, 1270) + MAIN_TOKEN_SAFETY
+        est = est_prompt + _main_expected_completion(category) + MAIN_TOKEN_SAFETY
         if est <= MAIN_CALL_TOKEN_TARGET or budget <= MAIN_MIN_NEWS_CHARS:
             break
         cut = int((est - MAIN_CALL_TOKEN_TARGET) / MAIN_TOKEN_CALIBRATION * 3.5) + 100
@@ -2273,7 +2314,7 @@ def make_prompt(news_context, category, recent_titles=None, avoid_items=None,
     try:
         RUN_STATS.setdefault('main_call_estimate', {})[category] = {
             'news_char_budget': budget, 'est_prompt_tokens': est_prompt,
-            'est_completion_tokens': MAIN_EXPECTED_COMPLETION.get(category, 1270),
+            'est_completion_tokens': _main_expected_completion(category),
             'safety': MAIN_TOKEN_SAFETY, 'est_total_tokens': est, 'target': MAIN_CALL_TOKEN_TARGET}
     except Exception:
         pass
@@ -2320,6 +2361,10 @@ def _make_prompt_once(news_context, category, recent_titles=None, avoid_items=No
     )
     category_desc = CATEGORY_DESC[category]
     cross_block = build_cross_bucket_block(avoid_items) if (CROSS_BUCKET_AVOID and category == 'corp') else ""
+    # 12-07 D：GIST_FIRST 關閉時兩段皆為空字串，prompt 與舊版逐字相同
+    gist_item = (GIST_ITEM_SCHEMA + ',') if GIST_FIRST else ''
+    gist_rules = GIST_RULES if GIST_FIRST else ''
+    desc_rules = DESC_ONLY_RULES_TIER if MATERIAL_TIER_FORMAT else DESC_ONLY_RULES
 
     prompt = f"""You are an AI supply chain analyst. Analyze the news below and output pure JSON (start directly with {{).
 
@@ -2332,7 +2377,7 @@ TARGET CATEGORY (generate items for THIS category only):
 OUTPUT FORMAT:
 {{"date":"{DATE_STR}","is_sunday":{str(IS_SUNDAY).lower()},"{category}":[ITEMS],"glossary_new":[{{"term":"","full":"","def":"2-3 sentences","why":"why it matters","category":"semiconductor|ai_technique|hardware|role"}}],"weekly_summary":{weekly_val}}}
 
-Each ITEM: {{"title":"Traditional Chinese title","layer":"sublayer","body":"1 to 3 sentences, ALL about the SAME single news event. Write ONLY as many sentences as the source material actually supports with a distinct fact — every sentence must contain at least one specific number, date, or named entity from the source AND must state a fact NOT already stated in a previous sentence. HARD MINIMUM BAR: the total body must be at least 60 Traditional Chinese characters long AND must contain at least 1 distinct concrete fact (pick one: specific numbers/quantities, technical specs, monetary amounts, timelines/dates, or place names/locations) PLUS at least 1 clearly named entity (a specific company, institution, or product name) — a sentence with neither a concrete fact nor a named entity (pure vague restatement of the headline) is NOT acceptable and must not be treated as done. A single honest, fact-dense sentence is ALWAYS better than 3 sentences where sentences 2-3 restate sentence 1 in different words or add generic unsourced reasoning (e.g. speculation about competitors, job creation, timelines like 'will launch soon', or vague ambition/expansion framing) — that kind of padding gets the whole item rejected as noise, so never do it. If the source material genuinely cannot support 60 characters with 1 concrete fact and 1 named entity, do NOT pad with generic reasoning to reach the length — rate the item noise instead.","impact":"2-3 sentences in zh-TW tracing the upstream/downstream ripple effects on the SUPPLY CHAIN. Structure: (1) direct effect on the closest supply chain tier (e.g. TSMC capacity, HBM ASP, OSAT utilization); (2) second-order effect on the next tier; (3) if applicable, end-market or competitor implication. Every claim must be traceable to the news source — do NOT just rephrase the body. NEVER say '可能會影響X' without stating the direction (↑/↓) and mechanism. NEVER mention stock prices.","rating":"core|opp|noise","insight":"1-sentence investor takeaway","source_label":"source name","source":"use SOURCE_URL value or empty string"}}
+Each ITEM: {{{gist_item}"title":"Traditional Chinese title","layer":"sublayer","body":"1 to 3 sentences, ALL about the SAME single news event. Write ONLY as many sentences as the source material actually supports with a distinct fact — every sentence must contain at least one specific number, date, or named entity from the source AND must state a fact NOT already stated in a previous sentence. HARD MINIMUM BAR: the total body must be at least 60 Traditional Chinese characters long AND must contain at least 1 distinct concrete fact (pick one: specific numbers/quantities, technical specs, monetary amounts, timelines/dates, or place names/locations) PLUS at least 1 clearly named entity (a specific company, institution, or product name) — a sentence with neither a concrete fact nor a named entity (pure vague restatement of the headline) is NOT acceptable and must not be treated as done. A single honest, fact-dense sentence is ALWAYS better than 3 sentences where sentences 2-3 restate sentence 1 in different words or add generic unsourced reasoning (e.g. speculation about competitors, job creation, timelines like 'will launch soon', or vague ambition/expansion framing) — that kind of padding gets the whole item rejected as noise, so never do it. If the source material genuinely cannot support 60 characters with 1 concrete fact and 1 named entity, do NOT pad with generic reasoning to reach the length — rate the item noise instead.","impact":"2-3 sentences in zh-TW tracing the upstream/downstream ripple effects on the SUPPLY CHAIN. Structure: (1) direct effect on the closest supply chain tier (e.g. TSMC capacity, HBM ASP, OSAT utilization); (2) second-order effect on the next tier; (3) if applicable, end-market or competitor implication. Every claim must be traceable to the news source — do NOT just rephrase the body. NEVER say '可能會影響X' without stating the direction (↑/↓) and mechanism. NEVER mention stock prices.","rating":"core|opp|noise","insight":"1-sentence investor takeaway","source_label":"source name","source":"use SOURCE_URL value or empty string"}}
 
 RULES:
 - ITEM COUNT: if the NEWS above contains 2 or more distinct, concrete events that fit the TARGET CATEGORY, output 2-4 items (one item per distinct event, most material first); output exactly 1 real item only when there is exactly one such event; NEVER pad the count by splitting one event into several items, by repeating an event, or by inventing anything — every item must still obey all source-fidelity rules below
@@ -2351,7 +2396,7 @@ RULES:
 - impact: besides the rules in the ITEM format above, name the upstream suppliers, downstream customers, and competing alternatives affected, each with direction (↑/↓) and mechanism
 - glossary_new: required, 1-3 terms from today's news that readers may not know
 {SOURCE_FIDELITY_RULES}{person_name_rule_text()}
-{HEADLINE_ONLY_RULES}{DESC_ONLY_RULES}- All titles, body, impact, insight in Traditional Chinese (zh-TW)
+{HEADLINE_ONLY_RULES}{desc_rules}{gist_rules}- All titles, body, impact, insight in Traditional Chinese (zh-TW)
 - weekly_summary: {weekly_rule}
 {no_repeat_str}
 {notes_ctx}{cross_block}"""
@@ -2540,7 +2585,17 @@ def validate_impact(data):
                     if item['title'] == fix['title'] and 'impact' in fix:
                         old = item.get('impact', '')
                         new = fix['impact']
-                        if new != old:
+                        if new != old and _reporting():
+                            # 12-07 A：判定模式——LLM 的修正版只用來找出被刪掉的句子，記違規，不回寫
+                            new_n = re.sub(r'\s+', '', new or '')
+                            gone = [x.strip() for x in re.split(r'(?<=[。！？；])', old or '')
+                                    if x.strip() and re.sub(r'\s+', '', x) not in new_n]
+                            if not (new or '').strip():
+                                _viol(item, 'validate_impact', 'impact', old, 'impact 整體缺 title／body 因果依據')
+                            for g in gone:
+                                _viol(item, 'validate_impact', 'impact', g, 'impact 此句缺 title／body 因果依據')
+                            fixed += 1
+                        elif new != old:
                             item['impact'] = new
                             fixed += 1
                             print(f"  ✓ impact 修正：{item['title'][:40]}")
@@ -2879,6 +2934,12 @@ def downgrade_forbidden_phrases(data):
                 if _contains_stale_date(body):
                     print(f"  ↓ 日期幻覺→opp：{item.get('title','')[:50]}")
                     item['rating'] = 'opp'
+                elif _reporting():
+                    # 12-07 A：判定模式——命中禁句的句子只記違規，交整卡重寫
+                    for f_, txt_ in (('body', body), ('insight', insight)):
+                        for sent in re.split(r'(?<=[。！？])', txt_ or ''):
+                            if sent.strip() and any(pat.search(sent) for pat in FORBIDDEN_PATS):
+                                _viol(item, 'forbidden_phrases', f_, sent.strip(), '命中禁句（套話）')
                 else:
                     # 禁句：只刪除命中的句子，保留卡片
                     new_body, body_dropped = _drop_matching_sentences(body, FORBIDDEN_PATS)
@@ -2901,6 +2962,9 @@ def downgrade_forbidden_phrases(data):
                         item['rating'] = 'opp'
             if impact:
                 for pat in FORBIDDEN_PATS:
+                    if pat.search(impact) and _reporting():
+                        _viol(item, 'forbidden_phrases', 'impact', impact, 'impact 命中模板句')
+                        break
                     if pat.search(impact):
                         print(f"  ✕ 模板 impact 清除：{item.get('title','')[:50]}")
                         item['impact'] = None
@@ -2936,6 +3000,10 @@ def fix_protagonist_as_competitor(data):
                         print(f"  ✕ 主角矛盾移除：'{sent.strip()[:60]}' ({co} 是主角)")
                         break
                 if not conflict:
+                    new_sentences.append(sent)
+                elif _reporting():
+                    # 12-07 A：判定模式只記違規
+                    _viol(item, 'protagonist_as_competitor', 'impact', sent.strip(), '主角被寫成競爭對手／受損方')
                     new_sentences.append(sent)
                 else:
                     changed = True
@@ -3879,6 +3947,12 @@ def deepen_thin_cards(data, news_by_cat):
                     item['impact'] = impact.strip()
                 item['insight'] = insight
                 item['chain'] = chain
+                if GIST_FIRST:
+                    # 12-07 D：舊 gist 是依舊素材寫的，換成重寫回傳的 gist（沒回就清掉，gist_gate 會列缺漏交重寫）
+                    if isinstance(new.get('gist'), dict):
+                        item['gist'] = new['gist']
+                    else:
+                        item.pop('gist', None)
                 item.pop('thin_source', None)
                 item.pop('headline_only', None)   # 已用全文重寫，不再是只有標題的卡
                 item.pop('desc_only', None)       # 11-17：同上，不再是只有描述的卡
@@ -4319,6 +4393,11 @@ def _make_deepen_prompt(item, url, text, want_title=False):
     else:
         title_line = f"Card title (do not change): {item.get('title','')}\n"
         out_line = 'Output: {"body":"...","impact":"...","insight":"...","chain":[{"label":"...","type":"up"}]}\n'
+    gist_rules = ''
+    if GIST_FIRST:
+        # 12-07 D：補深重寫也先回 gist（關閉時 prompt 與舊版逐字相同）
+        out_line = out_line.replace('Output: {', 'Output: {' + GIST_ITEM_SCHEMA + ',', 1)
+        gist_rules = GIST_RULES
     return (
         "You are an AI supply chain analyst. Rewrite ONE news card using the full article text below. "
         "Output pure JSON only (start directly with {), no markdown.\n"
@@ -4346,6 +4425,7 @@ def _make_deepen_prompt(item, url, text, want_title=False):
         "(if body says funding is cut or reduced, insight and chain must not read as a funding increase or a bullish outcome).\n"
         "- All text fields in Traditional Chinese only (company and product names may stay in original language); "
         "use Taiwan terms: 晶片, 記憶體, 軟體, 硬體, 影片, 程式, 智慧, 網路, 品質, 資訊.\n"
+        + gist_rules
     )
 
 def _swap_to_full_material(news_by_cat, sec, url, text):
@@ -4514,6 +4594,16 @@ def fact_audit(data, news_by_cat, mode=None):
                        'title_suspects': [s['token'] for s in res.get('title_suspects', [])]}
                 if mode == 'enforce' and res['suspects'] and low:
                     audit['low_coverage']['skipped_enforce'] += 1
+                elif mode == 'enforce' and res['suspects'] and _reporting():
+                    # 12-07 A：判定模式——含疑似補寫字串的句子只記違規，交整卡重寫
+                    toks = [s_['token'] for s_ in res['suspects']]
+                    for f_ in ('body', 'insight'):
+                        for p_ in _fa_split_sentences(item.get(f_) or ''):
+                            hit = [t for t in toks if p_.strip() and _fa_token_in(t, _fa_norm_body(p_))]
+                            if hit:
+                                _viol(item, 'fact_audit', f_, p_.strip(), '原文找不到：' + '、'.join(hit))
+                    rec['action'] = 'reported'
+                    audit['enforced'] += 1
                 elif mode == 'enforce' and res['suspects']:
                     # 標題疑似只記錄，不刪改、不降評；單張卡例外不中斷其餘卡片
                     try:
@@ -4830,7 +4920,7 @@ def enforce_desc_only(data, news_by_cat):
                     continue
                 item['desc_only'] = True
                 stats['marked'] += 1
-                if limit_desc_body(item):
+                if not _reporting() and limit_desc_body(item):   # 12-07 A：判定模式不截句（格式交給 B／整卡重寫）
                     stats['body_trimmed'] += 1
                 if item.get('rating') == 'core':
                     item['rating'] = 'opp'
@@ -5112,7 +5202,24 @@ def numeric_gate(data, news_by_cat):
                 title = item.get('title') or ''
                 bad_title = numbers_unsupported(title, src)
                 conflict = numbers_contradict(title, item.get('body') or '', src) if bad_title else []
-                if conflict:
+                if _reporting():
+                    # 12-07 A：判定模式——只記違規（標題＝high、body 句＝medium），不刪句也不移除，交整卡重寫
+                    reason = ''
+                    if conflict or bad_title:
+                        reason = ('標題與內文數字矛盾：' + '、'.join(f"{a} vs {b}" for a, b in conflict)) if conflict \
+                            else ('標題數字無原文出處：' + '、'.join(bad_title))
+                        _viol(item, 'numeric_gate', 'title', title, reason, 'high')
+                    for p_ in _fa_split_sentences(item.get('body') or ''):
+                        if not p_.strip():
+                            continue
+                        bad_ = numbers_unsupported(p_, src)
+                        if COMPARE_GATE:
+                            bad_ = bad_ + [c + '（原文無比較基準）' for c in compare_unsupported(p_, src)]
+                        if bad_:
+                            r_ = 'body 數字無原文出處：' + '、'.join(bad_)
+                            _viol(item, 'numeric_gate', 'body', p_.strip(), r_)
+                            reason = reason or r_
+                elif conflict:
                     # 標題數字無出處、內文接近值有出處 → 標題寫錯（例：68.7 萬 vs 678,000）
                     removals.append(item)
                     stats['contradiction_removed'] += 1
@@ -5473,8 +5580,9 @@ def entity_gate(data, news_by_cat):
     for sec in ('hw', 'corp', 'app'):
         removals = []
         for item in data.get(sec, []) or []:
-            if not isinstance(item, dict) or _is_placeholder(item) \
-                    or item.get('headline_only') or item.get('desc_only'):
+            # 12-07 A：判定模式下 desc_only 卡也查（只查 body，分析欄最後由 B 覆寫）
+            if not isinstance(item, dict) or _is_placeholder(item) or item.get('headline_only') \
+                    or (item.get('desc_only') and not _reporting()):
                 continue
             try:
                 mat = _material_for(item, idx)
@@ -5482,6 +5590,9 @@ def entity_gate(data, news_by_cat):
                     stats['no_material'] += 1
                     continue
                 stats['cards_checked'] += 1
+                if _reporting():
+                    _entity_report(item, mat, stats)
+                    continue
                 ctx = _eg_source_ctx(mat['text'])
                 title = item.get('title') or ''
                 events = []
@@ -5875,6 +5986,13 @@ def future_date_gate(data, news_by_cat=None):
                             kept.append(p)
                     if not dropped:
                         continue
+                    if _reporting():
+                        # 12-07 A：判定模式只記違規
+                        for fut, p in dropped:
+                            stats['reported'] = stats.get('reported', 0) + 1
+                            _viol(item, 'future_date_gate', field, p,
+                                  f"未來日期無未來語氣：{'、'.join(fut)}（執行日 {DATE_STR}）")
+                        continue
                     new = ''.join(kept).strip()
                     if field == 'body' and not new:
                         removals.append(item)
@@ -5901,6 +6019,649 @@ def future_date_gate(data, news_by_cat=None):
             data[sec] = [it for it in data.get(sec, []) if not any(it is r for r in removals)]
             if not data[sec]:
                 data[sec] = [make_placeholder_item(sec)]
+    return stats
+
+# ══════════════════════════════════════════════════════════════════
+#  12-07 D＋A＋B：主旨先行（gist）、閘門只判定＋整卡重寫、依素材等級決定格式
+#  開關：GIST_FIRST／GATE_REWRITE／GATE_REWRITE_LLM_RECHECK／MATERIAL_TIER_FORMAT（見檔頭設定區）
+#  違規紀錄 _VIOLATIONS[id(item)] = [{gate, field, text, reason, severity, hint?}]
+#  field：title／body／impact／insight／chain／gist／format（format 只供 B 排版，不進最終判定）
+# ══════════════════════════════════════════════════════════════════
+_GATE_REPORT = {'on': False}   # main 依 GATE_REWRITE 開啟；測試可直接切換
+_VIOLATIONS = {}
+_REWRITTEN_IDS = set()
+
+def _reporting():
+    """閘門判定模式：True＝只記違規不就地刪改（GATE_REWRITE）。"""
+    return bool(_GATE_REPORT.get('on'))
+
+def _viol(item, gate, field, text, reason, sev='medium', hint=None):
+    """記一筆違規（同閘門、欄位、句子、理由重複時不重記）；紀錄失敗只印警告。"""
+    try:
+        lst = _VIOLATIONS.setdefault(id(item), [])
+        rec = {'gate': gate, 'field': field, 'text': (text or '')[:200],
+               'reason': (reason or '')[:200], 'severity': sev}
+        for v in lst:
+            if all(v.get(k) == rec[k] for k in ('gate', 'field', 'text', 'reason')):
+                return
+        if hint:
+            rec['hint'] = hint
+        lst.append(rec)
+    except Exception as e:
+        print(f"  ⚠ 違規紀錄失敗（{gate}，不影響資料生成）：{e}")
+
+def _fc_fields(item, r):
+    """LLM 查核 fix 涉及哪些欄位：回傳值與原卡不同的欄位；都相同時看理由點名的欄位；仍判不出算 body。"""
+    out = []
+    for f in ('title', 'body', 'impact', 'insight', 'chain'):
+        v = r.get(f)
+        if f == 'chain':
+            if isinstance(v, list) and v and v != item.get('chain'):
+                out.append(f)
+        elif isinstance(v, str) and v.strip() and v.strip() != (item.get(f) or '').strip():
+            out.append(f)
+    if out:
+        return out
+    low = str(r.get('reason') or '').lower()
+    for f, keys in (('impact', ('impact', '影響')), ('insight', ('insight', '洞察', '注意方向')),
+                    ('chain', ('chain', '連鎖', '節點'))):
+        if any(k in low for k in keys):
+            out.append(f)
+    return out or ['body']
+
+def _entity_report(item, mat, stats):
+    """entity_gate 判定模式：原文沒有的實體、範圍擴大的句子、chain 節點只記違規（desc_only 卡只查 body）。"""
+    ctx = _eg_source_ctx(mat['text'])
+    title = item.get('title') or ''
+    desc = bool(item.get('desc_only'))
+    if not desc and isinstance(item.get('chain'), list):
+        for node in item['chain']:
+            label = node.get('label', '') if isinstance(node, dict) else str(node)
+            bad = entities_unsupported(label, ctx)
+            if bad:
+                stats['reported'] = stats.get('reported', 0) + 1
+                _viol(item, 'entity_gate', 'chain', label, '原文無：' + '、'.join(bad))
+    for field in (('body',) if desc else ('body', 'impact', 'insight')):
+        text = item.get(field)
+        if not isinstance(text, str) or not text.strip():
+            continue
+        for p in _fa_split_sentences(text):
+            if not p.strip():
+                continue
+            bad = entities_unsupported(p, ctx)
+            scope = [] if (bad or not ENTITY_SCOPE_GATE) else scope_expanded(p, ctx, title)
+            if bad or scope:
+                stats['reported'] = stats.get('reported', 0) + 1
+                reason = ('原文無：' + '、'.join(bad)) if bad else ('範圍擴大：' + '；'.join(scope))
+                _viol(item, 'entity_gate', field, p.strip(), reason)
+
+# ── D：gist 程式檢查 ──
+_GIST_DIR_ALIAS = {
+    'up': 'up', '↑': 'up', '增': 'up', '上升': 'up', 'increase': 'up', 'positive': 'up',
+    'down': 'down', '↓': 'down', '減': 'down', '下降': 'down', 'decrease': 'down', 'negative': 'down',
+    'mixed': 'mixed', '波動': 'mixed', '↕': 'mixed', 'volatile': 'mixed', 'both': 'mixed',
+    'neutral': 'neutral', '中性': 'neutral', 'none': 'neutral', 'flat': 'neutral',
+}
+_GIST_DEG_ALIAS = {
+    '全面': '全面', 'full': '全面', 'all': '全面', 'entire': '全面', 'total': '全面',
+    '部分': '部分', 'partial': '部分', 'part': '部分', 'specific': '部分',
+    '有限': '有限', 'limited': '有限', 'minor': '有限',
+    '不確定': '不確定', 'uncertain': '不確定', 'unknown': '不確定', '尚未定案': '不確定', '未定': '不確定',
+}
+# 標題強詞：只有 deg＝全面（且 deg_q 出自原文）才准用
+GIST_STRONG_TITLE_WORDS = ('衝擊', '重挫', '暴跌', '崩跌', '停擺', '全面', '癱瘓', '斷供', '重創', '腰斬',
+                           '崩盤', '急凍', '封殺', '徹底', '全數', '大舉', '暴增', '狂飆', '飆升', '激增', '驟降', '銳減')
+# 單向強詞：dir＝波動／中性時不准用
+GIST_ONE_WAY_WORDS = ('暴增', '狂飆', '飆升', '大漲', '激增', '重挫', '暴跌', '崩跌', '大跌', '驟降', '銳減',
+                      '腰斬', '崩盤', '衝擊')
+_GIST_HEDGE = re.compile(r'可能|若|或將|恐|預期|預估|推測|或許|有望|可望|預計|料將|估計|如果|一旦|或會|假如|倘若')
+_GIST_WHO_STOP = frozenset(('需求', '市場', '產業', '供應', '公司', '廠商', '業者', '企業', '客戶', '供應鏈', '相關'))
+_GIST_TYPES_OK = {'up': ('up',), 'down': ('down',), 'mixed': ('warn', 'neutral'), 'neutral': ('neutral', 'warn')}
+
+def _gist_norm(t):
+    return re.sub(r'[\W_]+', '', _html_unescape(t or '')).lower()
+
+def gist_quote_in_source(q, src):
+    """引用句是否出自素材：去空白、標點、大小寫後為素材子字串（至少 8 個字元）。"""
+    nq = _gist_norm(q if isinstance(q, str) else '')
+    return len(nq) >= 8 and nq in _gist_norm(src if isinstance(src, str) else '')
+
+def _gist_who_tokens(who):
+    """受影響對象拆成多個對象（只以頓號、逗號、斜線、與／和／及分開，不拆空白：「AI 玩具賣家」是一個對象）。"""
+    who = who if isinstance(who, str) else '、'.join(str(x) for x in who) if isinstance(who, list) else ''
+    toks = [t.strip() for t in re.split(r'[、,，/／;；]+|與|和|及', who) if t and len(t.strip()) >= 2]
+    return [t for t in toks if t not in _GIST_WHO_STOP and t.upper() not in ('AI', 'GPU')]
+
+def _gist_mentions(who_toks, text):
+    """text 是否提到任一受影響對象（比對時忽略空白與大小寫）。"""
+    t = re.sub(r'\s+', '', text or '').lower()
+    return any(re.sub(r'\s+', '', w).lower() in t for w in who_toks)
+
+def _gist_norm_fields(g):
+    """回傳 (dir, deg)，不合法時為 None。"""
+    d = _GIST_DIR_ALIAS.get(str(g.get('dir') or '').strip().lower())
+    e = _GIST_DEG_ALIAS.get(str(g.get('deg') or '').strip().lower())
+    return d, e
+
+def gist_violations(item, src_text):
+    """D 四項程式檢查（不改卡片）：回傳 [(field, text, reason)]。src_text＝該卡素材原文（找不到素材為 ''）。
+    desc_only 卡只查標題強度（分析欄最後由 B 覆寫）。"""
+    out = []
+    g = item.get('gist')
+    title = item.get('title') or ''
+    desc = bool(item.get('desc_only'))
+    if not isinstance(g, dict) or not str(g.get('main') or '').strip():
+        return [('gist', '', 'gist 缺漏（主旨欄空白）')]
+    d, e = _gist_norm_fields(g)
+    if d is None or e is None:
+        out.append(('gist', f"dir={g.get('dir')} deg={g.get('deg')}", 'gist 方向或程度欄不是規定值'))
+    # ① 引用句須出自素材
+    if not gist_quote_in_source(g.get('main_q'), src_text):
+        out.append(('gist', str(g.get('main_q') or '')[:120], '主旨引用句不在素材原文'))
+    deg_ok = gist_quote_in_source(g.get('deg_q'), src_text)
+    if str(g.get('deg_q') or '').strip() and not deg_ok:
+        out.append(('gist', str(g.get('deg_q') or '')[:120], '程度引用句不在素材原文'))
+    cause_ok = gist_quote_in_source(g.get('cause_q'), src_text)
+    # ② 標題用詞強度不得超過程度（程度引用句不在原文時，程度一律視為不確定）
+    eff_deg = e if (e and deg_ok) else '不確定'
+    if eff_deg != '全面':
+        hit = [w for w in GIST_STRONG_TITLE_WORDS if w in title]
+        if hit:
+            out.append(('title', title, f"標題用詞「{'、'.join(hit)}」強於程度欄（{eff_deg}）"))
+    if d in ('mixed', 'neutral'):
+        hit = [w for w in GIST_ONE_WAY_WORDS if w in title]
+        if hit and not any(x[0] == 'title' for x in out):
+            out.append(('title', title, f"方向欄為{'波動' if d == 'mixed' else '中性'}，標題卻用單向詞「{'、'.join(hit)}」"))
+    if desc:
+        return out
+    # ③ impact／chain 方向須與方向欄一致（只看提到受影響對象的句子／節點）
+    who = _gist_who_tokens(g.get('who'))
+    impact = item.get('impact') if isinstance(item.get('impact'), str) else ''
+    if d and who and impact:
+        for sent in re.split(r'[。！？；;\n]|(?=\(\d\))|(?=\d\))', impact):
+            if not sent.strip() or not _gist_mentions(who, sent):
+                continue
+            up, dn = '↑' in sent, '↓' in sent
+            bad = ((d == 'up' and dn and not up) or (d == 'down' and up and not dn)
+                   or (d == 'mixed' and (up or dn) and '↕' not in sent) or (d == 'neutral' and (up or dn)))
+            if bad:
+                out.append(('impact', sent.strip(), f"impact 箭頭與方向欄（{d}）不一致"))
+    if d and who and isinstance(item.get('chain'), list):
+        for node in item['chain']:
+            if not isinstance(node, dict):
+                continue
+            label = str(node.get('label') or '')
+            if not _gist_mentions(who, label):
+                continue
+            arrow_bad = d in ('mixed', 'neutral') and ('↑' in label or '↓' in label)
+            if node.get('type') not in _GIST_TYPES_OK[d] or arrow_bad:
+                out.append(('chain', label, f"chain 節點方向（{node.get('type')}）與方向欄（{d}）不一致"))
+    # ④ 因果欄沒有原文引用 → impact 每句須是推論語氣
+    if impact.strip() and not cause_ok:
+        for sent in re.split(r'(?<=[。！？；])', impact):
+            if sent.strip() and not _GIST_HEDGE.search(sent):
+                out.append(('impact', sent.strip(), '因果欄沒有原文引用句，impact 須用推論語氣（可能／若…）'))
+    return out
+
+def _dab_needs_analysis(item):
+    """全文 core／opp 卡的 impact／insight 是硬需求；desc_only 由 B 產生、headline_only 不做卡。"""
+    return (item.get('rating') in ('core', 'opp') and not item.get('desc_only') and not item.get('headline_only'))
+
+def gist_gate(data, news_by_cat):
+    """D＋A 的彙整關（判定，不改內容）：gist 四項檢查、desc_only 格式、全文卡缺分析 → 記違規。
+    GATE_REWRITE 關閉而 GIST_FIRST 開啟時，gist 違規只把 core 降 opp（不改內容）。"""
+    idx = _fa_index_materials(news_by_cat)
+    stats = RUN_STATS.setdefault('gist_gate', {'runs': 0, 'checked': 0, 'cards_with_issues': 0,
+                                              'no_gist': 0, 'downgraded': 0, 'items': []})
+    stats['runs'] += 1
+    for sec in ('hw', 'corp', 'app'):
+        for item in data.get(sec, []) or []:
+            if not isinstance(item, dict) or _is_placeholder(item) or item.get('headline_only') \
+                    or item.get('rating') not in ('core', 'opp'):
+                continue
+            try:
+                mat = _material_for(item, idx)
+                issues = []
+                if GIST_FIRST:
+                    stats['checked'] += 1
+                    issues = gist_violations(item, mat['text'] if mat else '')
+                    if isinstance(item.get('gist'), dict):
+                        item['gist']['check'] = {'ok': not issues,
+                                                 'issues': [f"{f}：{r}" for f, _, r in issues][:6]}
+                    else:
+                        stats['no_gist'] += 1
+                if _reporting():
+                    for f, t, r in issues:
+                        _viol(item, 'gist_gate', f, t, r)
+                    if MATERIAL_TIER_FORMAT and item.get('desc_only'):
+                        n = len([x for x in _fa_split_sentences(item.get('body') or '') if x.strip()])
+                        if n > 1:
+                            _viol(item, 'tier_format', 'format', item.get('body'), 'desc_only 卡 body 應只寫事件一句')
+                    if _dab_needs_analysis(item):
+                        for f in ('impact', 'insight'):
+                            if not (item.get(f) if isinstance(item.get(f), str) else '').strip():
+                                _viol(item, 'missing_analysis', f, '', f'{f} 空白（core／opp 卡硬需求）')
+                elif issues and item.get('rating') == 'core':
+                    item['rating'] = 'opp'
+                    stats['downgraded'] += 1
+                    _gate_reason_set('gist_gate', item.get('title'), 'gist 檢查不合格：' + issues[0][2])
+                if issues:
+                    stats['cards_with_issues'] += 1
+                    if len(stats['items']) < 30:
+                        stats['items'].append({'sec': sec, 'title': (item.get('title') or '')[:60],
+                                               'issues': [f"{f}：{r}" for f, _, r in issues][:6]})
+            except Exception as e:
+                print(f"  ⚠ gist 檢查單張失敗（略過該張）：{e}")
+    print(f"  → gist 檢查：{stats['checked']} 張，有問題 {stats['cards_with_issues']} 張，缺 gist {stats['no_gist']} 張")
+    return stats
+
+# ── B：依素材等級決定格式 ──
+# 主題對照表：desc_only 卡的 impact／insight 由程式依主題產生（不讓 LLM 推論）；文字標明是關注理由、不是原文內容。
+# 只寫通用機制，不寫任何公司名、數字、日期。依序比對 title＋body＋layer，第一個命中的主題為準。
+TOPIC_PREFIX = '（依主題提示，非原文內容）'
+TOPIC_RULES = [
+    ('policy', re.compile(r'出口管制|管制|禁令|制裁|關稅|法案|立法|國會|聽證|商務部|監管|政策|export|tariff|sanction', re.I),
+     '出口管制與政策變動會改變晶片能賣給誰、賣多少，常牽動晶片設計、代工與記憶體供應商的出貨對象與營收結構。',
+     '留意正式規則文本、適用範圍與生效日期，以及受影響廠商的後續說明。'),
+    ('memory', re.compile(r'HBM|DRAM|NAND|記憶體|SSD|快閃', re.I),
+     '記憶體供需變化會影響報價與產能分配，進而牽動伺服器與 AI 加速器的出貨節奏。',
+     '留意後續報價、產能分配與主要客戶拉貨動向。'),
+    ('foundry', re.compile(r'晶圓|代工|CoWoS|封裝|製程|基板|wafer|foundry', re.I),
+     '代工與先進封裝產能是 AI 晶片出貨的瓶頸之一，產能或投資變化會影響上下游的交期與成本。',
+     '留意產能擴充進度、良率與主要客戶的投片動向。'),
+    ('datacenter', re.compile(r'資料中心|資本支出|電力|液冷|機架|伺服器|算力|data ?cent|capex|GW|MW', re.I),
+     '資料中心與算力投資的規模與時程，會帶動伺服器、電力與散熱設備等供應鏈的需求。',
+     '留意實際動工、用電取得與設備採購的進度。'),
+    ('finance', re.compile(r'融資|貸款|募資|收購|併購|估值|IPO|上市|投資|入股|financing|acqui', re.I),
+     '資金與併購動向反映市場對該領域的押注方向，也可能改變業者的擴產與採購能力。',
+     '留意資金實際用途、交易進度與後續擴產或採購計畫。'),
+    ('chip', re.compile(r'GPU|ASIC|TPU|晶片|加速器|處理器|CPU', re.I),
+     'AI 晶片的供應、規格與客戶變化，會影響上游代工封裝與下游雲端服務的布局。',
+     '留意出貨時程、主要客戶與替代方案的動向。'),
+    ('people', re.compile(r'任命|執行長|辭職|離職|CEO|主管|高層|接任'),
+     '關鍵人事異動可能改變公司策略重點與合作方向。',
+     '留意新任主管的首波策略與組織調整。'),
+    ('app', re.compile(r'模型|代理|Agent|應用|平台|軟體|醫療|零售|金融|機器人|自動駕駛', re.I),
+     'AI 應用落地的速度與範圍，會回頭影響推論算力與雲端服務的需求。',
+     '留意實際導入規模、付費客戶與使用量的後續數據。'),
+]
+TOPIC_DEFAULT = ('general', None, '此事件可能影響相關業者的產品規劃與供需，影響範圍須待更完整的報導確認。',
+                 '留意後續完整報導與當事公司的正式說明。')
+
+def topic_of(item):
+    text = ' '.join(str(item.get(k) or '') for k in ('title', 'body', 'layer'))
+    for rule in TOPIC_RULES:
+        if rule[1].search(text):
+            return rule
+    return TOPIC_DEFAULT
+
+def apply_topic_analysis(item):
+    """impact／insight 改為程式依主題產生的關注理由（標明非原文內容）；chain 清空；core 降 opp。"""
+    key, _, imp, ins = topic_of(item)
+    item['impact'] = TOPIC_PREFIX + imp
+    item['insight'] = TOPIC_PREFIX + ins
+    item['chain'] = []
+    item['analysis_basis'] = 'topic'
+    item['analysis_topic'] = key
+    if item.get('rating') == 'core':
+        item['rating'] = 'opp'
+
+def _other_headline_entry(sec, item, mat):
+    """標題清單一則：中文標題的數字／實體在原文找不到時改用原文標題（不造假）。"""
+    src = (item.get('source') or '').strip()
+    if not src.startswith('http'):
+        return None
+    title = (item.get('title') or '').strip()
+    if mat is not None:
+        try:
+            ctx = _eg_source_ctx(mat['text'])
+            if not title or numbers_unsupported(title, mat['text']) or entities_unsupported(title, ctx) \
+                    or _not_chinese(title):
+                title = (mat.get('title') or title).strip()
+        except Exception:
+            title = (mat.get('title') or title).strip()
+    if not title:
+        return None
+    return {'sec': sec, 'title': title[:160], 'source': src, 'source_label': item.get('source_label') or ''}
+
+def _add_other_headline(data, entry):
+    if not entry:
+        return False
+    lst = data.setdefault('other_headlines', [])
+    if any(_norm_url(x.get('source', '')) == _norm_url(entry['source']) for x in lst):
+        return False
+    lst.append(entry)
+    return True
+
+def move_headline_only_to_list(data, news_by_cat):
+    """B：headline_only 卡不做卡，移到 data['other_headlines']（標題＋來源連結）；分區空了補佔位卡。"""
+    idx = _fa_index_materials(news_by_cat)
+    stats = RUN_STATS.setdefault('tier_format', {})
+    stats['headline_moved'] = 0
+    for sec in ('hw', 'corp', 'app'):
+        keep = []
+        for item in data.get(sec, []) or []:
+            if isinstance(item, dict) and not _is_placeholder(item) and item.get('headline_only'):
+                if _add_other_headline(data, _other_headline_entry(sec, item, _material_for(item, idx))):
+                    stats['headline_moved'] += 1
+                _gate_reason_set('tier_format', item.get('title'), '只有標題素材，改放其他標題清單')
+                continue
+            keep.append(item)
+        if len(keep) != len(data.get(sec, []) or []):
+            data[sec] = keep or [make_placeholder_item(sec)]
+    print(f"  → 只有標題的卡 {stats['headline_moved']} 則改放「其他標題」清單")
+    return stats
+
+def apply_desc_only_format(data, news_by_cat=None):
+    """B：desc_only 卡固定格式——body 事件一句（只留第一句）、impact／insight 程式依主題產生、chain 清空、最高 opp；
+    body 只重講標題的卡移到 other_headlines。"""
+    idx = _fa_index_materials(news_by_cat or {})
+    stats = RUN_STATS.setdefault('tier_format', {})
+    stats['desc_formatted'] = stats['desc_to_list'] = 0
+    for sec in ('hw', 'corp', 'app'):
+        keep = []
+        for item in data.get(sec, []) or []:
+            if not (isinstance(item, dict) and not _is_placeholder(item) and item.get('desc_only')
+                    and not item.get('headline_only')):
+                keep.append(item)
+                continue
+            parts = [x.strip() for x in _fa_split_sentences(item.get('body') or '') if x.strip()]
+            item['body'] = parts[0] if parts else ''
+            if not item['body'] or body_echoes_title(item):
+                if _add_other_headline(data, _other_headline_entry(sec, item, _material_for(item, idx))):
+                    stats['desc_to_list'] += 1
+                _gate_reason_set('tier_format', item.get('title'), '只有描述素材且內文只重講標題，改放其他標題清單')
+                continue
+            apply_topic_analysis(item)
+            stats['desc_formatted'] += 1
+            keep.append(item)
+        if len(keep) != len(data.get(sec, []) or []):
+            data[sec] = keep or [make_placeholder_item(sec)]
+    print(f"  → desc_only 固定格式 {stats['desc_formatted']} 張、改放標題清單 {stats['desc_to_list']} 張")
+    return stats
+
+# ── A：整卡重寫 ──
+REWRITE_TOKEN_BUDGET = 6800        # 單次請求 prompt＋max_tokens 估算上限（免費檔 TPM 8K）
+REWRITE_MATERIAL_CHARS = 1200
+REWRITE_MAX_CARDS = 12             # 每次執行最多重寫幾張（超過的直接依違規判定）
+REWRITE_BASE_MAX_TOKENS = 1200     # reasoning low 的推理餘裕
+REWRITE_PER_CARD_TOKENS = 600      # 每卡輸出（gist＋title／body／impact／insight／chain）
+REWRITE_REASONING = 'low'
+_FINAL_REMOVE_FIELDS = ('title', 'body')
+
+def _dab_effective_viols(item):
+    """進最終判定與重寫的違規：排除 format；desc_only 卡的分析欄／gist 違規忽略（B 會覆寫分析欄）。"""
+    out = []
+    if item.get('headline_only'):
+        return out   # 只有標題的卡：B 開移入標題清單、B 關由 scrub_headline_only 決定性清理，不重寫
+    for v in _VIOLATIONS.get(id(item), []):
+        if v['field'] == 'format':
+            continue
+        if item.get('desc_only') and v['field'] in ('impact', 'insight', 'chain', 'gist'):
+            continue
+        out.append(v)
+    return out
+
+def _rewrite_header():
+    return (
+        "你是 AI 供應鏈新聞編輯。下列每張卡片被程式閘門標出違規。請依該卡自己的「原文素材」把整張卡重寫一次，"
+        "修正所有違規；不是刪掉違規片段，而是重寫成完整、讀得通的卡片。\n"
+        "步驟：先填 gist（main 一句話主旨：誰做了什麼；main_q／deg_q／cause_q 逐字抄自原文素材，各 25 字詞內，"
+        "不改寫不翻譯；原文沒寫原因時 cause_q 為空字串；dir 為 up|down|mixed|neutral，mixed＝波動；"
+        "deg 為 全面|部分|有限|不確定，原文說全部才寫全面），再依 gist 寫 title／body／impact／insight／chain。\n"
+        "硬性規則：\n"
+        "1. 每個事實（公司、人名職稱、數字、日期、地點、範圍、語氣）都必須出自該卡原文素材；原文沒有就不寫。\n"
+        "2. body：繁體中文 1–3 句，第一句交代誰做了什麼；後句說明原文寫到的範圍、條件或原因；句子之間要有因果或補充關係。\n"
+        "3. 標題用詞強度不得超過 deg（deg 不是全面時，不得用衝擊、重挫、暴跌、停擺、全面、癱瘓、斷供、重創）。\n"
+        "4. impact：繁體中文 2–3 句供應鏈影響，提到受影響對象時箭頭必須與 dir 一致（mixed 寫「波動」不用 ↑↓）；"
+        "cause_q 為空時每句都要用推論語氣（可能、若…則）；不提股價。insight：1 句注意方向。\n"
+        "5. chain：2–4 個節點，label 含具體公司或產品＋方向，type 為 up|down|warn|neutral；寫不出就給 []。\n"
+        "6. 卡片類型為「只有 RSS 描述」者：body 只寫一句描述中的事件事實，impact、insight 回空字串，chain 回 []。\n"
+        "7. 人名保留原文英文，只有這些可寫中文：" + '、'.join(f"{en}→{zh}" for en, zh in PERSON_NAME_ZH.items()) + "。\n"
+        "8. 全程繁體中文（台灣用語），公司名用原文品牌名。\n"
+        '只輸出一個 JSON：{"items":[{"id":1,"gist":{...},"title":"…","body":"…","impact":"…","insight":"…",'
+        '"chain":[{"label":"…","type":"up"}]}]}；每張卡都要回，id 照抄。\n\n'
+    )
+
+def _rewrite_entry(n, item, mat, viols):
+    kind = '只有 RSS 描述' if item.get('desc_only') else '全文'
+    card = {k: item.get(k) for k in ('title', 'body', 'impact', 'insight', 'chain')}
+    lines = [f"[{n}] 卡片類型：{kind}", '原卡：' + json.dumps(card, ensure_ascii=False), '違規：']
+    for v in viols[:10]:
+        line = f"- {v['field']}｜{v['reason']}" + (f"｜句子：{v['text']}" if v.get('text') else '')
+        if v.get('hint'):
+            line += '｜查核員建議（僅供參考，仍須符合原文）：' + json.dumps(v['hint'], ensure_ascii=False)[:300]
+        lines.append(line)
+    lines.append('原文素材：' + ((mat or {}).get('text') or '')[:REWRITE_MATERIAL_CHARS])
+    return '\n'.join(lines) + '\n\n'
+
+def _call_groq_rewrite(prompt, max_tokens):
+    """整卡重寫呼叫：同模型與 413 fallback；finish_reason=length 或 JSON 壞一律丟例外（不取殘句）。"""
+    from groq import APIStatusError as GroqAPIStatusError
+    client = Groq(api_key=os.environ['GROQ_API_KEY'])
+    models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    response = None
+    for model in models:
+        try:
+            _groq_wait_window()
+            response = client.chat.completions.create(
+                model=model, reasoning_effort=REWRITE_REASONING,
+                messages=[{"role": "system", "content": "只輸出 JSON 物件，不加說明或 markdown。全程繁體中文（台灣用語）。"},
+                          {"role": "user", "content": prompt}],
+                temperature=0.2, max_tokens=max_tokens)
+            _groq_mark(response)
+            break
+        except GroqAPIStatusError as e:
+            _groq_mark(None)
+            if e.status_code == 413 and model != models[-1]:
+                print(f"  → {model} 超出 TPM，重寫改用備用模型…")
+                continue
+            raise
+    ch = response.choices[0]
+    raw = (ch.message.content or '').strip()
+    if ch.finish_reason == 'length':
+        raise ValueError(f"重寫回應被截斷（finish_reason=length，{len(raw)} 字元）")
+    if raw.startswith('```'):
+        raw = raw.split('\n', 1)[-1].rsplit('```', 1)[0].strip()
+    raw = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', ' ', raw)
+    res = json.loads(raw)
+    rows = res.get('items') if isinstance(res, dict) else res
+    if not isinstance(rows, list):
+        raise ValueError('重寫回應缺 items 陣列')
+    return rows
+
+def _rewrite_batches(entries, header_tok):
+    """entries：[(sec, item, mat, viols, est_tokens)]；每批 header＋各卡＋max_tokens ≤ REWRITE_TOKEN_BUDGET。"""
+    batches, cur, cur_tok = [], [], header_tok
+    for e in entries:
+        need = e[4] + REWRITE_PER_CARD_TOKENS
+        if cur and cur_tok + need + REWRITE_BASE_MAX_TOKENS > REWRITE_TOKEN_BUDGET:
+            batches.append(cur)
+            cur, cur_tok = [], header_tok
+        cur.append(e)
+        cur_tok += need
+    if cur:
+        batches.append(cur)
+    return batches
+
+def _apply_rewrite(item, r):
+    """套用一張卡的重寫結果；欄位不合格丟例外（呼叫端視同重寫失敗）。"""
+    t, b = r.get('title'), r.get('body')
+    if not (isinstance(t, str) and t.strip() and isinstance(b, str) and b.strip()):
+        raise ValueError('重寫缺 title 或 body')
+    if _not_chinese(t) or _not_chinese(b):
+        raise ValueError('重寫回傳非中文')
+    for f in ('impact', 'insight'):
+        if r.get(f) is not None and not isinstance(r.get(f), str):
+            raise ValueError(f'{f} 格式錯誤')
+    ch = r.get('chain')
+    if ch is None:
+        ch = []
+    if not isinstance(ch, list) or not all(
+            isinstance(n_, dict) and isinstance(n_.get('label'), str) and n_['label'].strip()
+            and n_.get('type') in ('up', 'down', 'warn', 'neutral') for n_ in ch):
+        raise ValueError('chain 格式錯誤')
+    item['title'] = t.strip()
+    item['body'] = b.strip()
+    item['impact'] = (r.get('impact') or '').strip()
+    item['insight'] = (r.get('insight') or '').strip()
+    item['chain'] = ch if len(ch) >= 2 else []
+    if GIST_FIRST:
+        if isinstance(r.get('gist'), dict):
+            item['gist'] = r['gist']
+        else:
+            item.pop('gist', None)
+
+def _dab_detect(sub, news_by_cat):
+    """對 sub（只含部分卡片的 data 形狀）重跑同一組程式閘門（判定模式）。"""
+    saved = {k: RUN_STATS.get(k) for k in ('fact_audit',)}
+    for name, fn, args in (('numeric_gate', numeric_gate, (news_by_cat,)),
+                           ('downgrade_forbidden_phrases', downgrade_forbidden_phrases, ()),
+                           ('fix_protagonist_as_competitor', fix_protagonist_as_competitor, ()),
+                           ('fact_audit', fact_audit, (news_by_cat,)),
+                           ('entity_gate', entity_gate, (news_by_cat,)),
+                           ('future_date_gate', future_date_gate, (news_by_cat,)),
+                           ('gist_gate', gist_gate, (news_by_cat,))):
+        if (name == 'fact_audit' and FACT_CHECK_MODE == 'off') or (name == 'entity_gate' and not ENTITY_GATE) \
+                or (name == 'future_date_gate' and not FUTURE_DATE_GATE):
+            continue
+        try:
+            fn(sub, *args)
+        except Exception as e:
+            print(f"  ⚠ 重寫後重跑 {name} 失敗（略過）：{e}")
+    for k, v in saved.items():
+        if v is not None:
+            RUN_STATS[k] = v
+
+def gate_rewrite(data, news_by_cat):
+    """A：有違規的卡整卡重寫一次 → 重跑同一組閘門 → 仍違規依嚴重度降級（B 主題格式）或移除。不刪句。"""
+    stats = RUN_STATS['gate_rewrite'] = {'cards_with_violations': 0, 'sent': 0, 'calls': 0, 'failed_calls': 0,
+                                         'rewritten': 0, 'rewrite_rejected': 0, 'missing': 0, 'over_cap': 0,
+                                         'no_material': 0, 'passed_after': 0, 'removed': 0, 'downgraded_b': 0,
+                                         'llm_recheck': None, 'items': []}
+    idx = _fa_index_materials(news_by_cat)
+    logs = {}
+    targets = []
+    for sec in ('hw', 'corp', 'app'):
+        for item in data.get(sec, []) or []:
+            if not isinstance(item, dict) or _is_placeholder(item):
+                continue
+            vs = _dab_effective_viols(item)
+            if not vs:
+                continue
+            stats['cards_with_violations'] += 1
+            logs[id(item)] = {'sec': sec, 'title': (item.get('title') or '')[:60],
+                              'before': [f"{v['gate']}/{v['field']}：{v['reason'][:60]}" for v in vs][:8]}
+            mat = _material_for(item, idx)
+            if mat is None:
+                stats['no_material'] += 1
+                logs[id(item)]['rewrite'] = 'no_material'
+                continue
+            targets.append((sec, item, mat, vs))
+    if len(targets) > REWRITE_MAX_CARDS:
+        # core 優先、違規少的優先（較可能救回）
+        targets.sort(key=lambda t: (0 if t[1].get('rating') == 'core' else 1, len(t[3])))
+        for t in targets[REWRITE_MAX_CARDS:]:
+            stats['over_cap'] += 1
+            logs[id(t[1])]['rewrite'] = 'over_cap'
+        targets = targets[:REWRITE_MAX_CARDS]
+    header = _rewrite_header()
+    header_tok = estimate_tokens(header)
+    entries = [(sec, it, mat, vs, estimate_tokens(_rewrite_entry(0, it, mat, vs))) for sec, it, mat, vs in targets]
+    rewritten = []
+    for batch in _rewrite_batches(entries, header_tok):
+        prompt = header + ''.join(_rewrite_entry(n, it, mat, vs) for n, (_, it, mat, vs, _) in enumerate(batch, 1))
+        max_tokens = REWRITE_BASE_MAX_TOKENS + REWRITE_PER_CARD_TOKENS * len(batch)
+        stats['sent'] += len(batch)
+        try:
+            print(f"  → 整卡重寫 {len(batch)} 張（估 {estimate_tokens(prompt)}＋{max_tokens} tokens）")
+            rows = _call_groq_rewrite(prompt, max_tokens)
+            stats['calls'] += 1
+        except Exception as e:
+            stats['calls'] += 1
+            stats['failed_calls'] += 1
+            print(f"  ⚠ 整卡重寫失敗（本批改依違規判定）：{str(e)[:120]}")
+            for _, it, _, _, _ in batch:
+                logs[id(it)]['rewrite'] = 'call_failed'
+            continue
+        by_id = {}
+        for r in rows:
+            if isinstance(r, dict):
+                try:
+                    by_id.setdefault(int(str(r.get('id')).lstrip('#')), r)
+                except (TypeError, ValueError):
+                    pass
+        for n, (sec, it, _, _, _) in enumerate(batch, 1):
+            r = by_id.get(n)
+            if r is None:
+                stats['missing'] += 1
+                logs[id(it)]['rewrite'] = 'missing'
+                continue
+            try:
+                _apply_rewrite(it, r)
+            except Exception as e:
+                stats['rewrite_rejected'] += 1
+                logs[id(it)]['rewrite'] = f'rejected：{e}'[:80]
+                continue
+            stats['rewritten'] += 1
+            logs[id(it)]['rewrite'] = 'ok'
+            _REWRITTEN_IDS.add(id(it))
+            rewritten.append((sec, it))
+    if rewritten:
+        # 重寫卡清掉舊違規，再跑同一組程式閘門（判定模式）＋（開關）LLM 查核
+        for _, it in rewritten:
+            _VIOLATIONS.pop(id(it), None)
+        sub = {s: [it for sec, it in rewritten if sec == s] for s in ('hw', 'corp', 'app')}
+        _dab_detect(sub, news_by_cat)
+        if LLM_FACT_CHECK and GATE_REWRITE_LLM_RECHECK:
+            saved = RUN_STATS.get('llm_fact_check')
+            # 重寫卡合併成一組送查核（llm_fact_check 依分區呼叫；合併後只依 token 預算分批，省呼叫數）
+            sub = {'hw': [it for _, it in rewritten], 'corp': [], 'app': []}
+            try:
+                llm_fact_check(sub, news_by_cat)
+                stats['llm_recheck'] = {k: RUN_STATS['llm_fact_check'].get(k)
+                                        for k in ('calls', 'checked', 'ok', 'reported', 'dropped', 'failed_calls')}
+            except Exception as e:
+                print(f"  ⚠ 重寫後 LLM 查核失敗（只依程式閘門判定）：{e}")
+            finally:
+                RUN_STATS['llm_fact_check'] = saved
+            kept_ids = {id(x) for s in ('hw', 'corp', 'app') for x in sub.get(s, []) if isinstance(x, dict)}
+            for sec, it in rewritten:
+                if id(it) not in kept_ids:   # LLM 查核判 drop
+                    _viol(it, 'llm_fact_check', 'body', it.get('body'), '重寫後 LLM 查核判 drop', 'high')
+    # 最終判定：title／body 違規 → 移除；只有分析欄／gist → B 主題格式
+    removals = set()
+    for sec in ('hw', 'corp', 'app'):
+        for item in data.get(sec, []) or []:
+            if not isinstance(item, dict) or _is_placeholder(item) or id(item) not in logs:
+                continue
+            vs = _dab_effective_viols(item)
+            lg = logs[id(item)]
+            lg['after'] = [f"{v['gate']}/{v['field']}：{v['reason'][:60]}" for v in vs][:8]
+            if not vs:
+                lg['action'] = 'rewritten_ok'
+                stats['passed_after'] += 1
+            elif any(v['field'] in _FINAL_REMOVE_FIELDS for v in vs):
+                lg['action'] = 'removed'
+                removals.add(id(item))
+                _gate_reason_set('gate_rewrite', item.get('title'),
+                                 '重寫後 title／body 仍違規：' + next(v['reason'] for v in vs
+                                                                if v['field'] in _FINAL_REMOVE_FIELDS))
+            else:
+                lg['action'] = 'downgraded_b'
+                stats['downgraded_b'] += 1
+                apply_topic_analysis(item)
+                _gate_reason_set('gate_rewrite', item.get('title'), '重寫後分析欄仍違規，改主題格式：' + vs[0]['reason'])
+    stats['removed'] = len(removals)
+    if removals:
+        for sec in ('hw', 'corp', 'app'):
+            lst = data.get(sec, []) or []
+            keep = [it for it in lst if id(it) not in removals]
+            if len(keep) != len(lst):
+                data[sec] = keep or [make_placeholder_item(sec)]
+    stats['items'] = list(logs.values())[:30]
+    print(f"  → 整卡重寫：有違規 {stats['cards_with_violations']}、送出 {stats['sent']}、重寫 {stats['rewritten']}、"
+          f"重寫後通過 {stats['passed_after']}、改主題格式 {stats['downgraded_b']}、移除 {stats['removed']}")
     return stats
 
 # ── LLM 查核關卡 ──
@@ -6057,6 +6818,20 @@ def apply_fact_check_results(batch, results, stats):
             removals.append(item)
             rec['reason'] = str(r.get('reason') or '')[:120]
             _gate_reason_set('llm_fact_check', item.get('title'), 'drop：' + rec['reason'])
+        elif _reporting():
+            # 12-07 A：判定模式——fix 不套用、不刪句，記違規（附理由與查核員建議）交整卡重寫
+            rec['returned'] = {k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))[:200]
+                               for k, v in r.items() if k in ('title', 'body', 'impact', 'insight', 'chain')}
+            reason = str(r.get('reason') or '')[:200]
+            hint = {k: r.get(k).strip() for k in ('title', 'body', 'impact', 'insight')
+                    if isinstance(r.get(k), str) and r.get(k).strip()}
+            for f in _fc_fields(item, r):
+                cur = item.get(f)
+                cur = cur if isinstance(cur, str) else json.dumps(cur, ensure_ascii=False)
+                _viol(item, 'llm_fact_check', f, cur, 'LLM 查核判 fix：' + reason, hint=hint)
+            stats['reported'] = stats.get('reported', 0) + 1
+            rec['action'] = 'reported'
+            rec['reason'] = reason[:120]
         else:
             # 11-16：1116c 試跑兩則 fix 實際沒改到內容 → 記下 LLM 回傳的新欄位，方便追查
             rec['returned'] = {k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))[:200]
@@ -6987,43 +7762,34 @@ def _email_context_box(item):
             '<span style="font-size:10px;letter-spacing:0.6px;color:#9e9890;display:block;margin-bottom:4px;">背景</span>'
             '<ul style="margin:0;padding-left:18px;">' + lis + '</ul></div>')
 
-def send_email(data):
-    if DRY_RUN:
-        print("  → DRY_RUN：不寄信")
-        return
-    user = os.environ.get('GMAIL_USER','').replace('\xa0','').replace(' ','').strip()
-    pwd  = os.environ.get('GMAIL_APP_PASSWORD','').replace('\xa0','').replace(' ','').strip()
+_EMAIL_SEC_LABEL = {'hw': '硬體', 'corp': '巨頭', 'app': '應用'}
 
-    # --pigeon-only：跳過 GitHub Secret 收件人，只送飛鴿名單
-    if PIGEON_ONLY:
-        secret_recipients = []
-    else:
-        secret_to = os.environ.get('NOTIFY_EMAIL', user).replace('\xa0','').replace(' ','').strip()
-        secret_recipients = [a.strip() for a in secret_to.split(',') if a.strip()]
+def _email_other_headlines(data):
+    """12-07 B：信件「其他標題」區塊（只有標題素材、未做成卡片）；全部 escape、連結只准 http(s)；禁 position/flex/grid。"""
+    rows = data.get('other_headlines') if isinstance(data, dict) else None
+    if not isinstance(rows, list) or not rows:
+        return ''
+    lis = ''
+    for r in rows[:15]:
+        if not isinstance(r, dict) or not isinstance(r.get('title'), str) or not r['title'].strip():
+            continue
+        url = _safe_url(r.get('source'))
+        tag = _EMAIL_SEC_LABEL.get(r.get('sec'), '')
+        tag_html = f'<span style="color:#9e9890;font-size:11px;">［{_esc(tag)}］</span>' if tag else ''
+        lbl = _esc(r.get('source_label') or '來源')
+        link = (f' <a href="{_esc(url)}" style="color:#8a6a40;font-size:11px;">{lbl} →</a>' if url
+                else f' <span style="color:#9e9890;font-size:11px;">{lbl}</span>')
+        lis += f'<li style="margin:0 0 5px 0;">{tag_html}{_esc(r["title"])}{link}</li>'
+    if not lis:
+        return ''
+    return ('<div style="margin-bottom:24px;">'
+            '<h3 style="font-size:14px;font-weight:700;color:#7a756f;margin:0 0 6px 0;padding-bottom:6px;'
+            'border-bottom:2px solid #7a756f33;">📋 其他標題</h3>'
+            '<div style="font-size:11px;color:#9e9890;margin-bottom:8px;">只取得標題、沒有內文素材，未做成分析卡片；請點連結看原文</div>'
+            '<ul style="margin:0;padding-left:18px;font-size:12.5px;color:#4a4744;line-height:1.6;">' + lis + '</ul></div>')
 
-    # Extra recipients from email_config.json (exclude those already in secret)
-    extra_recipients = []
-    cfg_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'email_config.json')
-    if os.path.exists(cfg_path):
-        try:
-            with open(cfg_path, 'r', encoding='utf-8') as f:
-                cfg = json.load(f)
-            if cfg.get('enabled', True):
-                extra_recipients = [r.strip() for r in cfg.get('recipients', [])
-                                if r.strip() and r.strip() not in secret_recipients]
-            else:
-                if PIGEON_ONLY:
-                    print("  → 飛鴿推送已暫停（enabled=false），略過。"); return
-                print("  → 公開收件人推送已暫停（enabled=false），僅發送 secret 收件人")
-        except Exception:
-            pass
-
-    if not user or not pwd or (not secret_recipients and not extra_recipients):
-        print("  → Email 未設定，略過。"); return
-
-    from email.mime.text import MIMEText
-    from email.mime.multipart import MIMEMultipart
-
+def build_email_html(data):
+    """每日信件 HTML（12-07 從 send_email 抽出，方便不寄信也能產出檢查）；回傳含 {footer_extra} 佔位的字串。"""
     def chain_text(chain):
         return ' → '.join(_esc(c['label']) for c in chain)
 
@@ -7151,6 +7917,7 @@ def send_email(data):
         {section_html(data["hw"], "#5a7fa8", "🔩", "硬體缺口")}
         {section_html(data["corp"],"#a07040", "💰", "巨頭角力")}
         {section_html(data["app"], "#4a8a6a", "🤖", "新興應用")}
+        {_email_other_headlines(data)}
 
         <!-- Footer -->
         <div style="border-top:1px solid #d8d4ce;padding-top:16px;margin-top:8px;text-align:center;">
@@ -7160,6 +7927,47 @@ def send_email(data):
 
       </div>
     </body></html>'''
+
+    return html
+
+def send_email(data):
+    if DRY_RUN:
+        print("  → DRY_RUN：不寄信")
+        return
+    user = os.environ.get('GMAIL_USER','').replace('\xa0','').replace(' ','').strip()
+    pwd  = os.environ.get('GMAIL_APP_PASSWORD','').replace('\xa0','').replace(' ','').strip()
+
+    # --pigeon-only：跳過 GitHub Secret 收件人，只送飛鴿名單
+    if PIGEON_ONLY:
+        secret_recipients = []
+    else:
+        secret_to = os.environ.get('NOTIFY_EMAIL', user).replace('\xa0','').replace(' ','').strip()
+        secret_recipients = [a.strip() for a in secret_to.split(',') if a.strip()]
+
+    # Extra recipients from email_config.json (exclude those already in secret)
+    extra_recipients = []
+    cfg_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'email_config.json')
+    if os.path.exists(cfg_path):
+        try:
+            with open(cfg_path, 'r', encoding='utf-8') as f:
+                cfg = json.load(f)
+            if cfg.get('enabled', True):
+                extra_recipients = [r.strip() for r in cfg.get('recipients', [])
+                                if r.strip() and r.strip() not in secret_recipients]
+            else:
+                if PIGEON_ONLY:
+                    print("  → 飛鴿推送已暫停（enabled=false），略過。"); return
+                print("  → 公開收件人推送已暫停（enabled=false），僅發送 secret 收件人")
+        except Exception:
+            pass
+
+    if not user or not pwd or (not secret_recipients and not extra_recipients):
+        print("  → Email 未設定，略過。"); return
+
+    from email.mime.text import MIMEText
+    from email.mime.multipart import MIMEMultipart
+
+    html = build_email_html(data)
 
     footer_with = '<a href="https://resolutetinging.github.io/aitracker/ai_tracker_v6.html" style="display:inline-block;background:#5a7fa8;color:#fff;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">🔗 查看完整 Dashboard →</a>'
 
@@ -7409,6 +8217,11 @@ if __name__ == '__main__':
     except Exception as e:
         print(f"  ⚠ 漏斗統計收集失敗（llm_ratings，不影響資料生成）：{e}")
 
+    # 12-07 A：GATE_REWRITE 開啟時，會就地刪改的閘門改成只記違規（判定模式），由 gate_rewrite 整卡重寫
+    _GATE_REPORT['on'] = GATE_REWRITE
+    RUN_STATS['dab'] = {'GIST_FIRST': GIST_FIRST, 'GATE_REWRITE': GATE_REWRITE,
+                        'GATE_REWRITE_LLM_RECHECK': GATE_REWRITE_LLM_RECHECK,
+                        'MATERIAL_TIER_FORMAT': MATERIAL_TIER_FORMAT}
     print("🏷 HEADLINE_ONLY 卡片（core 上限 opp）...")
     try:
         _run_gate('enforce_headline_only', enforce_headline_only, data, news_by_cat)
@@ -7441,6 +8254,13 @@ if __name__ == '__main__':
         _run_gate('enforce_desc_only', enforce_desc_only, data, news_by_cat)
     except Exception as e:
         print(f"  ⚠ DESC_ONLY 標記失敗（略過，不影響資料生成）：{e}")
+    # 12-07 B：只有標題素材的卡不做卡，改放「其他標題」清單（之後的閘門與 LLM 呼叫都不再處理它們）
+    if MATERIAL_TIER_FORMAT:
+        print("📋 只有標題的卡改放「其他標題」清單...")
+        try:
+            _run_gate('tier_headline_list', move_headline_only_to_list, data, news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ 標題清單處理失敗（略過，保留舊流程清理）：{e}")
     print("🔢 數字閘門（title/body 數字一致且出自原文）...")
     try:
         _run_gate('numeric_gate', numeric_gate, data, news_by_cat)
@@ -7513,16 +8333,46 @@ if __name__ == '__main__':
             _run_gate('future_date_gate', future_date_gate, data, news_by_cat)
         except Exception as e:
             print(f"  ⚠ 未來日期閘門失敗（略過，不影響資料生成）：{e}")
+    # 12-07 D＋A：gist 程式檢查與缺欄判定（只記違規）→ 違規卡整卡重寫一次 → 重跑同一組閘門 → 仍違規降級或移除
+    if GIST_FIRST or GATE_REWRITE:
+        print("🧭 主旨／方向／程度檢查（gist）與缺欄判定...")
+        try:
+            _run_gate('gist_gate', gist_gate, data, news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ gist 檢查失敗（略過，不影響資料生成）：{e}")
+    if GATE_REWRITE:
+        print("✍ 整卡重寫（違規卡依原文重寫一次，重寫後再過同一組閘門）...")
+        try:
+            _run_gate('gate_rewrite', gate_rewrite, data, news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ 整卡重寫流程失敗：{e}；仍有 title／body 違規的卡移除（不刪句）")
+            for _sec in ('hw', 'corp', 'app'):
+                _keep = [x for x in (data.get(_sec) or []) if not (
+                    isinstance(x, dict) and any(v['field'] in ('title', 'body') for v in _dab_effective_viols(x)))]
+                data[_sec] = _keep or [make_placeholder_item(_sec)]
+        _GATE_REPORT['on'] = False
     print("🏷 HEADLINE_ONLY 卡片決定性清理（impact／insight／chain 清空、body 1 句）...")
     try:
         _run_gate('scrub_headline_only', scrub_headline_only, data)
     except Exception as e:
         print(f"  ⚠ HEADLINE_ONLY 清理失敗（略過，不影響資料生成）：{e}")
-    print("🏷 DESC_ONLY 卡片決定性清理（impact／insight／chain 清空、body 最多 2 句）...")
-    try:
-        _run_gate('scrub_desc_only', scrub_desc_only, data)
-    except Exception as e:
-        print(f"  ⚠ DESC_ONLY 清理失敗（略過，不影響資料生成）：{e}")
+    if MATERIAL_TIER_FORMAT:
+        # 12-07 B：desc_only 卡固定格式（事件一句＋程式依主題產生的關注理由），取代清空分析欄
+        print("🏷 DESC_ONLY 卡片固定格式（body 事件一句、impact／insight 依主題產生）...")
+        try:
+            _run_gate('tier_desc_format', apply_desc_only_format, data, news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ DESC_ONLY 固定格式失敗：{e}；改用舊清理")
+            try:
+                _run_gate('scrub_desc_only', scrub_desc_only, data)
+            except Exception as e2:
+                print(f"  ⚠ DESC_ONLY 清理失敗（略過，不影響資料生成）：{e2}")
+    else:
+        print("🏷 DESC_ONLY 卡片決定性清理（impact／insight／chain 清空、body 最多 2 句）...")
+        try:
+            _run_gate('scrub_desc_only', scrub_desc_only, data)
+        except Exception as e:
+            print(f"  ⚠ DESC_ONLY 清理失敗（略過，不影響資料生成）：{e}")
     if TITLE_ECHO_GATE:
         print("🪞 標題複述閘門（body 只重講標題的卡移除）...")
         try:
