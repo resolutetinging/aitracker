@@ -2,6 +2,676 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 63,
+        "CSP/CapEx": 40,
+        "App/AI": 16,
+        "gnews-chip": 21,
+        "gnews-dc": 24,
+        "gnews-app": 20
+      },
+      "digest_filtered": 1,
+      "after_dedup": 172,
+      "buckets": {
+        "hw": 44,
+        "corp": 109,
+        "app": 15
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5342,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 44,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5990,
+          "dropped": 32
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5342,
+          "candidates": 109,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5150,
+          "dropped": 97
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 15,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5771,
+          "dropped": 3
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 2,
+        "corp": 4,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5038,
+          "completion_tokens": 1523,
+          "total_tokens": 6561
+        },
+        "corp": {
+          "prompt_tokens": 5187,
+          "completion_tokens": 1900,
+          "total_tokens": 7087
+        },
+        "app": {
+          "prompt_tokens": 4886,
+          "completion_tokens": 1633,
+          "total_tokens": 6519
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "TSMC 在亞利桑那啟動第 5 座先進晶圓廠",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：fierce-network.com"
+        },
+        {
+          "section": "corp",
+          "title": "台灣與美國合作調查疑似非法 AI 伺服器運往中國",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：finance.yahoo.com"
+        },
+        {
+          "section": "app",
+          "title": "AU10TIX 擴展 Microsoft Entra 整合以支援員工上線",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：thepaypers.com"
+        },
+        {
+          "section": "app",
+          "title": "AI 助力醫院資產追蹤市場預估 2026‑2031 年將逾 15 億美元",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信（超出權威性名額未搜尋）：uk.finance.yahoo.com"
+        },
+        {
+          "section": "corp",
+          "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 1,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75082"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "Semiconductor",
+          "host": "spectrum.ieee.org",
+          "error": "zero_kept",
+          "detail": "items=30 bytes=341391"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-08T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-08T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-08T00:00:53+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 2,
+          "dropped_unmatched": 2
+        },
+        "eetimes.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1,
+          "sent": 2
+        },
+        "digitimes.com": {
+          "candidates": 19,
+          "dropped_unmatched": 11,
+          "sent": 6,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 9,
+          "dropped_unmatched": 2,
+          "sent": 3,
+          "final": 1
+        },
+        "cnbc.com": {
+          "candidates": 16,
+          "dropped_unmatched": 5
+        },
+        "datacenterdynamics.com": {
+          "candidates": 12,
+          "sent": 2,
+          "final": 1
+        },
+        "techcrunch.com": {
+          "candidates": 9,
+          "sent": 4
+        },
+        "theverge.com": {
+          "candidates": 5,
+          "dropped_unmatched": 2
+        },
+        "gnews-chip": {
+          "candidates": 20,
+          "sent": 6
+        },
+        "gnews-dc": {
+          "candidates": 23,
+          "sent": 3
+        },
+        "gnews-app": {
+          "candidates": 19,
+          "sent": 4
+        },
+        "technologyreview.com": {
+          "candidates": 2
+        },
+        "datacenterknowledge.com": {
+          "candidates": 2
+        },
+        "tomshardware.com": {
+          "candidates": 13,
+          "dropped_unmatched": 5,
+          "sent": 2
+        },
+        "markets.businessinsider.com": {
+          "candidates": 1
+        },
+        "seekingalpha.com": {
+          "candidates": 2
+        },
+        "technode.global": {
+          "candidates": 1
+        },
+        "msn.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "cryptonews.net": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "kucoin.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "biz.chosun.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 4,
+          "sent": 3
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 31,
+          "supply": 11,
+          "policy": 8,
+          "other": 59
+        },
+        "sent": {
+          "other": 2,
+          "supply": 4,
+          "policy": 3,
+          "capex": 3
+        }
+      },
+      "unmatched_dropped": 35,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 1,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-08T00:00:56+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 67,
+        "fetch_failed_desc_kept": 2,
+        "fail_reasons": {
+          "http_403": 6,
+          "invalid_text": 1,
+          "video_page": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4989,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6459,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5342,
+          "est_prompt_tokens": 5166,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6736,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4940,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6150,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 31682,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 4,
+          "opp": 0,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 5,
+        "rewritten": 0,
+        "fetch_failed": 2,
+        "llm_failed": 0,
+        "alt_tried": 5,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 4,
+        "over_limit": 0,
+        "gn_queries": 10,
+        "ddgs_queries": 5,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "azfamily.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "qz.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "benzinga.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "msn.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "finance.yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "marketscreener.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "itbrief.com.au",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "news.brgbuildingsolutions.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "fourweekmba.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "gurufocus.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "utilitydive.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "texastribune.org",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "elpasomatters.org",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "transformer-magazine.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "kfoxtv.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "dailyenergyinsider.com",
+            "stage": "ddgs"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 8,
+        "unknown_host": 0,
+        "low_authority": 4,
+        "replaced": 0,
+        "removed": 3,
+        "removed_unsearched": 1,
+        "max_cards": 3,
+        "hosts": [
+          "fierce-network.com",
+          "finance.yahoo.com",
+          "thepaypers.com",
+          "uk.finance.yahoo.com"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "AI 助力醫院資產追蹤市場預估 2026‑2031 年將逾 15 億美元": "來源網域不可信（超出權威性名額未搜尋）：uk.finance.yahoo.com",
+          "TSMC 在亞利桑那啟動第 5 座先進晶圓廠": "來源網域不可信且找不到可信替代來源：fierce-network.com",
+          "台灣與美國合作調查疑似非法 AI 伺服器運往中國": "來源網域不可信且找不到可信替代來源：finance.yahoo.com",
+          "AU10TIX 擴展 Microsoft Entra 整合以支援員工上線": "來源網域不可信且找不到可信替代來源：thepaypers.com"
+        },
+        "enforce_desc_only": {
+          "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus": "素材只有 RSS 描述，core 上限 opp",
+          "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心": "素材只有 RSS 描述，core 上限 opp"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 4,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 1,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 2,
+          "meta": 1,
+          "feed": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 2,
+        "downgraded": 2,
+        "body_trimmed": 0,
+        "scrubbed": 2
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 2,
+        "validate_impact": 2
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 4,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 2,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Google 雙倍調升 Gemini 4 Carbon 與 Argon API 價格",
+            "source": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
+            "rating": "core",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [
+              "12月7日"
+            ],
+            "tense_flag": false,
+            "title_suspects": []
+          },
+          {
+            "sec": "corp",
+            "title": "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心",
+            "source": "https://www.datacenterdynamics.com/en/news/texas-puc-approves-366mw-natural-gas-facility-for-up-to-1gw-meta-data-center-in-el-paso-texas/",
+            "rating": "opp",
+            "coverage": "low_coverage",
+            "suspects": [],
+            "undetermined": [
+              "366 兆"
+            ],
+            "tense_flag": false,
+            "title_suspects": []
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 2,
+        "failed_calls": 0,
+        "checked": 4,
+        "ok": 3,
+        "fixed": 1,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1451,
+          1956
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1464,
+            "completion_tokens": 118,
+            "total_tokens": 1582
+          },
+          {
+            "prompt_tokens": 1895,
+            "completion_tokens": 426,
+            "total_tokens": 2321
+          }
+        ],
+        "items": [
+          {
+            "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+            "verdict": "fix",
+            "returned": {
+              "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+              "body": "Samsung Electronics 正在與 Modexus Solutions 進行進階談判，計畫以約 150 億美元現金收購該公司。"
+            },
+            "reason": "Body 中的「最終談判」與「此舉旨在強化其資料中心冷卻解決方案的供應鏈」未於原始 RSS 描述中出現，需刪除未支撐的資訊。",
+            "new_title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus"
+          }
+        ],
+        "desc_only_sent": 2
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 2,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 3,
+        "filled": 3,
+        "removed": 0,
+        "items": [
+          {
+            "title": "Google 雙倍調升 Gemini 4 Carbon 與 Argon API 價格",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          }
+        ]
+      },
+      "date": "2026-12-08",
+      "generated_at": "2026-12-08T00:12:18.131996+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 68,
         "CSP/CapEx": 46,
         "App/AI": 23,
@@ -7920,405 +8590,6 @@
       },
       "date": "2026-11-25",
       "generated_at": "2026-11-25T00:15:28.301547+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 23,
-        "CSP/CapEx": 27,
-        "App/AI": 8,
-        "gnews-chip": 23,
-        "gnews-dc": 24,
-        "gnews-app": 11
-      },
-      "digest_filtered": 1,
-      "after_dedup": 119,
-      "buckets": {
-        "hw": 28,
-        "corp": 93,
-        "app": 5
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 6163,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 28,
-          "full_text_total": 1,
-          "full_text_sent": 1,
-          "sent": 15,
-          "partial_cut": 0,
-          "chars_sent": 5922,
-          "dropped": 13
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 6163,
-          "candidates": 93,
-          "full_text_total": 8,
-          "full_text_sent": 3,
-          "sent": 14,
-          "partial_cut": 0,
-          "chars_sent": 5934,
-          "dropped": 79
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 5,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 5,
-          "partial_cut": 0,
-          "chars_sent": 2944,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 1,
-        "corp": 4,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5006,
-          "completion_tokens": 851,
-          "total_tokens": 5857
-        },
-        "corp": {
-          "prompt_tokens": 5160,
-          "completion_tokens": 2286,
-          "total_tokens": 7446
-        },
-        "app": {
-          "prompt_tokens": 4092,
-          "completion_tokens": 840,
-          "total_tokens": 4932
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Nvidia董事會恢復黃仁勳為執行長",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "AWS於希臘科扎尼規劃300MW資料中心",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "Oracle獲得資金支援OpenAI建設",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 4,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "semiengineering.com",
-          "error": "zero_kept",
-          "detail": "items=10 bytes=188882"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "www.theregister.com",
-          "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 7, column 22"
-        },
-        {
-          "label": "CSP/CapEx",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "techcrunch.com",
-          "error": "HTTP 403",
-          "detail": "Forbidden"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "spectrum.ieee.org",
-          "error": "zero_kept",
-          "detail": "items=30 bytes=342610"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-24T00:01:05+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-24T00:01:05+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-24T00:01:06+08:00"
-        }
-      ],
-      "unmatched_dropped": 13,
-      "gnews_decode": {
-        "attempted": 11,
-        "ok": 11,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-11-24T00:01:18+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 5,
-        "thin_summary": 56,
-        "fetch_failed_desc_kept": 3,
-        "fail_reasons": {
-          "http_403": 3,
-          "http_401": 1,
-          "error": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4915,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6385,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 6163,
-          "est_prompt_tokens": 5156,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6726,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4194,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 5404,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 0,
-        "body_trimmed": 2,
-        "scrubbed": 2
-      },
-      "deepen": {
-        "candidates": 3,
-        "rewritten": 0,
-        "fetch_failed": 3,
-        "llm_failed": 0
-      },
-      "gate_reasons": {
-        "enforce_desc_only": {
-          "Nvidia董事會恢復黃仁勳為執行長": "素材只有 RSS 描述，core 上限 opp",
-          "AWS於希臘科扎尼規劃300MW資料中心": "素材只有 RSS 描述，core 上限 opp",
-          "Oracle獲得資金支援OpenAI建設": "素材只有 RSS 描述，core 上限 opp"
-        }
-      },
-      "desc_only_cards": {
-        "marked": 3,
-        "downgraded": 3,
-        "body_trimmed": 3,
-        "scrubbed": 3
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 5,
-        "validate_impact": 5
-      },
-      "dedup_audit": [],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 6,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 5,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案",
-            "source": "https://www.bloomberg.com/news/articles/2026-11-23/marlowe-raises-277-million-to-bolster-alternatives-to-nvidia-chips",
-            "rating": "opp",
-            "coverage": "low_coverage",
-            "suspects": [],
-            "undetermined": [
-              "2026年11月23日"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          }
-        ]
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 6,
-        "ok": 4,
-        "fixed": 2,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1298,
-          1638,
-          1660
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1326,
-            "completion_tokens": 247,
-            "total_tokens": 1573
-          },
-          {
-            "prompt_tokens": 1609,
-            "completion_tokens": 397,
-            "total_tokens": 2006
-          },
-          {
-            "prompt_tokens": 1560,
-            "completion_tokens": 167,
-            "total_tokens": 1727
-          }
-        ],
-        "items": [
-          {
-            "title": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案",
-            "verdict": "fix",
-            "returned": {
-              "title": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案",
-              "body": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案。"
-            },
-            "reason": "BODY 中加入了原標題未提及的日期與完成時間，需僅保留標題所述事實。",
-            "new_title": "Marlowe 獲得 2.77 億美元資金以推動 Nvidia 晶片替代方案"
-          },
-          {
-            "title": "Amazon收購Decart AI晶片優化技術",
-            "verdict": "fix",
-            "returned": {
-              "title": "Amazon收購Decart AI晶片優化技術",
-              "body": "Amazon將收購Decart的AI晶片優化技術。"
-            },
-            "reason": "卡片內容加入未於標題出現的目的說明，需僅保留標題直譯。",
-            "new_title": "Amazon收購Decart AI晶片優化技術"
-          }
-        ],
-        "desc_only_sent": 3
-      },
-      "date": "2026-11-24",
-      "generated_at": "2026-11-24T00:12:22.458200+08:00"
     }
   ]
 }

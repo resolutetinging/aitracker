@@ -1,5 +1,138 @@
 [
   {
+    "date": "2026-12-08",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "SK Hynix 與 TSMC 及日本供應商合作開發客製化 HBM",
+        "layer": "capacity_commitments",
+        "body": "SK Hynix 正在加強日本營運，並擴大在台灣的研發，以與 TSMC 及多家日本材料供應商緊密合作。此合作聚焦於為 AI 應用量身打造的高頻寬記憶體（HBM），以因應市場對客製化 HBM 的需求。新聞指出，SK Hynix 透過此策略希望提升其在高階記憶體供應鏈中的佈局。",
+        "impact": "TSMC 受惠於新增的客製化 HBM 需求，晶圓產能將向 HBM 方向分配↑；日本材料供應商因訂單增加而出貨量↑，提升其營收。",
+        "rating": "core",
+        "insight": "SK Hynix 透過與 TSMC 及日本供應鏈合作，將提升客製化 HBM 供應，增強 AI 基礎建設的供應安全。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261207VL228/sk-hynix-hbm-tsmc-development-technology.html",
+        "chain": [
+          {
+            "label": "SK Hynix 客製化 HBM 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "TSMC 高階製程供應↑",
+            "type": "up"
+          },
+          {
+            "label": "日本材料供應商 出貨量↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Google 雙倍調升 Gemini 4 Carbon 與 Argon API 價格",
+        "layer": "policy & regulation",
+        "body": "Google 於 12 月 7 日將 Gemini 4 Carbon 與 Argon 之 API 標準層價格從每百萬輸入代幣 2 美元提升至 4 美元，輸出代幣從 10 美元提升至 20 美元；同時快取輸入代幣費用亦由 0.10 美元升至 0.20 美元每百萬代幣。",
+        "impact": "Google 調升 Gemini 4 Carbon 與 Argon API 價格，將使使用者的成本 ↑，可能導致部分開發者減少 API 呼叫或尋找成本較低的替代方案，進而影響相關雲端服務供應鏈的需求與收入。",
+        "rating": "core",
+        "insight": "價格上調可能削弱 Google 在 AI API 市場的競爭力。",
+        "source_label": "The Register",
+        "source": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
+        "chain": [
+          {
+            "label": "Google Gemini 4 Carbon API 價格↑",
+            "type": "up"
+          },
+          {
+            "label": "Google Argon API 價格↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+        "layer": "capex & infrastructure",
+        "body": "Samsung Electronics 正在與 Modexus Solutions 進行進階談判，計畫以約 150 億美元現金收購該公司。",
+        "impact": "若 Samsung 成功以約 150 億美元收購 Modexus，將使 Samsung 在冷卻設備領域的供應鏈 ↑，有望整合上游製造與下游電子產品散熱需求，提升整體產能與成本控制能力。",
+        "rating": "opp",
+        "insight": "投資者可關注 Samsung 於冷卻技術佈局的協同效應，若整合順利，可能提升其在高效能運算與資料中心市場的競爭力。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261207VL217/samsung-equipment-cooling-data-center-production.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心",
+        "layer": "capex & infrastructure",
+        "body": "德州公用事業委員會批准在埃爾帕索建設 366 兆瓦天然氣發電設施，預計供應 Meta 未來最高 1GW 的資料中心需求，該設施預計明年開始營運。",
+        "impact": "德州公用事業委員會核准 366MW 天然氣發電設施供應 Meta，將使該發電設施的產能需求 ↑，同時提升上游天然氣供應鏈與相關建設服務的需求，對 Meta 的資料中心能源供應形成穩定支撐。",
+        "rating": "opp",
+        "insight": "若該設施如期營運，Meta 在資料中心能源成本的可預測性將提升，投資者可留意其在大型算力布局的成本結構變化。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/texas-puc-approves-366mw-natural-gas-facility-for-up-to-1gw-meta-data-center-in-el-paso-texas/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "Gemini 4 Carbon",
+        "full": "Google Gemini 4 系列的編碼模型之一",
+        "def": "Google 提供的 AI 編碼模型，支援程式碼自動生成與補全功能。",
+        "why": "價格變動直接影響開發者使用成本與 AI 編碼服務的採用率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Modexus Solutions",
+        "full": "美國資料中心冷卻設備製造商",
+        "def": "專注於高效能資料中心冷卻系統的公司，提供液冷與風冷解決方案。",
+        "why": "被 Samsung 收購後將成為其資料中心供應鏈的重要一環。",
+        "category": "hardware"
+      },
+      {
+        "term": "天然氣發電設施",
+        "full": "以天然氣為燃料的發電廠",
+        "def": "提供穩定電力的能源設施，常用於支撐大型資料中心的高功率需求。",
+        "why": "Meta 依賴此類設施確保其資料中心的能源供應安全。",
+        "category": "hardware"
+      },
+      {
+        "term": "RTLS",
+        "full": "Real‑Time Location System",
+        "def": "即時定位系統，利用無線訊號即時追蹤資產或人員位置，常與 RFID 標籤結合應用於醫院、物流等場域。",
+        "why": "可大幅縮短設備搜尋時間，提升資產利用率。",
+        "category": "hardware"
+      },
+      {
+        "term": "RFID",
+        "full": "Radio‑Frequency Identification",
+        "def": "射頻辨識技術，透過無線電波讀取貼附於物件的電子標籤，用於資產追蹤與存取控制。",
+        "why": "結合 AI 後可自動分析資產使用模式，降低人工管理成本。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI‑enabled",
+        "full": "Artificial Intelligence‑enabled",
+        "def": "指在產品或服務中嵌入人工智慧演算法，提供自動化判斷、預測或最佳化功能。",
+        "why": "在資產追蹤與身分驗證領域提升精準度與效率。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-07",
     "is_sunday": false,
     "hw": [
@@ -815,161 +948,6 @@
         "def": "利用感測器偵測使用者呼出的氣體成分，結合 AI 演算法解析腸道微生物活動的硬體產品。",
         "why": "提供即時、非侵入式的健康數據，促進個人化營養與醫療服務。",
         "category": "hardware"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-01",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "SK Hynix 計畫於 2026 年底前在俄亥俄州 Intel 校園動工建置 DRAM 晶圓廠",
-        "layer": "capacity_commitment",
-        "body": "SK Hynix 目標於 2026 年底前在美國俄亥俄州 New Albany 的 Intel 半導體園區開始建造 DRAM 晶圓廠。此舉係為取得美國投資稅收優惠。",
-        "impact": "下游伺服器與 PC 製造商可減少進口 DRAM 的物流成本與交期風險，提升產品競爭力 (↑)。",
-        "rating": "core",
-        "insight": "美國本土 DRAM 產能擴張將降低供應鏈脆弱性，提升本地 AI 與資料中心的材料穩定性。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130VL221/sk-hynix-dram-fab-usa-manufacturing.html",
-        "chain": [
-          {
-            "label": "SK Hynix DRAM 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "美國本土 DRAM 供應↑",
-            "type": "up"
-          },
-          {
-            "label": "Intel 半導體園區合作↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Compal 與 SemiAnalysis 合作擴大 Nvidia HGX B300 空冷 AI 伺服器部署",
-        "layer": "strategic_supplier_decision",
-        "body": "Compal 宣布與 SemiAnalysis 合作，將在其 10U SGX30-2 系統中整合 Nvidia HGX B300 空冷 AI 伺服器。此合作旨在擴大 B300 基於空冷技術的 AI 伺服器部署機會。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130PD233/compal-ai-server-cooling-nvidia-partnership-performance.html",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Samsung 在德州 Taylor 開始建造第二座先進製程晶圓廠，目標 2030 年量產",
-        "layer": "capacity_commitment",
-        "body": "Samsung Electronics 已在美國德州 Taylor 開始建造其第二座半導體製造廠，預計於 2030 年達到量產。此廠將聚焦先進節點晶圓，因應先進晶片需求超過產能的情況。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130VL213/samsung-texas-fab-investment-production.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "DeepSeek 成本僅 5%~10% 可與美國前沿模型競爭",
-        "layer": "policy & regulation",
-        "body": "根據李開復（Sinovation Ventures 董事長、01.AI 創辦人）表示，DeepSeek 的運算成本僅為美國前沿模型的 5%~10%，但效能約落後 10%。他指出 DeepSeek 目前算力不足，預計將提升價格並轉向使用中國晶片。",
-        "impact": "成本大幅降低使得 DeepSeek 可能提升對中國晶片的需求，帶動相關半導體供應鏈需求↑。",
-        "rating": "opp",
-        "insight": "投資人可關注中國晶片供應商因 DeepSeek 需求上升而受惠的機會。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130VL215/deepseek-cost-talent-efficiency-openai.html",
-        "chain": []
-      },
-      {
-        "title": "Samsung 企業級 AI SSD 需求遠超預期",
-        "layer": "supply chain",
-        "body": "Samsung Electronics 表示，AI 資料中心使用的企業級固態硬碟需求遠超其預期。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130VL205/samsung-ssd-pcie-demand-data.html",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Samsung 可能成為 Amazon 與 Google 伺服器 CPU 訂單的代工供應商",
-        "layer": "supply chain",
-        "body": "Samsung Electronics 已被視為 Amazon 與 Google 下一代伺服器處理器的潛在代工供應商。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261130VL204/samsung-google-amazon-cpu-demand.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "DRAM 晶圓廠",
-        "full": "Dynamic Random-Access Memory 晶圓製造廠",
-        "def": "專門生產動態隨機存取記憶體（DRAM）晶圓的製造設施，提供伺服器與消費電子所需的記憶體供應。",
-        "why": "DRAM 是 AI 與資料中心運算的關鍵記憶體，產能變化直接影響整體算力供應。",
-        "category": "hardware"
-      },
-      {
-        "term": "HGX B300",
-        "full": "Nvidia HGX B300 AI 加速平台",
-        "def": "Nvidia 針對資料中心與 AI 工作負載設計的高效能加速卡平台，支援多卡互聯與空冷散熱。",
-        "why": "HGX B300 為大型 AI 伺服器提供核心算力，其部署量直接關聯到 AI 基礎設施的擴張速度。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "空冷 AI 伺服器",
-        "full": "使用空氣散熱技術的 AI 伺服器",
-        "def": "透過風扇或氣流直接冷卻 AI 加速卡的伺服器，較傳統液冷方案成本更低且部署更靈活。",
-        "why": "空冷方案降低了建置門檻，促進 AI 計算資源在多樣化市場的快速擴散。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI SSD",
-        "full": "Artificial Intelligence Solid-State Drive",
-        "def": "專為 AI 工作負載設計的固態硬碟，提供高吞吐量與低延遲的儲存解決方案。",
-        "why": "AI 訓練與推論需要大量資料快速讀寫，AI SSD 可提升系統效能。",
-        "category": "hardware"
-      },
-      {
-        "term": "HBM5",
-        "full": "High Bandwidth Memory 5",
-        "def": "第五代高頻寬記憶體，提供比前代更高的資料傳輸速率，常用於高效能 AI 加速器。",
-        "why": "提升 AI 加速器的運算效能與能效比，是下一代 AI 晶片的關鍵元件。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "DeepSeek",
-        "full": "DeepSeek AI Model",
-        "def": "由中國新創公司開發的語言模型，以低成本運算為特色，旨在與美國大型模型競爭。",
-        "why": "其成本優勢可能改變 AI 模型的市場定價與採用策略。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI 採用率",
-        "full": "Artificial Intelligence Adoption Rate",
-        "def": "指組織或產業中使用人工智慧技術的比例，通常以使用工具或平台的企業數量衡量。",
-        "why": "高採用率顯示市場對 AI 解決方案的需求增長，影響相關供應鏈的產能與投資決策。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null
