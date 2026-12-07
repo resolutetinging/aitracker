@@ -19,7 +19,7 @@
     },
     {
       "label": "晶片層（Chips）",
-      "items": "Vera CPU · Rosa CPU · Blackwell Ultra GPU · Grace Blackwell · BlueField-4/5"
+      "items": "Vera CPU · Rosa CPU · Blackwell Ultra GPU · Grace Blackwell · BlueField-4/5 · Kyber Galaxy（太空運算平台）"
     }
   ],
   "pyramid_sources": [
@@ -30,6 +30,10 @@
     {
       "label": "docs.nvidia.com/ai-enterprise",
       "url": "https://docs.nvidia.com/ai-enterprise/reference-architecture/latest/software-stack.html"
+    },
+    {
+      "label": "nvidianews.nvidia.com",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
     }
   ],
   "cases_live": [
@@ -127,7 +131,7 @@
     {
       "name": "NVIDIA Space-1（軌道AI資料中心）",
       "desc": "Vera Rubin Space-1 Module，訴求軌道AI資料中心算力達H100 25倍，合作對象含Axiom Space/Starcloud/Planet Labs/Aetherflux/Kepler Communications/Sophia Space；8/4與SpaceX宣布「Starmind AI1」衛星計畫，用Rubin GPU+Vera CPU打造百萬顆衛星構成的太空分散式AI超級電腦",
-      "status": "Space-1 Module於GTC 2026發表；Starmind AI1原型測試訂2027年初",
+      "status": "Space-1 Module於GTC 2026發表；Starmind AI1原型測試訂2027年初；2026/12/1 官方發表 NVIDIA Space Computing 平台，納入與 SpaceX 共同設計的 Kyber Galaxy",
       "src": "https://techstartups.com/2026/08/04/nvidia-partners-with-spacex-to-build-starmind-ai-orbital-data-centers-in-space/"
     },
     {
@@ -1011,6 +1015,7 @@
       "date": "2026-12-06",
       "title": "Nvidia 擴大出口合規檢查 要求伺服器製造商接受晶片位置與庫存審核",
       "category": "出口管制與地緣",
+      "thread": "黃仁勳與 Megaspeed 間諜疑雲",
       "summary": "Nvidia於12月3日向美國參議院說明，將出口合規檢查範圍延伸至直接客戶之外，要求伺服器製造商與資料中心營運商接受晶片位置軟體與現場庫存檢查，以防止AI晶片非法再販。",
       "src": "https://www.digitimes.com/news/a20261204VL235/nvidia-jensen-huang-policy-chips-software.html",
       "src_note": ""
@@ -1045,6 +1050,33 @@
       "category": "高層動態",
       "summary": "黃仁勳於12月1日向美國議員表示Nvidia必須無條件遵守出口管制與國家安全規範，並警告過嚴限制可能間接提升華為在AI晶片領域的競爭力。",
       "src": "https://www.digitimes.com/news/a20261201VL225/nvidia-ceo-jensen-huang-huawei-security.html",
+      "src_note": ""
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Nvidia 延遲提交季報，董事會調查黃仁勳出口管制作為",
+      "category": "政府與法律",
+      "thread": "黃仁勳與 Megaspeed 間諜疑雲",
+      "summary": "Nvidia 延遲提交季度財報（10-Q），申報中表示董事會正調查執行長黃仁勳的出口管制相關作為，並正重新評估部分在台灣的產品出貨，以符合美國出口法規及其對會計、財報與內控的影響。",
+      "src": "https://www.thestandard.com.hk/finance/article/350521/Nvidia-delays-quarterly-filing-as-board-probes-CEO-Huang-export-control-practices",
+      "src_note": "依媒體報導，SEC 原文未取得"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "黃仁勳出席參議院銀行委員會聽證會，承認晶片遭走私至中國",
+      "category": "政府與法律",
+      "thread": "黃仁勳與 Megaspeed 間諜疑雲",
+      "summary": "黃仁勳以唯一證人身分出席參議院銀行委員會出口管制聽證會，歷時約三小時，表示「Regretfully, I do believe that computers are being smuggled with our chips in it」，並說明 Nvidia 已於 2025 年 6 月將 Megaspeed 列入禁售名單；多位議員質疑其可信度。",
+      "src": "https://www.opb.org/article/2026/12/03/four-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony/",
+      "src_note": "NPR 報導"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "聽證會後委員會授權對 Lutnick 發傳票，議員提議傳喚 Nvidia 董事",
+      "category": "政府與法律",
+      "thread": "黃仁勳與 Megaspeed 間諜疑雲",
+      "summary": "委員會授權主席 Scott 在商務部長 Lutnick 未出席 12 月 17 日聽證時發出傳票；共和黨籍參議員 Ricketts 呼籲傳喚 Nvidia 董事會成員，Scott 與 Warren 表示願意考慮，尚未授權。",
+      "src": "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways",
       "src_note": ""
     }
   ]

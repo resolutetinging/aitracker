@@ -6288,7 +6288,8 @@ def load_history():
 def _strip_bad_chars(o):
     """12-07：LLM 偶爾吐出 U+FFFD（如「基\ufffd礎設施」），遞迴移除，寫檔與寄信前各過一次"""
     if isinstance(o, str):
-        return o.replace('\ufffd', '')
+        # 12-07：人名大陸譯名決定性換成台灣譯名（prompt 已有 PERSON_NAME_ZH，仍偶有「特朗普」漏網）
+        return o.replace('\ufffd', '').replace('特朗普', '川普')
     if isinstance(o, list):
         return [_strip_bad_chars(x) for x in o]
     if isinstance(o, dict):
