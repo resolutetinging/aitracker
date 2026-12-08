@@ -6190,6 +6190,70 @@ GIST_STRONG_TITLE_WORDS = ('衝擊', '重挫', '暴跌', '崩跌', '停擺', '�
 _GIST_HEDGE = re.compile(r'可能|若|或將|恐|預期|預估|推測|或許|有望|可望|預計|料將|估計|如果|一旦|或會|假如|倘若')
 _GIST_WHO_STOP = frozenset(('需求', '市場', '產業', '供應', '公司', '廠商', '業者', '企業', '客戶', '供應鏈', '相關'))
 _GIST_TYPES_OK = {'up': ('up',), 'down': ('down',), 'mixed': ('warn', 'neutral'), 'neutral': ('neutral', 'warn')}
+# 12-08 方向依據：gist.dir 是 LLM 的判斷，不能直接當裁判。只有「驗證通過的 main_q／cause_q 原文引用」裡
+# 有與 dir 相符、且沒有相反的數量變化詞時，方向不一致才算違規；否則只記 notes。
+# 只收「數量／活動增減」詞，不收情緒詞（fear、worry、concern 不代表誰的量往哪走）。
+_GIST_CUE = {
+    'up': re.compile(
+        r'\b(?:rise[sn]?|rising|rose|increas\w*|surg\w*|soar\w*|jump\w*|boost\w*|expand\w*|expansion|grow\w*|grew|'
+        r'higher|more|add(?:s|ed|ing|itional)?|rais(?:e|es|ed|ing)|climb\w*|accelerat\w*|gain(?:s|ed)?|record\s+high)\b'
+        r'|增加|成長|增長|上升|上揚|擴大|擴產|擴建|提高|提升|攀升|激增|飆升|大增|走高|加碼|創新高', re.I),
+    'down': re.compile(
+        r'\b(?:fall(?:s|ing)?|fell|drop\w*|declin\w*|decreas\w*|cut(?:s|ting)?|reduc\w*|slump\w*|plung\w*|weak\w*|'
+        r'lower|less|fewer|shr[iau]nk\w*|slow\w*|delay\w*|cancel\w*|halt\w*|suspend\w*|ban(?:s|ned|ning)?|'
+        r'restrict\w*|curb\w*|tighten\w*|loss(?:es)?|lose|losing|lost|layoffs?|downturn|tumbl\w*|sink\w*|sank)\b'
+        r'|下滑|下降|減少|衰退|削減|縮減|下跌|暴跌|重挫|走低|放緩|趨緩|延後|延遲|取消|暫停|禁止|限制|管制|虧損|裁員|疲軟|萎縮', re.I),
+    'mixed': re.compile(r'\b(?:fluctuat\w*|uneven|volatil\w*|mixed|diverg\w*)\b|波動|分化|好壞參半|有增有減', re.I),
+    'neutral': re.compile(r'\b(?:unchanged|flat|steady|stable|maintain\w*)\b|持平|不變|維持', re.I),
+}
+# impact 句以因果連接詞切段：連接詞後面是「被影響的另一方」，箭頭只算在同段的對象上
+# （例：「TSMC 產能受限導致 AI 伺服器製造商取得晶圓的難度↑」的 ↑ 不算在 TSMC 頭上）
+_GIST_CAUSAL_SPLIT = re.compile(r'導致|使得|致使|以致|造成|帶動|推升|拖累|進而')
+
+def gist_dir_supported(g, ver):
+    """方向是否有可信依據：驗證通過的 main_q／cause_q 合起來，含與 dir 相符的增減詞且沒有相反詞
+    （mixed：有波動詞，或增、減詞同時出現；neutral：有持平詞且沒有增減詞）。回傳 (bool, 說明)。"""
+    d = _GIST_DIR_ALIAS.get(str((g or {}).get('dir') or '').strip().lower())
+    qs = [str(g.get(k) or '') for k in ('main_q', 'cause_q') if (ver or {}).get(k)]
+    if not d or not qs:
+        return False, '方向無驗證過的原文引用'
+    txt = ' '.join(qs)
+    has = {k: bool(p.search(txt)) for k, p in _GIST_CUE.items()}
+    ok = {'up': has['up'] and not has['down'], 'down': has['down'] and not has['up'],
+          'mixed': has['mixed'] or (has['up'] and has['down']),
+          'neutral': has['neutral'] and not has['up'] and not has['down']}[d]
+    return ok, ('' if ok else f'引用句沒有支持方向（{d}）的增減詞')
+
+# 12-08 交易進度：素材／內文只到談判、考慮階段時，標題不得寫成已收購（程式規則，不靠 LLM 自律）
+_DEAL_PENDING = re.compile(
+    r'\bin\s+(?:advanced\s+|early\s+|final\s+|exclusive\s+|preliminary\s+)?(?:talks|discussions|negotiations)\b|'
+    r'\bnegotiat\w*|\bconsider(?:s|ing)\b|\bexplor(?:es|ing)\b|\bweigh(?:s|ing)\b|\bnears?\b[^.]{0,40}\bdeal\b|'
+    r'\bpotential\s+(?:deal|acquisition|takeover)\b|\bmulls?\b|\bmulling\b|'
+    r'談判|洽談|商談|磋商|協商|考慮|有意|研議|接近達成|據傳|傳出', re.I)
+_DEAL_DONE = re.compile(
+    r'\bcompleted?\b|\bcompletes\b|\bagreed\s+to\s+(?:acquire|buy|purchase|merge)\b|\bsigned\b|\bsigns\b|'
+    r'\bclosed\s+(?:the|its)\s+(?:deal|acquisition|purchase)\b|\bhas\s+acquired\b|\bfinali[sz]ed\b|'
+    r'完成收購|完成併購|已收購|已併購|簽署|簽約|達成協議|完成交易', re.I)
+_DEAL_TITLE_ACT = re.compile(r'收購|併購|買下|入股|簽約|達成協議|合併')
+_DEAL_TITLE_HEDGE = re.compile(
+    r'洽談|談判|商談|磋商|協商|擬|有意|考慮|評估|研議|尋求|接近|可能|傳聞|據傳|傳出|消息稱|'
+    r'(?:^|[\s，、：])傳|傳(?=將|擬|欲|有意|洽|談|計畫|以|斥|收購|併購|買下|入股)')
+
+def deal_stage_check(item, src_text):
+    """交易進度檢查（不改卡片）：素材或內文有「未定案」訊號、素材沒有「已定案」訊號，
+    標題卻用收購／併購等完成或決定語氣、且沒有洽談／擬／傳等對應語氣 → [(field, text, reason)]。
+    「計畫」不算對應語氣（暗示已決定）。"""
+    title = item.get('title') or ''
+    if not _DEAL_TITLE_ACT.search(title) or _DEAL_TITLE_HEDGE.search(title):
+        return []
+    src = src_text or ''
+    body = item.get('body') if isinstance(item.get('body'), str) else ''
+    pend = _DEAL_PENDING.search(src) or _DEAL_PENDING.search(body)
+    if not pend or _DEAL_DONE.search(src):
+        return []
+    act = _DEAL_TITLE_ACT.search(title).group(0)
+    return [('title', title, f"交易仍在談判／考慮階段（原文：{pend.group(0).strip()}），標題卻用「{act}」完成語氣；"
+                             f"標題須反映談判階段，例如「洽談{act}」「傳擬{act}」，不可寫成已{act}或「計畫{act}」")]
 
 def _gist_norm(t):
     """比對用正規化：去空白、標點、引號，轉小寫（\\W 涵蓋全形標點與各式引號）。"""
@@ -6248,18 +6312,25 @@ def gist_check(item, src_text):
             out.append(('title', title, f"標題用詞「{'、'.join(hit)}」強於程度欄（{e}）"))
     if item.get('desc_only'):
         return out, notes, ver
-    # ③ impact／chain 方向須與方向欄一致（只看提到受影響對象的句子／節點）
+    # ③ impact／chain 方向須與方向欄一致（只看提到受影響對象的句段／節點）
+    #    12-08：方向要有可信依據（驗證過的引用含相符增減詞）才列違規，否則同樣的不一致只寫進 notes
     who = _gist_who_tokens(g.get('who'))
     impact = item.get('impact') if isinstance(item.get('impact'), str) else ''
+    dir_ok, dir_why = gist_dir_supported(g, ver) if d else (False, '')
+    dir_out = []
     if d and who and impact:
         for sent in re.split(r'[。！？；;\n]|(?=\(\d\))|(?=\d\))', impact):
-            if not sent.strip() or not _gist_mentions(who, sent):
+            if not sent.strip():
                 continue
-            up, dn = '↑' in sent, '↓' in sent
+            # 只算與受影響對象同一段（未被因果連接詞隔開）的箭頭
+            segs = [s for s in _GIST_CAUSAL_SPLIT.split(sent) if _gist_mentions(who, s)]
+            if not segs:
+                continue
+            up, dn = any('↑' in s for s in segs), any('↓' in s for s in segs)
             bad = ((d == 'up' and dn and not up) or (d == 'down' and up and not dn)
                    or (d == 'mixed' and (up or dn) and '↕' not in sent) or (d == 'neutral' and (up or dn)))
             if bad:
-                out.append(('impact', sent.strip(), f"impact 箭頭與方向欄（{d}）不一致"))
+                dir_out.append(('impact', sent.strip(), f"impact 箭頭與方向欄（{d}）不一致"))
     if d and who and isinstance(item.get('chain'), list):
         for node in item['chain']:
             if not isinstance(node, dict):
@@ -6269,7 +6340,12 @@ def gist_check(item, src_text):
                 continue
             arrow_bad = d in ('mixed', 'neutral') and ('↑' in label or '↓' in label)
             if node.get('type') not in _GIST_TYPES_OK[d] or arrow_bad:
-                out.append(('chain', label, f"chain 節點方向（{node.get('type')}）與方向欄（{d}）不一致"))
+                dir_out.append(('chain', label, f"chain 節點方向（{node.get('type')}）與方向欄（{d}）不一致"))
+    if dir_out:
+        if dir_ok:
+            out.extend(dir_out)
+        else:
+            notes.append(f"{dir_out[0][0]} 方向與 gist（{d}）不一致，但{dir_why}，只記錄不重寫（共 {len(dir_out)} 處）")
     # ④ 因果欄沒有驗證過的原文引用 → impact 斷言語氣只記錄
     if impact.strip() and not ver['cause_q']:
         n = sum(1 for s in re.split(r'(?<=[。！？；])', impact) if s.strip() and not _GIST_HEDGE.search(s))
@@ -6312,6 +6388,11 @@ def gist_gate(data, news_by_cat):
                             if str(item['gist'].get(k) or '').strip() and not ok:
                                 stats['unverified'][k] += 1
                     stats['notes'] += len(notes)
+                # 12-08 交易進度（不依賴 gist；flag 全關時 gist_gate 不會執行，行為等同 main）
+                deal = deal_stage_check(item, mat['text'] if mat else '')
+                if deal:
+                    stats['deal_stage'] = stats.get('deal_stage', 0) + 1
+                    issues = list(issues) + deal
                 if _reporting():
                     for f, t, r in issues:
                         _viol(item, 'gist_gate', f, t, r)
@@ -6331,7 +6412,7 @@ def gist_gate(data, news_by_cat):
             except Exception as e:
                 print(f"  ⚠ gist 檢查單張失敗（略過該張）：{e}")
     print(f"  → gist 檢查：{stats['checked']} 張，觸發重寫的問題 {stats['cards_with_issues']} 張，"
-          f"缺 gist {stats['no_gist']} 張，引用未驗證 {stats['unverified']}")
+          f"缺 gist {stats['no_gist']} 張，引用未驗證 {stats['unverified']}，交易進度標題 {stats.get('deal_stage', 0)} 張")
     return stats
 
 # ── B：依素材等級決定格式 ──
@@ -6532,6 +6613,8 @@ def _rewrite_header():
         "1. 每個事實（公司、人名職稱、數字、日期、地點、範圍、語氣）都必須出自該卡原文素材；原文沒有就不寫。\n"
         "2. body：繁體中文 1–3 句，第一句交代誰做了什麼；後句說明原文寫到的範圍、條件或原因；句子之間要有因果或補充關係。\n"
         "3. 標題用詞強度不得超過 deg（deg 為有限或部分時，不得用衝擊、重挫、暴跌、停擺、全面、癱瘓、斷供、重創）。\n"
+        "3b. 標題的交易階段不得超過原文：原文只到談判、洽談、考慮階段（in talks、negotiating、considering）時，"
+        "標題須寫成「洽談收購」「傳擬收購」等，不可寫成已收購，也不可用「計畫收購」。\n"
         "4. impact：繁體中文 2–3 句供應鏈影響，提到受影響對象時箭頭必須與 dir 一致（mixed 寫「波動」不用 ↑↓）；"
         "cause_q 為空時用推論語氣（可能、若…則）；不提股價。insight：1 句注意方向。\n"
         "5. chain：2–4 個節點，label 含具體公司或產品＋方向，type 為 up|down|warn|neutral；寫不出就給 []。\n"
