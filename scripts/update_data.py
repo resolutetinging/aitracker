@@ -6233,26 +6233,52 @@ _DEAL_PENDING = re.compile(
 _DEAL_DONE = re.compile(
     r'\bcompleted?\b|\bcompletes\b|\bagreed\s+to\s+(?:acquire|buy|purchase|merge)\b|\bsigned\b|\bsigns\b|'
     r'\bclosed\s+(?:the|its)\s+(?:deal|acquisition|purchase)\b|\bhas\s+acquired\b|\bfinali[sz]ed\b|'
-    r'完成收購|完成併購|已收購|已併購|簽署|簽約|達成協議|完成交易', re.I)
-_DEAL_TITLE_ACT = re.compile(r'收購|併購|買下|入股|簽約|達成協議|合併')
+    r'\bacquires\b|\bbuys\b|\bannounced\s+(?:the\s+|its\s+|an?\s+)?acquisition\b|'
+    r'完成收購|完成併購|已收購|已併購|宣布收購|宣布併購|簽署|簽約|達成協議|完成交易', re.I)
+# 交易詞：未定案訊號須與交易詞同一句、且在前後 40 字內才算（避免 considering the impact 這類泛用詞誤觸發）
+_DEAL_WORD = re.compile(
+    r'\b(?:acqui\w*|buy\w*|bought|purchas\w*|deals?|takeover|merg\w*|stake|bid|offer|sale|sell\w*)\b|'
+    r'收購|併購|買下|入股|合併|交易|出售|持股', re.I)
+_DEAL_NEAR = 40
+_DEAL_SENT_SPLIT = re.compile(r'(?<=[.!?])\s+|[。！？；;\n｜|]')
+_DEAL_TITLE_ACT = re.compile(r'收購|併購|買下|入股|簽約|達成協議|合併(?!營收|財報|報表|營業|淨利|損益|毛利|業績)')
+_DEAL_TITLE_NEG = re.compile(r'拒絕|放棄|終止|破裂|撤回|喊停|告吹|取消|叫停|否決')
 _DEAL_TITLE_HEDGE = re.compile(
     r'洽談|談判|商談|磋商|協商|擬|有意|考慮|評估|研議|尋求|接近|可能|傳聞|據傳|傳出|消息稱|'
     r'(?:^|[\s，、：])傳|傳(?=將|擬|欲|有意|洽|談|計畫|以|斥|收購|併購|買下|入股)')
+_DEAL_SHORT_SRC = 400   # 素材短於此（或卡片為 desc_only）時，未定案訊號才退回看 body
+
+def _deal_pending_hit(text):
+    """回傳第一個「與交易詞同句、且相距 40 字內」的未定案訊號（沒有回 None）。"""
+    for sent in _DEAL_SENT_SPLIT.split(text or ''):
+        words = [w.span() for w in _DEAL_WORD.finditer(sent)]
+        if not words:
+            continue
+        for p in _DEAL_PENDING.finditer(sent):
+            a, b = p.span()
+            if any(ws < b + _DEAL_NEAR and we > a - _DEAL_NEAR for ws, we in words):
+                return p.group(0).strip()
+    return None
 
 def deal_stage_check(item, src_text):
-    """交易進度檢查（不改卡片）：素材或內文有「未定案」訊號、素材沒有「已定案」訊號，
+    """交易進度檢查（不改卡片）：素材有「未定案」訊號（須與交易詞同句相近）、素材沒有「已定案」訊號，
     標題卻用收購／併購等完成或決定語氣、且沒有洽談／擬／傳等對應語氣 → [(field, text, reason)]。
-    「計畫」不算對應語氣（暗示已決定）。"""
+    「計畫」不算對應語氣（暗示已決定）；標題含拒絕／放棄／終止等否定詞、或「合併營收」等財報用語不檢查。
+    未定案訊號以素材為準（body 是 LLM 寫的）；只有素材很短（desc_only 或不足 400 字）時才退回看 body。"""
     title = item.get('title') or ''
-    if not _DEAL_TITLE_ACT.search(title) or _DEAL_TITLE_HEDGE.search(title):
+    if not _DEAL_TITLE_ACT.search(title) or _DEAL_TITLE_HEDGE.search(title) or _DEAL_TITLE_NEG.search(title):
         return []
     src = src_text or ''
-    body = item.get('body') if isinstance(item.get('body'), str) else ''
-    pend = _DEAL_PENDING.search(src) or _DEAL_PENDING.search(body)
-    if not pend or _DEAL_DONE.search(src):
+    if _DEAL_DONE.search(src):
+        return []
+    pend = _deal_pending_hit(src)
+    if not pend and (item.get('desc_only') or len(src.strip()) < _DEAL_SHORT_SRC):
+        body = item.get('body') if isinstance(item.get('body'), str) else ''
+        pend = _deal_pending_hit(body)
+    if not pend:
         return []
     act = _DEAL_TITLE_ACT.search(title).group(0)
-    return [('title', title, f"交易仍在談判／考慮階段（原文：{pend.group(0).strip()}），標題卻用「{act}」完成語氣；"
+    return [('title', title, f"交易仍在談判／考慮階段（原文：{pend}），標題卻用「{act}」完成語氣；"
                              f"標題須反映談判階段，例如「洽談{act}」「傳擬{act}」，不可寫成已{act}或「計畫{act}」")]
 
 def _gist_norm(t):
