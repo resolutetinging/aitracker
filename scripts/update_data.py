@@ -175,6 +175,17 @@ GIST_FIRST = _env_int('GIST_FIRST', 1) != 0
 GATE_REWRITE = _env_int('GATE_REWRITE', 1) != 0
 GATE_REWRITE_LLM_RECHECK = _env_int('GATE_REWRITE_LLM_RECHECK', 1) != 0
 MATERIAL_TIER_FORMAT = _env_int('MATERIAL_TIER_FORMAT', 1) != 0
+# 12-08 素材完整度（12-08 真 Groq 試跑：Meta 卡 body／impact 照抄 RSS 描述被截在半個字的「Google Clo」；
+#    Digitimes 付費文章只抓到一句預告卻被當全文，沒標 desc_only）。兩個開關預設開，設 0 回到舊行為：
+#    TRUNC_TAIL_TRIM：RSS／DDG 描述被程式截斷（[:200]／[:150]）、全文被 max_chars 截斷、或以 …／[...]／... 結尾時，
+#       切掉殘缺尾段（退回最後一個句末；沒有就退回最後一個子句或完整字詞），被切斷的半個字記為殘詞；
+#       gist_gate 另加判定：卡片任何欄位含該來源的殘詞 → 記違規 trunc_stub，走 A 整卡重寫（不就地刪句）。
+#    PAYWALL_TEASER_GATE：抓回的「全文」其實是付費牆／og 描述預告句 → 不算全文（fetch_article_text 回 None，
+#       原因 paywall_teaser），主素材改用預告句當描述（比 RSS 描述長才換），卡片因此標 desc_only。
+#       判準見 _is_paywall_teaser；門檻依 11-30～12-08 五次 dryrun 全文長度分布：真全文都到截斷上限
+#       （1100 字），1000 字以下的 13 則全是預告句（Digitimes 226–267、Chosun 150、ET 189–195）。
+TRUNC_TAIL_TRIM = _env_int('TRUNC_TAIL_TRIM', 1) != 0
+PAYWALL_TEASER_GATE = _env_int('PAYWALL_TEASER_GATE', 1) != 0
 # 主生成每卡多回 gist 約 150–200 tokens，依該次素材可成卡數（最多 4 張）估算，計入預期 completion（make_prompt 會相應縮減新聞字數）
 GIST_TOKENS_PER_CARD = _env_int('GIST_TOKENS_PER_CARD', 200)
 # B 生成後比對：卡片數字/日期/型號是否出現在所掛 source 的素材原文。
@@ -757,9 +768,11 @@ def fetch_rss():
                     if pub < cutoff:
                         continue
                 # Strip HTML tags
-                desc = re.sub(r'<[^>]+>', '', desc)[:200]
+                desc_raw = re.sub(r'<[^>]+>', '', desc)
+                desc = desc_raw[:200]
                 if title and any(kw in (title+desc).lower() for kw in AI_KEYWORDS):
                     url_part = f" | SOURCE_URL:{link}" if link else ""
+                    desc = trim_snippet_desc(desc_raw, 200, link, 'rss')   # 12-08：截斷尾段（開關關＝原 [:200]）
                     _src_el = item.find('source')
                     _record_meta(link, pub, _host_of(_src_el.get('url', '')) if _src_el is not None else '',
                                  path='gnews' if label.startswith('gnews') else 'rss')
@@ -810,7 +823,8 @@ def fetch_ddg():
                         _record_meta(link, _ctx_parse_date(r.get('date')), path='ddg')
                     except Exception:
                         pass
-                    snippets.append(f"[{label}] {r.get('title','')} — {r.get('body','')[:150]}{url_part}")
+                    _body = trim_snippet_desc(r.get('body', ''), 150, link, 'ddg')   # 12-08：截斷尾段
+                    snippets.append(f"[{label}] {r.get('title','')} — {_body}{url_part}")
                 print(f"  DDG '{label}': {len(results)} results")
                 break
             except Exception as e:
@@ -1069,17 +1083,158 @@ def gnews_decode_limited(url, state):
         state['failed'] = state.get('failed', 0) + 1
     return dec
 
+# ── 12-08 素材完整度：截斷尾段（TRUNC_TAIL_TRIM）與付費牆預告句（PAYWALL_TEASER_GATE）──
+_TT_ELLIPSIS_TAIL = re.compile(r'\s*(?:\[\s*(?:…|\.{3}|&#8230;|&hellip;)\s*\]|…+|\.{3,}|&#8230;|&hellip;)\s*$')
+_TT_SENT_END = re.compile(r'[.!?]["”’)\]]?(?=\s|$)|[。！？]["”’」』)\]]?')
+_TT_CLAUSE = re.compile(r'[,;:](?=\s)|[，；：、]|\s[—–-](?=\s)')
+_TT_LAST_WORD = re.compile(r'([A-Za-z][A-Za-z0-9\-]*)$')
+_TT_ABBR = re.compile(r'(?:^|\s)(?:[A-Z]\.){1,3}$|(?:Mr|Ms|Mrs|Dr|Inc|Corp|Co|Ltd|vs|No|St|Jr|Sr)\.$')
+_TRUNC_STUBS = {}   # {正規化網址: 素材被切斷的半個字}（gist_gate 的 trunc_stub 判定用）
+
+def _tt_stats():
+    return RUN_STATS.setdefault('material_trim', {'truncated_trimmed': 0, 'by_source': {}, 'stubs': 0,
+                                                  'paywall_teaser_downgraded': 0, 'paywall_items': [],
+                                                  'trunc_stub_viol': 0})
+
+def trim_truncated_tail(text, original=None):
+    """殘缺尾段處理。original＝程式截斷前的原字串（有給且比 text 長＝確定被截）；
+    以 …／[...]／... 結尾也視為被截。沒被截 → 原樣回傳。被截 → 先去掉省略號；
+    結尾已是句末就保留；否則退回最後一個句末（保留 ≥40%），再不行退回最後一個子句分隔（保留 ≥50%），
+    最後退回最後一個完整字詞。回傳 (新文字, 殘詞)；殘詞＝確定被切斷的半個英文字（≥3 字元），否則 ''。"""
+    t = (text or '').rstrip()
+    if not t:
+        return text, ''
+    cut = original is not None and len(original.rstrip()) > len(t)
+    partial = bool(cut and t[-1:].isalnum() and original[len(t):len(t) + 1].isalnum())
+    attached = False   # 省略號緊貼字詞（例：Clo…）：最後一個字可能不完整，但不確定，不記殘詞
+    ell = _TT_ELLIPSIS_TAIL.search(t)
+    if ell:
+        attached = not ell.group(0)[:1].isspace() and t[ell.start() - 1:ell.start()].isalnum()
+        t = t[:ell.start()].rstrip()
+        cut = True
+    if not cut or not t:
+        return text, ''
+    stub = ''
+    if partial:
+        m = _TT_LAST_WORD.search(t)
+        stub = m.group(1) if (m and len(m.group(1)) >= 3) else ''   # 2 字母殘詞（an、Te）太容易誤中，不記
+    if re.search(r'[.!?。！？]["”’」』)\]]?$', t) and not _TT_ABBR.search(t):
+        return t, ''   # 省略號前已是完整句
+    n = len(t)
+    ends = [m.end() for m in _TT_SENT_END.finditer(t) if not _TT_ABBR.search(t[:m.end()])]
+    if ends and ends[-1] >= 0.4 * n:
+        return t[:ends[-1]].rstrip(), stub
+    clauses = [m.start() for m in _TT_CLAUSE.finditer(t)]
+    if clauses and clauses[-1] >= 0.5 * n and clauses[-1] >= 20:
+        return t[:clauses[-1]].rstrip(' ,;:，；：、—–-'), stub
+    if partial or attached:
+        sp = t.rfind(' ')
+        if sp >= 20:
+            return t[:sp].rstrip(' ,;:，；：、—–-'), stub
+    return t, stub
+
+def _tt_record(kind, url, before, after, stub):
+    """記錄一次修剪（只在真的有變時計數）；殘詞記在該網址下。"""
+    try:
+        if after == before:
+            return
+        st = _tt_stats()
+        st['truncated_trimmed'] += 1
+        st['by_source'][kind] = st['by_source'].get(kind, 0) + 1
+        if stub and url:
+            _TRUNC_STUBS[_norm_url(url)] = stub
+            st['stubs'] += 1
+    except Exception as e:
+        print(f"  ⚠ 截斷尾段統計失敗（不影響資料生成）：{e}")
+
+def trim_snippet_desc(desc_raw, limit, url, kind):
+    """RSS／DDG 描述：原本 desc_raw[:limit]；TRUNC_TAIL_TRIM 開時再切掉殘缺尾段。"""
+    cut = desc_raw[:limit]
+    if not TRUNC_TAIL_TRIM:
+        return cut
+    try:
+        new, stub = trim_truncated_tail(cut, desc_raw)
+        _tt_record(kind, url, cut, new, stub)
+        return new
+    except Exception as e:
+        print(f"  ⚠ 描述截斷處理失敗（沿用原描述）：{e}")
+        return cut
+
+# 付費牆／登入牆常見網域（12-08 盤點 history 與 dryrun：digitimes 佔 23/31 張卡、抓回一律只有預告段）
+PAYWALL_DOMAINS = ('digitimes.com', 'bloomberg.com', 'wsj.com', 'ft.com', 'theinformation.com', 'nikkei.com',
+                   'barrons.com', 'economist.com', 'nytimes.com', 'washingtonpost.com', 'businessinsider.com',
+                   'reuters.com', 'semianalysis.com', 'theelec.net', 'chosun.com', 'economictimes.indiatimes.com')
+PAYWALL_TEASER_MAX_CHARS = 300        # 任何網域：短於此且 ≤3 句 → 預告句（真全文都到 max_chars 上限 1100；
+                                      # 不在名單的網域取保守值，避免誤傷 300–400 字的短完整稿）
+PAYWALL_DOMAIN_MAX_CHARS = 700        # 付費牆網域，或以省略號結尾：短於此 → 預告句
+PAYWALL_TEASER_MAX_SENTS = 3
+
+def _is_paywall_teaser(text, url):
+    """抓回的文字是否只是預告句（og:description／付費牆導言），而不是全文。回傳理由字串或 ''。"""
+    t = (text or '').strip()
+    if not t:
+        return ''
+    n = len(t)
+    h = (_host_of(url) or '').lower()
+    on_list = any(h == d or h.endswith('.' + d) for d in PAYWALL_DOMAINS)
+    if n < PAYWALL_DOMAIN_MAX_CHARS and on_list:
+        return f'付費牆網域 {h} 且只有 {n} 字'
+    if n < PAYWALL_DOMAIN_MAX_CHARS and _TT_ELLIPSIS_TAIL.search(t):
+        return f'以省略號結尾且只有 {n} 字'
+    sents = len([m for m in _TT_SENT_END.finditer(t) if not _TT_ABBR.search(t[:m.end()])])
+    if n < PAYWALL_TEASER_MAX_CHARS and sents <= PAYWALL_TEASER_MAX_SENTS:
+        return f'只有 {n} 字、{sents} 句'
+    return ''
+
 def fetch_article_text(url, max_chars=1100, timeout=6, title=None):
     """抓取文章內文前幾段真實段落，取代單薄的 RSS/DDG 摘要（title+200字短句無法支撐具體事實）。
     title：給了就做內文有效性檢查（text_matches_title），不通過視為抓取失敗回 None。
-    _FETCH_STATE['last_reason'] 記錄最近一次失敗原因（http_4xx／invalid_text／error）。"""
+    _FETCH_STATE['last_reason'] 記錄最近一次失敗原因（http_4xx／invalid_text／error／paywall_teaser）。
+    12-08：PAYWALL_TEASER_GATE 開時，預告句不算全文（回 None，預告句放 _FETCH_STATE['last_teaser']）；
+    TRUNC_TAIL_TRIM 開時，被 max_chars 截斷的尾段切到最後一個句末。"""
     _FETCH_STATE['last_reason'] = ''
-    text = _fetch_article_text_raw(url, max_chars, timeout)
+    if not (TRUNC_TAIL_TRIM or PAYWALL_TEASER_GATE):
+        text = _fetch_article_text_raw(url, max_chars, timeout)
+        if text and title and not text_matches_title(text, title):
+            _FETCH_STATE['last_reason'] = 'invalid_text'
+            return None
+        if not text and not _FETCH_STATE['last_reason']:
+            _FETCH_STATE['last_reason'] = 'invalid_text'
+        return text
+    _FETCH_STATE['last_teaser'] = ''
+    raw = _fetch_article_text_raw(url, max_chars + 1, timeout) if TRUNC_TAIL_TRIM \
+        else _fetch_article_text_raw(url, max_chars, timeout)
+    text = raw[:max_chars] if raw else raw
     if text and title and not text_matches_title(text, title):
         _FETCH_STATE['last_reason'] = 'invalid_text'
         return None
     if not text and not _FETCH_STATE['last_reason']:
         _FETCH_STATE['last_reason'] = 'invalid_text'
+    if text and PAYWALL_TEASER_GATE:
+        try:
+            why = _is_paywall_teaser(text, url)
+        except Exception as e:
+            why = ''
+            print(f"  ⚠ 預告句判定失敗（視為全文）：{e}")
+        if why:
+            teaser = text
+            if TRUNC_TAIL_TRIM:
+                try:
+                    teaser = trim_truncated_tail(text)[0]
+                except Exception:
+                    pass
+            _FETCH_STATE['last_reason'] = 'paywall_teaser'
+            _FETCH_STATE['last_teaser'] = teaser
+            _FETCH_STATE['last_teaser_why'] = why
+            return None
+    if text and TRUNC_TAIL_TRIM:
+        try:
+            new, stub = trim_truncated_tail(text, raw)
+            if len(new) > 80:
+                _tt_record('fulltext', url, text, new, stub)
+                text = new
+        except Exception as e:
+            print(f"  ⚠ 全文截斷處理失敗（沿用原文）：{e}")
     return text
 
 _OG_TYPE_PATS = (
@@ -1629,6 +1784,7 @@ def enrich_with_full_text(buckets, max_fetch=12):
     enriched_idx = {c: set() for c in cats}
     failed_idx = {c: set() for c in cats}
     cache = {}
+    teasers = {}   # 12-08：{原網址: (預告句, 理由)}
     url_map = {}
     decode_state = {'attempted': 0, 'ok': 0, 'failed': 0, 'rate_limited': False,
                     'skipped': 0, 'skipped_cap': 0, 'backoff_count': 0, 'backoff_wait_sec': 0}
@@ -1658,11 +1814,38 @@ def enrich_with_full_text(buckets, max_fetch=12):
                 text = fetch_article_text(fetch_url, title=_entry_title(s))
                 if not text:
                     reason = _FETCH_STATE.get('last_reason') or 'invalid_text'
+                    if reason == 'paywall_teaser' and PAYWALL_TEASER_GATE:
+                        teasers[url] = (_FETCH_STATE.get('last_teaser') or '',
+                                        _FETCH_STATE.get('last_teaser_why') or '')
+                        try:
+                            st = _tt_stats()
+                            st['paywall_teaser_downgraded'] += 1
+                            if len(st['paywall_items']) < 20:
+                                st['paywall_items'].append({'url': fetch_url, 'title': _entry_title(s)[:80],
+                                                            'why': teasers[url][1], 'teaser_len': len(teasers[url][0])})
+                        except Exception as e:
+                            print(f"  ⚠ 預告句統計失敗（不影響資料生成）：{e}")
             cache[url] = text
             if not text:
                 fail_reasons[reason] = fail_reasons.get(reason, 0) + 1
         text = cache[url]
         new_url = url_map.get(url, url)
+        if not text and url in teasers:
+            # 12-08 PAYWALL_TEASER_GATE：預告句不算全文；比 RSS 描述長才換成描述（素材因此是 desc_only）
+            try:
+                teaser, why = teasers[url]
+                st = _tt_stats()
+                if teaser and len(teaser) > len(_entry_desc(s)):
+                    head = s.split(' — ', 1)[0].split(' | SOURCE_URL:', 1)[0]
+                    lists[c][i] = f"{head} — {teaser} | SOURCE_URL:{new_url}"
+                    st['teaser_as_desc'] = st.get('teaser_as_desc', 0) + 1
+            except Exception as e:
+                print(f"  ⚠ 預告句改描述失敗（沿用 RSS 描述）：{e}")
+        try:   # 12-08：RSS 描述殘詞記在 GN 網址下，解碼後網址也掛一份（卡片 source 用解碼後網址）
+            if new_url != url and _norm_url(url) in _TRUNC_STUBS:
+                _TRUNC_STUBS.setdefault(_norm_url(new_url), _TRUNC_STUBS[_norm_url(url)])
+        except Exception:
+            pass
         try:   # 12-01：GN 解碼後網址沿用 GN pubDate（只給來源新鮮度閘門用，不寫 _PUB_DATES）
             if new_url != url and _norm_url(url) in _PUB_DATES:
                 _FEED_DATE_ALIAS.setdefault(_norm_url(new_url), _PUB_DATES[_norm_url(url)])
@@ -6379,6 +6562,31 @@ def gist_check(item, src_text):
             notes.append(f'因果無原文引用，impact 有 {n} 句為斷言語氣（只記錄）')
     return out, notes, ver
 
+def trunc_stub_check(item, src_text):
+    """12-08 TRUNC_TAIL_TRIM：卡片任何欄位（title／body／impact／insight／chain）出現該來源素材被切斷的半個字
+    （例：RSS 描述截在「Google Clo」）→ 回傳違規 [(field, text, reason)]。只判定、不改內容。
+    殘詞本身是素材裡的完整字詞（例：素材另有獨立的 Clo）時不算。"""
+    if not TRUNC_TAIL_TRIM or not _TRUNC_STUBS:
+        return []
+    urls = {item.get('source') if isinstance(item.get('source'), str) else '',
+            _ORIG_SOURCES.get(id(item)) or ''}
+    stubs = {_TRUNC_STUBS.get(_norm_url(u)) for u in urls if u}
+    stubs.discard(None)
+    out = []
+    for stub in stubs:
+        pat = re.compile(r'(?<![A-Za-z0-9])' + re.escape(stub) + r'(?![A-Za-z0-9])')
+        if pat.search(src_text or ''):
+            continue
+        for f in ('title', 'body', 'impact', 'insight', 'chain'):
+            v = item.get(f)
+            txt = ' '.join(str((n or {}).get('label') or '') for n in v if isinstance(n, dict)) \
+                if isinstance(v, list) else (v if isinstance(v, str) else '')
+            m = pat.search(txt)
+            if m:
+                a = max(0, m.start() - 30)
+                out.append((f, txt[a:m.end() + 10], f'含素材截斷殘詞「{stub}」（原文在此被截斷，不是完整字詞）'))
+    return out
+
 def gist_violations(item, src_text):
     """相容舊介面：只回傳會觸發重寫的違規 [(field, text, reason)]。"""
     return gist_check(item, src_text)[0]
@@ -6419,9 +6627,21 @@ def gist_gate(data, news_by_cat):
                 if deal:
                     stats['deal_stage'] = stats.get('deal_stage', 0) + 1
                     issues = list(issues) + deal
+                # 12-08 截斷殘詞（TRUNC_TAIL_TRIM 關或沒有殘詞時回 []）
+                stub_issues = trunc_stub_check(item, mat['text'] if mat else '')
+                if stub_issues:
+                    stats['trunc_stub'] = stats.get('trunc_stub', 0) + 1
+                    try:
+                        _tt_stats()['trunc_stub_viol'] += 1
+                    except Exception:
+                        pass
                 if _reporting():
                     for f, t, r in issues:
                         _viol(item, 'gist_gate', f, t, r)
+                    for f, t, r in stub_issues:
+                        _viol(item, 'trunc_stub', f, t, r)
+                elif stub_issues:
+                    issues = list(issues) + stub_issues
                     if _dab_needs_analysis(item):
                         for f in ('impact', 'insight'):
                             if not (item.get(f) if isinstance(item.get(f), str) else '').strip():
@@ -6625,8 +6845,9 @@ def _dab_effective_viols(item):
     return list(vs)
 
 def _is_rewrite_trigger(v):
-    """只有 title／body 違規、或 gist 方向／程度檢查違規（標題強度、箭頭方向）才觸發整卡重寫。"""
-    return v['field'] in ('title', 'body') or v['gate'] == 'gist_gate'
+    """只有 title／body 違規、或 gist 方向／程度檢查違規（標題強度、箭頭方向）才觸發整卡重寫。
+    12-08：截斷殘詞（trunc_stub）不論在哪一欄都整卡重寫（重寫拿到的是已切掉殘缺尾段的素材）。"""
+    return v['field'] in ('title', 'body') or v['gate'] in ('gist_gate', 'trunc_stub')
 
 def _rewrite_header():
     return (
