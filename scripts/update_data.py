@@ -1090,6 +1090,7 @@ _TT_CLAUSE = re.compile(r'[,;:](?=\s)|[，；：、]|\s[—–-](?=\s)')
 _TT_LAST_WORD = re.compile(r'([A-Za-z][A-Za-z0-9\-]*)$')
 _TT_ABBR = re.compile(r'(?:^|\s)(?:[A-Z]\.){1,3}$|(?:Mr|Ms|Mrs|Dr|Inc|Corp|Co|Ltd|vs|No|St|Jr|Sr)\.$')
 _TRUNC_STUBS = {}   # {正規化網址: 素材被切斷的半個字}（gist_gate 的 trunc_stub 判定用）
+_TEASER_URLS = set()   # 預告句換成描述的網址：_fa_index_materials 同全文一樣補接原 RSS 描述
 
 def _tt_stats():
     return RUN_STATS.setdefault('material_trim', {'truncated_trimmed': 0, 'by_source': {}, 'stubs': 0,
@@ -1107,6 +1108,9 @@ def trim_truncated_tail(text, original=None):
     cut = original is not None and len(original.rstrip()) > len(t)
     partial = bool(cut and t[-1:].isalnum() and original[len(t):len(t) + 1].isalnum())
     attached = False   # 省略號緊貼字詞（例：Clo…）：最後一個字可能不完整，但不確定，不記殘詞
+    if cut and re.search(r'\d\.$', t) and original[len(t):len(t) + 1].isdigit():
+        t = t[:-1]         # 截在小數點（rose 3.｜5%）：不是句末，數字不完整，整個數字當殘缺尾段
+        partial = True
     ell = _TT_ELLIPSIS_TAIL.search(t)
     if ell:
         attached = not ell.group(0)[:1].isspace() and t[ell.start() - 1:ell.start()].isalnum()
@@ -1186,12 +1190,13 @@ def _is_paywall_teaser(text, url):
         return f'只有 {n} 字、{sents} 句'
     return ''
 
-def fetch_article_text(url, max_chars=1100, timeout=6, title=None):
+def fetch_article_text(url, max_chars=1100, timeout=6, title=None, paywall_check=True):
     """抓取文章內文前幾段真實段落，取代單薄的 RSS/DDG 摘要（title+200字短句無法支撐具體事實）。
     title：給了就做內文有效性檢查（text_matches_title），不通過視為抓取失敗回 None。
     _FETCH_STATE['last_reason'] 記錄最近一次失敗原因（http_4xx／invalid_text／error／paywall_teaser）。
     12-08：PAYWALL_TEASER_GATE 開時，預告句不算全文（回 None，預告句放 _FETCH_STATE['last_teaser']）；
-    TRUNC_TAIL_TRIM 開時，被 max_chars 截斷的尾段切到最後一個句末。"""
+    TRUNC_TAIL_TRIM 開時，被 max_chars 截斷的尾段切到最後一個句末。
+    paywall_check=False：不做預告句判定（補深／替代來源／背景補充沿用各自原本的收件標準，如補深 ≥300 字）。"""
     _FETCH_STATE['last_reason'] = ''
     if not (TRUNC_TAIL_TRIM or PAYWALL_TEASER_GATE):
         text = _fetch_article_text_raw(url, max_chars, timeout)
@@ -1210,7 +1215,7 @@ def fetch_article_text(url, max_chars=1100, timeout=6, title=None):
         return None
     if not text and not _FETCH_STATE['last_reason']:
         _FETCH_STATE['last_reason'] = 'invalid_text'
-    if text and PAYWALL_TEASER_GATE:
+    if text and PAYWALL_TEASER_GATE and paywall_check:
         try:
             why = _is_paywall_teaser(text, url)
         except Exception as e:
@@ -1836,6 +1841,8 @@ def enrich_with_full_text(buckets, max_fetch=12):
                 teaser, why = teasers[url]
                 st = _tt_stats()
                 if teaser and len(teaser) > len(_entry_desc(s)):
+                    _remember_rss_desc(s, url, new_url)   # 原 RSS 描述仍接在素材後面供閘門比對
+                    _TEASER_URLS.update({_norm_url(url), _norm_url(new_url)})
                     head = s.split(' — ', 1)[0].split(' | SOURCE_URL:', 1)[0]
                     lists[c][i] = f"{head} — {teaser} | SOURCE_URL:{new_url}"
                     st['teaser_as_desc'] = st.get('teaser_as_desc', 0) + 1
@@ -3944,8 +3951,8 @@ def _fa_index_materials(news_by_cat):
                     or (idx[key].get('headline_only') and not headline_only):
                 # 11-17 B：desc_only＝素材不含全文、也不是只有標題（只有 RSS 描述）；desc 為描述原文
                 desc = '' if (full or headline_only) else _entry_desc(entry)
-                if full:
-                    # 11-25：全文素材補回換成全文前的 RSS 描述（素材＝標題＋描述＋全文）；描述已在全文裡就不重複
+                if full or key in _TEASER_URLS:
+                    # 11-25：全文素材補回換成全文前的 RSS 描述（12-08：預告句換成的描述也補接）（素材＝標題＋描述＋全文）；描述已在全文裡就不重複
                     rd = _html_unescape(_RSS_DESC.get(key) or '').strip()
                     if rd and re.sub(r'\s+', ' ', rd[:80]).lower() not in re.sub(r'\s+', ' ', _html_unescape(text)).lower():
                         text = text + ' ｜RSS 描述：' + rd
@@ -4087,7 +4094,7 @@ def deepen_thin_cards(data, news_by_cat):
             if not low_auth:
                 try:
                     # 11-16：有原文標題就做內文有效性檢查（擋 Google 介紹頁、付費牆廣告）
-                    text = fetch_article_text(url, max_chars=2500, title=mat_title)
+                    text = fetch_article_text(url, max_chars=2500, title=mat_title, paywall_check=False)
                 except Exception as e:
                     print(f"  ⚠ 補深抓取例外（保留原卡）：{e}")
                     text = None
@@ -4557,7 +4564,7 @@ def _deepen_find_alt(sec, item, orig_url, orig_title, news_by_cat, data, state):
                     _alt_reject_domain(real, 'decoded')
                     continue
                 try:
-                    text = fetch_article_text(real, max_chars=2500, title=ct)
+                    text = fetch_article_text(real, max_chars=2500, title=ct, paywall_check=False)
                 except Exception:
                     text = None
                 # 候選自己的標題已在 fetch_article_text 檢查；再用原卡標題檢查，兩者都過才採用
@@ -6635,13 +6642,13 @@ def gist_gate(data, news_by_cat):
                         _tt_stats()['trunc_stub_viol'] += 1
                     except Exception:
                         pass
+                if not _reporting() and stub_issues:
+                    issues = list(issues) + stub_issues   # 非報告模式：殘詞同 gist 違規，走 core→opp 降級
                 if _reporting():
                     for f, t, r in issues:
                         _viol(item, 'gist_gate', f, t, r)
                     for f, t, r in stub_issues:
                         _viol(item, 'trunc_stub', f, t, r)
-                elif stub_issues:
-                    issues = list(issues) + stub_issues
                     if _dab_needs_analysis(item):
                         for f in ('impact', 'insight'):
                             if not (item.get(f) if isinstance(item.get(f), str) else '').strip():
@@ -7921,7 +7928,7 @@ def _ctx_history_materials(card, history, exclude_urls, stats=None):
         seen.add(key)
         tries += 1
         try:
-            text = fetch_article_text(src, max_chars=CONTEXT_WEB_CHARS)
+            text = fetch_article_text(src, max_chars=CONTEXT_WEB_CHARS, paywall_check=False)
         except Exception:
             text = None
         if not text or len(text) < 300:
@@ -8001,7 +8008,7 @@ def _ctx_web_materials(card, en_title, exclude_urls, stats, gstate):
             continue
         tries += 1
         try:
-            text = fetch_article_text(real, max_chars=CONTEXT_WEB_CHARS, title=t)
+            text = fetch_article_text(real, max_chars=CONTEXT_WEB_CHARS, title=t, paywall_check=False)
         except Exception:
             text = None
         if not text or len(text) < 300:

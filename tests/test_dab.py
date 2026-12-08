@@ -5,8 +5,9 @@
 - 12-08 素材完整度：TRUNC_TAIL_TRIM（截斷尾段＋殘詞判定）、PAYWALL_TEASER_GATE（付費牆預告句不算全文）
 - D／A 代表案例：gist 方向檢查（TSMC 爭奪晶圓不判 down 違規）、交易進度標題（Samsung 洽談寫成收購判違規）
 - 開關全設 0 時與 main 版 update_data.py 端到端輸出相同（假 RSS／假網頁／假 Groq，DRY_RUN）
+- D＋A＋B 開、本次兩開關關時與上一個 commit c785da1 端到端相同（含全文 core 卡缺分析 → missing_analysis）
 
-執行：python3 tests/test_dab.py（不連網、不呼叫真 Groq、不寫 data/）。
+執行：python3 -m unittest tests.test_dab（或 python3 tests/test_dab.py）（不連網、不呼叫真 Groq、不寫 data/）。
 """
 import copy
 import importlib.util
@@ -101,11 +102,11 @@ def load_module(path, name, env=None):
     return mod
 
 
-def main_script_path(tmp):
-    """git show main:scripts/update_data.py → tmp/scripts/update_data.py。"""
+def main_script_path(tmp, ref='main'):
+    """git show <ref>:scripts/update_data.py → tmp/scripts/update_data.py（預設 main）。"""
     os.makedirs(os.path.join(tmp, 'scripts'), exist_ok=True)
     p = os.path.join(tmp, 'scripts', 'update_data.py')
-    src = subprocess.run(['git', '-C', ROOT, 'show', 'main:scripts/update_data.py'],
+    src = subprocess.run(['git', '-C', ROOT, 'show', f'{ref}:scripts/update_data.py'],
                          check=True, capture_output=True).stdout
     with open(p, 'wb') as f:
         f.write(src)
@@ -123,6 +124,8 @@ def setUpModule():
 
 def _reset(mod):
     mod._TRUNC_STUBS.clear()
+    mod._RSS_DESC.clear()
+    mod._TEASER_URLS.clear()
     mod.RUN_STATS.pop('material_trim', None)
     mod._ORIG_SOURCES.clear()
     mod._GATE_REPORT['on'] = False
@@ -164,6 +167,21 @@ class TruncTrimTests(unittest.TestCase):
         orig = 'Nvidia reported record revenue of 57 billion dollars. ' * 3 + 'Data center sales rose sharply in'
         new, stub = M.trim_truncated_tail(orig[:150], orig)
         self.assertTrue(new.endswith('dollars.'), new)
+
+    def test_cut_at_decimal_point_is_truncation(self):
+        orig = 'Nvidia said data center revenue jumped. Gross margin rose 3.5% in the quarter, the company said.'
+        cut = orig[:orig.index('3.') + 2]
+        self.assertTrue(cut.endswith('rose 3.'))
+        new, stub = M.trim_truncated_tail(cut, orig)
+        self.assertEqual(new, 'Nvidia said data center revenue jumped.')
+        self.assertNotIn('3', new)
+        # 沒有前句時退回完整字詞，不留半個數字
+        orig2 = 'Gross margin at the memory unit rose 3.5% in the quarter'
+        new2, _ = M.trim_truncated_tail(orig2[:orig2.index('3.') + 2], orig2)
+        self.assertNotRegex(new2, r'\d\.?$')
+        # 完整句結尾的整數不受影響（原文下一字不是數字）
+        orig3 = 'Shipments grew for a third straight quarter to reach 3. Analysts expect more'
+        self.assertTrue(M.trim_truncated_tail(orig3[:orig3.index('3.') + 2], orig3)[0].endswith('reach 3.'))
 
     def test_ellipsis_teaser_trimmed_without_stub(self):
         new, stub = M.trim_truncated_tail(JENSEN_TEASER)
@@ -265,6 +283,30 @@ class TruncStubGateTests(unittest.TestCase):
         self.assertNotIn('Clo', card['body'] + card.get('impact', ''))
         self.assertEqual(st['reverted_legacy'], 0)
 
+    def test_missing_analysis_recorded_with_flags_on_and_off(self):
+        url = 'https://example.com/news/tsmc-capacity'
+        full = 'TSMC said on Monday it will expand CoWoS capacity next year as AI demand stays strong. ' * 8
+        nbc = {'hw': f'[Semi] TSMC expands CoWoS capacity | SOURCE_URL:{url} — {full}', 'corp': '', 'app': ''}
+        for on in (True, False):
+            _reset(M)
+            M.TRUNC_TAIL_TRIM = M.PAYWALL_TEASER_GATE = on
+            card = {'title': '台積電擴充 CoWoS 產能', 'rating': 'core', 'source': url,
+                    'body': '台積電表示明年將擴充 CoWoS 產能。', 'impact': '', 'insight': '', 'chain': []}
+            data = {'hw': [card], 'corp': [], 'app': []}
+            M._GATE_REPORT['on'] = True
+            M.gist_gate(data, nbc)
+            got = sorted((v['gate'], v['field']) for v in M._viols(card))
+            self.assertEqual(got, [('missing_analysis', 'impact'), ('missing_analysis', 'insight')], on)
+
+    def test_non_reporting_stub_downgrades_core(self):
+        data = {'hw': [], 'corp': [dict(copy.deepcopy(META_CARD), rating='core', desc_only=False)], 'app': []}
+        M._GATE_REPORT['on'] = False
+        st = M.gist_gate(data, _meta_nbc(self.trimmed))
+        card = data['corp'][0]
+        self.assertEqual(card['rating'], 'opp')
+        self.assertEqual(M._viols(card), [])   # 非報告模式不記違規
+        self.assertGreaterEqual(st['downgraded'], 1)
+
     def test_gn_alias_stub_follows_decoded_url(self):
         gn = 'https://news.google.com/rss/articles/CBMiXYZ?oc=5'
         M.trim_snippet_desc(META_ORIG, 200, gn, 'rss')
@@ -351,6 +393,33 @@ class PaywallTests(unittest.TestCase):
         e, idx = self._enrich(entry, SHORT_FULL)
         self.assertTrue(idx[M._norm_url(SHORT_URL)]['full'])
         self.assertIn(SHORT_FULL, e)
+
+    def test_deepen_and_context_callers_skip_teaser_gate(self):
+        reuters = 'https://www.reuters.com/technology/tsmc-sales-2026-12-07/'
+        t = ('TSMC reported November revenue of NT$330 billion, up 28 percent from a year earlier, as AI demand '
+             'stayed strong. The chipmaker said sales for the first eleven months rose 35 percent. Analysts said '
+             'December would likely set a new record. TSMC shares rose 1.2 percent in Taipei. The company will '
+             'report fourth-quarter results in January. It has guided for full-year growth in the mid-30 percent '
+             'range in US dollar terms. Demand for advanced packaging remains tight, executives said earlier. '
+             'Customers including Nvidia and AMD have booked capacity into 2027, according to the company.')
+        self.assertTrue(500 < len(t) < 700)
+        with _patch(M, '_fetch_article_text_raw', lambda u, mc, to: t[:mc]):
+            self.assertEqual(M.fetch_article_text(reuters, max_chars=2500, title='TSMC November revenue',
+                                                  paywall_check=False), t)
+            self.assertIsNone(M.fetch_article_text(reuters, title='TSMC November revenue'))   # 主素材仍判預告
+        src = open(SCRIPT, encoding='utf-8').read()
+        calls = re.findall(r'fetch_article_text\([^\n]*max_chars=(?:2500|CONTEXT_WEB_CHARS)[^\n]*\)', src)
+        self.assertEqual(len(calls), 4)
+        self.assertTrue(all('paywall_check=False' in c for c in calls), calls)
+
+    def test_teaser_desc_keeps_rss_desc(self):
+        entry = (f'[Semiconductor] {INTEL_TITLE} — Intel targets 2027 for glass substrate volume production. '
+                 f'| SOURCE_URL:{INTEL_URL}')
+        e, idx = self._enrich(entry, INTEL_TEASER)
+        mat = idx[M._norm_url(INTEL_URL)]
+        self.assertTrue(mat['desc_only'])
+        self.assertIn(INTEL_TEASER, mat['text'])
+        self.assertIn('Intel targets 2027 for glass substrate volume production.', mat['text'])
 
     def test_flag_off_teaser_is_full(self):
         M.PAYWALL_TEASER_GATE = False
@@ -498,8 +567,9 @@ def fake_content(prompt):
             items.append(dict(it, **{
                           'title': '測試卡：' + t[:40], 'layer': 'capacity_commitment',
                           'body': '報導指出 ' + t[:50] + '，原文提到：' + tail + '。',
-                          'impact': 'AI 晶片客戶需求↑，上游供應鏈產能利用率↑。', 'rating': 'core',
-                          'insight': '留意後續產能配置。', 'source_label': 'Test', 'source': m.group(1)}))
+                          'impact': '' if 'tsmc' in m.group(1) else 'AI 晶片客戶需求↑，上游供應鏈產能利用率↑。',
+                          'rating': 'core',
+                          'insight': '' if 'tsmc' in m.group(1) else '留意後續產能配置。', 'source_label': 'Test', 'source': m.group(1)}))
         if not items:
             items = [{'title': '本日無相關新聞', 'body': '今日該分類無足夠具體新聞素材可供分析。', 'rating': 'noise',
                       'impact': '', 'insight': '', 'source': '', 'source_label': ''}]
@@ -562,7 +632,7 @@ def _workdir(base, name, script_src):
 
 
 def _strip_log(s):
-    return re.sub(r'\d{4}-\d{2}-\d{2}T[\d:.+]+|result_\d+_\d+\.json|/[^\s]*/(?:main|new)[^\s]*', '', s)
+    return re.sub(r'\d{4}-\d{2}-\d{2}T[\d:.+]+|result_\d+_\d+\.json|/[^\s\']*dab_e2e_[^\s\']*', '', s)
 
 
 class EquivalenceTests(unittest.TestCase):
@@ -577,9 +647,30 @@ class EquivalenceTests(unittest.TestCase):
         cls.on_res = run_e2e(os.path.join(_workdir(cls.tmp, 'new_on', SCRIPT), 'scripts', 'update_data.py'),
                              {}, os.path.join(cls.tmp, 'new_on'))
 
+        # D＋A＋B 開（預設）、本次兩個開關關 → 須等同上一個 commit c785da1（含 missing_analysis 情境）
+        prev_src = main_script_path(os.path.join(cls.tmp, 'prev_src'), ref='c785da1')
+        new_flags_off = {'TRUNC_TAIL_TRIM': '0', 'PAYWALL_TEASER_GATE': '0'}
+        cls.prev_res = run_e2e(os.path.join(_workdir(cls.tmp, 'prev', prev_src), 'scripts', 'update_data.py'),
+                               {}, os.path.join(cls.tmp, 'prev'))
+        cls.dab_off_res = run_e2e(os.path.join(_workdir(cls.tmp, 'dab_off', SCRIPT), 'scripts', 'update_data.py'),
+                                  new_flags_off, os.path.join(cls.tmp, 'dab_off'))
+
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_missing_analysis_scenario_present(self):
+        items = (self.prev_res['run_stats'].get('gate_rewrite') or {}).get('items') or []
+        self.assertTrue(any('missing_analysis' in ' '.join(it.get('before') or []) for it in items), items)
+
+    def test_new_flags_off_identical_to_prev_commit(self):
+        self.assertEqual(self.dab_off_res['data'], self.prev_res['data'])
+        self.assertEqual(self.dab_off_res['news_by_cat'], self.prev_res['news_by_cat'])
+        self.assertEqual(self.dab_off_res['item_materials'], self.prev_res['item_materials'])
+        a = {k: v for k, v in self.dab_off_res['run_stats'].items() if k not in VOLATILE_STATS}
+        b = {k: v for k, v in self.prev_res['run_stats'].items() if k not in VOLATILE_STATS}
+        self.assertEqual(a, b)
+        self.assertEqual(_strip_log(self.dab_off_res['_log']), _strip_log(self.prev_res['_log']))
 
     def test_fixture_exercises_cases(self):
         nbc = self.main_res['news_by_cat']
