@@ -196,6 +196,7 @@ GN_LEAD_ONLY = not GNEWS_DECODE   # 同事件有直接來源時丟 GN 條目（�
 # 每項都有環境變數開關，預設為新行為；下列全部設定時與 99e04fc（main）行為相同：
 #   RSS_CONTENT_AS_FULLTEXT=0 ENRICH_GN_FIRST=1 FULLTEXT_MIN_CHARS=0 SOURCE_PRIORITY_V2=0
 #   RSS_FEEDS_V2=0 APP_RETRY_AFTER_GATES=0 RSS_PARSE_SANITIZE=0 RSS_UA_RETRY=1 GNEWS_DECODE=1 GNEWS_BROWSER_UA=1
+#   DDG_SEARCH=1（另 RSS_FULLTEXT_KEEP_COUNT 等以各開關實際定義為準）
 def _env_on(name):
     """預設開；環境變數設 0 才關。"""
     return os.environ.get(name, '').strip() != '0'
@@ -233,9 +234,12 @@ GNEWS_BROWSER_UA = os.environ.get('GNEWS_BROWSER_UA', '').strip() == '1'
 # 10. RSS 全文送出規則（隨 RSS_CONTENT_AS_FULLTEXT）：1＝先以描述版裝箱得基準條數，改送全文不得讓條數變少；
 #     0＝只做「超出全文佔比改送描述版」。預算吃緊時 1 幾乎送不出 RSS 全文，待真實試跑比較後決定（預設 1）。
 RSS_FULLTEXT_KEEP_COUNT = _env_on('RSS_FULLTEXT_KEEP_COUNT')
+# 11. DuckDuckGo 搜尋（ddgs 套件底層會冒充瀏覽器）：使用者 12-09 決定停用。預設 0＝所有 ddgs 呼叫點直接回空結果
+#     （不 import、不連網、不拋例外）；設 DDG_SEARCH=1 退回 main 行為。
+DDG_SEARCH = os.environ.get('DDG_SEARCH', '').strip() == '1'
 _SOURCE_FIX_ANY = (RSS_CONTENT_AS_FULLTEXT or not ENRICH_GN_FIRST or FULLTEXT_MIN_CHARS > 0 or SOURCE_PRIORITY_V2
                    or RSS_FEEDS_V2 or APP_RETRY_AFTER_GATES or RSS_PARSE_SANITIZE or not RSS_UA_RETRY
-                   or not GNEWS_DECODE or not GNEWS_BROWSER_UA)
+                   or not GNEWS_DECODE or not GNEWS_BROWSER_UA or not DDG_SEARCH)
 _SOURCE_FIX_STATS = {'by_domain': {}, 'desc_only_short': 0, 'desc_only_ellipsis': 0,
                      'rss_content_rejected': {}, 'gn_dropped_same_event': 0, 'cap_dropped': {},
                      'parse_sanitized': [], 'app_retry_after_gates': {'triggered': False}}
@@ -1033,6 +1037,8 @@ def fetch_rss():
 
 def fetch_ddg():
     snippets = []
+    if not DDG_SEARCH:
+        return snippets
     try:
         from ddgs import DDGS
     except ImportError:
@@ -4527,6 +4533,8 @@ def _proper_query(title, max_words=6):
 def _ddgs_news(query, max_results=10, timelimit='w'):
     """11-30：ddgs 新聞搜尋（workflow 已 pip install ddgs）；套件不在或任何錯誤回空清單。
     回傳 [{'title','url','date','source','body'}]（ddgs 原始欄位）。"""
+    if not DDG_SEARCH:
+        return []
     try:
         from ddgs import DDGS
     except ImportError:
@@ -4542,6 +4550,8 @@ def _ddgs_news(query, max_results=10, timelimit='w'):
 
 def _alt_cands_from_ddgs(orig_url, orig_title, exclude_urls, state):
     """11-30 A：用原文標題的專有名詞組查 ddgs 新聞，找同一事件、可信網域的其他報導。回傳 [(url, title)]。"""
+    if not DDG_SEARCH:
+        return []
     q = _proper_query(orig_title)
     if not q:
         return []
