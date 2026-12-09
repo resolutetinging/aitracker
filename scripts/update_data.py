@@ -232,7 +232,7 @@ RSS_UA_RETRY = os.environ.get('RSS_UA_RETRY', '').strip() == '1'
 GNEWS_BROWSER_UA = os.environ.get('GNEWS_BROWSER_UA', '').strip() == '1'
 # 10. RSS 全文送出規則（隨 RSS_CONTENT_AS_FULLTEXT）：1＝先以描述版裝箱得基準條數，改送全文不得讓條數變少；
 #     0＝只做「超出全文佔比改送描述版」。預算吃緊時 1 幾乎送不出 RSS 全文，待真實試跑比較後決定（預設 1）。
-RSS_FULLTEXT_KEEP_COUNT = _env_on('RSS_FULLTEXT_KEEP_COUNT')
+RSS_FULLTEXT_KEEP_COUNT = False  # dryrun keep0
 _SOURCE_FIX_ANY = (RSS_CONTENT_AS_FULLTEXT or not ENRICH_GN_FIRST or FULLTEXT_MIN_CHARS > 0 or SOURCE_PRIORITY_V2
                    or RSS_FEEDS_V2 or APP_RETRY_AFTER_GATES or RSS_PARSE_SANITIZE or not RSS_UA_RETRY
                    or not GNEWS_DECODE or not GNEWS_BROWSER_UA)
