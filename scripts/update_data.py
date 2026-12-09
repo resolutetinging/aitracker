@@ -186,9 +186,73 @@ if os.environ.get('FACT_CHECK_MODE', '').strip().lower() in ('off', 'log', 'enfo
 DRY_RUN = os.environ.get('DRY_RUN', '').strip() == '1'
 DRY_RUN_DIR = os.environ.get('DRY_RUN_DIR', '').strip() or os.path.join(
     os.path.dirname(os.path.abspath(__file__)), '..', 'dryrun')
-GNEWS_DECODE = True
-if os.environ.get('GNEWS_DECODE', '').strip() == '0':
-    GNEWS_DECODE = False
+# 12-09（source-fix-1209）：使用者決定 Google News 不再呼叫 batchexecute 解碼（Google 內部非公開端點、
+#    遇 429 屬存取控制），GN 只當事件線索：沒有直接來源的 GN 條目維持 headline／描述層級處理（不當全文），
+#    同桶有同事件直接來源時丟掉 GN 條目、改用直接來源。預設改為不解碼；回復 main 行為：GNEWS_DECODE=1。
+GNEWS_DECODE = os.environ.get('GNEWS_DECODE', '').strip() == '1'
+GN_LEAD_ONLY = not GNEWS_DECODE   # 同事件有直接來源時丟 GN 條目（隨 GNEWS_DECODE 開關）
+
+# ── 12-09 上游素材改善（source-fix-1209，診斷：backups/aitracker-quality-1208/source_diag_1208.md）──
+# 每項都有環境變數開關，預設為新行為；下列全部設定時與 99e04fc（main）行為相同：
+#   RSS_CONTENT_AS_FULLTEXT=0 ENRICH_GN_FIRST=1 FULLTEXT_MIN_CHARS=0 SOURCE_PRIORITY_V2=0
+#   RSS_FEEDS_V2=0 APP_RETRY_AFTER_GATES=0 RSS_PARSE_SANITIZE=0 RSS_UA_RETRY=1 GNEWS_DECODE=1
+def _env_on(name):
+    """預設開；環境變數設 0 才關。"""
+    return os.environ.get(name, '').strip() != '0'
+# 1. RSS 自帶全文：content:encoded／atom:content（或本身就很長的 description）去 HTML 後
+#    ≥ RSS_CONTENT_MIN_CHARS 字，直接當該條目的全文素材（不另抓網頁、不佔抓取名額）；
+#    描述截 200 字改為切在最後一個完整句子／詞。
+RSS_CONTENT_AS_FULLTEXT = _env_on('RSS_CONTENT_AS_FULLTEXT')
+RSS_CONTENT_MIN_CHARS = 600
+# 2. 全文抓取名額以不重複網址計數，不再讓 Google News 候選優先（使用者 12-09 指定預設 ENRICH_GN_FIRST=0）。
+ENRICH_GN_FIRST = os.environ.get('ENRICH_GN_FIRST', '').strip() == '1'
+# 3. 抓到的內文不到此字數、或以省略號結尾（付費牆前導句，如 Digitimes 167–260 字）不算全文，走只有描述（desc_only）。
+#    設 0 回到 main（>80 字即算全文）。
+FULLTEXT_MIN_CHARS = _env_int('FULLTEXT_MIN_CHARS', 400)
+_TRUNCATED_END_PAT = re.compile(r'(?:\.\.\.|…|\[(?:…|\.\.\.)\]|\bread more|continue reading)\W*$', re.I)
+# 4. 優先序 V2：The Register 升最高、CNBC 升一級（每日上限 CNBC_DAILY_MAX 則）、Digitimes 與 DCD 各降一級；
+#    巨頭區同一網域最多 CORP_PER_DOMAIN_MAX 條。設 0 回到原優先表、不設上限。
+SOURCE_PRIORITY_V2 = _env_on('SOURCE_PRIORITY_V2')
+CNBC_DAILY_MAX = 3
+CORP_PER_DOMAIN_MAX = 4
+# 5. 來源清單 V2：新增 Becker's Hospital Review（/feed/ 自帶 content:encoded；/rss 會 403 不用），
+#    移除天天 429 的 venturebeat。設 0 回到原清單。
+RSS_FEEDS_V2 = _env_on('RSS_FEEDS_V2')
+# 6. 新興應用區：所有閘門刪卡之後若沒有真實卡，用第一次（及閘門前補抓）沒送過的候選再補抓一次，
+#    結果同樣跑完整閘門；app 補抓候選門檻 20→APP_RETRY_MIN_CANDIDATES。設 0 回到 main。
+APP_RETRY_AFTER_GATES = _env_on('APP_RETRY_AFTER_GATES')
+APP_RETRY_MIN_CANDIDATES = 10
+# 7. feed 解析：既有控制字元清洗仍失敗時，改以 UTF-8（非法位元組替換）解碼、移除 XML 不允許字元、
+#    跳脫孤立的 &，再 parse（12-09 Digitimes daily.xml 混入 Big5 位元組 \xa1\xa6 整個 feed 丟失）。
+RSS_PARSE_SANITIZE = _env_on('RSS_PARSE_SANITIZE')
+# 8. 移除「RSS 403 改用完整瀏覽器 UA 重試」（使用者 12-09：被擋的來源就不抓）。回復：RSS_UA_RETRY=1。
+RSS_UA_RETRY = os.environ.get('RSS_UA_RETRY', '').strip() == '1'
+_SOURCE_FIX_ANY = (RSS_CONTENT_AS_FULLTEXT or not ENRICH_GN_FIRST or FULLTEXT_MIN_CHARS > 0 or SOURCE_PRIORITY_V2
+                   or RSS_FEEDS_V2 or APP_RETRY_AFTER_GATES or RSS_PARSE_SANITIZE or not RSS_UA_RETRY
+                   or not GNEWS_DECODE)
+_SOURCE_FIX_STATS = {'by_domain': {}, 'desc_only_short': 0, 'desc_only_ellipsis': 0,
+                     'rss_content_rejected': {}, 'gn_dropped_same_event': 0, 'cap_dropped': {},
+                     'parse_sanitized': [], 'app_retry_after_gates': {'triggered': False}}
+
+def _sf_dom(source_key, stage, n=1):
+    """source_fix 每網域計數（只在新開關有任一開啟時寫進 RUN_STATS；不影響選材）。"""
+    try:
+        row = _SOURCE_FIX_STATS['by_domain'].setdefault(source_key or '?', {})
+        row[stage] = row.get(stage, 0) + n
+    except Exception:
+        pass
+
+def _source_fix_stats_out():
+    """run_stats.source_fix：by_domain{網域: candidates／sent／full_rss_content／full_fetched}、
+    desc_only 判定數（內文過短／省略號結尾）、GN 同事件丟棄、上限丟棄、解析清洗、app 閘門後補抓。"""
+    out = copy.deepcopy(_SOURCE_FIX_STATS)
+    out['desc_only_judged'] = out.get('desc_only_short', 0) + out.get('desc_only_ellipsis', 0)
+    out['switches'] = {'RSS_CONTENT_AS_FULLTEXT': RSS_CONTENT_AS_FULLTEXT, 'ENRICH_GN_FIRST': ENRICH_GN_FIRST,
+                       'FULLTEXT_MIN_CHARS': FULLTEXT_MIN_CHARS, 'SOURCE_PRIORITY_V2': SOURCE_PRIORITY_V2,
+                       'RSS_FEEDS_V2': RSS_FEEDS_V2, 'APP_RETRY_AFTER_GATES': APP_RETRY_AFTER_GATES,
+                       'RSS_PARSE_SANITIZE': RSS_PARSE_SANITIZE, 'RSS_UA_RETRY': RSS_UA_RETRY,
+                       'GNEWS_DECODE': GNEWS_DECODE}
+    return out
 GNEWS_DECODE_MAX = 15        # 單次執行解碼上限（Google 對 batchexecute 連打約 40 次就回 429）
 GNEWS_DECODE_GAP = 5         # 每則解碼之間至少間隔秒數
 GNEWS_TIMEOUT = 15
@@ -316,6 +380,11 @@ RSS_FEEDS = [
     ("Semiconductor", "https://www.tomshardware.com/feeds/all"),        # Tom's Hardware（301→200，urllib 預設會跟隨轉址）
     # 註：HPCwire（https://www.hpcwire.com/feed/）實測回傳 403 Cloudflare 人機驗證頁，非有效 RSS，捨棄不加入
 ]
+if RSS_FEEDS_V2:
+    # 12-09：venturebeat 11-17 起天天 429，移除；Becker's Hospital Review /feed/ 自帶 content:encoded（平均約 2.4k 字），
+    # 補新興應用（醫療 AI）。STAT 未加（可能為付費前導，使用者 12-09 決定不加）。
+    RSS_FEEDS = [(l, u) for l, u in RSS_FEEDS if 'venturebeat.com' not in u]
+    RSS_FEEDS.append(("App/AI", "https://www.beckershospitalreview.com/feed/"))
 
 # 硬體供應鏈關鍵字（hw 分類必須命中其中之一）
 HW_KEYWORDS = [
@@ -486,6 +555,12 @@ APP_SOURCE_PRIORITY = {
     '企業採用': 0, '應用落地': 0,
     'semiengineering.com': 2, 'cnbc.com': 2,
 }
+if SOURCE_PRIORITY_V2:
+    # 12-09：The Register（RSS 自帶全文）升 0；CNBC 2→1（另加每日上限 CNBC_DAILY_MAX，防單一事件洗版）；
+    # Digitimes（付費牆前導句）與 DCD（文章頁 403、描述約 75 字）0→1。app 表只加 Becker's（醫療 AI，自帶全文）。
+    HW_SOURCE_PRIORITY = dict(HW_SOURCE_PRIORITY, **{'theregister.com': 0, 'cnbc.com': 1,
+                                                     'digitimes.com': 1, 'datacenterdynamics.com': 1})
+    APP_SOURCE_PRIORITY = dict(APP_SOURCE_PRIORITY, **{'beckershospitalreview.com': 0})
 BUCKET_SOURCE_PRIORITY = {'hw': HW_SOURCE_PRIORITY, 'app': APP_SOURCE_PRIORITY}
 # 同話題判定：標題關鍵詞共享 >= 2 個，或 Jaccard >= 0.3，視為同話題；同話題最多 2 條排前面
 TOPIC_SHARED_KW_MIN = 2
@@ -518,6 +593,8 @@ def _funnel_add(stage, source_key, n=1):
         f = RUN_STATS.setdefault('source_funnel', {})
         row = f.setdefault(source_key or '?', {})
         row[stage] = row.get(stage, 0) + n
+        if stage in ('candidates', 'sent'):
+            _sf_dom(source_key, stage, n)   # 12-09：source_fix 每網域 候選／送出（與全文來源並列）
     except Exception as e:
         print(f"  ⚠ source_funnel 記錄失敗（不影響資料生成）：{e}")
 
@@ -575,6 +652,44 @@ def rank_bucket(items, priorities):
                 tail.append(s)
     return head + tail
 
+def _snippet_url(s):
+    m = re.search(r'SOURCE_URL:(\S+)', s or '')
+    return m.group(1) if m else ''
+
+def apply_source_caps(buckets):
+    """12-09 SOURCE_PRIORITY_V2：
+    (a) CNBC 每日上限 CNBC_DAILY_MAX 篇（以不重複網址計；依 hw→corp→app 桶內既有排序先到先留，其餘從各桶移除）；
+    (b) 巨頭區（corp）同一網域最多 CORP_PER_DOMAIN_MAX 條（Google News／DDG 標籤條目不以網域計，不受限）。
+    移除數記入 run_stats.source_fix.cap_dropped。"""
+    kept_cnbc = []
+    out = {}
+    for cat in ('hw', 'corp', 'app'):
+        lst = []
+        for s in buckets.get(cat, []):
+            if _snippet_source_key(s) == 'cnbc.com':
+                u = _norm_url(_snippet_url(s))
+                if u not in kept_cnbc:
+                    if len(kept_cnbc) >= CNBC_DAILY_MAX:
+                        _SOURCE_FIX_STATS['cap_dropped']['cnbc_daily'] = \
+                            _SOURCE_FIX_STATS['cap_dropped'].get('cnbc_daily', 0) + 1
+                        continue
+                    kept_cnbc.append(u)
+            lst.append(s)
+        out[cat] = lst
+    per = {}
+    corp = []
+    for s in out['corp']:
+        k = _snippet_source_key(s)
+        if '.' in k:   # 網域鍵（gnews-*／DDG 標籤不是網域）
+            per[k] = per.get(k, 0) + 1
+            if per[k] > CORP_PER_DOMAIN_MAX:
+                _SOURCE_FIX_STATS['cap_dropped']['corp_per_domain'] = \
+                    _SOURCE_FIX_STATS['cap_dropped'].get('corp_per_domain', 0) + 1
+                continue
+        corp.append(s)
+    out['corp'] = corp
+    return out
+
 def route_snippets(snippets):
     """把新聞摘要分流到 hw/corp/app 三桶；可同時命中多桶（不互斥）；
     三桶都沒命中者：原邏輯會附加到當下素材最少的桶，現改為只在該桶是 corp 時保留
@@ -619,6 +734,11 @@ def route_snippets(snippets):
             print(f"  ⚠ corp 分層排序失敗（維持巨頭優先排序）：{e}")
     for cat in ('hw', 'app'):
         buckets[cat] = rank_bucket(buckets[cat], BUCKET_SOURCE_PRIORITY[cat])
+    if SOURCE_PRIORITY_V2:
+        try:
+            buckets = apply_source_caps(buckets)
+        except Exception as e:
+            print(f"  ⚠ 來源上限套用失敗（維持原排序）：{e}")
     print(f"  → 分類分流：hw {len(buckets['hw'])} / corp {len(buckets['corp'])} / app {len(buckets['app'])} 條"
           + (f"（其中 {len(unmatched)} 條無命中，{dropped_unmatched} 條丟棄）" if unmatched else ""))
     try:
@@ -670,8 +790,111 @@ DIGEST_TITLE_PATS = re.compile(
     re.IGNORECASE
 )
 
+# ── 12-09 RSS_CONTENT_AS_FULLTEXT：RSS 自帶全文旁路記錄 {正規化網址: 內文（≤1100 字）}。
+#    fetch_rss 素材字串維持「標題 — 描述」（分流、去重、預過濾行為不變），由 enrich_with_full_text
+#    換成全文格式（與抓網頁全文同一格式、同一 1100 字上限、不佔抓取名額）。
+_RSS_FULLTEXT = {}
+_RSS_FULLTEXT_CHARS = 1100   # 與 fetch_article_text 預設 max_chars 相同
+_RSS_CONTENT_NS = {'content': 'http://purl.org/rss/1.0/modules/content/',
+                   'atom': 'http://www.w3.org/2005/Atom'}
+
+def _truncate_whole(text, n):
+    """描述截到 n 字以內，不切出半個字：優先切在最後一個句尾（後半段內），否則切在最後一個空白；
+    中文（無空白）字元本身完整，直接切。"""
+    text = (text or '').strip()
+    if len(text) <= n:
+        return text
+    win = text[:n + 1]
+    pos = -1
+    for i in range(n - 1, -1, -1):
+        ch = win[i]
+        if ch in '。！？' or (ch in '.!?' and (i + 1 >= len(win) or win[i + 1].isspace())):
+            pos = i
+            break
+    if pos >= n * 0.5:
+        return text[:pos + 1]
+    cut = text[:n]
+    if re.match(r'[A-Za-z0-9]', text[n]) and re.search(r'[A-Za-z0-9]$', cut):
+        sp = cut.rfind(' ')
+        if sp >= n * 0.5:
+            return cut[:sp].rstrip()
+    return cut.rstrip()
+
+def _rss_content_text(raw_html):
+    """RSS 內容欄 → 純文字：有 <p> 用 extract_clean_text 同一套樣板過濾，否則去標籤。"""
+    raw_html = raw_html or ''
+    if not raw_html.strip():
+        return ''
+    t = None
+    if re.search(r'<p[\s>]', raw_html, re.I):
+        t = extract_clean_text(raw_html, max_chars=1_000_000)
+    if not t:
+        t = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', raw_html, flags=re.S | re.I)
+        t = re.sub(r'<[^>]+>', ' ', t)
+        t = re.sub(r'\s+', ' ', _html_unescape(t)).strip()
+    return t
+
+def _stash_rss_content(item, ns, desc_raw, title, link, label):
+    """讀 content:encoded／atom:content（沒有就看 description 本身），去 HTML 後 ≥ RSS_CONTENT_MIN_CHARS、
+    不以省略號結尾、且通過 text_matches_title，記進 _RSS_FULLTEXT。任何錯誤吞掉（該條維持描述）。"""
+    try:
+        raw, field = item.findtext('content:encoded', namespaces=_RSS_CONTENT_NS) or '', 'content'
+        if not raw.strip():
+            el = item.find('atom:content', _RSS_CONTENT_NS)
+            if el is not None:
+                raw = ''.join(ET.tostring(c, encoding='unicode') for c in el) if len(el) else (el.text or '')
+        if not raw.strip():
+            raw, field = desc_raw or '', 'description'
+        text = _rss_content_text(raw)
+        if not text:
+            return
+        used = text[:_RSS_FULLTEXT_CHARS]
+        reason = ''
+        if len(text) < RSS_CONTENT_MIN_CHARS:
+            reason = 'short'
+        elif len(text) <= _RSS_FULLTEXT_CHARS and _TRUNCATED_END_PAT.search(text):
+            reason = 'ellipsis'
+        elif not text_matches_title(used, title):
+            reason = 'title_mismatch'
+        if reason:
+            if field == 'content' or reason != 'short':
+                r = _SOURCE_FIX_STATS['rss_content_rejected']
+                r[reason] = r.get(reason, 0) + 1
+            return
+        _RSS_FULLTEXT[_norm_url(link)] = used
+    except Exception as e:
+        print(f"  ⚠ RSS 內容欄讀取失敗（該條維持描述）：{str(e)[:80]}")
+
+def _sanitize_parse_feed(raw, host):
+    """12-09 RSS_PARSE_SANITIZE：UTF-8 解碼（非法位元組換成 U+FFFD）、移除 XML 不允許字元、
+    HTML 具名實體轉數字實體、孤立 & 跳脫，再 parse。成功回 root，失敗回 None。只修解析，不重新抓取。"""
+    try:
+        import html.entities as _he
+        txt = raw.decode('utf-8', 'replace')
+        txt = re.sub(r'^(\s*<\?xml[^>]*?)\s+encoding=["\'][^"\']*["\']', r'\1', txt, count=1)
+        txt = re.sub('[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]', '', txt)
+
+        def _ent(m):
+            name = m.group(1)
+            if name is None:
+                return '&amp;'
+            if name.startswith('#') or name in ('amp', 'lt', 'gt', 'quot', 'apos'):
+                return m.group(0)
+            cp = _he.name2codepoint.get(name)
+            return f'&#{cp};' if cp else '&amp;' + name + ';'
+        txt = re.sub(r'&(?:(#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)?', _ent, txt)
+        root = ET.fromstring(txt.encode('utf-8'))
+        try:
+            _SOURCE_FIX_STATS['parse_sanitized'].append(host)
+        except Exception:
+            pass
+        print(f"  RSS 解析清洗後成功（{host}：非 UTF-8／非法 XML 字元已處理）")
+        return root
+    except Exception:
+        return None
+
 def fetch_rss():
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=72)
+    cutoff =datetime.now(timezone.utc) - timedelta(hours=72)
     snippets = []
     feed_counts = {}
     digest_filtered = 0
@@ -689,7 +912,7 @@ def fetch_rss():
                     raw = r.read()
             except urllib.error.HTTPError as he:
                 raw = None
-                if he.code == 403:
+                if he.code == 403 and RSS_UA_RETRY:
                     # 11-25：TechCrunch 對過短 UA 回 403、完整瀏覽器 UA 回 200；只在 403 時改用完整 UA 重試一次，
                     # 原本抓得到的 feed 行為不變
                     try:
@@ -713,8 +936,10 @@ def fetch_rss():
                 try:
                     root = ET.fromstring(cleaned)
                 except ET.ParseError:
-                    head = raw[:160].decode('utf-8', 'replace').replace('\n', ' ')
-                    raise ET.ParseError(f"{pe}; head={head}")
+                    root = _sanitize_parse_feed(raw, host) if RSS_PARSE_SANITIZE else None
+                    if root is None:
+                        head = raw[:160].decode('utf-8', 'replace').replace('\n', ' ')
+                        raise ET.ParseError(f"{pe}; head={head}")
             ns = {'atom':'http://www.w3.org/2005/Atom'}
             # Handle both RSS and Atom
             items = root.findall('.//item') or root.findall('.//atom:entry', ns)
@@ -742,9 +967,15 @@ def fetch_rss():
                     if pub < cutoff:
                         continue
                 # Strip HTML tags
-                desc = re.sub(r'<[^>]+>', '', desc)[:200]
+                if RSS_CONTENT_AS_FULLTEXT:
+                    _desc_full = desc
+                    desc = _truncate_whole(re.sub(r'<[^>]+>', '', desc), 200)
+                else:
+                    desc = re.sub(r'<[^>]+>', '', desc)[:200]
                 if title and any(kw in (title+desc).lower() for kw in AI_KEYWORDS):
                     url_part = f" | SOURCE_URL:{link}" if link else ""
+                    if RSS_CONTENT_AS_FULLTEXT and link:
+                        _stash_rss_content(item, ns, _desc_full, title, link, label)
                     _src_el = item.find('source')
                     _record_meta(link, pub, _host_of(_src_el.get('url', '')) if _src_el is not None else '',
                                  path='gnews' if label.startswith('gnews') else 'rss')
@@ -1620,6 +1851,8 @@ def enrich_with_full_text(buckets, max_fetch=12):
     fail_reasons = {}
     fetched = 0
     attempted = {c: set() for c in cats}
+    rss_full = {c: 0 for c in cats}
+    rss_full_urls = set()
 
     def _process(c, i):
         """對 lists[c][i] 解碼（Google News）＋抓全文；成功換成全文格式。回傳是否抓到全文。"""
@@ -1631,19 +1864,29 @@ def enrich_with_full_text(buckets, max_fetch=12):
             fetch_url = url
             reason = ''
             if url and is_gnews_url(url):
-                dec = gnews_decode_limited(url, decode_state)
+                dec = gnews_decode_limited(url, decode_state) if GNEWS_DECODE else None
                 if dec:
                     url_map[url] = dec
                     fetch_url = dec
                 else:
                     fetch_url = None
-                    reason = 'decode_failed'
+                    reason = 'decode_failed' if GNEWS_DECODE else 'gn_lead_only'
             text = None
             if fetch_url:
                 text = fetch_article_text(fetch_url, title=_entry_title(s))
                 if not text:
                     reason = _FETCH_STATE.get('last_reason') or 'invalid_text'
+                elif FULLTEXT_MIN_CHARS > 0:
+                    # 12-09：付費牆前導句（Digitimes 167–260 字）、以省略號結尾的截斷內文不算全文 → 只有描述
+                    if len(text) < FULLTEXT_MIN_CHARS:
+                        reason, text = 'too_short', None
+                        _SOURCE_FIX_STATS['desc_only_short'] += 1
+                    elif _TRUNCATED_END_PAT.search(text):
+                        reason, text = 'truncated_ellipsis', None
+                        _SOURCE_FIX_STATS['desc_only_ellipsis'] += 1
             cache[url] = text
+            if text:
+                _sf_dom(_snippet_source_key(s), 'full_fetched')
             if not text:
                 fail_reasons[reason] = fail_reasons.get(reason, 0) + 1
         text = cache[url]
@@ -1665,6 +1908,25 @@ def enrich_with_full_text(buckets, max_fetch=12):
         failed_idx[c].add(i)
         return False
 
+    # 12-09：先把 RSS 自帶全文換上（不抓網頁、不佔名額），已換上的條目不再進抓取輪替
+    if RSS_CONTENT_AS_FULLTEXT and _RSS_FULLTEXT:
+        for c in cats:
+            for i, s in enumerate(lists[c]):
+                m = re.search(r'SOURCE_URL:(\S+)', s)
+                if not m or _FULLTEXT_ENTRY_PAT.search(s):
+                    continue
+                text = _RSS_FULLTEXT.get(_norm_url(m.group(1)))
+                if not text:
+                    continue
+                head = s.split(' — ', 1)[0].split(' | SOURCE_URL:', 1)[0]
+                _remember_rss_desc(s, m.group(1))
+                lists[c][i] = f"{head} | SOURCE_URL:{m.group(1)} — {text}"
+                enriched_idx[c].add(i)
+                attempted[c].add(i)
+                rss_full[c] += 1
+                if m.group(1) not in rss_full_urls:
+                    rss_full_urls.add(m.group(1))
+                    _sf_dom(_snippet_source_key(s), 'full_rss_content')
     # 11-16 C：先處理「實際會送進 LLM」的 Google News 候選（依送出順序、三分類輪流），
     # 解碼上限、間隔、429 熔斷仍由 gnews_decode_limited 控制；成功的全文計入 max_fetch
     sent_gn = {c: [] for c in cats}
@@ -1678,6 +1940,8 @@ def enrich_with_full_text(buckets, max_fetch=12):
         except Exception as e:
             print(f"  ⚠ 送出候選試算失敗（{c}，略過優先解碼）：{e}")
     gn_order = []
+    if not ENRICH_GN_FIRST:
+        sent_gn = {c: [] for c in cats}   # 12-09：GN 不再優先佔全文名額
     for k in range(max([len(v) for v in sent_gn.values()] + [0])):
         for c in cats:
             if k < len(sent_gn[c]):
@@ -1690,7 +1954,28 @@ def enrich_with_full_text(buckets, max_fetch=12):
         if _process(c, i):
             fetched += 1
 
-    active = True
+    if not ENRICH_GN_FIRST:
+        # 全文抓取名額以不重複網址計數（同一篇同時在 hw 與 corp 只算 1 個名額）
+        counted = set()
+        active = True
+        while fetched < max_fetch and active:
+            active = False
+            for c in cats:
+                if fetched >= max_fetch:
+                    break
+                elist = eligible[c]
+                if cursor[c] >= len(elist):
+                    continue
+                active = True
+                i = elist[cursor[c]]
+                cursor[c] += 1
+                if i in attempted[c]:
+                    continue
+                _u = (re.search(r'SOURCE_URL:(\S+)', lists[c][i]) or [None, None])[1]
+                if _process(c, i) and _u not in counted:
+                    counted.add(_u)
+                    fetched += 1
+    active = ENRICH_GN_FIRST
     while fetched < max_fetch and active:
         active = False
         for c in cats:
@@ -1729,6 +2014,20 @@ def enrich_with_full_text(buckets, max_fetch=12):
         front = [lists[c][i] for i in range(len(lists[c])) if i in enriched_idx[c]]
         rest  = [lists[c][i] for i in range(len(lists[c])) if i not in enriched_idx[c]]
         lists[c] = front + rest
+    if GN_LEAD_ONLY:
+        # 12-09：GN 只當事件線索——同桶已有同一事件的直接來源（非 Google News 網址）時，丟掉 GN 條目
+        try:
+            for c in cats:
+                direct = [_entry_title(s) for s in lists[c] if not is_gnews_url(_snippet_url(s))]
+                keep = []
+                for s in lists[c]:
+                    if is_gnews_url(_snippet_url(s)) and any(_alt_same_event(_entry_title(s), t) for t in direct):
+                        _SOURCE_FIX_STATS['gn_dropped_same_event'] += 1
+                        continue
+                    keep.append(s)
+                lists[c] = keep
+        except Exception as e:
+            print(f"  ⚠ GN 同事件去重失敗（維持原條目）：{e}")
     if fetched:
         print(f"  → 已抓取 {fetched} 篇完整內文取代薄摘要（三分類輪流分配，非先到先贏）")
     rl_note = '（連續 429 已停止）' if decode_state['rate_limited'] else ''
@@ -1738,6 +2037,12 @@ def enrich_with_full_text(buckets, max_fetch=12):
           f"標記 HEADLINE_ONLY：全文失敗 {ho['fetch_failed']} 條、描述只有標題 {ho['thin_summary']} 條")
     try:
         RUN_STATS['enriched'] = fetched
+        if _SOURCE_FIX_ANY:
+            _SOURCE_FIX_STATS['enrich'] = {'fetched_unique' if not ENRICH_GN_FIRST else 'fetched': fetched,
+                                           'rss_content_entries': rss_full,
+                                           'rss_content_unique': len(rss_full_urls),
+                                           'fulltext_unique_urls': len(rss_full_urls) + sum(
+                                               1 for u, t in cache.items() if t)}
         RUN_STATS['gnews_decode'] = {k: v for k, v in decode_state.items() if not k.startswith('_')}
         RUN_STATS['headline_only'] = dict(ho, fail_reasons=fail_reasons)
     except Exception as e:
@@ -2134,6 +2439,15 @@ def _has_real_news(items):
                for it in (items or []) if isinstance(it, dict))
 
 
+_RETRY_SENT = {}   # 12-09：閘門前補抓實際送出的條目（app 閘門後補抓排除用；不寫進 run_stats）
+
+def _retry_min_candidates(cat):
+    """補抓候選總數下限；12-09 APP_RETRY_AFTER_GATES 開啟時 app 降為 APP_RETRY_MIN_CANDIDATES。"""
+    if APP_RETRY_AFTER_GATES and cat == 'app':
+        return APP_RETRY_MIN_CANDIDATES
+    return RETRY_MIN_CANDIDATES
+
+
 def retry_bucket_if_empty(cat, result, news_context, recent_titles, avoid_items=None):
     """hw/app 第一次 LLM 無真實新聞且還有未看過的候選時，用下一批再問一次（最多 1 次）。
     回傳 (採用的 result, retry 統計 dict)。任何失敗都保留第一次 result，不拋例外。"""
@@ -2145,7 +2459,7 @@ def retry_bucket_if_empty(cat, result, news_context, recent_titles, avoid_items=
         if _has_real_news((result or {}).get(cat)):
             return result, st
         entries = [e for e in (news_context or '').split('\n\n') if e.strip()]
-        if len(entries) < RETRY_MIN_CANDIDATES:
+        if len(entries) < _retry_min_candidates(cat):
             return result, st
         first_sent = []
         saved = copy.deepcopy(RUN_STATS.get('news_context', {}).get(cat))
@@ -2162,6 +2476,7 @@ def retry_bucket_if_empty(cat, result, news_context, recent_titles, avoid_items=
         prompt = make_prompt(news_context, cat, recent_titles, avoid_items=avoid_items,
                              exclude_entries=first_sent, sent_out=second_sent)
         st['sent'] = len(second_sent)
+        _RETRY_SENT[cat] = list(second_sent)
         r2 = call_groq(prompt)
         st['items'] = len((r2 or {}).get(cat) or [])
         if _has_real_news((r2 or {}).get(cat)):
@@ -7268,147 +7583,98 @@ def write_dry_run_result(data, news_by_cat=None, note=''):
         print(f"  ⚠ DRY_RUN 結果寫入失敗：{e}")
         return None
 
-# ══════════════════════════════════════════════════════════════════
-#  MAIN
-# ══════════════════════════════════════════════════════════════════
-if __name__ == '__main__':
-    print(f"🚀 開始更新 AI Tracker（{DATE_STR}）...")
-
-    print("📋 筆記 Gist 快照備份...")
-    snapshot_notes_backup()
-
-    history = load_history()
-
-    # ── 冪等保護：今日已有高品質資料，直接沿用（加 --force 強制重跑）──
-    existing_today = next((h for h in history if h.get('date') == DATE_STR), None)
-    if existing_today and not FORCE_REGEN and not DRY_RUN:
-        all_items = existing_today.get('hw',[]) + existing_today.get('corp',[]) + existing_today.get('app',[])
-        core_count = sum(1 for i in all_items if i.get('rating') == 'core')
-        if core_count >= 2:
-            print(f"  → 今日已有資料（{core_count} CORE），直接沿用既有內容寄送")
-            print(f"  → 如需強制重新生成請加 --force 參數")
-            print("📧 發送 Email（沿用）...")
-            send_email(existing_today)
-            print("📝 推送 Notion（沿用）...")
-            push_notion(existing_today)
-            print("✅ 完成！")
-            sys.exit(0)
-
-    recent_titles = get_recent_titles(history, days=3)
-    recent_urls = get_recent_urls(history, days=3)
-    recent_items = get_recent_items(history, days=3)
-    print(f"  → 近三日標題 {len(recent_titles)} 條、來源網址 {len(recent_urls)} 條（NO-REPEAT 用）")
-
-    print("📰 抓取新聞（含近日預過濾、分類分流）...")
-    news_by_cat = fetch_news(recent_titles, recent_urls)  # {'hw':str,'corp':str,'app':str}
-    news_combined = "\n\n".join(news_by_cat[c] for c in ['hw', 'corp', 'app'])
-    total = len(news_combined.splitlines())
-    print(f"  → 合計 {total} 行新聞摘要")
-
-    hs_count = count_high_signal(news_combined)
-    print(f"  → 高信號素材 {hs_count} 條（門檻：3）")
-    if hs_count < 3 and not FORCE_REGEN:
-        print("  → 素材不足，跳過 LLM 生成，存為空日（零捏造模式）")
-        data = make_empty_day()
-        history = upsert(history, data)
-        save_history(history)
-        print(f"  → data/history.json 已更新（空日）")
-        try:
-            RUN_STATS['llm_items'] = {'hw': 0, 'corp': 0, 'app': 0}
-            RUN_STATS['llm_failed'] = {'hw': False, 'corp': False, 'app': False}
-            RUN_STATS['llm_ratings'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
-            RUN_STATS['final'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
-            RUN_STATS['placeholders'] = 0
-            save_run_stats(RUN_STATS)
-            print("  → data/run_stats.json 已更新（空日）")
-        except Exception as e:
-            print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
-        if DRY_RUN:
-            write_dry_run_result(data, news_by_cat, note='empty_day')
-        print("✅ 完成（空日）")
-        sys.exit(0)
-
-    # ── 一分類一次 LLM 呼叫，避開 Groq 免費額度 6000 TPM/分鐘 限流 ──
-    # 每次呼叫間隔 65 秒；單一分類失敗（例外/限流）時 fallback 為空清單，
-    # 不影響其他分類、不整體失敗（會自然走佔位卡邏輯）。
-    print("🤖 呼叫 Groq API（hw→corp→app，一分類一次）...")
-    data = {
-        'date': DATE_STR, 'is_sunday': IS_SUNDAY,
-        'hw': [], 'corp': [], 'app': [],
-        'glossary_new': [], 'weekly_summary': None,
-    }
-    weekly_parts = []
-    categories = ['hw', 'corp', 'app']
-    for i, cat in enumerate(categories):
-        try:
-            _funnel_sent = []  # 11-25：只收集實際送出的條目供 source_funnel 記錄，不改變送出內容
-            result = call_groq(make_prompt(news_by_cat[cat], cat, recent_titles, avoid_items=data.get('hw'),
-                                           sent_out=_funnel_sent))
-            try:
-                for _e in _funnel_sent:
-                    _funnel_add('sent', _snippet_source_key(_e))
-                if cat == 'corp' and CORP_LAYER_BALANCE:
-                    _sl = {}
-                    for _e in _funnel_sent:
-                        _k = _corp_layer(_e)
-                        _sl[_k] = _sl.get(_k, 0) + 1
-                    RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
-            except Exception as _fe:
-                print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
-            result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
-                                                      avoid_items=data.get('hw'))
-            RUN_STATS.setdefault('retry', {})[cat] = _retry_st
-            data[cat] = result.get(cat, [])
-            data['glossary_new'].extend(result.get('glossary_new') or [])
-            if IS_SUNDAY and result.get('weekly_summary'):
-                # 11-16：LLM 雙重跳脫的字面 \\n 轉成真換行
-                _wp = normalize_weekly_part(result['weekly_summary'])
-                if _wp:
-                    weekly_parts.append(_wp)
-            print(f"  → {cat} 完成，{len(data[cat])} 則")
-            try:
-                # 原始回傳數：在任何閘門之前記（含 LLM 自己給的佔位卡）
-                RUN_STATS['llm_items'][cat] = len(data[cat])
-                RUN_STATS['llm_failed'][cat] = False
-                RUN_STATS.setdefault('llm_usage', {})[cat] = _GROQ_STATE.get('last_usage')
-            except Exception as e:
-                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e}")
-        except Exception as e:
-            print(f"  ⚠ {cat} 分類呼叫失敗，fallback 為空清單（不影響其他分類）：{e}")
-            data[cat] = []
-            try:
-                RUN_STATS['llm_items'][cat] = 0
-                RUN_STATS['llm_failed'][cat] = True
-            except Exception as e2:
-                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e2}")
-        if i < len(categories) - 1:
-            print("  → 避開 TPM 限流，休息 65 秒...")
-            time.sleep(65)
-
-    if IS_SUNDAY and weekly_parts:
-        data['weekly_summary'] = '\n'.join(weekly_parts)
-
-    # glossary_new 三次呼叫各自產生，依 term 去重（大小寫不分）；
-    # 另排除 html 靜態詞彙表與 history 既有 glossary_new 已收錄的詞（事後過濾，不動 prompt）
-    data['glossary_new'] = filter_new_glossary(data['glossary_new'], history, exclude_date=data.get('date'))
-
-    print(f"  → 硬體 {len(data.get('hw',[]))} / 巨頭 {len(data.get('corp',[]))} / 應用 {len(data.get('app',[]))} 則")
-
-    # 閘門管線執行前先採集 LLM 剛生成時的評級分佈，與稍後的 final 對照，
-    # 用來分辨「模型自己判冷」vs「被閘門翻冷」（凍結期調參歸因用）
+def retry_app_after_gates(data, news_by_cat, recent_titles, recent_items, history):
+    """12-09 APP_RETRY_AFTER_GATES：所有閘門跑完後 app 區沒有真實卡（12-07、12-08 LLM 有寫、全被權威性閘門刪光）
+    → 用第一次與閘門前補抓都沒送過的候選再問一次 LLM（最多 1 次，遵守 Groq 65 秒間隔），
+    結果單獨放進 app 跑一次完整閘門（_post_generation_gates）；閘門後仍有真實卡、且與 hw／corp 不同網址不同事件才採用。
+    第二輪閘門寫進 RUN_STATS 的統計會還原成第一輪（避免覆蓋），第二輪閘門紀錄改存 run_stats.source_fix.app_retry_after_gates。"""
+    st = _SOURCE_FIX_STATS['app_retry_after_gates']
+    if _has_real_news(data.get('app')):
+        st['reason'] = 'has_real_cards'
+        return
+    news_context = news_by_cat.get('app') or ''
+    entries = [e for e in news_context.split('\n\n') if e.strip()]
+    st['candidates'] = len(entries)
+    if len(entries) < APP_RETRY_MIN_CANDIDATES:
+        st['reason'] = 'few_candidates'
+        return
+    budget = ((RUN_STATS.get('main_call_estimate') or {}).get('app', {}).get('news_char_budget')
+              or _category_char_budget('app'))
+    first_sent = []
+    saved_nc = copy.deepcopy(RUN_STATS.get('news_context', {}).get('app'))
+    _fit_news_context(news_context, 'app', budget, sent_out=first_sent)
+    excluded = list(first_sent) + [e for e in _RETRY_SENT.get('app', []) if e not in first_sent]
+    ex_set = set(excluded)
+    remaining = [e for e in entries if e not in ex_set]
+    st['remaining'] = len(remaining)
+    if len(remaining) < RETRY_MIN_REMAINING:
+        st['reason'] = 'few_remaining'
+        return
+    st['triggered'] = True
+    print(f"  → app 閘門後沒有真實卡，剩 {len(remaining)} 條沒送過的候選，補抓一次...")
+    _groq_wait_window()
+    second_sent = []
     try:
-        llm_ratings = {}
-        for section in ['hw', 'corp', 'app']:
-            tally = {'core': 0, 'opp': 0, 'noise': 0}
-            for item in data.get(section, []):
-                rating = item.get('rating')
-                if rating in tally:
-                    tally[rating] += 1
-            llm_ratings[section] = tally
-        RUN_STATS['llm_ratings'] = llm_ratings
-    except Exception as e:
-        print(f"  ⚠ 漏斗統計收集失敗（llm_ratings，不影響資料生成）：{e}")
+        prompt = make_prompt(news_context, 'app', recent_titles, avoid_items=data.get('hw'),
+                             exclude_entries=excluded, sent_out=second_sent)
+    finally:
+        try:
+            if saved_nc is not None:
+                RUN_STATS.setdefault('news_context', {})['app'] = saved_nc
+        except Exception:
+            pass
+    st['sent'] = len(second_sent)
+    st['sent_by_domain'] = {}
+    for e in second_sent:
+        k = _snippet_source_key(e)
+        st['sent_by_domain'][k] = st['sent_by_domain'].get(k, 0) + 1
+    r2 = call_groq(prompt)
+    items = [it for it in ((r2 or {}).get('app') or []) if isinstance(it, dict)]
+    st['llm_items'] = len(items)
+    if not _has_real_news(items):
+        st['result'] = 'no_real_news'
+        print("  → app 閘門後補抓：LLM 仍無真實新聞")
+        return
+    tmp = {'date': data.get('date'), 'is_sunday': data.get('is_sunday'), 'hw': [], 'corp': [], 'app': items,
+           'glossary_new': [], 'weekly_summary': None}
+    snap = copy.deepcopy(RUN_STATS)
+    n_log = len(RUN_STATS.get('gate_removed') or [])
+    try:
+        _post_generation_gates(tmp, news_by_cat, recent_titles, recent_items, history)
+    finally:
+        events = (RUN_STATS.get('gate_removed') or [])[n_log:]
+        tokens = RUN_STATS.get('llm_tokens_total')
+        RUN_STATS.clear()
+        RUN_STATS.update(snap)
+        if tokens is not None:
+            RUN_STATS['llm_tokens_total'] = tokens
+        st['gate_events'] = [ev for ev in events if ev.get('section') == 'app'][:30]
+    others = [it for sec in ('hw', 'corp') for it in (data.get(sec) or [])
+              if isinstance(it, dict) and not _is_placeholder(it)]
+    other_urls = set(_norm_url(it.get('source') or '') for it in others if (it.get('source') or '').strip())
+    kept, dup = [], 0
+    for it in tmp.get('app') or []:
+        if not isinstance(it, dict) or _is_placeholder(it):
+            continue
+        src = (it.get('source') or '').strip()
+        if src and _norm_url(src) in other_urls:
+            dup += 1
+            continue
+        kept.append(it)
+    st['cross_dup_removed'] = dup
+    if _has_real_news(kept):
+        data['app'] = kept
+        st['result'] = 'used'
+        st['used_items'] = len(kept)
+        print(f"  → app 閘門後補抓成功：{len(kept)} 張真實卡通過閘門")
+    else:
+        st['result'] = 'removed_by_gates'
+        print("  → app 閘門後補抓的卡未通過閘門，維持原結果")
 
+
+def _post_generation_gates(data, news_by_cat, recent_titles, recent_items, history):
+    """生成後閘門管線（12-09 從主流程原樣抽出成函式，供 app 閘門後補抓的結果再跑一次完整閘門；
+    主流程呼叫一次，行為與抽出前相同）。"""
     print("🏷 HEADLINE_ONLY 卡片（core 上限 opp）...")
     try:
         _run_gate('enforce_headline_only', enforce_headline_only, data, news_by_cat)
@@ -7554,6 +7820,155 @@ if __name__ == '__main__':
             sort_thin_last(data)
         except Exception as e:
             print(f"  ⚠ 薄卡排序失敗（略過，不影響資料生成）：{e}")
+
+
+# ══════════════════════════════════════════════════════════════════
+#  MAIN
+# ══════════════════════════════════════════════════════════════════
+if __name__ == '__main__':
+    print(f"🚀 開始更新 AI Tracker（{DATE_STR}）...")
+
+    print("📋 筆記 Gist 快照備份...")
+    snapshot_notes_backup()
+
+    history = load_history()
+
+    # ── 冪等保護：今日已有高品質資料，直接沿用（加 --force 強制重跑）──
+    existing_today = next((h for h in history if h.get('date') == DATE_STR), None)
+    if existing_today and not FORCE_REGEN and not DRY_RUN:
+        all_items = existing_today.get('hw',[]) + existing_today.get('corp',[]) + existing_today.get('app',[])
+        core_count = sum(1 for i in all_items if i.get('rating') == 'core')
+        if core_count >= 2:
+            print(f"  → 今日已有資料（{core_count} CORE），直接沿用既有內容寄送")
+            print(f"  → 如需強制重新生成請加 --force 參數")
+            print("📧 發送 Email（沿用）...")
+            send_email(existing_today)
+            print("📝 推送 Notion（沿用）...")
+            push_notion(existing_today)
+            print("✅ 完成！")
+            sys.exit(0)
+
+    recent_titles = get_recent_titles(history, days=3)
+    recent_urls = get_recent_urls(history, days=3)
+    recent_items = get_recent_items(history, days=3)
+    print(f"  → 近三日標題 {len(recent_titles)} 條、來源網址 {len(recent_urls)} 條（NO-REPEAT 用）")
+
+    print("📰 抓取新聞（含近日預過濾、分類分流）...")
+    news_by_cat = fetch_news(recent_titles, recent_urls)  # {'hw':str,'corp':str,'app':str}
+    news_combined = "\n\n".join(news_by_cat[c] for c in ['hw', 'corp', 'app'])
+    total = len(news_combined.splitlines())
+    print(f"  → 合計 {total} 行新聞摘要")
+
+    hs_count = count_high_signal(news_combined)
+    print(f"  → 高信號素材 {hs_count} 條（門檻：3）")
+    if hs_count < 3 and not FORCE_REGEN:
+        print("  → 素材不足，跳過 LLM 生成，存為空日（零捏造模式）")
+        data = make_empty_day()
+        history = upsert(history, data)
+        save_history(history)
+        print(f"  → data/history.json 已更新（空日）")
+        try:
+            RUN_STATS['llm_items'] = {'hw': 0, 'corp': 0, 'app': 0}
+            RUN_STATS['llm_failed'] = {'hw': False, 'corp': False, 'app': False}
+            RUN_STATS['llm_ratings'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
+            RUN_STATS['final'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
+            RUN_STATS['placeholders'] = 0
+            save_run_stats(RUN_STATS)
+            print("  → data/run_stats.json 已更新（空日）")
+        except Exception as e:
+            print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
+        if DRY_RUN:
+            write_dry_run_result(data, news_by_cat, note='empty_day')
+        print("✅ 完成（空日）")
+        sys.exit(0)
+
+    # ── 一分類一次 LLM 呼叫，避開 Groq 免費額度 6000 TPM/分鐘 限流 ──
+    # 每次呼叫間隔 65 秒；單一分類失敗（例外/限流）時 fallback 為空清單，
+    # 不影響其他分類、不整體失敗（會自然走佔位卡邏輯）。
+    print("🤖 呼叫 Groq API（hw→corp→app，一分類一次）...")
+    data = {
+        'date': DATE_STR, 'is_sunday': IS_SUNDAY,
+        'hw': [], 'corp': [], 'app': [],
+        'glossary_new': [], 'weekly_summary': None,
+    }
+    weekly_parts = []
+    categories = ['hw', 'corp', 'app']
+    for i, cat in enumerate(categories):
+        try:
+            _funnel_sent = []  # 11-25：只收集實際送出的條目供 source_funnel 記錄，不改變送出內容
+            result = call_groq(make_prompt(news_by_cat[cat], cat, recent_titles, avoid_items=data.get('hw'),
+                                           sent_out=_funnel_sent))
+            try:
+                for _e in _funnel_sent:
+                    _funnel_add('sent', _snippet_source_key(_e))
+                if cat == 'corp' and CORP_LAYER_BALANCE:
+                    _sl = {}
+                    for _e in _funnel_sent:
+                        _k = _corp_layer(_e)
+                        _sl[_k] = _sl.get(_k, 0) + 1
+                    RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
+            except Exception as _fe:
+                print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
+            result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
+                                                      avoid_items=data.get('hw'))
+            RUN_STATS.setdefault('retry', {})[cat] = _retry_st
+            data[cat] = result.get(cat, [])
+            data['glossary_new'].extend(result.get('glossary_new') or [])
+            if IS_SUNDAY and result.get('weekly_summary'):
+                # 11-16：LLM 雙重跳脫的字面 \\n 轉成真換行
+                _wp = normalize_weekly_part(result['weekly_summary'])
+                if _wp:
+                    weekly_parts.append(_wp)
+            print(f"  → {cat} 完成，{len(data[cat])} 則")
+            try:
+                # 原始回傳數：在任何閘門之前記（含 LLM 自己給的佔位卡）
+                RUN_STATS['llm_items'][cat] = len(data[cat])
+                RUN_STATS['llm_failed'][cat] = False
+                RUN_STATS.setdefault('llm_usage', {})[cat] = _GROQ_STATE.get('last_usage')
+            except Exception as e:
+                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e}")
+        except Exception as e:
+            print(f"  ⚠ {cat} 分類呼叫失敗，fallback 為空清單（不影響其他分類）：{e}")
+            data[cat] = []
+            try:
+                RUN_STATS['llm_items'][cat] = 0
+                RUN_STATS['llm_failed'][cat] = True
+            except Exception as e2:
+                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e2}")
+        if i < len(categories) - 1:
+            print("  → 避開 TPM 限流，休息 65 秒...")
+            time.sleep(65)
+
+    if IS_SUNDAY and weekly_parts:
+        data['weekly_summary'] = '\n'.join(weekly_parts)
+
+    # glossary_new 三次呼叫各自產生，依 term 去重（大小寫不分）；
+    # 另排除 html 靜態詞彙表與 history 既有 glossary_new 已收錄的詞（事後過濾，不動 prompt）
+    data['glossary_new'] = filter_new_glossary(data['glossary_new'], history, exclude_date=data.get('date'))
+
+    print(f"  → 硬體 {len(data.get('hw',[]))} / 巨頭 {len(data.get('corp',[]))} / 應用 {len(data.get('app',[]))} 則")
+
+    # 閘門管線執行前先採集 LLM 剛生成時的評級分佈，與稍後的 final 對照，
+    # 用來分辨「模型自己判冷」vs「被閘門翻冷」（凍結期調參歸因用）
+    try:
+        llm_ratings = {}
+        for section in ['hw', 'corp', 'app']:
+            tally = {'core': 0, 'opp': 0, 'noise': 0}
+            for item in data.get(section, []):
+                rating = item.get('rating')
+                if rating in tally:
+                    tally[rating] += 1
+            llm_ratings[section] = tally
+        RUN_STATS['llm_ratings'] = llm_ratings
+    except Exception as e:
+        print(f"  ⚠ 漏斗統計收集失敗（llm_ratings，不影響資料生成）：{e}")
+
+    _post_generation_gates(data, news_by_cat, recent_titles, recent_items, history)
+    if APP_RETRY_AFTER_GATES:
+        try:
+            retry_app_after_gates(data, news_by_cat, recent_titles, recent_items, history)
+        except Exception as e:
+            print(f"  ⚠ app 閘門後補抓失敗（保留閘門結果，不影響資料生成）：{e}")
     if data.get('weekly_summary'):
         print("🔢 週報數字出處檢查...")
         try:
@@ -7585,6 +8000,8 @@ if __name__ == '__main__':
             final[section] = tally
         RUN_STATS['final'] = final
         RUN_STATS['placeholders'] = placeholders
+        if _SOURCE_FIX_ANY:
+            RUN_STATS['source_fix'] = _source_fix_stats_out()
         save_run_stats(RUN_STATS)
         print("  → data/run_stats.json 已更新")
     except Exception as e:
