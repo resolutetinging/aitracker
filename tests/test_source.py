@@ -551,9 +551,10 @@ class TestReviewFixes(unittest.TestCase):
             out.append(f'[Semiconductor] {title} — {desc} | SOURCE_URL:{link}')
         return out
 
-    def _sent(self, mod, on, n=16):
+    def _sent(self, mod, on, n=16, keep=True):
         snips = self._register_bucket(mod, n)
         with mock.patch.object(mod, 'RSS_CONTENT_AS_FULLTEXT', on), \
+                mock.patch.object(mod, 'RSS_FULLTEXT_KEEP_COUNT', keep), \
                 mock.patch.object(mod, 'fetch_article_text', return_value=None):
             mod._RSS_DESC_ALT.clear()
             b = mod.enrich_with_full_text({'hw': snips, 'corp': [], 'app': []}, max_fetch=0)
@@ -569,7 +570,23 @@ class TestReviewFixes(unittest.TestCase):
             self.assertGreaterEqual(len(on), len(off), f'{n} 條：開 {len(on)}／關 {len(off)}')
             if n <= 8:
                 self.assertGreater(st_on['full_text_sent'], 0)   # 預算有餘裕時仍會送全文
-            print(f'\n  [hw {n} 條候選] RSS 全文關 送出 {len(off)}／開 送出 {len(on)}（其中全文 {st_on["full_text_sent"]}）')
+            print(f'\n  [hw {n} 條候選 KEEP_COUNT=1] RSS 全文關 送出 {len(off)}／開 送出 {len(on)}（其中全文 {st_on["full_text_sent"]}）')
+
+    def test_keep_count_off_only_overflow_to_desc(self):
+        mod = load_module()
+        self.assertTrue(mod.RSS_FULLTEXT_KEEP_COUNT)
+        self.assertTrue(load_module({'RSS_FULLTEXT_KEEP_COUNT': '0'}).RSS_FULLTEXT_KEEP_COUNT is False)
+        for n in (16, 8, 4):
+            off, _ = self._sent(mod, False, n)
+            on, st = self._sent(mod, True, n, keep=False)
+            on1, st1 = self._sent(mod, True, n, keep=True)
+            self.assertGreater(st['full_text_sent'], 0)                       # 佔比內全文照送
+            self.assertGreaterEqual(st['full_text_sent'], st1['full_text_sent'])
+            self.assertEqual(st['sent'] + st['dropped'], n)
+            if n == 16:
+                # 超出佔比改送描述版：比「超出的仍以縮短全文延後」送得多，但可能少於全描述
+                self.assertGreater(st['sent'], 0)
+            print(f'\n  [hw {n} 條候選 KEEP_COUNT=0] RSS 全文關 送出 {len(off)}／開 送出 {len(on)}（其中全文 {st["full_text_sent"]}）')
 
     def test_desc_version_sent_but_full_kept_for_gates(self):
         mod = load_module()

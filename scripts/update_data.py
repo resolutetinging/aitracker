@@ -230,6 +230,9 @@ RSS_UA_RETRY = os.environ.get('RSS_UA_RETRY', '').strip() == '1'
 # 9. Google News 搜尋／解碼請求（_gnews_get）不再冒充完整 Chrome 瀏覽器 UA，改用程式預設 UA（與 fetch_rss 相同）；
 #    抓不到就照常失敗（補深替代來源與脈絡搜尋可能少一些結果）。回復：GNEWS_BROWSER_UA=1。
 GNEWS_BROWSER_UA = os.environ.get('GNEWS_BROWSER_UA', '').strip() == '1'
+# 10. RSS 全文送出規則（隨 RSS_CONTENT_AS_FULLTEXT）：1＝先以描述版裝箱得基準條數，改送全文不得讓條數變少；
+#     0＝只做「超出全文佔比改送描述版」。預算吃緊時 1 幾乎送不出 RSS 全文，待真實試跑比較後決定（預設 1）。
+RSS_FULLTEXT_KEEP_COUNT = _env_on('RSS_FULLTEXT_KEEP_COUNT')
 _SOURCE_FIX_ANY = (RSS_CONTENT_AS_FULLTEXT or not ENRICH_GN_FIRST or FULLTEXT_MIN_CHARS > 0 or SOURCE_PRIORITY_V2
                    or RSS_FEEDS_V2 or APP_RETRY_AFTER_GATES or RSS_PARSE_SANITIZE or not RSS_UA_RETRY
                    or not GNEWS_DECODE or not GNEWS_BROWSER_UA)
@@ -254,7 +257,8 @@ def _source_fix_stats_out():
                        'FULLTEXT_MIN_CHARS': FULLTEXT_MIN_CHARS, 'SOURCE_PRIORITY_V2': SOURCE_PRIORITY_V2,
                        'RSS_FEEDS_V2': RSS_FEEDS_V2, 'APP_RETRY_AFTER_GATES': APP_RETRY_AFTER_GATES,
                        'RSS_PARSE_SANITIZE': RSS_PARSE_SANITIZE, 'RSS_UA_RETRY': RSS_UA_RETRY,
-                       'GNEWS_DECODE': GNEWS_DECODE, 'GNEWS_BROWSER_UA': GNEWS_BROWSER_UA}
+                       'GNEWS_DECODE': GNEWS_DECODE, 'GNEWS_BROWSER_UA': GNEWS_BROWSER_UA,
+                       'RSS_FULLTEXT_KEEP_COUNT': RSS_FULLTEXT_KEEP_COUNT}
     return out
 GNEWS_DECODE_MAX = 15        # 單次執行解碼上限（Google 對 batchexecute 連打約 40 次就回 429）
 GNEWS_DECODE_GAP = 5         # 每則解碼之間至少間隔秒數
@@ -2466,6 +2470,8 @@ def _fit_news_context(news_context, category, budget, sent_out=None):
 
     if not alt:
         chosen, chosen_orig = _pack(set())
+    elif not RSS_FULLTEXT_KEEP_COUNT:
+        chosen, chosen_orig = _pack(set(alt))   # 只做「超出全文佔比改送描述版」
     else:
         chosen, chosen_orig = _pack(set())
         base_n = len(chosen)
