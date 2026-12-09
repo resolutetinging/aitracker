@@ -30,7 +30,8 @@ SCRIPT = os.path.join(ROOT, 'scripts', 'update_data.py')
 # 新開關全關＝回到 main 行為
 ALL_OFF = {'RSS_CONTENT_AS_FULLTEXT': '0', 'ENRICH_GN_FIRST': '1', 'FULLTEXT_MIN_CHARS': '0',
            'SOURCE_PRIORITY_V2': '0', 'RSS_FEEDS_V2': '0', 'APP_RETRY_AFTER_GATES': '0',
-           'RSS_PARSE_SANITIZE': '0', 'RSS_UA_RETRY': '1', 'GNEWS_DECODE': '1', 'GNEWS_BROWSER_UA': '1'}
+           'RSS_PARSE_SANITIZE': '0', 'RSS_UA_RETRY': '1', 'GNEWS_DECODE': '1', 'GNEWS_BROWSER_UA': '1',
+           'DDG_SEARCH': '1'}
 SWITCH_NAMES = list(ALL_OFF)
 FULL_UA_MARK = 'Chrome/124.0'
 
@@ -609,6 +610,33 @@ class TestReviewFixes(unittest.TestCase):
         self.assertEqual(net.calls[0][1], 'Mozilla/5.0')
         self.assertIn(FULL_UA_MARK, net.calls[1][1])
         self.assertTrue(load_module(ALL_OFF).GNEWS_BROWSER_UA)
+
+    def test_ddg_search_switch(self):
+        """DDG_SEARCH=0（預設）：不呼叫 ddgs、回空結果、不拋例外；=1 行為同 main。"""
+        calls = []
+
+        class FakeDDGS:
+            def news(self, q, max_results=5, timelimit='w'):
+                calls.append(q)
+                return [{'title': 'T', 'url': 'https://x.test/a', 'date': '2026-12-08', 'body': 'B'}]
+        fake = types.ModuleType('ddgs')
+        fake.DDGS = FakeDDGS
+        with mock.patch.dict(sys.modules, {'ddgs': fake}):
+            off = load_module({'DDG_SEARCH': '0'}, name='ddg_off')
+            self.assertFalse(off.DDG_SEARCH)
+            self.assertEqual(off.fetch_ddg(), [])
+            self.assertEqual(off._ddgs_news('q'), [])
+            st = {}
+            self.assertEqual(off._alt_cands_from_ddgs('https://a.test/1', 'Nvidia Blackwell Rubin delay', set(), st), [])
+            self.assertEqual(st.get('ddgs_queries', 0), 0)
+            self.assertEqual(calls, [])
+            on = load_module({'DDG_SEARCH': '1'}, name='ddg_on')
+            self.assertTrue(on.DDG_SEARCH)
+            self.assertEqual(len(on._ddgs_news('q')), 1)
+            self.assertTrue(any('x.test/a' in x for x in on.fetch_ddg()))
+            self.assertGreater(len(calls), 0)
+        self.assertFalse(load_module({}, name='ddg_default').DDG_SEARCH)
+        self.assertTrue(load_module(ALL_OFF).DDG_SEARCH)
 
     def test_rss_content_all_filtered_is_empty(self):
         mod = load_module()
