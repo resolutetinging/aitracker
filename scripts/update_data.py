@@ -195,7 +195,7 @@ GN_LEAD_ONLY = not GNEWS_DECODE   # 同事件有直接來源時丟 GN 條目（�
 # ── 12-09 上游素材改善（source-fix-1209，診斷：backups/aitracker-quality-1208/source_diag_1208.md）──
 # 每項都有環境變數開關，預設為新行為；下列全部設定時與 99e04fc（main）行為相同：
 #   RSS_CONTENT_AS_FULLTEXT=0 ENRICH_GN_FIRST=1 FULLTEXT_MIN_CHARS=0 SOURCE_PRIORITY_V2=0
-#   RSS_FEEDS_V2=0 APP_RETRY_AFTER_GATES=0 RSS_PARSE_SANITIZE=0 RSS_UA_RETRY=1 GNEWS_DECODE=1
+#   RSS_FEEDS_V2=0 APP_RETRY_AFTER_GATES=0 RSS_PARSE_SANITIZE=0 RSS_UA_RETRY=1 GNEWS_DECODE=1 GNEWS_BROWSER_UA=1
 def _env_on(name):
     """預設開；環境變數設 0 才關。"""
     return os.environ.get(name, '').strip() != '0'
@@ -227,9 +227,12 @@ APP_RETRY_MIN_CANDIDATES = 10
 RSS_PARSE_SANITIZE = _env_on('RSS_PARSE_SANITIZE')
 # 8. 移除「RSS 403 改用完整瀏覽器 UA 重試」（使用者 12-09：被擋的來源就不抓）。回復：RSS_UA_RETRY=1。
 RSS_UA_RETRY = os.environ.get('RSS_UA_RETRY', '').strip() == '1'
+# 9. Google News 搜尋／解碼請求（_gnews_get）不再冒充完整 Chrome 瀏覽器 UA，改用程式預設 UA（與 fetch_rss 相同）；
+#    抓不到就照常失敗（補深替代來源與脈絡搜尋可能少一些結果）。回復：GNEWS_BROWSER_UA=1。
+GNEWS_BROWSER_UA = os.environ.get('GNEWS_BROWSER_UA', '').strip() == '1'
 _SOURCE_FIX_ANY = (RSS_CONTENT_AS_FULLTEXT or not ENRICH_GN_FIRST or FULLTEXT_MIN_CHARS > 0 or SOURCE_PRIORITY_V2
                    or RSS_FEEDS_V2 or APP_RETRY_AFTER_GATES or RSS_PARSE_SANITIZE or not RSS_UA_RETRY
-                   or not GNEWS_DECODE)
+                   or not GNEWS_DECODE or not GNEWS_BROWSER_UA)
 _SOURCE_FIX_STATS = {'by_domain': {}, 'desc_only_short': 0, 'desc_only_ellipsis': 0,
                      'rss_content_rejected': {}, 'gn_dropped_same_event': 0, 'cap_dropped': {},
                      'parse_sanitized': [], 'app_retry_after_gates': {'triggered': False}}
@@ -251,7 +254,7 @@ def _source_fix_stats_out():
                        'FULLTEXT_MIN_CHARS': FULLTEXT_MIN_CHARS, 'SOURCE_PRIORITY_V2': SOURCE_PRIORITY_V2,
                        'RSS_FEEDS_V2': RSS_FEEDS_V2, 'APP_RETRY_AFTER_GATES': APP_RETRY_AFTER_GATES,
                        'RSS_PARSE_SANITIZE': RSS_PARSE_SANITIZE, 'RSS_UA_RETRY': RSS_UA_RETRY,
-                       'GNEWS_DECODE': GNEWS_DECODE}
+                       'GNEWS_DECODE': GNEWS_DECODE, 'GNEWS_BROWSER_UA': GNEWS_BROWSER_UA}
     return out
 GNEWS_DECODE_MAX = 15        # 單次執行解碼上限（Google 對 batchexecute 連打約 40 次就回 429）
 GNEWS_DECODE_GAP = 5         # 每則解碼之間至少間隔秒數
@@ -794,6 +797,9 @@ DIGEST_TITLE_PATS = re.compile(
 #    fetch_rss 素材字串維持「標題 — 描述」（分流、去重、預過濾行為不變），由 enrich_with_full_text
 #    換成全文格式（與抓網頁全文同一格式、同一 1100 字上限、不佔抓取名額）。
 _RSS_FULLTEXT = {}
+# 全文條目 → 原本的描述條目。_fit_news_context 對「超出全文佔比上限」的 RSS 全文條目改送描述版
+# （與未開 RSS 全文時相同長度、同一位置競爭預算），完整全文仍留在 news_by_cat 給查核閘門。
+_RSS_DESC_ALT = {}
 _RSS_FULLTEXT_CHARS = 1100   # 與 fetch_article_text 預設 max_chars 相同
 _RSS_CONTENT_NS = {'content': 'http://purl.org/rss/1.0/modules/content/',
                    'atom': 'http://www.w3.org/2005/Atom'}
@@ -825,14 +831,12 @@ def _rss_content_text(raw_html):
     raw_html = raw_html or ''
     if not raw_html.strip():
         return ''
-    t = None
     if re.search(r'<p[\s>]', raw_html, re.I):
-        t = extract_clean_text(raw_html, max_chars=1_000_000)
-    if not t:
-        t = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', raw_html, flags=re.S | re.I)
-        t = re.sub(r'<[^>]+>', ' ', t)
-        t = re.sub(r'\s+', ' ', _html_unescape(t)).strip()
-    return t
+        # 有段落標籤：只採樣板過濾後的段落；全被過濾就視為沒有可用全文（回空，走描述），不退回整段去標籤
+        return extract_clean_text(raw_html, max_chars=1_000_000) or ''
+    t = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', raw_html, flags=re.S | re.I)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    return re.sub(r'\s+', ' ', _html_unescape(t)).strip()
 
 def _stash_rss_content(item, ns, desc_raw, title, link, label):
     """讀 content:encoded／atom:content（沒有就看 description 本身），去 HTML 後 ≥ RSS_CONTENT_MIN_CHARS、
@@ -865,14 +869,31 @@ def _stash_rss_content(item, ns, desc_raw, title, link, label):
     except Exception as e:
         print(f"  ⚠ RSS 內容欄讀取失敗（該條維持描述）：{str(e)[:80]}")
 
-def _sanitize_parse_feed(raw, host):
-    """12-09 RSS_PARSE_SANITIZE：UTF-8 解碼（非法位元組換成 U+FFFD）、移除 XML 不允許字元、
-    HTML 具名實體轉數字實體、孤立 & 跳脫，再 parse。成功回 root，失敗回 None。只修解析，不重新抓取。"""
+def _decode_feed_bytes(raw, http_charset=None):
+    """feed 位元組 → 字串：先依 XML 宣告編碼、再依 HTTP charset 嚴格解碼，都失敗才 UTF-8（非法位元組換 U+FFFD）。"""
+    cands = []
+    m = re.match(rb'\s*<\?xml[^>]*?encoding=["\']([A-Za-z0-9._\-]+)["\']', raw or b'')
+    if m:
+        cands.append(m.group(1).decode('ascii', 'ignore'))
+    if http_charset:
+        cands.append(http_charset)
+    for enc in cands:
+        try:
+            return raw.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return raw.decode('utf-8', 'replace')
+
+_CDATA_SPLIT_PAT = re.compile(r'(<!\[CDATA\[.*?\]\]>)', re.S)
+
+def _sanitize_parse_feed(raw, host, http_charset=None):
+    """12-09 RSS_PARSE_SANITIZE：依宣告／HTTP charset 解碼（失敗才 UTF-8 替換非法位元組）、移除 XML 不允許字元、
+    CDATA 以外的 HTML 具名實體轉數字實體、孤立 & 跳脫，再 parse。成功回 root，失敗回 None。只修解析，不重新抓取。"""
     try:
         import html.entities as _he
-        txt = raw.decode('utf-8', 'replace')
+        txt = _decode_feed_bytes(raw, http_charset)
         txt = re.sub(r'^(\s*<\?xml[^>]*?)\s+encoding=["\'][^"\']*["\']', r'\1', txt, count=1)
-        txt = re.sub('[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]', '', txt)
+        txt = re.sub('[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]', '', txt)
 
         def _ent(m):
             name = m.group(1)
@@ -882,7 +903,9 @@ def _sanitize_parse_feed(raw, host):
                 return m.group(0)
             cp = _he.name2codepoint.get(name)
             return f'&#{cp};' if cp else '&amp;' + name + ';'
-        txt = re.sub(r'&(?:(#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)?', _ent, txt)
+        parts = _CDATA_SPLIT_PAT.split(txt)
+        txt = ''.join(p if p.startswith('<![CDATA[') else
+                      re.sub(r'&(?:(#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)?', _ent, p) for p in parts)
         root = ET.fromstring(txt.encode('utf-8'))
         try:
             _SOURCE_FIX_STATS['parse_sanitized'].append(host)
@@ -894,7 +917,7 @@ def _sanitize_parse_feed(raw, host):
         return None
 
 def fetch_rss():
-    cutoff =datetime.now(timezone.utc) - timedelta(hours=72)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=72)
     snippets = []
     feed_counts = {}
     digest_filtered = 0
@@ -907,9 +930,14 @@ def fetch_rss():
             gnews_times.append({'label': label, 'at': datetime.now(TW).isoformat(timespec='seconds')})
         try:
             req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'})
+            _charset = None
             try:
                 with urllib.request.urlopen(req, timeout=10) as r:
                     raw = r.read()
+                    try:
+                        _charset = r.headers.get_content_charset() if RSS_PARSE_SANITIZE else None
+                    except Exception:
+                        _charset = None
             except urllib.error.HTTPError as he:
                 raw = None
                 if he.code == 403 and RSS_UA_RETRY:
@@ -936,7 +964,7 @@ def fetch_rss():
                 try:
                     root = ET.fromstring(cleaned)
                 except ET.ParseError:
-                    root = _sanitize_parse_feed(raw, host) if RSS_PARSE_SANITIZE else None
+                    root = _sanitize_parse_feed(raw, host, _charset) if RSS_PARSE_SANITIZE else None
                     if root is None:
                         head = raw[:160].decode('utf-8', 'replace').replace('\n', ' ')
                         raise ET.ParseError(f"{pe}; head={head}")
@@ -1151,7 +1179,7 @@ def is_gnews_url(url):
 
 def _gnews_get(url, data=None, headers=None):
     import urllib.error
-    h = {'User-Agent': _GNEWS_UA}
+    h = {'User-Agent': _GNEWS_UA if GNEWS_BROWSER_UA else 'Mozilla/5.0'}
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h)
     try:
@@ -1920,7 +1948,11 @@ def enrich_with_full_text(buckets, max_fetch=12):
                     continue
                 head = s.split(' — ', 1)[0].split(' | SOURCE_URL:', 1)[0]
                 _remember_rss_desc(s, m.group(1))
-                lists[c][i] = f"{head} | SOURCE_URL:{m.group(1)} — {text}"
+                full_e = f"{head} | SOURCE_URL:{m.group(1)} — {text}"
+                # 超出全文佔比時改送的描述版（與未換全文時同樣依描述是否只有標題標 HEADLINE_ONLY）
+                _RSS_DESC_ALT[full_e] = (mark_headline_only(s) if summary_is_headline_only(_entry_title(s), _entry_desc(s))
+                                         else s)
+                lists[c][i] = full_e
                 enriched_idx[c].add(i)
                 attempted[c].add(i)
                 rss_full[c] += 1
@@ -2383,41 +2415,68 @@ def _fit_news_context(news_context, category, budget, sent_out=None):
     entries = [e for e in (news_context or '').split('\n\n') if e.strip()]
     full_total = sum(1 for e in entries if _FULLTEXT_ENTRY_PAT.search(e))
     full_chars, full_share = _fulltext_params(category)
-    full_cap = int(budget * full_share)
-    if category == 'corp':
-        # 11-19 全文保底（見 CORP_PROMPT_FULLTEXT_MIN 註解）
-        _first = [_trim_fulltext_entry(e, full_chars) for e in entries if _FULLTEXT_ENTRY_PAT.search(e)]
-        _need = sum(len(t) for t in _first[:CORP_PROMPT_FULLTEXT_MIN])
-        full_cap = max(full_cap, min(_need, int(budget * CORP_PROMPT_FULLTEXT_MAX_SHARE)))
-    chosen, deferred = [], []
-    chosen_orig = []
-    total, full_used = 0, 0
+    # 12-09 RSS_CONTENT_AS_FULLTEXT：RSS 自帶全文的條目（_RSS_DESC_ALT 有描述版）不得讓送出的不同事件數比
+    # 「全部用描述版」時少——先以描述版裝箱得基準條數，再依條目順序逐則嘗試改送全文，裝箱後條數不少於基準才採用；
+    # 超出全文佔比的也改送描述版。完整全文仍留在 news_by_cat 給查核閘門。佔比上限不變。關閉時 alt 為空，與原行為相同。
+    alt = {e: _RSS_DESC_ALT[e] for e in entries if e in _RSS_DESC_ALT} if RSS_CONTENT_AS_FULLTEXT else {}
 
-    def _fits(e):
-        return total + len(e) + (2 if chosen else 0) <= budget
+    def _pack(allow_full):
+        def is_full(e):
+            return bool(_FULLTEXT_ENTRY_PAT.search(e)) and (e not in alt or e in allow_full)
+        full_cap = int(budget * full_share)
+        if category == 'corp':
+            # 11-19 全文保底（見 CORP_PROMPT_FULLTEXT_MIN 註解）
+            _first = [_trim_fulltext_entry(e, full_chars) for e in entries if is_full(e)]
+            _need = sum(len(t) for t in _first[:CORP_PROMPT_FULLTEXT_MIN])
+            full_cap = max(full_cap, min(_need, int(budget * CORP_PROMPT_FULLTEXT_MAX_SHARE)))
+        chosen, deferred = [], []
+        chosen_orig = []
+        st = {'total': 0, 'full_used': 0}
 
-    for e in entries:
-        if _FULLTEXT_ENTRY_PAT.search(e):
-            t = _trim_fulltext_entry(e, full_chars)
-            if full_used + len(t) <= full_cap and _fits(t):
-                total += len(t) + (2 if chosen else 0)
-                full_used += len(t)
+        def _fits(e):
+            return st['total'] + len(e) + (2 if chosen else 0) <= budget
+
+        as_desc = set()
+        for e in entries:
+            if is_full(e):
+                t = _trim_fulltext_entry(e, full_chars)
+                if st['full_used'] + len(t) <= full_cap and _fits(t):
+                    st['total'] += len(t) + (2 if chosen else 0)
+                    st['full_used'] += len(t)
+                    chosen.append((t, True))
+                    chosen_orig.append(e)
+                elif e in alt:
+                    as_desc.add(e)
+                else:
+                    deferred.append((t, e))
+        for e in entries:
+            if is_full(e) and e not in as_desc:
+                continue
+            d = alt[e] if e in alt and (e in as_desc or not is_full(e)) else e
+            if _fits(d):
+                st['total'] += len(d) + (2 if chosen else 0)
+                chosen.append((d, False))
+                chosen_orig.append(e)
+        for t, e in deferred:
+            if _fits(t):
+                st['total'] += len(t) + (2 if chosen else 0)
                 chosen.append((t, True))
                 chosen_orig.append(e)
-            else:
-                deferred.append((t, e))
-    for e in entries:
-        if _FULLTEXT_ENTRY_PAT.search(e):
-            continue
-        if _fits(e):
-            total += len(e) + (2 if chosen else 0)
-            chosen.append((e, False))
-            chosen_orig.append(e)
-    for t, e in deferred:
-        if _fits(t):
-            total += len(t) + (2 if chosen else 0)
-            chosen.append((t, True))
-            chosen_orig.append(e)
+        return chosen, chosen_orig
+
+    if not alt:
+        chosen, chosen_orig = _pack(set())
+    else:
+        chosen, chosen_orig = _pack(set())
+        base_n = len(chosen)
+        allow = set()
+        for e in entries:
+            if e not in alt:
+                continue
+            c2, o2 = _pack(allow | {e})
+            if len(c2) >= base_n and sum(1 for _, f in c2 if f) > sum(1 for _, f in chosen if f):
+                allow.add(e)
+                chosen, chosen_orig = c2, o2
     if sent_out is not None:
         sent_out.extend(chosen_orig)
     text = '\n\n'.join(e for e, _ in chosen)
@@ -7586,7 +7645,8 @@ def write_dry_run_result(data, news_by_cat=None, note=''):
 def retry_app_after_gates(data, news_by_cat, recent_titles, recent_items, history):
     """12-09 APP_RETRY_AFTER_GATES：所有閘門跑完後 app 區沒有真實卡（12-07、12-08 LLM 有寫、全被權威性閘門刪光）
     → 用第一次與閘門前補抓都沒送過的候選再問一次 LLM（最多 1 次，遵守 Groq 65 秒間隔），
-    結果單獨放進 app 跑一次完整閘門（_post_generation_gates）；閘門後仍有真實卡、且與 hw／corp 不同網址不同事件才採用。
+    結果單獨放進 app 跑一次完整閘門（_post_generation_gates）；閘門後仍有真實卡，且與 hw／corp 已上線卡
+    不同網址、也不是同一事件（標題 token 重疊／body bigram 重疊）才採用。
     第二輪閘門寫進 RUN_STATS 的統計會還原成第一輪（避免覆蓋），第二輪閘門紀錄改存 run_stats.source_fix.app_retry_after_gates。"""
     st = _SOURCE_FIX_STATS['app_retry_after_gates']
     if _has_real_news(data.get('app')):
@@ -7662,6 +7722,26 @@ def retry_app_after_gates(data, news_by_cat, recent_titles, recent_items, histor
             continue
         kept.append(it)
     st['cross_dup_removed'] = dup
+    # 同事件去重（沿用既有邏輯）：remove_repeated_stories 的標題 token 重疊判準，以今日 hw／corp 已上線卡標題為比對對象；
+    # 再比照 downgrade_cross_item_duplicates 的 body＋insight CJK bigram 重疊 > 55%，同事件就不採用
+    ev = 0
+    if kept and others:
+        _tmp = {'app': list(kept)}
+        remove_repeated_stories(_tmp, [it.get('title', '') for it in others if it.get('title')])
+        n_before = len(kept)
+        kept = [it for it in _tmp['app'] if not _is_placeholder(it)]
+        ev += n_before - len(kept)
+        o_bis = [_cjk_bigrams((it.get('body') or '') + (it.get('insight') or '')) for it in others]
+        k2 = []
+        for it in kept:
+            bi = _cjk_bigrams((it.get('body') or '') + (it.get('insight') or ''))
+            if bi and len(bi) > 5 and any(ob and len(ob) > 5 and len(bi & ob) / min(len(bi), len(ob)) > 0.55
+                                          for ob in o_bis):
+                ev += 1
+                continue
+            k2.append(it)
+        kept = k2
+    st['cross_event_removed'] = ev
     if _has_real_news(kept):
         data['app'] = kept
         st['result'] = 'used'

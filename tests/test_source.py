@@ -30,7 +30,7 @@ SCRIPT = os.path.join(ROOT, 'scripts', 'update_data.py')
 # 新開關全關＝回到 main 行為
 ALL_OFF = {'RSS_CONTENT_AS_FULLTEXT': '0', 'ENRICH_GN_FIRST': '1', 'FULLTEXT_MIN_CHARS': '0',
            'SOURCE_PRIORITY_V2': '0', 'RSS_FEEDS_V2': '0', 'APP_RETRY_AFTER_GATES': '0',
-           'RSS_PARSE_SANITIZE': '0', 'RSS_UA_RETRY': '1', 'GNEWS_DECODE': '1'}
+           'RSS_PARSE_SANITIZE': '0', 'RSS_UA_RETRY': '1', 'GNEWS_DECODE': '1', 'GNEWS_BROWSER_UA': '1'}
 SWITCH_NAMES = list(ALL_OFF)
 FULL_UA_MARK = 'Chrome/124.0'
 
@@ -534,6 +534,109 @@ class TestNoUaRetryNoGnDecode(unittest.TestCase):
         self.assertTrue(any('theregister.com/m' in s for s in out['hw']))
         self.assertTrue(any('CBMb' in s for s in out['hw']))
         self.assertEqual(mod._SOURCE_FIX_STATS['gn_dropped_same_event'], 1)
+
+class TestReviewFixes(unittest.TestCase):
+    """12-09 審查修正"""
+
+    def _register_bucket(self, mod, n=16):
+        """n 則 The Register 條目（皆有 RSS 全文），描述約 300 字。"""
+        mod._RSS_FULLTEXT.clear()
+        out = []
+        for i in range(n):
+            a, b = ['Nvidia', 'Micron', 'Intel', 'AMD', 'Microsoft', 'Google', 'Meta', 'Amazon'][i % 8], i
+            title = f'{a} GPU chip supply deal number {b} with TSMC'
+            link = f'https://www.theregister.com/2026/12/08/story_{i}/'
+            desc = (f'{a} signed GPU chip supply deal {b} with TSMC covering packaging and wafers. ' * 4)[:280]
+            mod._RSS_FULLTEXT[mod._norm_url(link)] = (title + '. ' + f'{a} TSMC GPU chip supply deal detail sentence {b}. ' * 30)[:1100]
+            out.append(f'[Semiconductor] {title} — {desc} | SOURCE_URL:{link}')
+        return out
+
+    def _sent(self, mod, on, n=16):
+        snips = self._register_bucket(mod, n)
+        with mock.patch.object(mod, 'RSS_CONTENT_AS_FULLTEXT', on), \
+                mock.patch.object(mod, 'fetch_article_text', return_value=None):
+            mod._RSS_DESC_ALT.clear()
+            b = mod.enrich_with_full_text({'hw': snips, 'corp': [], 'app': []}, max_fetch=0)
+            sent = []
+            _, st = mod._fit_news_context('\n\n'.join(b['hw']), 'hw', mod._category_char_budget('hw'), sent_out=sent)
+        return {mod._snippet_url(e) for e in sent}, st
+
+    def test_rss_fulltext_does_not_reduce_sent_events(self):
+        mod = load_module()
+        for n in (16, 8, 4):
+            off, st_off = self._sent(mod, False, n)
+            on, st_on = self._sent(mod, True, n)
+            self.assertGreaterEqual(len(on), len(off), f'{n} 條：開 {len(on)}／關 {len(off)}')
+            if n <= 8:
+                self.assertGreater(st_on['full_text_sent'], 0)   # 預算有餘裕時仍會送全文
+            print(f'\n  [hw {n} 條候選] RSS 全文關 送出 {len(off)}／開 送出 {len(on)}（其中全文 {st_on["full_text_sent"]}）')
+
+    def test_desc_version_sent_but_full_kept_for_gates(self):
+        mod = load_module()
+        snips = self._register_bucket(mod)
+        mod._RSS_DESC_ALT.clear()
+        with mock.patch.object(mod, 'fetch_article_text', return_value=None):
+            b = mod.enrich_with_full_text({'hw': snips, 'corp': [], 'app': []}, max_fetch=0)
+        ctx = '\n\n'.join(b['hw'])
+        text, st = mod._fit_news_context(ctx, 'hw', mod._category_char_budget('hw'))
+        self.assertTrue(any(s in text for s in snips))             # 有條目以描述版送出
+        self.assertTrue(all(mod._FULLTEXT_ENTRY_PAT.search(e) for e in b['hw']))   # news_by_cat 仍是全文
+
+    def test_gnews_get_default_ua(self):
+        mod = load_module()
+        net = FakeNet({'https://news.google.com/rss/search?q=x': b'<rss/>'})
+        with mock.patch.object(urllib.request, 'urlopen', net):
+            mod._gnews_get('https://news.google.com/rss/search?q=x')
+            with mock.patch.object(mod, 'GNEWS_BROWSER_UA', True):
+                mod._gnews_get('https://news.google.com/rss/search?q=x')
+        self.assertEqual(net.calls[0][1], 'Mozilla/5.0')
+        self.assertIn(FULL_UA_MARK, net.calls[1][1])
+        self.assertTrue(load_module(ALL_OFF).GNEWS_BROWSER_UA)
+
+    def test_rss_content_all_filtered_is_empty(self):
+        mod = load_module()
+        html = '<p>Short.</p><p><a href="/x">Related: Nvidia story link text that is long enough here</a></p><figure>caption</figure>'
+        self.assertEqual(mod._rss_content_text(html), '')
+        self.assertTrue(mod._rss_content_text('Plain text body without tags ' * 30).startswith('Plain'))
+
+    def test_sanitize_keeps_cdata_and_declared_encoding(self):
+        mod = load_module()
+        raw = ('<?xml version="1.0" encoding="utf-8"?><rss><channel><item><title><![CDATA[AT&T &nbsp; deal]]></title>'
+               '<description>x &nbsp; y & z</description></item></channel></rss>').encode() + b'\xa1'
+        raw = raw.replace(b'</rss>\xa1', b'<!-- \xa1\xa6 --></rss>')
+        root = mod._sanitize_parse_feed(raw, 'h')
+        self.assertEqual(root.find('.//title').text, 'AT&T &nbsp; deal')
+        self.assertEqual(root.find('.//description').text, 'x \xa0 y & z')
+        big5 = '<?xml version="1.0" encoding="big5"?><rss><channel><item><title>台積電 & 輝達</title></item></channel></rss>'
+        root2 = mod._sanitize_parse_feed(big5.encode('big5'), 'h')
+        self.assertEqual(root2.find('.//title').text, '台積電 & 輝達')
+        root3 = mod._sanitize_parse_feed(big5.replace(' encoding="big5"', '').encode('big5'), 'h', 'big5')
+        self.assertEqual(root3.find('.//title').text, '台積電 & 輝達')
+
+    def test_app_retry_event_dedup(self):
+        mod = load_module()
+        hw_card = {'title': '美光擴產 HBM4 供輝達 Rubin', 'body': '美光宣布擴大 HBM4 產能，供應輝達 Rubin 平台，預計明年量產。',
+                   'insight': '關注記憶體供需', 'rating': 'opp', 'source': 'https://www.theregister.com/m'}
+        dup = {'title': '美光擴產 HBM4 供輝達 Rubin 平台', 'body': '美光宣布擴大 HBM4 產能，供應輝達 Rubin 平台，預計明年量產。',
+               'insight': '關注記憶體供需', 'rating': 'opp', 'source': 'https://www.reuters.com/other', 'impact': 'x'}
+        fresh = {'title': '醫院導入 AI 病歷摘要', 'body': '某醫療體系導入生成式 AI 病歷摘要工具，涵蓋十家醫院。',
+                 'insight': '觀察導入成效', 'rating': 'opp', 'source': 'https://www.beckershospitalreview.com/s',
+                 'impact': 'y'}
+        ctx = '\n\n'.join(f'[App/AI] Hospital AI adoption story {i} — Hospital deploys AI tool {i}. | '
+                           f'SOURCE_URL:https://www.beckershospitalreview.com/s{i}' for i in range(80))
+        for items, expect in (([dup], 'removed_by_gates'), ([dup, fresh], 'used')):
+            data = {'date': '2026-12-09', 'is_sunday': False, 'hw': [dict(hw_card)], 'corp': [],
+                    'app': [mod.make_placeholder_item('app')]}
+            mod._SOURCE_FIX_STATS['app_retry_after_gates'] = {'triggered': False}
+            with mock.patch.object(mod, 'make_prompt', return_value='P'), \
+                    mock.patch.object(mod, 'call_groq', return_value={'app': [dict(x) for x in items]}), \
+                    mock.patch.object(mod, '_post_generation_gates'), mock.patch.object(mod, '_groq_wait_window'):
+                mod.retry_app_after_gates(data, {'app': ctx}, [], [], [])
+            st = mod._SOURCE_FIX_STATS['app_retry_after_gates']
+            self.assertEqual(st['result'], expect)
+            self.assertGreaterEqual(st['cross_event_removed'], 1)
+            if expect == 'used':
+                self.assertEqual([x['source'] for x in data['app']], ['https://www.beckershospitalreview.com/s'])
 
 
 # ══════════════════════════════════════════════════════════════════
