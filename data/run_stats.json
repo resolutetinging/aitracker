@@ -2,6 +2,633 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 64,
+        "CSP/CapEx": 49,
+        "App/AI": 19,
+        "gnews-app": 19
+      },
+      "digest_filtered": 0,
+      "after_dedup": 139,
+      "buckets": {
+        "hw": 23,
+        "corp": 97,
+        "app": 12
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5063,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 23,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5975,
+          "dropped": 10
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5063,
+          "candidates": 97,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 4870,
+          "dropped": 86
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 12,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5297,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 2,
+        "corp": 2,
+        "app": 1
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4907,
+          "completion_tokens": 1458,
+          "total_tokens": 6365
+        },
+        "corp": {
+          "prompt_tokens": 5152,
+          "completion_tokens": 1201,
+          "total_tokens": 6353
+        },
+        "app": {
+          "prompt_tokens": 4709,
+          "completion_tokens": 1076,
+          "total_tokens": 5785
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "corp",
+          "title": "Samsung 以 145 億美元收購美國 Modexus 進軍 AI 資料中心冷卻市場",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆報導 Samsung 以約 150 億美元收購 Modexus 進入 AI 資料中心冷卻市場，描述同一收購事件"
+        },
+        {
+          "section": "hw",
+          "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：MiniMax MFlashKV｜MiniMax MFlashKV SSD 讀取效能↑"
+        },
+        {
+          "section": "hw",
+          "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+          "gate": "entity_gate",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空"
+        },
+        {
+          "section": "hw",
+          "title": "中國電子公司執行長因資助 AI 伺服器走私被起訴",
+          "gate": "entity_gate",
+          "action": "sentence_removed:impact",
+          "reason": "原文無：亞洲｜Megaspeed 相關供應商面臨合規審查加劇，可能影響其在美國與亞洲的代工與封裝服務。"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "Semiconductor",
+          "host": "www.digitimes.com",
+          "error": "ParseError",
+          "detail": "not well-formed (invalid token): line 28, column 49; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "gnews-chip",
+          "host": "news.google.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "gnews-dc",
+          "host": "news.google.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-10T00:01:01+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-10T00:01:01+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-10T00:01:02+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 10,
+          "dropped_unmatched": 5,
+          "sent": 4
+        },
+        "eetimes.com": {
+          "candidates": 8,
+          "dropped_unmatched": 4
+        },
+        "theregister.com": {
+          "candidates": 11,
+          "dropped_unmatched": 3,
+          "sent": 4,
+          "final": 1
+        },
+        "cnbc.com": {
+          "candidates": 15,
+          "dropped_unmatched": 4,
+          "sent": 4
+        },
+        "datacenterdynamics.com": {
+          "candidates": 16,
+          "sent": 3
+        },
+        "techcrunch.com": {
+          "candidates": 11,
+          "sent": 4,
+          "final": 1
+        },
+        "arstechnica.com": {
+          "candidates": 1
+        },
+        "theverge.com": {
+          "candidates": 5
+        },
+        "gnews-app": {
+          "candidates": 19,
+          "sent": 9
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 2
+        },
+        "datacenterknowledge.com": {
+          "candidates": 6,
+          "sent": 2
+        },
+        "tomshardware.com": {
+          "candidates": 18,
+          "dropped_unmatched": 3,
+          "sent": 3,
+          "final": 2
+        },
+        "theglobeandmail.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "insidermonkey.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "ainvest.com": {
+          "candidates": 2
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "biz.heraldcorp.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "msn.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "asiaone.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "ideal-investisseur.fr": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "ctol.digital": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 4
+        },
+        "應用落地": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        }
+      },
+      "ddg": 16,
+      "corp_layers": {
+        "candidates": {
+          "capex": 37,
+          "supply": 5,
+          "policy": 9,
+          "other": 46
+        },
+        "sent": {
+          "supply": 3,
+          "other": 2,
+          "capex": 3,
+          "policy": 3
+        }
+      },
+      "unmatched_dropped": 28,
+      "gnews_decode": {
+        "attempted": 9,
+        "ok": 9,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-10T00:01:05+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 18,
+        "fetch_failed_desc_kept": 6,
+        "fail_reasons": {
+          "http_402": 1,
+          "invalid_text": 4,
+          "http_403": 6
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4998,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6468,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5063,
+          "est_prompt_tokens": 5187,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6757,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4825,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6035,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 38888,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 3,
+        "rewritten": 2,
+        "fetch_failed": 1,
+        "llm_failed": 0,
+        "alt_tried": 1,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 3,
+        "over_limit": 0,
+        "gn_queries": 2,
+        "ddgs_queries": 1,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "unite.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tradersunion.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tech.yahoo.com",
+            "stage": "ddgs"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 5,
+        "unknown_host": 0,
+        "low_authority": 0,
+        "replaced": 0,
+        "removed": 0,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": []
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 5,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 0,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "meta": 3,
+          "url": 2
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 0,
+        "body_trimmed": 1,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 1,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+            "reason": "body 數字無原文出處：176",
+            "removed": false
+          }
+        ]
+      },
+      "gate_reasons": {
+        "numeric_gate": {
+          "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD": "body 數字無原文出處：176"
+        }
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [
+        {
+          "title": "Samsung 以 145 億美元收購美國 Modexus 進軍 AI 資料中心冷卻市場",
+          "section": "corp",
+          "action": "removed",
+          "matched_title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
+          "reason": "兩篇皆報導 Samsung 以約 150 億美元收購 Modexus 進入 AI 資料中心冷卻市場，描述同一收購事件"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 4,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 4,
+        "ok": 2,
+        "fixed": 2,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2208,
+          1793,
+          1379
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 2041,
+            "completion_tokens": 583,
+            "total_tokens": 2624
+          },
+          {
+            "prompt_tokens": 1665,
+            "completion_tokens": 81,
+            "total_tokens": 1746
+          },
+          {
+            "prompt_tokens": 1376,
+            "completion_tokens": 305,
+            "total_tokens": 1681
+          }
+        ],
+        "items": [
+          {
+            "title": "中國電子公司執行長因資助 Nvidia 晶片走私被起訴",
+            "verdict": "fix",
+            "returned": {
+              "title": "中國電子公司執行長因資助 AI 伺服器走私被起訴",
+              "body": "美國司法部在紐約南區起訴一位中國電子公司執行長，指控其與 Megaspeed 合作資助伺服器購買並協助將伺服器走私至中國，違反美國出口管制。"
+            },
+            "reason": "原標題與內文提及 Nvidia 晶片走私、首次指控 Megaspeed 及員工向情報機構提供資訊，均未於原始素材中出現，需刪除或改寫為原文支撐的事實。",
+            "new_title": "中國電子公司執行長因資助 AI 伺服器走私被起訴"
+          },
+          {
+            "title": "Reflection Robotics 推出一鍵製造新模型",
+            "verdict": "fix",
+            "returned": {
+              "title": "Reflection Robotics 新模型旨在一次完成電子製造",
+              "body": "Reflection Robotics 的新模型旨在一次完成電子元件製造，團隊於七月完成 1200 萬美元種子輪融資，由 Cota Capital 與 Fusion Fund 共同領投。"
+            },
+            "reason": "原文僅提供 RSS 描述，卡片內容加入未在描述中的細節，需僅保留描述資訊並以直譯方式呈現。",
+            "new_title": "Reflection Robotics 新模型旨在一次完成電子製造"
+          }
+        ],
+        "desc_only_sent": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 3,
+        "removed": 0,
+        "chain_nodes_dropped": 1,
+        "chains_cleared": 1,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+            "action": "chain_node_removed",
+            "reason": "原文無：MiniMax MFlashKV｜MiniMax MFlashKV SSD 讀取效能↑",
+            "removed": false
+          },
+          {
+            "sec": "hw",
+            "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+            "action": "chain_cleared",
+            "reason": "刪節點後剩 1 個，整條清空",
+            "removed": false
+          },
+          {
+            "sec": "hw",
+            "title": "中國電子公司執行長因資助 AI 伺服器走私被起訴",
+            "action": "sentence_removed:impact",
+            "reason": "原文無：亞洲｜Megaspeed 相關供應商面臨合規審查加劇，可能影響其在美國與亞洲的代工與封裝服務。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 3,
+        "filled": 3,
+        "removed": 0,
+        "items": [
+          {
+            "title": "中國電子公司執行長因資助 AI 伺服器走私被起訴",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "歐盟授予 AWS 與 Azure 雲端門檻地位，要求六個月內符合 Digital Markets Act",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Reflection Robotics 新模型旨在一次完成電子製造",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          }
+        ]
+      },
+      "date": "2026-12-10",
+      "generated_at": "2026-12-10T00:15:14.423170+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 78,
         "CSP/CapEx": 44,
         "App/AI": 16,
@@ -8164,566 +8791,6 @@
       },
       "date": "2026-11-27",
       "generated_at": "2026-11-27T00:12:10.030411+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 74,
-        "CSP/CapEx": 56,
-        "App/AI": 26,
-        "gnews-chip": 21,
-        "gnews-dc": 22,
-        "gnews-app": 14
-      },
-      "digest_filtered": 1,
-      "after_dedup": 191,
-      "buckets": {
-        "hw": 52,
-        "corp": 126,
-        "app": 14
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5484,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 52,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5768,
-          "dropped": 40
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5484,
-          "candidates": 126,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 5266,
-          "dropped": 113
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 14,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5547,
-          "dropped": 2
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 4,
-        "corp": 3,
-        "app": 2
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4940,
-          "completion_tokens": 1923,
-          "total_tokens": 6863
-        },
-        "corp": {
-          "prompt_tokens": 5203,
-          "completion_tokens": 1768,
-          "total_tokens": 6971
-        },
-        "app": {
-          "prompt_tokens": 4762,
-          "completion_tokens": 1294,
-          "total_tokens": 6056
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "hw",
-          "title": "NVIDIA B300 AI 晶片訂單等待期長達 40 週",
-          "gate": "enforce_headline_only",
-          "action": "rating core→opp",
-          "reason": "素材只有標題，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "AMD 以 AI 與快閃儲存減緩 DRAM 短缺",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "corp",
-          "title": "AMD 以 AI 與快閃儲存減緩 DRAM 短缺",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "Amazon Leo 發射 36 顆 LEO 衛星加速商業服務",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "AMD 以 AI 與快閃儲存減緩 DRAM 短缺",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise"
-        },
-        {
-          "section": "corp",
-          "title": "AMD 以 AI 與快閃儲存減緩 DRAM 短缺",
-          "gate": "drop_stale_placeholders",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "corp",
-          "title": "SpaceX 獲 FCC 批准部署 100 萬顆軌道資料中心衛星",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：SolarTech｜SolarTech 太陽能板供應↑"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 1,
-          "opp": 3,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "feed_errors": [
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "spectrum.ieee.org",
-          "error": "zero_kept",
-          "detail": "items=30 bytes=351723"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-26T14:15:43+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-26T14:15:43+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-26T14:15:44+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 6,
-          "dropped_unmatched": 4
-        },
-        "eetimes.com": {
-          "candidates": 5,
-          "dropped_unmatched": 2,
-          "sent": 3
-        },
-        "digitimes.com": {
-          "candidates": 21,
-          "dropped_unmatched": 6,
-          "sent": 8,
-          "final": 3
-        },
-        "theregister.com": {
-          "candidates": 14,
-          "dropped_unmatched": 7,
-          "sent": 5
-        },
-        "cnbc.com": {
-          "candidates": 21,
-          "dropped_unmatched": 2,
-          "sent": 7,
-          "final": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 17
-        },
-        "techcrunch.com": {
-          "candidates": 14
-        },
-        "arstechnica.com": {
-          "candidates": 1
-        },
-        "theverge.com": {
-          "candidates": 5
-        },
-        "gnews-chip": {
-          "candidates": 20,
-          "sent": 4
-        },
-        "gnews-dc": {
-          "candidates": 19
-        },
-        "gnews-app": {
-          "candidates": 14,
-          "sent": 3
-        },
-        "technologyreview.com": {
-          "candidates": 5
-        },
-        "datacenterknowledge.com": {
-          "candidates": 3
-        },
-        "tomshardware.com": {
-          "candidates": 7,
-          "dropped_unmatched": 3,
-          "sent": 3
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "msn.com": {
-          "candidates": 1
-        },
-        "finance.biggo.com": {
-          "candidates": 1
-        },
-        "finance.yahoo.com": {
-          "candidates": 2,
-          "sent": 1
-        },
-        "cryptobriefing.com": {
-          "candidates": 1
-        },
-        "usnews.com": {
-          "candidates": 1
-        },
-        "reuters.com": {
-          "candidates": 1
-        },
-        "tradingkey.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "bangkokpost.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "企業採用": {
-          "candidates": 4,
-          "dropped_unmatched": 2,
-          "sent": 1
-        },
-        "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 5
-        },
-        "shattered.io": {
-          "final": 1
-        },
-        "tweaktown.com": {
-          "final": 1
-        },
-        "tradingview.com": {
-          "final": 1
-        },
-        "vmblog.com": {
-          "final": 1
-        }
-      },
-      "ddg": 20,
-      "unmatched_dropped": 31,
-      "gnews_decode": {
-        "attempted": 9,
-        "ok": 9,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-11-26T14:15:47+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 4,
-        "thin_summary": 59,
-        "fetch_failed_desc_kept": 3,
-        "fail_reasons": {
-          "http_401": 1,
-          "http_403": 3,
-          "error": 2
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4919,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6389,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5484,
-          "est_prompt_tokens": 5163,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6733,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4870,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6080,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 2,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "gate_reasons": {
-        "enforce_headline_only": {
-          "NVIDIA B300 AI 晶片訂單等待期長達 40 週": "素材只有標題，core 上限 opp"
-        },
-        "enforce_desc_only": {
-          "AMD 以 AI 與快閃儲存減緩 DRAM 短缺": "素材只有 RSS 描述，core 上限 opp",
-          "Amazon Leo 發射 36 顆 LEO 衛星加速商業服務": "素材只有 RSS 描述，core 上限 opp"
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 1,
-        "body_trimmed": 1,
-        "scrubbed": 2
-      },
-      "deepen": {
-        "candidates": 3,
-        "rewritten": 1,
-        "fetch_failed": 2,
-        "llm_failed": 0,
-        "alt_tried": 2,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": []
-      },
-      "desc_only_cards": {
-        "marked": 3,
-        "downgraded": 2,
-        "body_trimmed": 3,
-        "scrubbed": 2
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 5,
-        "validate_impact": 4
-      },
-      "dedup_audit": [],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 8,
-        "suspect_cards": 0,
-        "tense_flags": 1,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 4,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "TSMC 2nm N2 產能佔 Q3 晶圓營收 8％",
-            "source": "https://shattered.io/ai-chip-shortage-tsmc-2nm-8-percent-wafer-revenue-nov-26/",
-            "rating": "core",
-            "coverage": "full",
-            "suspects": [],
-            "undetermined": [],
-            "tense_flag": true,
-            "title_suspects": []
-          }
-        ]
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 8,
-        "ok": 4,
-        "fixed": 4,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          2263,
-          1944,
-          1769
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 2201,
-            "completion_tokens": 702,
-            "total_tokens": 2903
-          },
-          {
-            "prompt_tokens": 1838,
-            "completion_tokens": 550,
-            "total_tokens": 2388
-          },
-          {
-            "prompt_tokens": 1668,
-            "completion_tokens": 633,
-            "total_tokens": 2301
-          }
-        ],
-        "items": [
-          {
-            "title": "NVIDIA B300 AI 晶片訂單等待期長達 40 週",
-            "verdict": "fix",
-            "returned": {
-              "title": "NVIDIA B300 AI 晶片訂單等待期長達 40 週",
-              "body": "根據 TweakTown 報導，NVIDIA B300 AI 晶片的客戶訂單目前面臨最多約 40 週的交期。"
-            },
-            "reason": "「up to」應譯為「最多」而非「最長約」。",
-            "new_title": "NVIDIA B300 AI 晶片訂單等待期長達 40 週"
-          },
-          {
-            "title": "塔塔電子啟動阿薩姆晶圓封測廠二期規劃",
-            "verdict": "fix",
-            "returned": {
-              "title": "塔塔電子啟動阿薩姆晶圓封測廠二期規劃",
-              "body": "塔塔電子正為位於印度阿薩姆的半導體組裝與測試廠規劃第二階段，該設施在正式落成前尚未啟用，且被描述為印度首座完整的晶圓封測設施。"
-            },
-            "reason": "BODY 必須僅含 RSS 描述的資訊，去除未在描述中出現的細節。",
-            "new_title": "塔塔電子啟動阿薩姆晶圓封測廠二期規劃"
-          },
-          {
-            "title": "Amazon Leo 發射 36 顆 LEO 衛星加速商業服務",
-            "verdict": "fix",
-            "returned": {
-              "title": "Amazon Leo 發射 36 顆衛星，但仍難以縮小與 Starlink 的差距",
-              "body": "Amazon Leo 成功發射 36 顆低軌道衛星，搭載歐洲 Ariane 6 火箭。 然而仍難以縮小與 Starlink 的差距。"
-            },
-            "reason": "標題與正文加入了原始描述未提及的資訊，如「加速商業服務」與「長期延遲」等，需僅根據 RSS 描述修正。",
-            "new_title": "Amazon Leo 發射 36 顆衛星，但仍難以縮小與 Starlink 的差距"
-          },
-          {
-            "title": "Okta 推出 AI Agents‑Core 供受規範環境使用",
-            "verdict": "fix",
-            "returned": {
-              "title": "Okta 推出 AI Agents‑Core 供受規範環境使用",
-              "body": "Okta 在 2027 財政年度第二季，AI Agents‑Core 獲得美國國防部工作負載的 Impact Level 5 授權，並在受規範環境中一般可用。客戶年合約價值超過 100 萬美元的企業數量較上季增長超過 20%，已超過 600 家。"
-            },
-            "reason": "「向美國國防部提供」未於原文說明，應改為「獲得美國國防部工作負載的 Impact Level 5 授權」以符合原文描述。",
-            "new_title": "Okta 推出 AI Agents‑Core 供受規範環境使用"
-          }
-        ],
-        "desc_only_sent": 2
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 4,
-        "removed": 0,
-        "chain_nodes_dropped": 1,
-        "chains_cleared": 0,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "SpaceX 獲 FCC 批准部署 100 萬顆軌道資料中心衛星",
-            "action": "chain_node_removed",
-            "reason": "原文無：SolarTech｜SolarTech 太陽能板供應↑",
-            "removed": false
-          }
-        ]
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "date": "2026-11-26",
-      "generated_at": "2026-11-26T14:28:12.783646+08:00"
     }
   ]
 }

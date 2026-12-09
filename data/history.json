@@ -1,5 +1,127 @@
 [
   {
+    "date": "2026-12-10",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "MiniMax 開源 MFlashKV 讓 AI 晶片直接讀取 SSD",
+        "layer": "supply_chain",
+        "body": "MiniMax 將其 MFlashKV NVMe I/O 引擎開源，讓 AI 加速器可直接從 SSD 讀取 KV 快取。MiniMax 表示此舉可緩解中國 HBM 供應受限的問題，並提升 SSD 在 AI 基礎建設中的使用率。",
+        "impact": "NVMe SSD 製造商的出貨需求上升，提升 OSAT 與 NAND 記憶體供應鏈的利用率。下游 AI 伺服器廠商可降低建置成本，進一步提升整體資料中心的資本支出效率。",
+        "rating": "core",
+        "insight": "AI 加速器將部分記憶體需求從 HBM 轉向 SSD，可降低成本並分散供應鏈風險。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/chinese-ai-lab-open-sources-method-to-offload-ai-memory-bottleneck-from-hbm-to-ssds-minimaxs-mflashkv-allows-company-to-retain-performance-similar-to-hbm-at-176x-lower-cost",
+        "chain": []
+      },
+      {
+        "title": "中國電子公司執行長因資助 AI 伺服器走私被起訴",
+        "layer": "export_control",
+        "body": "美國司法部在紐約南區起訴一位中國電子公司執行長，指控其與 Megaspeed 合作資助伺服器購買並協助將伺服器走私至中國，違反美國出口管制。",
+        "impact": "此案顯示美國對高階 AI 伺服器的出口管制加嚴，預期會 ↑ 美國相關零組件供應商的合規成本，且因伺服器被走私至中國，可能 ↓ 中國 AI 研發企業取得合法高效能伺服器的速度，進一步影響其上下游供應鏈。",
+        "rating": "core",
+        "insight": "美國加強對 Nvidia 晶片走私的執法，將限制中國取得先進 GPU，影響相關供應鏈布局。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/big-tech/chinese-electronics-ceo-indicted-over-claims-he-worked-with-megaspeed-to-finance-nvidia-chip-smuggling-unsealed-indictment-the-first-to-directly-allege-megaspeed-involved-in-export-control-dodging",
+        "chain": [
+          {
+            "label": "Megaspeed 法律風險↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia 出口管制壓力↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "歐盟授予 AWS 與 Azure 雲端門檻地位，要求六個月內符合 Digital Markets Act",
+        "layer": "policy",
+        "body": "歐盟委員會於本週二宣布，Amazon Web Services (AWS) 與 Microsoft Azure 將成為首批受《數位市場法》門檻規範的雲端服務，並給予六個月期限完成合規。歐盟指出兩家公司在歐洲雲端市場握有過度控制力，儘管其未達傳統數值門檻；AWS 表示超過 70% 歐洲客戶同時使用多家供應商，且其在全球雲端基礎設施服務市場的佔有率為 26%。",
+        "impact": "歐盟將 AWS 與 Azure 列為門檻業者，要求六個月內合規，預計會 ↑ 歐洲本土雲端服務供應商的市場機會，且因合規壓力，可能 ↓ 這兩大雲端業者在歐洲的市場支配力，導致其供應鏈需調整合作夥伴與資料中心布局。",
+        "rating": "opp",
+        "insight": "投資人應留意歐盟新規對 AWS 與 Azure 營運成本的上升壓力，可能削弱其在歐洲的利潤率。",
+        "source_label": "The Register",
+        "source": "https://www.theregister.com/paas-and-iaas/2026/12/08/brussels-slaps-aws-and-azure-with-cloud-gatekeeper-status/5315268",
+        "chain": [
+          {
+            "label": "AWS 雲端服務成本↑",
+            "type": "up"
+          },
+          {
+            "label": "Microsoft Azure 合約限制↑",
+            "type": "up"
+          },
+          {
+            "label": "歐洲 SaaS 服務支出↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "Reflection Robotics 新模型旨在一次完成電子製造",
+        "layer": "manufacturing",
+        "body": "Reflection Robotics 的新模型旨在一次完成電子元件製造，團隊於七月完成 1200 萬美元種子輪融資，由 Cota Capital 與 Fusion Fund 共同領投。",
+        "impact": "Reflection Robotics 的一次成型電子製造模型若成功商業化，可能 ↑ 上游原材料的需求效率，因為製程合併減少多階段加工；同時可能 ↓ 傳統代工廠的訂單量，對現有電子製造供應鏈產生結構性衝擊。",
+        "rating": "opp",
+        "insight": "若該一次完成技術能快速落地，將可能重塑電子製造產業格局，投資者可留意其對代工市場的衝擊與相關供應鏈的重新配置。",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "MFlashKV",
+        "full": "MiniMax Flash Key-Value Engine",
+        "def": "一種 NVMe I/O 引擎，允許 AI 加速器直接從 SSD 讀取鍵值快取，減少對高頻寬記憶體的依賴。",
+        "why": "降低 AI 系統建置成本並緩解 HBM 供應瓶頸。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "NVMe I/O engine",
+        "full": "Non-Volatile Memory Express Input/Output engine",
+        "def": "用於高速存取非揮發性記憶體（如 SSD）的介面技術，支援低延遲資料傳輸。",
+        "why": "在 AI 工作負載中可直接存取大容量快取，減少對傳統記憶體的需求。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI 冷卻",
+        "full": "Artificial Intelligence Cooling",
+        "def": "針對高功耗 AI 計算設備所設計的散熱解決方案，通常結合液冷、熱交換與智慧監控，以降低能耗並提升效能。",
+        "why": "隨著 AI 訓練與推論需求激增，冷卻效率直接影響資料中心的營運成本與環境足跡。",
+        "category": "hardware"
+      },
+      {
+        "term": "雲端門檻",
+        "full": "Cloud Gatekeeper",
+        "def": "歐盟 Digital Markets Act 所規定的角色，要求大型雲端服務提供者必須確保平台開放、互操作，防止供應商鎖定。",
+        "why": "此規範將改變大型雲端供應商的商業模式，促進市場競爭與創新。",
+        "category": "policy"
+      },
+      {
+        "term": "一鍵製造",
+        "full": "One-shot manufacturing",
+        "def": "利用 AI 與機械手臂一次完成電子元件的全部組裝與測試流程，減少傳統多工序的時間與成本。",
+        "why": "可大幅縮短製造週期，提升供應鏈彈性與產能利用率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "種子輪融資",
+        "full": "Seed round financing",
+        "def": "新創公司在早期階段向投資者募集的資金，通常用於產品開發與市場驗證。",
+        "why": "資金規模與投資者背景可反映市場對技術商業化的信心。",
+        "category": "role"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-09",
     "is_sunday": false,
     "hw": [
@@ -897,145 +1019,6 @@
         "def": "企業在有限規模內測試與驗證 AI 解決方案的實際效能與商業價值的階段性計畫。",
         "why": "成功的試點可快速擴大至全公司，帶動雲端算力與硬體需求的顯著增長。",
         "category": "role"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-03",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Google 2027 年高階 AI 伺服器出貨量預計超越 Nvidia",
-        "layer": "capacity_commitments",
-        "body": "DIGITIMES 資深分析師 Jim Hsiao 在台北 Tech Forum 表示，Google 第八代 TPU 供應鏈已在建置，預計 2027 年其高階 AI 伺服器出貨量將超過 Nvidia。此預測基於 Google 正在將自家晶片市場從自有資料中心擴展至外部客戶。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "投資者應關注 Google TPU 供應鏈上游代工與 HBM 供應商的產能動向。",
-        "source_label": "DIGITIMES",
-        "source": "https://www.digitimes.com/news/a20261202VL234/google-tpu-nvidia-shipments-2027.html",
-        "chain": [
-          {
-            "label": "Google TPU 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "Google 高階 AI 伺服器出貨量↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia 高階 AI 伺服器市占↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Nvidia 與 SpaceX 共同設計 Kyber Galaxy 計算架構",
-        "layer": "supply_chain",
-        "body": "Nvidia 公布其全新 Kyber Galaxy 計算架構，與 SpaceX 共同設計。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "Nvidia 進軍太空 AI 市場，將開啟新供應鏈需求並衝擊傳統資料中心格局。",
-        "source_label": "DIGITIMES",
-        "source": "https://www.digitimes.com/news/a20261202VL219/nvidia-spacex-data-center-hardware-infrastructure.html",
-        "chain": [
-          {
-            "label": "Nvidia Kyber Galaxy 計算架構出貨量↑",
-            "type": "up"
-          },
-          {
-            "label": "SpaceX 衛星資料中心需求↑",
-            "type": "up"
-          },
-          {
-            "label": "競爭對手 AI 加速卡市占↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "AWS 與 OpenAI 擴大合作 部署企業級資安模型",
-        "layer": "capex",
-        "body": "在 AWS 2026 年 re:Invent 大會上，OpenAI 共同創辦人兼執行長 Sam Altman 參與 AWS 執行長 Matt Garman 的主題演講，雙方擴大合作，部署企業級資安模型與工程師支援。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DIGITIMES",
-        "source": "https://www.digitimes.com/news/a20261202PD226/aws-openai-cybersecurity-partnership-adoption.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "TPU",
-        "full": "Tensor Processing Unit",
-        "def": "Google 自研的 AI 加速晶片，專為深度學習工作負載優化，常與自家資料中心及外部 AI 伺服器結合使用。",
-        "why": "Google 擴大 TPU 出貨量將直接影響先進製程代工與高帶寬記憶體的需求，改變 AI 伺服器供應鏈格局。",
-        "category": "hardware"
-      },
-      {
-        "term": "Fleet Intelligence",
-        "full": "",
-        "def": "Nvidia 提供的雲端晶片身份與位置驗證平台，用於確保 AI 晶片在跨境部署時符合出口管制規範。",
-        "why": "此系統將改變海外雲端營運商的供應鏈流程，增加合規成本與交付時間。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI 伺服器出貨量",
-        "full": "",
-        "def": "指搭載 AI 加速晶片（如 GPU、TPU）的伺服器出貨數量，反映 AI 計算需求的市場規模。",
-        "why": "出貨量變化直接影響晶圓代工、HBM 記憶體與系統整合商的產能配置與營收前景。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Kyber Galaxy",
-        "full": "",
-        "def": "Nvidia 與 SpaceX 共同設計的高階計算架構，針對軌道資料中心的 AI 工作負載進行優化。",
-        "why": "此架構開啟太空 AI 硬體市場，帶動航太級半導體與散熱解決方案需求。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "資安模型",
-        "full": "",
-        "def": "利用機器學習偵測與防禦網路威脅的 AI 模型，能自動分析流量、辨識異常行為。",
-        "why": "AWS 與 OpenAI 的合作將推動企業大規模採用 AI 資安解決方案，提升雲端算力需求。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI 生成模型",
-        "full": "Artificial Intelligence Generative Model",
-        "def": "利用深度學習技術自動產生文字、影像或程式碼的模型，可應用於內容創作與資安偵測。",
-        "why": "生成模型是本次 AWS 與 OpenAI 合作的核心技術，直接影響雲端運算與資安市場。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "價值基礎醫療",
-        "full": "Value‑Based Care",
-        "def": "以患者健康結果與成本效益為衡量指標的醫療服務模式，強調治療成效與資源使用效率。",
-        "why": "KPJ Healthcare 以此模式結合 AI 與基因組，將改變醫療供應鏈的採購與服務結構。",
-        "category": "role"
-      },
-      {
-        "term": "雲端安全模型",
-        "full": "Cloud Security Model",
-        "def": "部署於雲端平台的 AI 驅動資安防護方案，能即時偵測與回應威脅。",
-        "why": "此模型是 AWS 與 OpenAI 合作的主要產品，將影響雲端基礎設施與資安供應鏈。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null
