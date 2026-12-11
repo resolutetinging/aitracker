@@ -1,5 +1,88 @@
 [
   {
+    "date": "2026-12-12",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "亞太地區GPU需求激增 同時面臨美國出口管制壓力",
+        "layer": "compliance_risk",
+        "body": "隨著美國加強AI晶片出口管制，亞太地區的GPU供應鏈正承受更嚴格的出貨審查與高階GPU短缺的雙重壓力。供應鏈消息指出，這些限制正影響台灣的AI伺服器製造商。",
+        "impact": "美國加強AI晶片出口管制導致亞太地區高階GPU出貨審查更嚴格，↑ 台灣AI伺服器製造商的零件取得難度，可能造成產能 ↓，而下游AI應用服務商則面臨供應短缺而需尋找替代方案。",
+        "rating": "opp",
+        "insight": "若美國管制持續，相關供應鏈上游零件緊張，投資者可關注本地替代晶片或供應鏈彈性提升的企業。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261211PD208/gpu-supply-chain-demand-taiwan-nvidia.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
+        "layer": "capex",
+        "body": "Google 將於 2028 年在 MIT 新的 Quantum Systems Laboratory 安裝其首座大學基地量子計算系統。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "—",
+        "source": "",
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "富士通發表物理 AI 平台 協調多機人工作",
+        "layer": "app",
+        "body": "富士通於 2026 年 12 月 9 日宣布推出一套物理 AI 平台，透過軟體層讓多台機器人能共同規劃與共享工作任務。此平台針對製造、物流與零售等勞動力短缺領域設計，旨在提升機器人協作效率與安全性。",
+        "impact": "富士通的物理 AI 平台透過軟體協調多台機器人，共享任務規劃，↑ 製造、物流與零售等領域的機器人協作效率，可能導致人力需求 ↓，同時提升產線與倉儲的產能與安全性。",
+        "rating": "opp",
+        "insight": "平台若成功商用，相關機器人零組件與系統整合供應商可能受惠，值得留意其上下游供應鏈的發展。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261211VL202/fujitsu-labor-robot-retail-manufacturing.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI Overwatch Act",
+        "full": "Artificial Intelligence Overwatch Act",
+        "def": "美國立法提案，旨在加強對先進 AI 晶片與相關技術的出口監管，以防止關鍵技術被用於對美國安全構成威脅的用途。",
+        "why": "該法案將直接影響 AI 晶片的跨境交易，改變供應鏈的出口合規成本。",
+        "category": "policy"
+      },
+      {
+        "term": "Quantum Systems Laboratory",
+        "full": "MIT Quantum Systems Laboratory",
+        "def": "麻省理工學院新建的量子計算實驗室，將成為大學與產業合作的量子硬體測試平台。",
+        "why": "提供先進量子電腦的部署環境，推動量子技術在學術與商業領域的應用。",
+        "category": "hardware"
+      },
+      {
+        "term": "MATCH Act",
+        "full": "Manufacturing and Technology Competitiveness Act",
+        "def": "美國法案，聚焦提升國內半導體製造與技術競爭力，包含對關鍵設備與晶片的出口管制條款。",
+        "why": "與 AI 晶片出口管制措施共同構成新政策框架，影響全球半導體供應鏈。",
+        "category": "policy"
+      },
+      {
+        "term": "Genie Context Engine",
+        "full": "Genie Context Engine",
+        "def": "Databricks 為金融服務打造的 AI 推理引擎，內含本體論、智慧代理人與基準評估問題，支援特定風險與合規場景。",
+        "why": "提供金融機構即時、精準的 AI 輔助決策，降低風險與合規成本。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "物理 AI 平台",
+        "full": "Physical AI Platform",
+        "def": "富士通開發的軟體層，讓多台機器人透過 AI 演算法協同規劃與共享工作，以解決製造、物流與零售的勞動力短缺問題。",
+        "why": "提升機器人協作效率，降低企業人力成本，推動自動化升級。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-11",
     "is_sunday": false,
     "hw": [
@@ -833,118 +916,5 @@
       }
     ],
     "weekly_summary": "HW：Nvidia向中國銷售H200晶片引發美國盟友出口管制分歧，Ibiden投入125億美元於日本新建四座AI晶片基板廠。\nCORP：本週美國出口管制與 Nvidia 合規措施衝擊記憶體與伺服器供應鏈，TSMC 追加千億美元亞利桑那投資。\n下週看點：關注美國商務部對 AI 晶片新規範的細節，特別是對 Samsung 與 SK Hynix 記憶體需求的進一步影響。\nAPP：本週 AI 應用聚焦醫療影像訂閱服務與實體零售智慧平台，顯示 AI 正快速滲透垂直產業。\n用戶洞察：醫療與零售領域的客戶正尋求即時、雲端化的 AI 解決方案以提升效率與服務品質。"
-  },
-  {
-    "date": "2026-12-05",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "今日無相關晶片新聞",
-        "layer": "",
-        "body": "今日無相關晶片新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "corp": [
-      {
-        "title": "CoreWeave 獲得 34.5 億美元投資級貸款，受 Meta 晶片合約支撐",
-        "layer": "capex",
-        "body": "CoreWeave 已取得金額為 34.5 億美元的投資級貸款。此筆資金來源於對其高需求 AI 工作負載的投資者熱情。貸款以其在 Meta 合約下使用的晶片作為擔保。",
-        "impact": "",
-        "rating": "core",
-        "insight": "大額貸款顯示 AI 計算需求持續強勁，資金將推動上游晶片供應鏈擴產。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261204VL236/loan-meta-chips-demand-nvidia.html",
-        "chain": [
-          {
-            "label": "CoreWeave 貸款↑",
-            "type": "up"
-          },
-          {
-            "label": "Meta 晶片需求↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "AMD 任命 Jeff Wittich 主導資料中心 GPU 業務",
-        "layer": "supply chain",
-        "body": "AMD 任命 Jeff Wittich 主導資料中心 GPU 業務，新角色將推動 AMD Instinct 路線圖。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DatacenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/amd-appoints-amperes-jeff-wittich-to-lead-its-data-center-gpu-business/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "SoftBank 於德州 Rockdale 取得 4,700 英畝土地，規劃大型資料中心園區",
-        "layer": "capex",
-        "body": "SoftBank 已於夏季完成對前冶煉場 4,700 英畝土地的收購，計畫在德州 Rockdale 建置資料中心園區。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DatacenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/softbank-looks-to-develop-data-center-campus-outside-rockdale-texas/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "Amazon 強制 AI 互動玩具取得批准後方可上架",
-        "layer": "零售",
-        "body": "Amazon 宣布所有 AI 互動玩具必須先取得平台批准才能上架銷售。US PIRG Education Fund 報導稱，Amazon 已「相當進展」於移除網站上未獲批准、針對兒童的聊天機器人玩具。此政策要求賣家在商品上架前提交安全防護機制審核，未通過者將被下架。",
-        "impact": "1) 供應鏈上游的玩具製造商需重新設計或加入內容審核流程，導致零件採購與組裝成本可能上升 (↑)。",
-        "rating": "core",
-        "insight": "投資者應關注玩具產業的安全合規成本上升及 AI 晶片需求的波動。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/tech/1049434/amazon-ai-chatbot-toys-removed-safety-concerns",
-        "chain": []
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "股權投資",
-        "full": "Equity Investment",
-        "def": "企業或投資者以取得公司股份的方式，直接投入資金以換取未來的經營或產能權益。",
-        "why": "客戶透過股權投資鎖定晶圓產能，可降低供應鏈不確定性，影響代工廠的產能規劃與收入結構。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "投資級貸款",
-        "full": "Investment‑grade loan",
-        "def": "信用評等達到投資級別的貸款，通常利率較低且風險較低，常用於大型基礎建設或資本支出。",
-        "why": "顯示資金成本與資金來源的可靠性，影響企業擴張速度。",
-        "category": "finance"
-      },
-      {
-        "term": "臨時規則",
-        "full": "Interim rule",
-        "def": "美國商務部在正式法規制定前發布的暫時性限制措施，用於快速應對特定產業風險。",
-        "why": "此規則直接影響先進 AI 晶片的跨境流通，改變全球供應鏈格局。",
-        "category": "policy"
-      },
-      {
-        "term": "Instinct 系列",
-        "full": "AMD Instinct GPU series",
-        "def": "AMD 針對資料中心與高效能運算市場推出的 GPU 產品線，支援 AI 推理與訓練工作負載。",
-        "why": "新領導層的加入預示該系列的加速發展，可能改變市場競爭格局。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI 互動玩具",
-        "full": "Artificial Intelligence 互動玩具",
-        "def": "內建語音或文字聊天模型，能與使用者即時對話的玩具，通常搭配雲端 AI 服務。",
-        "why": "此類產品涉及軟體安全、內容審核與硬體晶片供應，對供應鏈多層面產生影響。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
   }
 ]

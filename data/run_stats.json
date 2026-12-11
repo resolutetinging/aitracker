@@ -2,6 +2,685 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 79,
+        "CSP/CapEx": 48,
+        "App/AI": 23,
+        "gnews-chip": 22,
+        "gnews-dc": 21,
+        "gnews-app": 16
+      },
+      "digest_filtered": 1,
+      "after_dedup": 198,
+      "buckets": {
+        "hw": 50,
+        "corp": 129,
+        "app": 10
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5088,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 50,
+          "full_text_total": 5,
+          "full_text_sent": 4,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 5771,
+          "dropped": 39
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5088,
+          "candidates": 129,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 4893,
+          "dropped": 117
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 10,
+          "full_text_total": 5,
+          "full_text_sent": 5,
+          "sent": 10,
+          "partial_cut": 0,
+          "chars_sent": 5141,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 3,
+        "corp": 4,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4837,
+          "completion_tokens": 1629,
+          "total_tokens": 6466
+        },
+        "corp": {
+          "prompt_tokens": 5150,
+          "completion_tokens": 2629,
+          "total_tokens": 7779
+        },
+        "app": {
+          "prompt_tokens": 4654,
+          "completion_tokens": 1558,
+          "total_tokens": 6212
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "corp",
+          "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared"
+        },
+        {
+          "section": "hw",
+          "title": "Broadcom 2026財年第四季營收創新高 35.4億美元",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：sdxcentral.com"
+        },
+        {
+          "section": "corp",
+          "title": "美國國會加緊 AI 晶片出口管制",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：briefs.co"
+        },
+        {
+          "section": "corp",
+          "title": "Nvidia CEO 黃仁勳於國會就 AI 晶片銷往中國接受質詢",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：pbs.org"
+        },
+        {
+          "section": "app",
+          "title": "Databricks 推出金融服務 AI 平台 Genie",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信（超出權威性名額未搜尋）：analyticsinsight.net"
+        },
+        {
+          "section": "app",
+          "title": "富士通發表物理 AI 平台 協調多機人工作",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp"
+        },
+        {
+          "section": "corp",
+          "title": "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心",
+          "gate": "numeric_gate",
+          "action": "removed",
+          "reason": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬"
+        },
+        {
+          "section": "corp",
+          "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise"
+        },
+        {
+          "section": "hw",
+          "title": "Nvidia 警告可能因台灣客戶出貨面臨出口管制罰款",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆提及 Nvidia 在 Form 10‑Q 中審查對台灣客戶的受管制產品出貨，可能面臨罰款"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        },
+        "app": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-12T00:01:01+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-12T00:01:02+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-12T00:01:02+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 6,
+          "dropped_unmatched": 4
+        },
+        "eetimes.com": {
+          "candidates": 7,
+          "dropped_unmatched": 2,
+          "sent": 3
+        },
+        "digitimes.com": {
+          "candidates": 22,
+          "dropped_unmatched": 9,
+          "sent": 9,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 12,
+          "dropped_unmatched": 6
+        },
+        "cnbc.com": {
+          "candidates": 14,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 13,
+          "sent": 1
+        },
+        "techcrunch.com": {
+          "candidates": 12,
+          "sent": 2
+        },
+        "arstechnica.com": {
+          "candidates": 1
+        },
+        "theverge.com": {
+          "candidates": 5
+        },
+        "gnews-chip": {
+          "candidates": 22,
+          "sent": 7
+        },
+        "gnews-dc": {
+          "candidates": 21
+        },
+        "gnews-app": {
+          "candidates": 16,
+          "sent": 2
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 7,
+          "sent": 1
+        },
+        "tomshardware.com": {
+          "candidates": 15,
+          "dropped_unmatched": 6,
+          "sent": 4
+        },
+        "markets.businessinsider.com": {
+          "candidates": 1
+        },
+        "briefs.co": {
+          "candidates": 1
+        },
+        "insidermonkey.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1
+        },
+        "technode.global": {
+          "candidates": 1
+        },
+        "telesurenglish.net": {
+          "candidates": 1
+        },
+        "techbuzz.ai": {
+          "candidates": 1
+        },
+        "coincentral.com": {
+          "candidates": 1
+        },
+        "news.sbs.co.kr": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "thailand-business-news.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 2,
+          "sent": 2
+        },
+        "應用落地": {
+          "candidates": 5,
+          "dropped_unmatched": 5
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 49,
+          "supply": 7,
+          "policy": 6,
+          "other": 67
+        },
+        "sent": {
+          "policy": 4,
+          "capex": 3,
+          "supply": 2,
+          "other": 3
+        }
+      },
+      "unmatched_dropped": 41,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-12T00:01:05+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 67,
+        "fetch_failed_desc_kept": 4,
+        "fail_reasons": {
+          "http_403": 6,
+          "http_401": 1,
+          "invalid_text": 2,
+          "error": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4950,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6420,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5088,
+          "est_prompt_tokens": 5201,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6771,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4798,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6008,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 33862,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 1,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 1,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 7,
+        "rewritten": 1,
+        "fetch_failed": 3,
+        "llm_failed": 0,
+        "alt_tried": 6,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 4,
+        "over_limit": 0,
+        "gn_queries": 11,
+        "ddgs_queries": 5,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "phemex.com",
+            "stage": "decoded"
+          },
+          {
+            "host": "benzinga.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "constellationr.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "ainvest.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "sg.finance.yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "ms.now",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "sentinelcolorado.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cbsnews.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "opb.org",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "krem.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "firstcoastnews.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "newschannel10.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "en.softonic.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "msn.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 8,
+        "unknown_host": 0,
+        "low_authority": 4,
+        "replaced": 0,
+        "removed": 3,
+        "removed_unsearched": 1,
+        "max_cards": 3,
+        "hosts": [
+          "sdxcentral.com",
+          "briefs.co",
+          "pbs.org",
+          "analyticsinsight.net"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "Databricks 推出金融服務 AI 平台 Genie": "來源網域不可信（超出權威性名額未搜尋）：analyticsinsight.net",
+          "Broadcom 2026財年第四季營收創新高 35.4億美元": "來源網域不可信且找不到可信替代來源：sdxcentral.com",
+          "美國國會加緊 AI 晶片出口管制": "來源網域不可信且找不到可信替代來源：briefs.co",
+          "Nvidia CEO 黃仁勳於國會就 AI 晶片銷往中國接受質詢": "來源網域不可信且找不到可信替代來源：pbs.org"
+        },
+        "enforce_desc_only": {
+          "富士通發表物理 AI 平台 協調多機人工作": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "numeric_gate": {
+          "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 5,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 2,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "meta": 1,
+          "jsonld": 2,
+          "feed": 2
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 3,
+        "downgraded": 1,
+        "body_trimmed": 1,
+        "scrubbed": 3
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 1,
+        "sentences_dropped": 0,
+        "contradiction_removed": 1,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心",
+            "reason": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬",
+            "removed": true
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 3,
+        "validate_impact": 2
+      },
+      "dedup_audit": [
+        {
+          "title": "Nvidia 警告可能因台灣客戶出貨面臨出口管制罰款",
+          "section": "hw",
+          "action": "removed",
+          "matched_title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
+          "reason": "兩篇皆提及 Nvidia 在 Form 10‑Q 中審查對台灣客戶的受管制產品出貨，可能面臨罰款"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 2,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 2,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 3,
+        "ok": 2,
+        "fixed": 1,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1383,
+          1360,
+          1391
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1383,
+            "completion_tokens": 225,
+            "total_tokens": 1608
+          },
+          {
+            "prompt_tokens": 1364,
+            "completion_tokens": 254,
+            "total_tokens": 1618
+          },
+          {
+            "prompt_tokens": 1391,
+            "completion_tokens": 249,
+            "total_tokens": 1640
+          }
+        ],
+        "items": [
+          {
+            "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
+            "verdict": "fix",
+            "returned": {
+              "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
+              "body": "Google 將於 2028 年在 MIT 新的 Quantum Systems Laboratory 安裝其首座大學基地量子計算系統。"
+            },
+            "reason": "BODY 包含未於 RSS 描述中出現的資訊，已修正為僅保留描述內容。",
+            "new_title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦"
+          }
+        ],
+        "desc_only_sent": 3
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 0,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 2,
+        "filled": 2,
+        "removed": 0,
+        "items": [
+          {
+            "title": "亞太地區GPU需求激增 同時面臨美國出口管制壓力",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "富士通發表物理 AI 平台 協調多機人工作",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          }
+        ]
+      },
+      "date": "2026-12-12",
+      "generated_at": "2026-12-12T00:13:50.799479+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 65,
         "CSP/CapEx": 49,
         "App/AI": 25,
@@ -8478,537 +9157,6 @@
       },
       "date": "2026-11-29",
       "generated_at": "2026-11-29T00:11:02.142012+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 47,
-        "CSP/CapEx": 51,
-        "App/AI": 21,
-        "gnews-chip": 23,
-        "gnews-dc": 23,
-        "gnews-app": 18
-      },
-      "digest_filtered": 1,
-      "after_dedup": 165,
-      "buckets": {
-        "hw": 39,
-        "corp": 126,
-        "app": 12
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5580,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 39,
-          "full_text_total": 5,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5814,
-          "dropped": 27
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5580,
-          "candidates": 126,
-          "full_text_total": 5,
-          "full_text_sent": 3,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 5473,
-          "dropped": 113
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 12,
-          "full_text_total": 2,
-          "full_text_sent": 2,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 4744,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 1,
-        "corp": 3,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5150,
-          "completion_tokens": 934,
-          "total_tokens": 6084
-        },
-        "corp": {
-          "prompt_tokens": 5217,
-          "completion_tokens": 1942,
-          "total_tokens": 7159
-        },
-        "app": {
-          "prompt_tokens": 4740,
-          "completion_tokens": 353,
-          "total_tokens": 5093
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "OpenAI 合併 Chat 與 Work 以單一使用量計量",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 因美國出口管制暫停向東南亞四國出貨 AI 伺服器",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "SpaceX 在德州 Starbase 資料中心安裝 2.5 億美元 Tesla Megapack 電池",
-          "gate": "numeric_gate",
-          "action": "removed",
-          "reason": "body 數字無原文出處：2026 年、100 兆、250 兆"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 因美國出口管制暫停向東南亞四國出貨 AI 伺服器",
-          "gate": "remove_repeated_stories",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "corp",
-          "title": "OpenAI 合併 Chat 與 Work 以單一使用量計量",
-          "gate": "downgrade_unsourced",
-          "action": "rating core→noise",
-          "reason": "rating core→noise"
-        },
-        {
-          "section": "corp",
-          "title": "OpenAI 合併 Chat 與 Work 以單一使用量計量",
-          "gate": "drop_stale_placeholders",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "corp",
-          "title": "AWS 在雲端提供虛擬 iPhone 及 Android 模擬器",
-          "gate": "llm_fact_check",
-          "action": "removed",
-          "reason": "drop：標題與內容皆包含未在原文素材中出現的日期、裝置型號、OS 版本等資訊，無法僅依原文修正"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "corp": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 3,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 556, column 54; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
-        },
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=76390"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-11-28T00:00:55+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-11-28T00:00:55+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-11-28T00:00:56+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 1
-        },
-        "eetimes.com": {
-          "candidates": 5,
-          "dropped_unmatched": 1,
-          "sent": 3
-        },
-        "theregister.com": {
-          "candidates": 13,
-          "dropped_unmatched": 6,
-          "sent": 3
-        },
-        "cnbc.com": {
-          "candidates": 17,
-          "dropped_unmatched": 5,
-          "sent": 4
-        },
-        "datacenterdynamics.com": {
-          "candidates": 16,
-          "sent": 4
-        },
-        "techcrunch.com": {
-          "candidates": 16,
-          "sent": 6
-        },
-        "theverge.com": {
-          "candidates": 4,
-          "sent": 1
-        },
-        "gnews-chip": {
-          "candidates": 23,
-          "sent": 6
-        },
-        "gnews-dc": {
-          "candidates": 23
-        },
-        "gnews-app": {
-          "candidates": 17,
-          "sent": 3
-        },
-        "spectrum.ieee.org": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "technologyreview.com": {
-          "candidates": 1
-        },
-        "datacenterknowledge.com": {
-          "candidates": 1
-        },
-        "tomshardware.com": {
-          "candidates": 9,
-          "sent": 3
-        },
-        "ainvest.com": {
-          "candidates": 1
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "finance.biggo.com": {
-          "candidates": 1
-        },
-        "msn.com": {
-          "candidates": 1
-        },
-        "theglobeandmail.com": {
-          "candidates": 1
-        },
-        "wccftech.com": {
-          "candidates": 1
-        },
-        "casrai.org": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "timesofindia.indiatimes.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "nytimes.com": {
-          "candidates": 1
-        },
-        "dimsumdaily.hk": {
-          "candidates": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 4,
-          "sent": 1
-        },
-        "應用落地": {
-          "candidates": 3,
-          "sent": 1
-        }
-      },
-      "ddg": 18,
-      "unmatched_dropped": 17,
-      "gnews_decode": {
-        "attempted": 9,
-        "ok": 9,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-11-28T00:00:59+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 6,
-        "thin_summary": 73,
-        "fetch_failed_desc_kept": 4,
-        "fail_reasons": {
-          "http_403": 7,
-          "invalid_text": 2,
-          "error": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5029,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6499,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5580,
-          "est_prompt_tokens": 5182,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6752,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4774,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 5984,
-          "target": 6800
-        }
-      },
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "headline_only_cards": {
-        "marked": 0,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 3,
-        "rewritten": 1,
-        "fetch_failed": 2,
-        "llm_failed": 0,
-        "alt_tried": 2,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": [],
-        "alt_rejected_domain": [
-          {
-            "host": "digg.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "finance.yahoo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "shattered.io",
-            "stage": "gnews_source"
-          }
-        ]
-      },
-      "gate_reasons": {
-        "enforce_desc_only": {
-          "Nvidia 因美國出口管制暫停向東南亞四國出貨 AI 伺服器": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "OpenAI 合併 Chat 與 Work 以單一使用量計量": "body 數字無原文出處：2026 年",
-          "SpaceX 在德州 Starbase 資料中心安裝 2.5 億美元 Tesla Megapack 電池": "body 數字無原文出處：2026 年、100 兆、250 兆"
-        },
-        "llm_fact_check": {
-          "AWS 在雲端提供虛擬 iPhone 及 Android 模擬器": "drop：標題與內容皆包含未在原文素材中出現的日期、裝置型號、OS 版本等資訊，無法僅依原文修正"
-        }
-      },
-      "desc_only_cards": {
-        "marked": 2,
-        "downgraded": 1,
-        "body_trimmed": 2,
-        "scrubbed": 0
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 1,
-        "sentences_dropped": 2,
-        "contradiction_removed": 0,
-        "no_material": 1,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "OpenAI 合併 Chat 與 Work 以單一使用量計量",
-            "reason": "body 數字無原文出處：2026 年",
-            "removed": false
-          },
-          {
-            "sec": "corp",
-            "title": "SpaceX 在德州 Starbase 資料中心安裝 2.5 億美元 Tesla Megapack 電池",
-            "reason": "body 數字無原文出處：2026 年、100 兆、250 兆",
-            "removed": true
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 0,
-        "validate_impact": 0
-      },
-      "dedup_audit": [],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 1,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 0,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "AWS 在雲端提供虛擬 iPhone 及 Android 模擬器",
-            "source": "https://www.theregister.com/off-prem/2026/11/27/aws-adds-virtual-iphones-to-its-cloud/5312457",
-            "rating": "core",
-            "coverage": "full",
-            "suspects": [],
-            "undetermined": [
-              "2026年11月27日"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          }
-        ]
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 1,
-        "failed_calls": 0,
-        "checked": 1,
-        "ok": 0,
-        "fixed": 0,
-        "dropped": 1,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1741
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1678,
-            "completion_tokens": 90,
-            "total_tokens": 1768
-          }
-        ],
-        "items": [
-          {
-            "title": "AWS 在雲端提供虛擬 iPhone 及 Android 模擬器",
-            "verdict": "drop",
-            "reason": "標題與內容皆包含未在原文素材中出現的日期、裝置型號、OS 版本等資訊，無法僅依原文修正"
-          }
-        ],
-        "desc_only_sent": 0
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 0,
-        "removed": 0,
-        "chain_nodes_dropped": 0,
-        "chains_cleared": 0,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "date": "2026-11-28",
-      "generated_at": "2026-11-28T00:10:48.793846+08:00"
     }
   ]
 }
