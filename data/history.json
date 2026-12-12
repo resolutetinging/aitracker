@@ -134,14 +134,28 @@
     ],
     "corp": [
       {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
+        "title": "黃仁勳向眾議院情報委員會承認晶片遭轉運，宣布不再向區域雲端業者出售 GPU",
+        "layer": "policy",
+        "body": "Nvidia 執行長黃仁勳在向美國眾議院情報委員會提交的準備稿中承認，公司的出口合規作法未能阻止部分產品被轉運至中國。他表示將停止向其所稱的「區域雲端業者」出售硬體，改為提供完整整合系統並在整個使用年限內保留所有權，並進行定期實體檢查、部署 Fleet Intelligence 驗證 GPU 身分與位置；這類客戶也須向 Nvidia 揭露終端使用者並先取得華府許可。他提議立即對 Vera Rubin 世代硬體套用此制度，並稱雲端業者無法轉售不屬於自己的系統。",
+        "impact": "受影響的區域雲端業者須改為租用整機並接受 Nvidia 監控，財務影響原文未說明。",
+        "rating": "core",
+        "insight": "Nvidia 由賣斷 GPU 轉向保留所有權的租用模式，值得追蹤其財務影響與客戶流失。",
+        "source_label": "The Register",
+        "source": "https://www.theregister.com/systems/2026/12/11/nvidia-wont-sell-gpus-to-regional-cloud-providers-will-ship-entire-systems-it-owns-instead/5315995",
+        "chain": [
+          {
+            "label": "Nvidia 區域雲端 GPU 直售↓",
+            "type": "down"
+          },
+          {
+            "label": "Nvidia 整機持有與租用↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 晶片 轉運風險↓",
+            "type": "down"
+          }
+        ]
       }
     ],
     "app": [
