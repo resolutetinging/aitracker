@@ -233,7 +233,7 @@ RSS_UA_RETRY = os.environ.get('RSS_UA_RETRY', '').strip() == '1'
 GNEWS_BROWSER_UA = os.environ.get('GNEWS_BROWSER_UA', '').strip() == '1'
 # 10. RSS 全文送出規則（隨 RSS_CONTENT_AS_FULLTEXT）：1＝先以描述版裝箱得基準條數，改送全文不得讓條數變少；
 #     0＝只做「超出全文佔比改送描述版」。預算吃緊時 1 幾乎送不出 RSS 全文，待真實試跑比較後決定（預設 1）。
-RSS_FULLTEXT_KEEP_COUNT = _env_on('RSS_FULLTEXT_KEEP_COUNT')
+RSS_FULLTEXT_KEEP_COUNT = False  # dryrun keep0
 # 11. DuckDuckGo 搜尋（ddgs 套件底層會冒充瀏覽器）：使用者 12-09 決定停用。預設 0＝所有 ddgs 呼叫點直接回空結果
 #     （不 import、不連網、不拋例外）；設 DDG_SEARCH=1 退回 main 行為。
 DDG_SEARCH = os.environ.get('DDG_SEARCH', '').strip() == '1'
