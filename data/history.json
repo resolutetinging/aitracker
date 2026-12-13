@@ -1,5 +1,101 @@
 [
   {
+    "date": "2026-12-14",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Samsung 計畫於2027年在德州啟動2納米晶片大規模量產",
+        "layer": "capacity",
+        "body": "Samsung Electronics 正在籌備於2027年在美國德州建立2納米先進製程的量產線，屆時將使用EUV光刻技術提升先進製程產能。",
+        "impact": "Samsung 在美國的先進製程產能↑，帶動當地OSAT與光刻機供應商需求↑；上游設備與材料供應鏈因美國產能擴張而受益。",
+        "rating": "core",
+        "insight": "美國先進製程產能的擴增將提升Samsung在AI晶片供應鏈的地緣安全性。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261211VL214/texas-samsung-tsmc-tesla-production.html",
+        "chain": [
+          {
+            "label": "Samsung 2nm 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "TSMC 2nm 市占↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Nvidia 與 Emerald AI 於美國維吉尼亞建設 Aurora 資料中心，預計 2027 年全線運作時可減少 20% 電力需求",
+        "layer": "capex_infrastructure",
+        "body": "位於維吉尼亞州 Manassas 的 Aurora 資料中心將於 2027 年達到全面營運，屆時在電網受壓時可自動降低約 20% 的電力需求。",
+        "impact": "此節能設計降低對區域電網的負載↑，減少電力供應商需擴充容量的壓力。",
+        "rating": "core",
+        "insight": "Nvidia 透過節能資料中心示範，提升 AI 計算的能源效益，可能成為業界新標準。",
+        "source_label": "IEEE Spectrum",
+        "source": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+        "chain": []
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "2納米製程",
+        "full": "2納米先進製程",
+        "def": "指晶圓製造的技術節點，特徵尺寸約為2奈米，屬於目前最先進的製程技術。",
+        "why": "此製程可提升晶片效能與能效，是AI與高效能運算晶片的關鍵。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "整合式電腦系統",
+        "full": "整合式電腦系統（Integrated Computer System）",
+        "def": "將GPU、CPU、記憶體與存儲等硬體元件打包成完整解決方案，供客戶直接部署使用。",
+        "why": "可降低客戶自行組裝的複雜度，同時有助於防止單顆GPU的非法轉售。",
+        "category": "hardware"
+      },
+      {
+        "term": "vRAN",
+        "full": "Virtualized Radio Access Network",
+        "def": "將無線接取網路的硬體功能以軟體方式虛擬化，允許在通用伺服器上部署，提升彈性與成本效益。",
+        "why": "vRAN 是 5G/6G 網路升級的關鍵技術，影響通信晶片與網路設備供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "Granite Rapids",
+        "full": "Samsung AI‑RAN 晶片平台",
+        "def": "Samsung 針對 AI 驅動的無線接取網路所設計的高效能處理器，支援即時訊號處理與機器學習推論。",
+        "why": "此晶片的出現可能改變通信晶片市場格局，挑戰傳統供應商。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "Aurora 資料中心",
+        "full": "Nvidia 與 Emerald AI 合作的彈性能源資料中心",
+        "def": "位於美國維吉尼亞的資料中心，具備在電網緊張時自動降低約 20% 電力需求的功能。",
+        "why": "示範了 AI 計算與能源管理的結合，對電力供應鏈與資料中心設計產生示範效應。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "資安防護",
+        "full": "資訊安全防護",
+        "def": "針對資訊系統的漏洞與攻擊進行偵測、預防與回應的技術與措施。",
+        "why": "醫療影像資料屬高度敏感，資安防護直接影響患者隱私與醫院信任。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-13",
     "is_sunday": true,
     "hw": [
@@ -724,126 +820,6 @@
         "full": "Artificial Intelligence‑enabled",
         "def": "指在產品或服務中嵌入人工智慧演算法，提供自動化判斷、預測或最佳化功能。",
         "why": "在資產追蹤與身分驗證領域提升精準度與效率。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-07",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
-        "layer": "供應鏈",
-        "body": "Nvidia 向阿里巴巴、騰訊、百度與比亞迪等提出 H200 晶片銷售計畫，並列出兩家鮮為人知的中國公司作為伺服器製造商，這兩家公司被一位美國資深立法者形容為「假」OEM。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261206VL200/nvidia-chips-quanta-oem-alibaba.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
-        "layer": "Supply chain",
-        "body": "因AI需求的擔憂，全球大型科技公司正爭奪TSMC的晶圓。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "AI熱潮推高晶圓需求，TSMC產能成為關鍵瓶頸。",
-        "source_label": "조선일보",
-        "source": "https://www.chosun.com/english/industry-en/2026/12/07/WT6HRHSK7RAVPIBFVE4JWA2DBE/",
-        "chain": [
-          {
-            "label": "AI 需求↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC CoWoS 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC 營收↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "OCP推出支援800V直流電與液冷的AI資料中心新規格",
-        "layer": "CapEx & infrastructure",
-        "body": "此規格為台灣開啟800V直流電與液冷的窗口，因AI運算提升每機架功耗，現有資料中心建築難以改造。",
-        "impact": "",
-        "rating": "opp",
-        "insight": "",
-        "source_label": "DIGITIMES",
-        "source": "https://www.digitimes.com/news/a20261203PD228/data-center-taiwan-digitimes-data-2027.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "H200",
-        "full": "Nvidia H200 AI 加速卡",
-        "def": "Nvidia 針對資料中心 AI 工作負載推出的高階加速卡，採用最新的 GPU 架構與高帶寬記憶體。",
-        "why": "其供應鏈涉及先進封測與伺服器 OEM，關係到中國本土 AI 計算資源的布局。",
-        "category": "hardware"
-      },
-      {
-        "term": "3D NAND",
-        "full": "三維堆疊式 NAND 閃存",
-        "def": "將 NAND 記憶體晶片垂直堆疊以提升容量與效能的技術，廣泛應用於手機與 SSD。",
-        "why": "手機 3D NAND 市場的變化直接影響封測廠與上游晶圓代工的出貨量。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "800VDC",
-        "full": "800伏特直流電壓",
-        "def": "在資料中心中使用的高電壓直流電供電標準，可降低能量轉換損耗並提升效率。",
-        "why": "支援高功率AI運算設備的電力需求，成為新一代AI資料中心的關鍵規格。",
-        "category": "hardware"
-      },
-      {
-        "term": "GPU追蹤軟體",
-        "full": "Graphics Processing Unit 追蹤軟體",
-        "def": "Nvidia提供的軟體，用於監控與管理GPU在雲端環境中的使用情況與效能。",
-        "why": "能協助雲端服務商優化資源配置，但若未被大型雲端採用，會限制Nvidia的市場滲透。",
-        "category": "software"
-      },
-      {
-        "term": "AI資料中心規格",
-        "full": "Open Compute Project AI Data Center Specification",
-        "def": "OCP制定的針對AI運算工作負載的資料中心硬體標準，包含800V直流電與液冷系統。",
-        "why": "提供統一的設計框架，促進硬體供應鏈上下游的協同與規模化生產。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Greenlight",
-        "full": "AWS AI 安全防護軟體",
-        "def": "由 Amazon Web Services 開發的 AI 安全軟體，提供模型防護、資料隱私與合規檢查功能。",
-        "why": "提升 AI 應用的安全性，降低企業因安全漏洞而產生的風險與成本。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Ergo",
-        "full": "AWS 免費 AI 模型",
-        "def": "AWS 針對企業推出的免費 AI 模型，旨在降低模型開發與部署的門檻與成本。",
-        "why": "降低企業使用 AI 的前期投入，促進更廣泛的 AI 採用。",
         "category": "ai_technique"
       }
     ],
