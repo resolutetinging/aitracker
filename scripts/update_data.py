@@ -69,6 +69,10 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     'theglobeandmail.com', 'cnyes.com',
     # 11-30 試跑補：馬來西亞國家通訊社 Bernama（含財經站）、The Edge Malaysia
     'bernama.com', 'bernamabiz.com', 'theedgemalaysia.com',
+    # 12-14 放寬：全國性主流新聞（由來：pbs.org、spectrumnews1.com 黃仁勳國會作證卡被誤刪）
+    'pbs.org', 'npr.org', 'nbcnews.com', 'cbsnews.com', 'abcnews.go.com', 'cnn.com', 'politico.com',
+    'thehill.com', 'latimes.com', 'usatoday.com', 'spectrumnews1.com', 'economictimes.indiatimes.com',
+    'japantimes.co.jp', 'straitstimes.com',
 ))
 if os.environ.get('DEEPEN_THIN_CARDS', '').strip() == '0':
     DEEPEN_THIN_CARDS = False
