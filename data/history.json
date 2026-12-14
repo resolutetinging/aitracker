@@ -1,5 +1,186 @@
 [
   {
+    "date": "2026-12-15",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Intel 14A 製程缺陷率下降，客戶評估 2027 風險產能",
+        "layer": "capacity",
+        "body": "Intel 表示其 14A 晶片製程缺陷密度大幅下降。潛在客戶已開始評估 2027 年的風險產能與交付時程。",
+        "impact": "缺陷率下降將提升 Intel 晶圓廠的良率。",
+        "rating": "core",
+        "insight": "Intel 產能提升可為 AI 伺服器供應鏈提供更可靠的先進製程晶片。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261214PD236/intel-production-2027-capacity-manufacturing.html",
+        "chain": [
+          {
+            "label": "Intel 14A 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 晶片需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "美國對背面電源交付 EDA 工具與製程配方實施全球出口管制",
+        "layer": "export_control",
+        "body": "此規範不僅影響中國晶片設計公司，也涵蓋所有美國以外且不屬於 A:5 同盟國的晶片開發者，包括在海外設計晶片的 Intel。",
+        "impact": "受限的 EDA 軟體須取得出口授權，可能導致 Intel 在以色列等海外設計中心的 BSPDN 設計延遲，進而影響其晶片開發時程。",
+        "rating": "core",
+        "insight": "投資人應留意因出口授權程序可能造成的設計延遲，對相關晶片製造與客戶需求產生的負面衝擊。",
+        "source_label": "Digitimes",
+        "source": "https://www.tomshardware.com/tech-industry/semiconductors/u-s-imposes-worldwide-export-curbs-on-backside-power-delivery-eda-tools-and-process-node-recipes-rules-hit-intels-overseas-fabs-and-tsmc-a16-customers",
+        "chain": []
+      },
+      {
+        "title": "Samsung 縮小 SK Hynix 在 HBM 市場的領先優勢至 9 個百分點",
+        "layer": "market_share",
+        "body": "Samsung Electronics 在 2026 第三季將其在全球高頻寬記憶體 (HBM) 市場的領先優勢縮小至九個百分點，較一年前的三十三個百分點下降。",
+        "impact": "Samsung 在 HBM 市場的領先優勢由三十三個百分點縮小至九個百分點，顯示其市場佔有率可能下降 (↓)，而競爭對手如 SK Hynix 可能因此取得相對的市場提升 (↑)。此變化可能影響上游高階記憶體製程供應與下游高效能運算平台的採購決策。",
+        "rating": "opp",
+        "insight": "投資者應留意 Samsung HBM 競爭力下降可能對其高階 GPU 客戶關係的影響。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261214VL216/samsung-sk-hynix-hbm-hbm4-revenue.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "AI 晶片測試設備實際由台積電與 Amkor 購買",
+        "layer": "supply chain",
+        "body": "美國測試設備製造商 Teradyne 表示，Nvidia、Amazon、Microsoft 與 Google 只決定測試機台型號，但實際購買測試設備的是代工廠與 OSAT，包括台積電與 Amkor。此訊息揭露了台積電與 Amkor 在 AI 晶片測試環節的資金投入規模。",
+        "impact": "台積電與 Amkor 需求上升，帶動測試設備供應商 Teradyne 訂單 ↑。",
+        "rating": "opp",
+        "insight": "AI 晶片測試需求正由代工與 OSAT 主導，相關測試設備供應商將受惠。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261214VL208/teradyne-testing-equipment.html",
+        "chain": [
+          {
+            "label": "TSMC AI 測試設備投資↑",
+            "type": "up"
+          },
+          {
+            "label": "Amkor 測試設備投資↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "PUCT 批准 1.2GW AWS 電力供應合約於德州核電廠",
+        "layer": "CapEx & infrastructure",
+        "body": "德州公共事業委員會 (PUCT) 已核准 AWS 與 Vistra 的 Comanche Peak 核電廠簽訂 1.2GW 電力供應合約，供未來建設於該州的資料中心使用。此合約將直接為 AWS 的新資料中心提供穩定的核能電力來源。",
+        "impact": "PUCT 核准 AWS 與 Vistra 的 1.2GW 核電供應合約，將為 AWS 在德州的新資料中心提供穩定的電力來源，提升其營運可靠度 (↑)。同時，Vistra 及相關核電供應鏈因需求增加而受惠 (↑)。",
+        "rating": "opp",
+        "insight": "關注 AWS 及核電供應鏈因資料中心擴建而帶來的需求增長。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/puct-signs-off-on-12gw-aws-power-deal-at-vistras-comanche-peak-nuclear-plant-in-texas/",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "Samsung 計畫投入約 2 億美元於 AI 晶片設計公司 Rebellions",
+        "layer": "investment",
+        "body": "Samsung Electronics 正考慮向韓國 AI 晶片設計公司 Rebellions 投資約 2 億美元或以上，以加強與其代工客戶的合作關係。此投資旨在鞏固 Samsung 在 AI 晶片供應鏈中的佈局。",
+        "impact": "Samsung 考慮投入約 2 億美元於 AI 晶片設計公司 Rebellions，將提升 Samsung 在 AI 晶片供應鏈的上游布局 (↑)，同時為 Rebellions 帶來資金與研發支援，可能加速其技術開發與客戶取得 (↑)。",
+        "rating": "opp",
+        "insight": "留意 Samsung 透過投資加強 AI 晶片佈局的策略走向。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261214VL207/samsung-investment-packaging-data-center-funding.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Genesys 推出獨立 AI 代理人與開發套件供企業部署",
+        "layer": "app",
+        "body": "Genesys 允許企業在不遷移既有基礎設施的情況下加入 AI 代理人以支援客服。這些代理人可自行處理使用者請求，並在需要人工協助時將對話與情境交給員工。Arena 針對超過 50 種產業應用提供專屬套件，讓團隊以自然語言建立、客製化並預覽代理人，最後部署至 Genesys Cloud 平台。",
+        "impact": "企業可減少自建 AI 基礎設施成本，提升客服效率。",
+        "rating": "core",
+        "insight": "即時部署的 AI 代理人降低企業自建成本，將加速雲端 AI 服務需求成長。",
+        "source_label": "ET CIO",
+        "source": "https://cio.economictimes.indiatimes.com/amp/news/artificial-intelligence/genesys-introduces-standalone-ai-agents-and-development-kits-for-enterprise-deployment/136713937",
+        "chain": [
+          {
+            "label": "Genesys AI 代理人部署↑",
+            "type": "up"
+          },
+          {
+            "label": "企業客服效率↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "EverBot 推出居家 AI 護理機器人",
+        "layer": "app",
+        "body": "EverBot 將 AI 護理機器人從醫院帶到居家，並計畫在第二季首次亮相。",
+        "impact": "EverBot 將 AI 護理機器人從醫院延伸至居家，預計於第二季首次亮相，將開啟家庭市場的需求 (↑)，相關感測器、機械零件與雲端服務供應鏈亦可能受惠 (↑)。",
+        "rating": "opp",
+        "insight": "注意 EverBot 進軍居家市場可能帶動相關零組件與服務需求的成長。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261214PD225/healthcare-robot-medical-hospital-data.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "risk production",
+        "full": "風險產能",
+        "def": "指在產品正式量產前，為降低供應不確定性而提前規劃的少量產能，以驗證製程穩定性。",
+        "why": "風險產能的規劃會影響上游材料與設備的提前訂購，進而影響供應鏈整體資源配置。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "backside power delivery",
+        "full": "背面電源交付",
+        "def": "在先進製程中，將電源供應路徑設計於晶片背面，以降低前端佈線密度並提升效能。",
+        "why": "此技術依賴專門的 EDA 工具與製程配方，受出口管制影響會波及整個晶圓製造供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "PUCT",
+        "full": "Public Utility Commission of Texas",
+        "def": "德州公共事業委員會，負責審核州內能源供應合約與電力市場規範。",
+        "why": "PUCT 批准的 1.2GW 電力合約直接關係到 AWS 資料中心的能源供應與成本結構。",
+        "category": "policy"
+      },
+      {
+        "term": "Rebellions",
+        "full": "Rebellions AI Chip Designer",
+        "def": "韓國新興的 AI 晶片設計公司，專注於高效能 AI 加速器的研發。",
+        "why": "Samsung 的投資將提升其在 AI 晶片領域的技術佈局與供應鏈安全。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI 代理人",
+        "full": "Artificial Intelligence Agent",
+        "def": "利用自然語言處理與機器學習技術，自動回應使用者查詢並在需要時轉交人工客服的軟體元件。",
+        "why": "可降低企業客服人力成本並提升服務即時性。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "sNOVA",
+        "full": "Secure NOR Flash",
+        "def": "宏碁推出的高安全性 3D NOR 閃存技術，具備抗寫入攻擊與資料保護功能。",
+        "why": "在 AI 與醫療裝置中提供可靠的資料儲存解決方案。",
+        "category": "hardware"
+      },
+      {
+        "term": "ETS",
+        "full": "Emissions Trading System",
+        "def": "台灣的碳排放交易試點平台，參與企業可透過購買或出售排放配額管理碳足跡。",
+        "why": "對半導體與製造業的能源成本與供應鏈碳排放管理產生直接影響。",
+        "category": "semiconductor"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-14",
     "is_sunday": false,
     "hw": [
@@ -687,139 +868,6 @@
         "full": "人工智慧在醫療領域的應用",
         "def": "利用 AI 進行疾病早期偵測、個人化治療與臨床決策支援的技術。",
         "why": "AI 醫療提升診斷效率與精準度，對醫療器材與資料處理供應鏈產生直接需求。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-08",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "SK Hynix 與 TSMC 及日本供應商合作開發客製化 HBM",
-        "layer": "capacity_commitments",
-        "body": "SK Hynix 正在加強日本營運，並擴大在台灣的研發，以與 TSMC 及多家日本材料供應商緊密合作。此合作聚焦於為 AI 應用量身打造的高頻寬記憶體（HBM），以因應市場對客製化 HBM 的需求。新聞指出，SK Hynix 透過此策略希望提升其在高階記憶體供應鏈中的佈局。",
-        "impact": "TSMC 受惠於新增的客製化 HBM 需求，晶圓產能將向 HBM 方向分配↑；日本材料供應商因訂單增加而出貨量↑，提升其營收。",
-        "rating": "core",
-        "insight": "SK Hynix 透過與 TSMC 及日本供應鏈合作，將提升客製化 HBM 供應，增強 AI 基礎建設的供應安全。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261207VL228/sk-hynix-hbm-tsmc-development-technology.html",
-        "chain": [
-          {
-            "label": "SK Hynix 客製化 HBM 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC 高階製程供應↑",
-            "type": "up"
-          },
-          {
-            "label": "日本材料供應商 出貨量↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Google 雙倍調升 Gemini 4 Carbon 與 Argon API 價格",
-        "layer": "policy & regulation",
-        "body": "Google 於 12 月 7 日將 Gemini 4 Carbon 與 Argon 之 API 標準層價格從每百萬輸入代幣 2 美元提升至 4 美元，輸出代幣從 10 美元提升至 20 美元；同時快取輸入代幣費用亦由 0.10 美元升至 0.20 美元每百萬代幣。",
-        "impact": "Google 調升 Gemini 4 Carbon 與 Argon API 價格，將使使用者的成本 ↑，可能導致部分開發者減少 API 呼叫或尋找成本較低的替代方案，進而影響相關雲端服務供應鏈的需求與收入。",
-        "rating": "core",
-        "insight": "價格上調可能削弱 Google 在 AI API 市場的競爭力。",
-        "source_label": "The Register",
-        "source": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
-        "chain": [
-          {
-            "label": "Google Gemini 4 Carbon API 價格↑",
-            "type": "up"
-          },
-          {
-            "label": "Google Argon API 價格↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Samsung 計畫以約 150 億美元收購美國冷卻設備製造商 Modexus",
-        "layer": "capex & infrastructure",
-        "body": "Samsung Electronics 正在與 Modexus Solutions 進行進階談判，計畫以約 150 億美元現金收購該公司。",
-        "impact": "若 Samsung 成功以約 150 億美元收購 Modexus，將使 Samsung 在冷卻設備領域的供應鏈 ↑，有望整合上游製造與下游電子產品散熱需求，提升整體產能與成本控制能力。",
-        "rating": "opp",
-        "insight": "投資者可關注 Samsung 於冷卻技術佈局的協同效應，若整合順利，可能提升其在高效能運算與資料中心市場的競爭力。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261207VL217/samsung-equipment-cooling-data-center-production.html",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "德州公用事業委員會核准 366MW 天然氣設施供應 Meta 最高 1GW 數據中心",
-        "layer": "capex & infrastructure",
-        "body": "德州公用事業委員會批准在埃爾帕索建設 366 兆瓦天然氣發電設施，預計供應 Meta 未來最高 1GW 的資料中心需求，該設施預計明年開始營運。",
-        "impact": "德州公用事業委員會核准 366MW 天然氣發電設施供應 Meta，將使該發電設施的產能需求 ↑，同時提升上游天然氣供應鏈與相關建設服務的需求，對 Meta 的資料中心能源供應形成穩定支撐。",
-        "rating": "opp",
-        "insight": "若該設施如期營運，Meta 在資料中心能源成本的可預測性將提升，投資者可留意其在大型算力布局的成本結構變化。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/texas-puc-approves-366mw-natural-gas-facility-for-up-to-1gw-meta-data-center-in-el-paso-texas/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Gemini 4 Carbon",
-        "full": "Google Gemini 4 系列的編碼模型之一",
-        "def": "Google 提供的 AI 編碼模型，支援程式碼自動生成與補全功能。",
-        "why": "價格變動直接影響開發者使用成本與 AI 編碼服務的採用率。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Modexus Solutions",
-        "full": "美國資料中心冷卻設備製造商",
-        "def": "專注於高效能資料中心冷卻系統的公司，提供液冷與風冷解決方案。",
-        "why": "被 Samsung 收購後將成為其資料中心供應鏈的重要一環。",
-        "category": "hardware"
-      },
-      {
-        "term": "天然氣發電設施",
-        "full": "以天然氣為燃料的發電廠",
-        "def": "提供穩定電力的能源設施，常用於支撐大型資料中心的高功率需求。",
-        "why": "Meta 依賴此類設施確保其資料中心的能源供應安全。",
-        "category": "hardware"
-      },
-      {
-        "term": "RTLS",
-        "full": "Real‑Time Location System",
-        "def": "即時定位系統，利用無線訊號即時追蹤資產或人員位置，常與 RFID 標籤結合應用於醫院、物流等場域。",
-        "why": "可大幅縮短設備搜尋時間，提升資產利用率。",
-        "category": "hardware"
-      },
-      {
-        "term": "RFID",
-        "full": "Radio‑Frequency Identification",
-        "def": "射頻辨識技術，透過無線電波讀取貼附於物件的電子標籤，用於資產追蹤與存取控制。",
-        "why": "結合 AI 後可自動分析資產使用模式，降低人工管理成本。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI‑enabled",
-        "full": "Artificial Intelligence‑enabled",
-        "def": "指在產品或服務中嵌入人工智慧演算法，提供自動化判斷、預測或最佳化功能。",
-        "why": "在資產追蹤與身分驗證領域提升精準度與效率。",
         "category": "ai_technique"
       }
     ],
