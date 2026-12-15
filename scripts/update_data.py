@@ -308,7 +308,8 @@ RSS_FEEDS = [
     ("App/AI",       "https://feeds.arstechnica.com/arstechnica/technology-lab"),
     ("App/AI",       "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("App/AI",       "https://techcrunch.com/category/artificial-intelligence/feed/"),
-    ("App/AI",       "https://venturebeat.com/category/ai/feed/"),  # 企業 AI 採用與垂直行業落地
+    # 12-15：venturebeat.com 自 12-02（紀錄起點）起每天 HTTP 429（換 UA、本機也 429），改用 Wired AI 專區
+    ("App/AI",       "https://www.wired.com/feed/tag/ai/latest/rss"),  # Wired AI（AI 應用與產業動態）
     # ── Google News RSS 主題查詢（覆蓋面大，補齊 app 類長期擠不進的缺口）───
     ("gnews-chip", "https://news.google.com/rss/search?q=AI+chip+OR+semiconductor+when:1d&hl=en-US&gl=US&ceid=US:en"),
     ("gnews-dc",   "https://news.google.com/rss/search?q=%22data+center%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en"),
@@ -485,7 +486,7 @@ HW_SOURCE_PRIORITY = {
     'semiengineering.com': 2, 'cnbc.com': 2,
 }
 APP_SOURCE_PRIORITY = {
-    'gnews-app': 0, 'technologyreview.com': 0, 'venturebeat.com': 0,
+    'gnews-app': 0, 'technologyreview.com': 0, 'venturebeat.com': 0, 'wired.com': 0,
     'theverge.com': 0, 'arstechnica.com': 0, 'techcrunch.com': 0,
     '企業採用': 0, '應用落地': 0,
     'semiengineering.com': 2, 'cnbc.com': 2,
