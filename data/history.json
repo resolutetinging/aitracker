@@ -1,5 +1,153 @@
 [
   {
+    "date": "2026-12-16",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Perplexity 完成 350 億美元估值融資，獲 Nvidia 大幅支持",
+        "layer": "strategic_supplier_decision",
+        "body": "AI 搜尋新創 Perplexity 完成新一輪融資，估值達 350 億美元，Nvidia 為主要投資者之一，該公司正擴大企業業務並深化與 Nvidia 的技術合作。",
+        "impact": "Nvidia 作為主要投資者，將加深與 Perplexity 在 AI 推理晶片與軟硬體整合上的合作。",
+        "rating": "opp",
+        "insight": "Nvidia 的資金與技術投入可能推動其 AI 加速卡在企業搜尋市場的滲透率。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261215VL217/nvidia-revenue-funding-startup-technology.html",
+        "chain": [
+          {
+            "label": "Perplexity 企業業務↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia 技術合作↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 轉為租賃模式供應雲端運算硬體",
+        "layer": "strategic_supplier_decision",
+        "body": "Nvidia 將停止直接向海外區域雲端營運商銷售先進電腦系統，改為保留硬體所有權並以租賃方式提供存取權，據 Bloomberg 報導此政策已於近期實施。",
+        "impact": "Nvidia 改以租賃方式提供硬體，導致其直接向海外雲端營運商的硬體出貨量可能 ↓，而雲端營運商需支付租賃費用，成本結構可能 ↑，進而影響上下游供應鏈的資金流與庫存管理。",
+        "rating": "opp",
+        "insight": "投資者應關注此租賃模式對 Nvidia 現金流與雲端供應鏈合作夥伴的長期財務影響。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261215PD208/nvidia-chips-cloud-hardware-policy-technology.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Oracle 宣稱 AI 建設資金至 2030 年全額到位",
+        "layer": "CapEx & infrastructure",
+        "body": "Oracle 表示其 AI 建設計畫已在 2030 年前全額資金到位，然而仍有未完成的績效義務顯示資本支出與營收之間的差距。",
+        "impact": "Oracle 宣稱 AI 建設資金已全額到位，短期內可能促使相關硬體與服務的採購需求 ↑，但因仍有未完成的績效義務，長期營收貢獻尚未明朗，供應鏈需求的持續性仍具不確定性。",
+        "rating": "opp",
+        "insight": "需留意 Oracle AI 計畫的實際執行進度，以判斷相關硬體供應商的訂單穩定性。",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "Nvidia 暫停向中國出貨多款 AI 晶片",
+        "layer": "policy & regulation",
+        "body": "Nvidia 正在暫停向中國出貨多款 AI 晶片，儘管依現行美國出口管制法規仍可合法銷售。",
+        "impact": "Nvidia 暫停向中國出貨多款 AI 晶片，使中國本地 AI 晶片需求可能 ↓，同時其他可供應區域的需求可能因轉移而 ↑，導致全球 AI 晶片供應鏈出現區域性需求重新分配。",
+        "rating": "opp",
+        "insight": "關注中國市場的替代晶片供應與其他廠商是否能填補此缺口，可能改變區域供應鏈格局。",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": "",
+        "chain": [
+          {
+            "label": "相關應用新聞缺乏↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "Digital Twin",
+        "full": "數位孿生",
+        "def": "利用虛擬模型模擬實體製程或設備的運作，以加速設計與優化流程。",
+        "why": "可縮短晶圓廠開發週期，提升產能利用率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Omniverse",
+        "full": "Nvidia Omniverse 平台",
+        "def": "Nvidia 提供的即時協同 3D 模擬與渲染平台，支援 AI 驅動的虛擬環境建構。",
+        "why": "被晶圓代工與設計公司採用，可加速製程模擬與驗證。",
+        "category": "software"
+      },
+      {
+        "term": "HBM4E",
+        "full": "高頻寬記憶體第 4 代增強版",
+        "def": "新一代高頻寬記憶體，提供更高的資料傳輸速率與容量。",
+        "why": "對 AI 加速卡與高效能運算平台的記憶體需求呈現上升趨勢。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI 安全標準",
+        "full": "Artificial Intelligence Safety Standards",
+        "def": "政府或產業制定的規範，要求 AI 系統在開發與部署過程中必須符合特定的安全與倫理要求。",
+        "why": "確保 AI 技術不會對社會造成不可預測的風險，影響相關硬體與軟體供應鏈的合規需求。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Fully funded",
+        "full": "Fully funded",
+        "def": "公司已確保未來特定期間內的資本支出全部由現有資金或已承諾的資金來源覆蓋，不需額外融資。",
+        "why": "顯示企業對大型項目（如 AI 基礎建設）的長期投入信心，影響上下游硬體需求。",
+        "category": "role"
+      },
+      {
+        "term": "AI 晶片出貨暫停",
+        "full": "AI Chip Shipment Pause",
+        "def": "廠商因政策、商業或其他因素暫時停止向特定市場（如中國）出貨 AI 專用晶片的行為。",
+        "why": "會改變目標市場的供應鏈結構，促使本地替代方案加速發展。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "Expense Card Controls",
+        "full": "費用卡控管",
+        "def": "利用虛擬卡、即時支出監控與 AI 詐騙偵測技術，對企業員工或客戶的費用卡進行限制與審核的解決方案。",
+        "why": "可降低企業因卡片濫用或詐騙造成的財務損失，提升資金使用效率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Virtual Card",
+        "full": "虛擬卡",
+        "def": "不具實體卡片形態的一次性或多次使用的支付卡號，常用於線上交易以提升安全性。",
+        "why": "減少實體卡片被盜用的風險，配合 AI 偵測可即時阻止可疑交易。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI Fraud Detection",
+        "full": "人工智慧詐騙偵測",
+        "def": "利用機器學習模型分析交易行為，快速辨識並阻止可能的詐騙活動。",
+        "why": "提升金融機構與企業的風險管理能力，降低詐騙損失。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-15",
     "is_sunday": false,
     "hw": [
@@ -692,183 +840,6 @@
         "def": "新創公司在早期階段向投資者募集的資金，通常用於產品開發與市場驗證。",
         "why": "資金規模與投資者背景可反映市場對技術商業化的信心。",
         "category": "role"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-09",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "美國限制 Nvidia 向東南亞出口晶片，中國走私者改向歐洲採購",
-        "layer": "export_control",
-        "body": "此舉迫使中國走私團隊改從歐洲購買 Nvidia 晶片以繞過管制。Financial Times 報導此供應鏈變動已在歐洲形成新一波需求。",
-        "impact": "東南亞的晶片進口量↓，相關物流與清關服務受衝擊。",
-        "rating": "core",
-        "insight": "出口許可限制正重新配置 AI 晶片供應鏈，歐洲將成為新興需求中心。",
-        "source_label": "Digital Times / Financial Times",
-        "source": "https://www.digitimes.com/news/a20261208VL221/nvidia-chips-europe-asia-rtx.html",
-        "chain": [
-          {
-            "label": "Nvidia 歐洲 AI 晶片需求↑",
-            "type": "up"
-          },
-          {
-            "label": "歐洲資料中心 GPU 交期↓",
-            "type": "down"
-          },
-          {
-            "label": "Nvidia 歐洲營收↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Samsung 與 SK Hynix 加速關鍵製程設備訂單，提前兩個月交付新 fab",
-        "layer": "capacity_commitment",
-        "body": "Samsung Electronics 傳出將新建於韓國平澤的 P5 晶片廠關鍵製程設備交付提前約兩個月；同時 SK Hynix 亦加速其永仁首座 fab 的設備訂購，以因應 AI 晶片需求。",
-        "impact": "設備交付提前將使 Samsung P5 fab 早於原計畫投產；SK Hynix 先行佈局永仁 fab，將加速記憶體與 AI 晶片的產能擴張。",
-        "rating": "core",
-        "insight": "提前交付與加速設備訂購顯示兩家公司正加速 AI 晶片產能布局，投資人可關注相關設備與晶片供應鏈的成長機會。",
-        "source_label": "Digital Times",
-        "source": "https://www.digitimes.com/news/a20261208VL211/equipment-samsung-sk-hynix-fab-2027.html",
-        "chain": [
-          {
-            "label": "Samsung 設備供應商 出貨↑",
-            "type": "up"
-          },
-          {
-            "label": "SK Hynix 永仁 fab 設備訂購↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 晶片 產能↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "TSMC 成為汽車晶片供應鏈的隱形支柱",
-        "layer": "supply chain",
-        "body": "隨著 AI 資料中心需求推升整體晶片需求，TSMC 被視為汽車半導體供應鏈的關鍵支撐。報導指出，全球汽車晶片供應緊張時，TSMC 仍能提供穩定的製程服務。此情形顯示 TSMC 在高階製程上的產能仍具備彈性，能同時滿足資料中心與汽車應用的需求。",
-        "impact": "TSMC 產能 ↑，因應資料中心與汽車晶片雙重需求。",
-        "rating": "opp",
-        "insight": "投資者可關注 TSMC 在高階製程的產能配置，因其同時支撐 AI 與汽車兩大成長領域。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261208PD221/tsmc-automotive-chips-data-center-demand.html",
-        "chain": [
-          {
-            "label": "TSMC 高階製程汽車晶片產能↑",
-            "type": "up"
-          },
-          {
-            "label": "汽車 OEM 晶片供應穩定↑",
-            "type": "up"
-          },
-          {
-            "label": "汽車晶片價格↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Nvidia 晶片賣家聚焦美國資料中心，因中國限制需求轉移",
-        "layer": "capex & infrastructure",
-        "body": "因美國對中國先進晶片的出口管制加嚴，Nvidia 晶片賣家正將約 1.5 億美元的兩筆 B300 伺服器訂單優先供應給美國資料中心，以避免長時間的合規審核。",
-        "impact": "此舉使得 OEM 與晶片轉售商的出貨重心轉向美國，提升美國資料中心的晶片供應量↑。",
-        "rating": "opp",
-        "insight": "投資人可關注美國資料中心對 Nvidia 晶片需求的持續增長。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/12/08/nvidia-chip-sellers-us-data-centers.html",
-        "chain": [
-          {
-            "label": "Nvidia B300 伺服器 ↑",
-            "type": "up"
-          },
-          {
-            "label": "OEM 合規成本 ↑",
-            "type": "up"
-          },
-          {
-            "label": "美國資料中心晶片需求 ↑",
-            "type": "up"
-          },
-          {
-            "label": "海外非中國買家供應 ↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Google 在馬來西亞投資 150 億美元資料中心未受美國晶片管制影響",
-        "layer": "policy & regulation",
-        "body": "馬來西亞政府表示，美國對先進運算晶片的限制未顯著減緩外資投入，包括 Google 在該國的 150 億美元資料中心計畫。",
-        "impact": "Google 在馬來西亞的 150 億美元資料中心計畫未受美國先進運算晶片限制影響，顯示當地對高階晶片的需求可能維持或略有 ↑，而資料中心建設與營運將帶動本地電力、建築與網路設備等下游產業需求 ↑，同時因美國限制未波及，供應鏈上游的晶片供應商亦不會因此案出現 ↓ 的壓力。",
-        "rating": "opp",
-        "insight": "投資者可留意此類大型資料中心項目在受限環境下仍能持續推進，可能顯示相關供應鏈具備一定的韌性與替代路徑。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261208PD209/investment-government-chips-google-data-center.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "本日無相關app新聞",
-        "layer": "noise",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Megaspeed",
-        "full": "",
-        "def": "新加坡的雲端服務公司，因被指可能將先進半導體技術轉移至中國而受審查。",
-        "why": "其合規問題觸發 Nvidia 銷售限制，顯示供應鏈合規風險對晶片出口的重大影響。",
-        "category": "role"
-      },
-      {
-        "term": "AI 資料中心",
-        "full": "Artificial Intelligence Data Center",
-        "def": "專門設計用於運算密集型 AI 工作負載的資料中心，通常配備高效能 GPU 或加速卡。",
-        "why": "AI 訓練與推論需求激增，使此類資料中心成為晶片與基礎建設供應鏈的關鍵需求點。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Gatekeeper status",
-        "full": "Digital Markets Act Gatekeeper",
-        "def": "歐盟《數位市場法》規定的「門檻」身份，要求大型雲端服務提供者遵守資料互通與反壟斷規範。",
-        "why": "AWS 與 Azure 被列為門檻者，將影響其在歐洲市場的商業模式與合規成本。",
-        "category": "policy"
-      },
-      {
-        "term": "LLM",
-        "full": "大型語言模型",
-        "def": "一種基於深度學習的模型，能夠生成自然語言文字，已於近年公開供大眾使用。",
-        "why": "LLM 的廣泛可取得性加速了各行業 AI 應用的部署速度。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI治理",
-        "full": "人工智慧治理",
-        "def": "指對 AI 系統的風險、合規與倫理進行管理與監督的框架與流程。",
-        "why": "缺乏有效治理會導致組織在採用 AI 時失控，影響供應鏈決策與合規成本。",
-        "category": "role"
-      },
-      {
-        "term": "AI醫療",
-        "full": "人工智慧在醫療領域的應用",
-        "def": "利用 AI 進行疾病早期偵測、個人化治療與臨床決策支援的技術。",
-        "why": "AI 醫療提升診斷效率與精準度，對醫療器材與資料處理供應鏈產生直接需求。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null
