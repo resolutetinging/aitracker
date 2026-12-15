@@ -2458,7 +2458,7 @@ def fix_chains(data):
             model="openai/gpt-oss-120b",
             reasoning_effort="low",
             messages=[
-                {"role":"system","content":"只輸出純JSON陣列，不加任何說明或markdown。"},
+                {"role":"system","content":"只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                 {"role":"user","content":prompt}
             ],
             temperature=0.3, max_tokens=800,
@@ -2605,7 +2605,7 @@ def dedup_and_freshness_check(data, recent_items):
             model="openai/gpt-oss-120b",
             reasoning_effort="low",
             messages=[
-                {"role": "system", "content": "只輸出純JSON物件，不加任何說明或markdown。"},
+                {"role": "system", "content": "只輸出純JSON物件，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.1, max_tokens=1000,
@@ -5983,7 +5983,7 @@ def _call_groq_fact_check(prompt):
                 model=model,
                 reasoning_effort=FACT_CHECK_REASONING,
                 messages=[
-                    {"role": "system", "content": "只輸出純JSON陣列，不加任何說明或markdown。全程繁體中文。"},
+                    {"role": "system", "content": "只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.1,
@@ -6766,7 +6766,7 @@ def context_gate(card, raw, materials, stats, card_en_title=''):
 
 
 CONTEXT_SEMANTIC_MAX_TOKENS = 2000
-_CTX_SEM_SYSTEM = "只輸出純JSON陣列，不加任何說明或markdown。全程繁體中文。"
+_CTX_SEM_SYSTEM = "只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"
 
 def _ctx_semantic_prompt(batch):
     head = (

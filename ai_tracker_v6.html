@@ -2638,7 +2638,7 @@ async function addUserTerm(){
         model:'openai/gpt-oss-120b',
         reasoning_effort:'low',
         messages:[{role:'user',content:
-          `Generate a detailed glossary card for the AI/semiconductor supply chain term: "${term}"\nOutput ONLY pure JSON, no markdown:\n{"term":"${term}","full":"English Full Name　繁體中文名稱","def":"必須寫滿3句繁體中文定義，每句需包含具體數字、產品規格或公司名稱，禁止只寫一句短語","why":"📌 對AI供應鏈投資者的重要性：具體說明影響哪些公司（如TSMC/NVIDIA/SK Hynix等）及上下游供應鏈效應，2句繁體中文","category":"${catList}"}`
+          `Generate a detailed glossary card for the AI/semiconductor supply chain term: "${term}"\nOutput ONLY pure JSON, no markdown. 一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。\n{"term":"${term}","full":"English Full Name　繁體中文名稱","def":"必須寫滿3句繁體中文定義，每句需包含具體數字、產品規格或公司名稱，禁止只寫一句短語","why":"📌 對AI供應鏈投資者的重要性：具體說明影響哪些公司（如TSMC/NVIDIA/SK Hynix等）及上下游供應鏈效應，2句繁體中文","category":"${catList}"}`
         }],
         max_tokens:1000,temperature:0.4
       })
@@ -2720,7 +2720,7 @@ async function regenerateUserTerm(term, btnEl){
   _glossCardNote(card,'重新生成中…','busy',0);
   try{
     const catList=getAllCatDefs().map(c=>c.key).join('|');
-    const prompt=`Generate a detailed glossary card for the AI/semiconductor supply chain term: "${term}"\nOutput ONLY pure JSON, no markdown:\n{"term":"${term}","full":"English Full Name　繁體中文名稱","def":"必須寫滿3句繁體中文定義，每句需包含具體數字、產品規格或公司名稱","why":"📌 對AI供應鏈投資者的重要性：具體說明影響哪些公司及上下游供應鏈效應，2句繁體中文","category":"${catList}"}`;
+    const prompt=`Generate a detailed glossary card for the AI/semiconductor supply chain term: "${term}"\nOutput ONLY pure JSON, no markdown. 一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。\n{"term":"${term}","full":"English Full Name　繁體中文名稱","def":"必須寫滿3句繁體中文定義，每句需包含具體數字、產品規格或公司名稱","why":"📌 對AI供應鏈投資者的重要性：具體說明影響哪些公司及上下游供應鏈效應，2句繁體中文","category":"${catList}"}`;
     let r=await _glossGroqOnce(key,prompt,1800);
     let g=r.finish==='length'?null:_glossParseJson(r.content);
     if(!g){
@@ -3571,6 +3571,7 @@ ${noteBlocks}
 }
 
 規則：
+- 全程一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。
 - 只分析筆記中真實出現的內容，禁止捏造
 - keyword trend: 若後期（最近幾天）出現次數增加→up；減少→down；穩定→stable
 - insight 必須是恰好 5 個元素的 JSON 陣列，每個元素是一段純文字字串，要有完整推論過程不能只下結論；這是整份分析最重要的部分，寧可精簡keywords也要把篇幅留給insight
