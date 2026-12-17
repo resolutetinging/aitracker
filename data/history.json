@@ -1,5 +1,127 @@
 [
   {
+    "date": "2026-12-18",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響",
+        "layer": "export_control",
+        "body": "美國再次收緊半導體出口管制，業界關注中國自駕晶片製造商是否受牽連。Horizon Robotics 與 Black Sesame 表示其自駕晶片未受新 BIS 規則影響。",
+        "impact": "美國收緊半導體出口管制可能使供應中國自駕晶片的美國關鍵技術與設備↓，但 Horizon Robotics 與 Black Sesame 表示其晶片未受新 BIS 規則影響，短期內對其下游自駕車應用的供應鏈影響可能有限。",
+        "rating": "opp",
+        "insight": "投資者應留意美國政策若進一步擴大，可能增加中國自駕晶片供應鏈的合規風險。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261217PD233/chips-horizon-robotics-chipmakers-automakers-production.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+        "layer": "policy",
+        "body": "此和解金為迄今 COPPA 相關罰款最高金額。",
+        "impact": "Google 因未取得兒童家長同意而支付 10 億美元和解金，顯示其在兒童數據合規上的成本↑，可能導致相關服務的開發與營運成本上升，進而影響其廣告與雲端服務的下游客戶成本。",
+        "rating": "core",
+        "insight": "投資人應留意 Google 兒童 AI 合規風險可能抑制相關硬體需求，短期內對 AI 晶片供應鏈形成下行壓力。",
+        "source_label": "The Register",
+        "source": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278",
+        "chain": []
+      },
+      {
+        "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
+        "layer": "capex",
+        "body": "Entergy Louisiana 已獲得批准，將建設七座天然氣發電廠，總容量 5.2GW，以供應 Meta 位於路易斯安那州 Richland Parish 的 Hyperion 資料中心，該中心規模為 5GW。",
+        "impact": "Entergy 在路易斯安那州建置七座 5.2GW 天然氣發電廠供應 Meta 5GW Hyperion 資料中心，將提升天然氣需求↑，同時為 Meta 提供穩定電力供應，可能降低其他電力供應商在該區域的市場份額。",
+        "rating": "opp",
+        "insight": "能源公司與大型雲端客戶的長期供電合約可能成為穩定收益來源，值得關注相關公司的營運前景。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "信任使 AI 加速在半導體工程中成為可能",
+        "layer": "semiconductor",
+        "body": "Calibre 使用 AI 加速半導體驗證與製造，同時維持工程師信賴的準確度與可靠性。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "—",
+        "source": "",
+        "desc_only": true
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "LPDDR5X",
+        "full": "Low Power Double Data Rate 5X",
+        "def": "一種高頻寬、低功耗的行動裝置記憶體標準，適用於手機與調變器等高效能應用。",
+        "why": "Apple選用此規格以提升自家調變器的資料傳輸速度與能源效率。",
+        "category": "hardware"
+      },
+      {
+        "term": "2奈米製程",
+        "full": "2 Nanometer Process Technology",
+        "def": "先進的半導體製程技術，晶體管尺寸約為2奈米，可提供更高的效能與能效比。",
+        "why": "台積電在美國建設2奈米廠可為AI晶片提供更先進的製造能力，提升供應鏈韌性。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI晶片封裝",
+        "full": "Artificial Intelligence Chip Packaging",
+        "def": "將AI晶片與散熱、電源等元件整合的封裝技術，關鍵在於提升散熱效能與封裝密度。",
+        "why": "Micron與Wolfspeed的合作旨在加速AI晶片的高效能封裝，支援資料中心需求。",
+        "category": "hardware"
+      },
+      {
+        "term": "Hyperion",
+        "full": "Meta 的 5GW 資料中心項目名稱",
+        "def": "Meta 在美國路易斯安那州建置的超大型資料中心，計畫提供 5GW 計算容量以支撐其 AI 服務。",
+        "why": "大型資料中心需求推動能源與基礎建設供應鏈的投資。",
+        "category": "hardware"
+      },
+      {
+        "term": "Gemini",
+        "full": "Google 針對兒童推出的 AI 聊天機器人",
+        "def": "Google 開發的對話式 AI 產品，因未取得家長同意即向 13 歲以下使用者開放，引發 FTC 介入。",
+        "why": "涉及隱私與合規議題，影響平台的產品設計與市場策略。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Model Hardware Standard (MHS)",
+        "full": "Anthropic 與 Arm 共同制定的 AI 代理人硬體標準",
+        "def": "一套針對 AI 代理人在實體裝置上運行的硬體規範，旨在統一低功耗晶片與網路化裝置的介面與性能要求。",
+        "why": "標準化有助於加速 AI 應用在邊緣裝置的部署，擴大相關晶片與軟體供應鏈的市場規模。",
+        "category": "hardware"
+      },
+      {
+        "term": "Brilyant",
+        "full": "Brilyant AI 平台",
+        "def": "一套針對製造業的人工智慧解決方案，透過數據分析與優化演算法提升生產效率與成本效益。",
+        "why": "說明本次新聞中 AI 節省成本的技術來源。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Calibre",
+        "full": "Calibre EDA 工具",
+        "def": "由 Mentor Graphics（現屬 Siemens）提供的電子設計自動化（EDA）軟體，廣泛用於半導體驗證與製造流程。",
+        "why": "本新聞的 AI 加速功能即植入於此工具，影響半導體供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI App Builder",
+        "full": "AI 應用程式建構平台",
+        "def": "允許使用者透過低程式碼或無程式碼方式快速生成 AI 應用的軟體平台，強調易用性與快速部署。",
+        "why": "G2 報告中提及的市場趨勢，提供背景資訊。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-17",
     "is_sunday": false,
     "hw": [
@@ -732,121 +854,6 @@
         "full": "Physical AI Platform",
         "def": "富士通開發的軟體層，讓多台機器人透過 AI 演算法協同規劃與共享工作，以解決製造、物流與零售的勞動力短缺問題。",
         "why": "提升機器人協作效率，降低企業人力成本，推動自動化升級。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-11",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "TSMC 11 月營收因 AI 晶片需求激增 63.5%　",
-        "layer": "capacity",
-        "body": "台積電公布 2026 年 11 月營收 5,619.1 億新台幣，較去年同期成長 63.5%。主要客戶包括 Nvidia 與 Apple，顯示 AI 晶片需求持續強勁。",
-        "impact": "AI 晶片需求上升直接推高台積電晶圓產能利用率，帶動上游光刻機與化學材料供應商需求增加。",
-        "rating": "core",
-        "insight": "AI 晶片需求持續爆發，台積電產能緊張將提升上游供應商營收。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/12/10/tsmcs-trade-surge-november.html"
-      },
-      {
-        "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-        "layer": "export_control",
-        "body": "Nvidia 在 Form 8‑K 披露，黃仁勳的薪資降至 1 美元，並在辭職時放棄約 1.89 億美元未歸屬股權；公司在 Form 10‑Q 提及仍在審查對台灣的產品交付，可能面臨罰款與懲罰，且黃仁勳將於本週四再次出席美國眾議院情報特別委員會。",
-        "impact": "若出口管制罰款實際發生，將削減 Nvidia 的淨利。",
-        "rating": "opp",
-        "insight": "投資人應警惕因出口調查可能衝擊 Nvidia 營收與上游晶片供應鏈的風險。",
-        "source_label": "theregister.com",
-        "source": "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772",
-        "chain": []
-      },
-      {
-        "title": "Rapidus 與 Nvidia 合作聚焦快速製程以挑戰台積電",
-        "layer": "strategic_supplier",
-        "body": "日本晶片代工新創 Rapidus 預計在 Nvidia 協助下部署工廠數位雙生系統 Rapidus DREAM，以加速晶片設計到量產的週期，並以「製程速度」挑戰台積電的領導地位。Rapidus 執行長 Atsuyoshi Koike 在 Semicon Japan 表示，目標是讓晶片製程比全球其他廠商更快。Nvidia 全球業務發展負責人 Yiyi Wang 亦指出，雙方將共同打造可持續學習的 AI 原生代工廠。",
-        "impact": "數位雙生的導入將使 Rapidus 的設備供應商與材料商需求提升，因為需要即時資料與模擬模型；同時 Nvidia 的 Omniverse 平台使用量將上升，帶動其 AI 軟體服務收入。",
-        "rating": "opp",
-        "insight": "投資者可關注 Rapidus 與 Nvidia 的合作，因其有望提升代工速度並削弱台積電的市場壟斷。",
-        "source_label": "Tom's Hardware",
-        "source": "https://www.tomshardware.com/tech-industry/semiconductors/rapidus-teams-up-with-nvidia-to-challenge-tsmc-japan-backed-startup-to-focus-on-speed-instead-of-volume",
-        "chain": [
-          {
-            "label": "Rapidus 數位雙生部署↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia Omniverse 需求↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC 市場份額↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "黃仁勳向眾議院情報委員會承認晶片遭轉運，宣布不再向區域雲端業者出售 GPU",
-        "layer": "policy",
-        "body": "Nvidia 執行長黃仁勳在向美國眾議院情報委員會提交的準備稿中承認，公司的出口合規作法未能阻止部分產品被轉運至中國。他表示將停止向其所稱的「區域雲端業者」出售硬體，改為提供完整整合系統並在整個使用年限內保留所有權，並進行定期實體檢查、部署 Fleet Intelligence 驗證 GPU 身分與位置；這類客戶也須向 Nvidia 揭露終端使用者並先取得華府許可。他提議立即對 Vera Rubin 世代硬體套用此制度，並稱雲端業者無法轉售不屬於自己的系統。",
-        "impact": "受影響的區域雲端業者須改為租用整機並接受 Nvidia 監控，財務影響原文未說明。",
-        "rating": "core",
-        "insight": "Nvidia 由賣斷 GPU 轉向保留所有權的租用模式，值得追蹤其財務影響與客戶流失。",
-        "source_label": "The Register",
-        "source": "https://www.theregister.com/systems/2026/12/11/nvidia-wont-sell-gpus-to-regional-cloud-providers-will-ship-entire-systems-it-owns-instead/5315995",
-        "chain": [
-          {
-            "label": "Nvidia 區域雲端 GPU 直售↓",
-            "type": "down"
-          },
-          {
-            "label": "Nvidia 整機持有與租用↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 晶片 轉運風險↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資",
-        "layer": "AI藥物發現",
-        "body": "Valkai 由 29 歲的 Vignesh Rajendrin 於週三宣布完成 Series B 融資，估值 15 億美元，投資者包括 Sequoia、Index 與 a16z。",
-        "impact": "Valkai 取得 15 億美元估值的 B 輪融資，可能提升 AI 藥物發現技術的研發投入，進而在上游加速新藥靶點與分子篩選（↑），下游則有望縮短臨床前試驗與製造導入時間（↑），整體供應鏈研發週期可能縮短。",
-        "rating": "opp",
-        "insight": "投資者對 AI 藥物發現的前景持正面看法，相關技術供應鏈值得關注。",
-        "source_label": "TechCrunch",
-        "source": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "數位孿生",
-        "full": "Digital Twin",
-        "def": "利用虛擬模型模擬實體製程或系統，以加速設計驗證與製程優化。",
-        "why": "可縮短晶圓投產時間，提升代工廠的競爭力。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "量子電腦",
-        "full": "量子計算機",
-        "def": "利用量子位元進行運算的電腦，能在特定問題上提供指數級加速。",
-        "why": "大型科技公司投入量子電腦研發，預示未來計算基礎設施的演變方向。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI藥物發現",
-        "full": "Artificial Intelligence-driven drug discovery",
-        "def": "利用人工智慧演算法快速篩選化合物，預測藥效與安全性，以縮短新藥研發流程。",
-        "why": "可大幅降低研發成本與時間，提升藥品上市速度。",
         "category": "ai_technique"
       }
     ],

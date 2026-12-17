@@ -2,6 +2,847 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 83,
+        "CSP/CapEx": 49,
+        "App/AI": 25,
+        "gnews-chip": 22,
+        "gnews-dc": 24,
+        "gnews-app": 23
+      },
+      "digest_filtered": 0,
+      "after_dedup": 217,
+      "buckets": {
+        "hw": 53,
+        "corp": 142,
+        "app": 17
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4646,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 53,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 14,
+          "partial_cut": 0,
+          "chars_sent": 5979,
+          "dropped": 39
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4646,
+          "candidates": 142,
+          "full_text_total": 4,
+          "full_text_sent": 3,
+          "sent": 9,
+          "partial_cut": 0,
+          "chars_sent": 4479,
+          "dropped": 133
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 17,
+          "full_text_total": 6,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5712,
+          "dropped": 5
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 4,
+        "corp": 4,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5080,
+          "completion_tokens": 2298,
+          "total_tokens": 7378
+        },
+        "corp": {
+          "prompt_tokens": 5194,
+          "completion_tokens": 2209,
+          "total_tokens": 7403
+        },
+        "app": {
+          "prompt_tokens": 4944,
+          "completion_tokens": 1538,
+          "total_tokens": 6482
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "app",
+          "title": "Brilyant AI 部署為製造商每年節省 12 萬盧比",
+          "gate": "enforce_headline_only",
+          "action": "rating core→opp",
+          "reason": "素材只有標題，core 上限 opp",
+          "url": "https://www.manufacturingtodayindia.com/brilyant-deployment-helps-manufacturer-save-%E2%82%B912-lakh-annually-through-ai"
+        },
+        {
+          "section": "hw",
+          "title": "Micron將於美國弗吉尼亞廠為Apple生產LPDDR5X記憶體",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared",
+          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
+        },
+        {
+          "section": "app",
+          "title": "Calibre 以 AI 加速半導體驗證與製造流程",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared",
+          "url": "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/"
+        },
+        {
+          "section": "hw",
+          "title": "Micron與Wolfspeed簽署6億美元AI晶片封裝與投資協議",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/ai/articles/micron-wolfspeed-announce-600m-ai-144730068.html"
+        },
+        {
+          "section": "corp",
+          "title": "OpenAI、Amazon 等公司在北卡羅來納加碼遊說以影響 AI 資料中心政策",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：wral.com",
+          "url": "https://www.wral.com/news/investigates/raleigh-ai-data-center-lobbying-december-2026/"
+        },
+        {
+          "section": "app",
+          "title": "Brilyant AI 部署為製造商每年節省 12 萬盧比",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：manufacturingtodayindia.com",
+          "url": "https://www.manufacturingtodayindia.com/brilyant-deployment-helps-manufacturer-save-%E2%82%B912-lakh-annually-through-ai"
+        },
+        {
+          "section": "hw",
+          "title": "Micron將於美國弗吉尼亞廠為Apple生產LPDDR5X記憶體",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
+        },
+        {
+          "section": "corp",
+          "title": "Anthropic 與 Arm 共同開發 AI 代理人硬體標準以支援實體裝置",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.digitimes.com/news/a20261217PR200/anthropic-arm-hardware-robot-chips.html"
+        },
+        {
+          "section": "corp",
+          "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/"
+        },
+        {
+          "section": "app",
+          "title": "Calibre 以 AI 加速半導體驗證與製造流程",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/"
+        },
+        {
+          "section": "hw",
+          "title": "台積電在德州投資226億美元建2奈米晶圓廠",
+          "gate": "remove_repeated_stories",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-announces-a-usd22-6-billion-2nm-capable-fab-in-texas-third-tsmc-us-facility-is-around-30-miles-from-elon-musks-terafab"
+        },
+        {
+          "section": "hw",
+          "title": "Micron將於美國弗吉尼亞廠為Apple生產LPDDR5X記憶體",
+          "gate": "remove_repeated_stories",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
+        },
+        {
+          "section": "app",
+          "title": "Calibre 以 AI 加速半導體驗證與製造流程",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise",
+          "url": "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/"
+        },
+        {
+          "section": "corp",
+          "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：Nvidia｜Nvidia GPU 需求↓",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278"
+        },
+        {
+          "section": "corp",
+          "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：台積電｜台積電 AI 晶片產能↓",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278"
+        },
+        {
+          "section": "corp",
+          "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+          "gate": "entity_gate",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278"
+        },
+        {
+          "section": "corp",
+          "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：美國｜Google 同意支付 10 億美元和解金，以解決美國聯邦貿易委員會指控其在 2025 年 5 月未取得家長同意即將 Gemini 兒童版（針對 13 歲以下使用者）預設開啟，且未充分通知家長或學校。",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278"
+        },
+        {
+          "section": "corp",
+          "title": "Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者",
+          "gate": "analysis_fill",
+          "action": "removed",
+          "reason": "impact 英文詞 IoT 不在 title/body",
+          "url": "https://www.digitimes.com/news/a20261217PR200/anthropic-arm-hardware-robot-chips.html"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75501"
+        },
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-18T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-18T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-18T00:00:53+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 10,
+          "dropped_unmatched": 5
+        },
+        "eetimes.com": {
+          "candidates": 7,
+          "dropped_unmatched": 4,
+          "sent": 5
+        },
+        "digitimes.com": {
+          "candidates": 19,
+          "dropped_unmatched": 6,
+          "sent": 7,
+          "final": 1
+        },
+        "theregister.com": {
+          "candidates": 13,
+          "dropped_unmatched": 3,
+          "sent": 2,
+          "final": 1
+        },
+        "cnbc.com": {
+          "candidates": 16,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 1,
+          "final": 1
+        },
+        "techcrunch.com": {
+          "candidates": 12
+        },
+        "theverge.com": {
+          "candidates": 8,
+          "dropped_unmatched": 2
+        },
+        "gnews-chip": {
+          "candidates": 22,
+          "sent": 5
+        },
+        "gnews-dc": {
+          "candidates": 24,
+          "sent": 2
+        },
+        "gnews-app": {
+          "candidates": 23,
+          "sent": 6
+        },
+        "spectrum.ieee.org": {
+          "candidates": 2,
+          "dropped_unmatched": 2
+        },
+        "technologyreview.com": {
+          "candidates": 5,
+          "dropped_unmatched": 3
+        },
+        "datacenterknowledge.com": {
+          "candidates": 6
+        },
+        "tomshardware.com": {
+          "candidates": 16,
+          "dropped_unmatched": 5,
+          "sent": 5
+        },
+        "investinglive.com": {
+          "candidates": 1
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "inkl.com": {
+          "candidates": 1
+        },
+        "markets.businessinsider.com": {
+          "candidates": 1
+        },
+        "fool.com": {
+          "candidates": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 2,
+          "dropped_unmatched": 2
+        },
+        "abc17news.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "thestreet.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 5,
+          "dropped_unmatched": 3
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 48,
+          "supply": 10,
+          "policy": 16,
+          "other": 68
+        },
+        "sent": {
+          "capex": 4,
+          "supply": 3,
+          "policy": 1,
+          "other": 1
+        }
+      },
+      "unmatched_dropped": 42,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 5,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-18T00:00:56+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 6,
+        "thin_summary": 74,
+        "fetch_failed_desc_kept": 0,
+        "fail_reasons": {
+          "http_403": 4,
+          "video_page": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5058,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6528,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4646,
+          "est_prompt_tokens": 5187,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6757,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4990,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6200,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 39336,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 4,
+          "opp": 0,
+          "noise": 0
+        },
+        "app": {
+          "core": 2,
+          "opp": 0,
+          "noise": 0
+        }
+      },
+      "gate_reasons": {
+        "enforce_headline_only": {
+          "Brilyant AI 部署為製造商每年節省 12 萬盧比": "素材只有標題，core 上限 opp"
+        },
+        "deepen_thin_cards": {
+          "OpenAI、Amazon 等公司在北卡羅來納加碼遊說以影響 AI 資料中心政策": "來源網域不可信且找不到可信替代來源：wral.com",
+          "Micron與Wolfspeed簽署6億美元AI晶片封裝與投資協議": "來源網域不可信且找不到可信替代來源：finance.yahoo.com",
+          "Brilyant AI 部署為製造商每年節省 12 萬盧比": "來源網域不可信且找不到可信替代來源：manufacturingtodayindia.com"
+        },
+        "enforce_desc_only": {
+          "Micron將於美國弗吉尼亞廠為Apple生產LPDDR5X記憶體": "素材只有 RSS 描述，core 上限 opp",
+          "Anthropic 與 Arm 共同開發 AI 代理人硬體標準以支援實體裝置": "素材只有 RSS 描述，core 上限 opp",
+          "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電": "素材只有 RSS 描述，core 上限 opp",
+          "Calibre 以 AI 加速半導體驗證與製造流程": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "analysis_fill": {
+          "Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者": "impact 英文詞 IoT 不在 title/body"
+        }
+      },
+      "headline_only_cards": {
+        "marked": 1,
+        "downgraded": 1,
+        "body_trimmed": 1,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 8,
+        "rewritten": 2,
+        "fetch_failed": 3,
+        "llm_failed": 0,
+        "alt_tried": 6,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 6,
+        "over_limit": 0,
+        "gn_queries": 12,
+        "ddgs_queries": 6,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 2,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "newsbreak.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "stocktwits.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "quantisnow.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "news.jkn.co.kr",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tradingview.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "rdworldonline.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "runtimewire.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "unite.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "finance.biggo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "indiatoday.in",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "thedefiant.io",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "news.futunn.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "analyticsindiamag.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "explainx.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "pluang.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "pymnts.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "techtimes.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "eu.36kr.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "qz.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "aiweekly.co",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 8,
+        "unknown_host": 0,
+        "low_authority": 3,
+        "replaced": 0,
+        "removed": 3,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "finance.yahoo.com",
+          "wral.com",
+          "manufacturingtodayindia.com"
+        ]
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 7,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 3,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "meta": 2,
+          "feed": 3,
+          "jsonld": 2
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 5,
+        "downgraded": 4,
+        "body_trimmed": 3,
+        "scrubbed": 4
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 4,
+        "validate_impact": 3
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 4,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 3,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 1,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
+            "source": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/",
+            "rating": "opp",
+            "coverage": "low_coverage",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "Meta 5GW"
+            ]
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 2,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1378,
+          2108,
+          1363
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1362,
+            "completion_tokens": 420,
+            "total_tokens": 1782
+          },
+          {
+            "prompt_tokens": 1955,
+            "completion_tokens": 553,
+            "total_tokens": 2508
+          },
+          {
+            "prompt_tokens": 1353,
+            "completion_tokens": 366,
+            "total_tokens": 1719
+          }
+        ],
+        "items": [
+          {
+            "title": "美國加嚴半導體出口管制影響中國自駕晶片",
+            "verdict": "fix",
+            "returned": {
+              "title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響",
+              "body": "美國再次收緊半導體出口管制，業界關注中國自駕晶片製造商是否受牽連。Horizon Robotics 與 Black Sesame 表示其自駕晶片未受新 BIS 規則影響。"
+            },
+            "reason": "標題與正文均需僅根據 RSS 描述內容修正，去除未在描述中提及的限制影響等資訊。",
+            "new_title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響"
+          },
+          {
+            "title": "Anthropic 與 Arm 共同開發 AI 代理人硬體標準以支援實體裝置",
+            "verdict": "fix",
+            "returned": {
+              "title": "Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者",
+              "body": "Anthropic 正在將其 Model Hardware Standard (MHS) 從單一實驗室儀器擴展至網路化裝置群與低功耗晶片，Arm 共同開發此標準。"
+            },
+            "reason": "",
+            "new_title": "Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者"
+          },
+          {
+            "title": "Calibre 以 AI 加速半導體驗證與製造流程",
+            "verdict": "fix",
+            "returned": {
+              "title": "信任使 AI 加速在半導體工程中成為可能",
+              "body": "Calibre 使用 AI 加速半導體驗證與製造，同時維持工程師信賴的準確度與可靠性。"
+            },
+            "reason": "",
+            "new_title": "信任使 AI 加速在半導體工程中成為可能"
+          }
+        ],
+        "desc_only_sent": 4
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 1,
+        "removed": 0,
+        "chain_nodes_dropped": 2,
+        "chains_cleared": 1,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+            "action": "chain_node_removed",
+            "reason": "原文無：Nvidia｜Nvidia GPU 需求↓",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+            "action": "chain_node_removed",
+            "reason": "原文無：台積電｜台積電 AI 晶片產能↓",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+            "action": "chain_cleared",
+            "reason": "刪節點後剩 1 個，整條清空",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+            "action": "sentence_removed:body",
+            "reason": "原文無：美國｜Google 同意支付 10 億美元和解金，以解決美國聯邦貿易委員會指控其在 2025 年 5 月未取得家長同意即將 Gemini 兒童版（針對 13 歲以下使用者）預設開啟，且未充分通知家長或學校。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 4,
+        "filled": 3,
+        "removed": 1,
+        "items": [
+          {
+            "title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者",
+            "result": "removed",
+            "reason": "impact 英文詞 IoT 不在 title/body"
+          }
+        ]
+      },
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18T00:14:50.077397+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 57,
         "CSP/CapEx": 48,
         "App/AI": 24,
@@ -8552,828 +9393,6 @@
       },
       "date": "2026-12-05",
       "generated_at": "2026-12-05T00:13:30.837416+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 77,
-        "CSP/CapEx": 54,
-        "App/AI": 30,
-        "gnews-dc": 24,
-        "gnews-app": 21
-      },
-      "digest_filtered": 0,
-      "after_dedup": 194,
-      "buckets": {
-        "hw": 45,
-        "corp": 123,
-        "app": 12
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5075,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 45,
-          "full_text_total": 2,
-          "full_text_sent": 2,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 5892,
-          "dropped": 32
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5075,
-          "candidates": 123,
-          "full_text_total": 5,
-          "full_text_sent": 3,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 4911,
-          "dropped": 112
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 12,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 5253,
-          "dropped": 1
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 3,
-        "corp": 4,
-        "app": 3
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4873,
-          "completion_tokens": 1792,
-          "total_tokens": 6665
-        },
-        "corp": {
-          "prompt_tokens": 5116,
-          "completion_tokens": 1830,
-          "total_tokens": 6946
-        },
-        "app": {
-          "prompt_tokens": 4722,
-          "completion_tokens": 2043,
-          "total_tokens": 6765
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Amazon 斥資 75 億美元收購 Decart，強化 Trainium 晶片軟體優化",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "app",
-          "title": "Assuric 獲得 2.29 百萬歐元資金加速安全 AI 在醫療領域的採用",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：eu-startups.com"
-        },
-        {
-          "section": "app",
-          "title": "英國 AI 企業在印度啟動企業採用試點合作",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：tradersunion.com"
-        },
-        {
-          "section": "hw",
-          "title": "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 伺服器客戶因合規重新檢查面臨超過八週的出貨延遲",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "Amazon 斥資 75 億美元收購 Decart，強化 Trainium 晶片軟體優化",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "Meta 計畫向 Crux AI 租用 TPU，金額或達數百億美元",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "Amazon 斥資 75 億美元收購 Decart，強化 Trainium 晶片軟體優化",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise"
-        },
-        {
-          "section": "hw",
-          "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-          "gate": "downgrade_low_quality",
-          "action": "rating core→opp",
-          "reason": "rating core→opp"
-        },
-        {
-          "section": "corp",
-          "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-          "gate": "dedup_and_freshness_check",
-          "action": "rating core→opp",
-          "reason": "僅說明供應限制與未來營收目標，屬於持續性背景說明，未揭示新決策"
-        },
-        {
-          "section": "corp",
-          "title": "Amazon 斥資 75 億美元收購 Decart，強化 Trainium 晶片軟體優化",
-          "gate": "drop_stale_placeholders",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "hw",
-          "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：華為｜華為 AI 晶片 需求↑"
-        },
-        {
-          "section": "hw",
-          "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：台積電、聯電｜國產 AI 晶片供應商的晶圓代工需求↑，尤其是台積電與聯電的先進製程訂單可能受惠。"
-        },
-        {
-          "section": "hw",
-          "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：中國｜Nvidia 在中國市場的出貨量↓。"
-        },
-        {
-          "section": "corp",
-          "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：台積電｜台積電 先進製程產能↑"
-        },
-        {
-          "section": "corp",
-          "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：TSMC｜TSMC 及其他代工廠的先進製程需求將因 Qualcomm 訂單上升而 ↑，導致晶圓代工產能緊張。"
-        },
-        {
-          "section": "app",
-          "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-          "gate": "entity_gate",
-          "action": "sentence_removed:body",
-          "reason": "原文無：Verge｜Zocdoc 執行長 Oliver Kharraz 在 The Verge 的 podcast 中透露，Zocdoc 已開放 AI 代理人介面，並正規劃未來醫療預約可能更依賴 AI 代理人而非傳統網站。"
-        },
-        {
-          "section": "app",
-          "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：AWS、CDN、Azure｜Zocdoc 減少對傳統網站托管與 CDN 服務的需求，導致相關雲端基礎設施供應商（如 AWS、Azure）需求可能下降。"
-        },
-        {
-          "section": "app",
-          "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：Nvidia｜AI 代理人平台需要高效能運算資源，提升 GPU 供應鏈（如 Nvidia）出貨量。"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 3,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 3,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "feed_errors": [
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "gnews-chip",
-          "host": "news.google.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-04T00:01:31+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-04T00:01:31+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-04T00:01:31+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 7,
-          "dropped_unmatched": 3,
-          "sent": 1
-        },
-        "eetimes.com": {
-          "candidates": 6,
-          "dropped_unmatched": 2,
-          "sent": 3
-        },
-        "digitimes.com": {
-          "candidates": 20,
-          "dropped_unmatched": 9,
-          "sent": 11,
-          "final": 5
-        },
-        "theregister.com": {
-          "candidates": 11,
-          "dropped_unmatched": 6,
-          "sent": 1
-        },
-        "cnbc.com": {
-          "candidates": 17,
-          "dropped_unmatched": 4
-        },
-        "datacenterdynamics.com": {
-          "candidates": 16,
-          "sent": 3
-        },
-        "techcrunch.com": {
-          "candidates": 14,
-          "sent": 2,
-          "final": 1
-        },
-        "arstechnica.com": {
-          "candidates": 3,
-          "dropped_unmatched": 1
-        },
-        "theverge.com": {
-          "candidates": 9,
-          "sent": 2,
-          "final": 1
-        },
-        "gnews-dc": {
-          "candidates": 23
-        },
-        "gnews-app": {
-          "candidates": 21,
-          "sent": 5
-        },
-        "spectrum.ieee.org": {
-          "candidates": 2
-        },
-        "technologyreview.com": {
-          "candidates": 4,
-          "dropped_unmatched": 2
-        },
-        "datacenterknowledge.com": {
-          "candidates": 7,
-          "sent": 1
-        },
-        "tomshardware.com": {
-          "candidates": 14,
-          "dropped_unmatched": 1,
-          "sent": 5
-        },
-        "seekingalpha.com": {
-          "candidates": 4
-        },
-        "finance.biggo.com": {
-          "candidates": 1
-        },
-        "organiser.org": {
-          "candidates": 1
-        },
-        "tradersunion.com": {
-          "candidates": 1
-        },
-        "ajupress.com": {
-          "candidates": 1
-        },
-        "theasialive.com": {
-          "candidates": 1
-        },
-        "global.chinadaily.com.cn": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 5
-        },
-        "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 3,
-          "sent": 1
-        }
-      },
-      "ddg": 20,
-      "corp_layers": {
-        "candidates": {
-          "capex": 49,
-          "supply": 3,
-          "policy": 11,
-          "other": 60
-        },
-        "sent": {
-          "capex": 3,
-          "supply": 3,
-          "policy": 3,
-          "other": 2
-        }
-      },
-      "unmatched_dropped": 37,
-      "gnews_decode": {
-        "attempted": 9,
-        "ok": 9,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-04T00:01:34+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 2,
-        "thin_summary": 48,
-        "fetch_failed_desc_kept": 3,
-        "fail_reasons": {
-          "http_403": 4,
-          "error": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4964,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6434,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5075,
-          "est_prompt_tokens": 5175,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6745,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4807,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6017,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 35634,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 3,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 3,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 6,
-        "rewritten": 0,
-        "fetch_failed": 4,
-        "llm_failed": 0,
-        "alt_tried": 6,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": [],
-        "max_cards": 8,
-        "thin_total": 6,
-        "over_limit": 0,
-        "gn_queries": 11,
-        "ddgs_queries": 5,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 0,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 1,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "benzinga.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "nypost.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "straitstimes.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "upi.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "msn.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "firstpost.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "kotakneo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "wisevoter.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "techtimes.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "mobileworldlive.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "tradingview.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "digg.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "neoteo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "aiweekly.co",
-            "stage": "ddgs"
-          },
-          {
-            "host": "kucoin.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "runtimewire.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "finance.yahoo.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "tbsnews.net",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ctvnews.ca",
-            "stage": "gnews_source"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 9,
-        "unknown_host": 0,
-        "low_authority": 2,
-        "replaced": 0,
-        "removed": 2,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": [
-          "eu-startups.com",
-          "tradersunion.com"
-        ]
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "Assuric 獲得 2.29 百萬歐元資金加速安全 AI 在醫療領域的採用": "來源網域不可信且找不到可信替代來源：eu-startups.com",
-          "英國 AI 企業在印度啟動企業採用試點合作": "來源網域不可信且找不到可信替代來源：tradersunion.com"
-        },
-        "enforce_desc_only": {
-          "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制": "素材只有 RSS 描述，core 上限 opp",
-          "Nvidia 伺服器客戶因合規重新檢查面臨超過八週的出貨延遲": "素材只有 RSS 描述，core 上限 opp",
-          "Amazon 斥資 75 億美元收購 Decart，強化 Trainium 晶片軟體優化": "素材只有 RSS 描述，core 上限 opp",
-          "Meta 計畫向 Crux AI 租用 TPU，金額或達數百億美元": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片": "body 數字無原文出處：2023 年"
-        }
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 8,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 1,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "jsonld": 5,
-          "feed": 1,
-          "url": 1,
-          "meta": 1
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "desc_only_cards": {
-        "marked": 5,
-        "downgraded": 4,
-        "body_trimmed": 0,
-        "scrubbed": 4
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 1,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-            "reason": "body 數字無原文出處：2023 年",
-            "removed": false
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 5,
-        "validate_impact": 4
-      },
-      "dedup_audit": [
-        {
-          "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-          "section": "corp",
-          "action": "downgraded",
-          "matched_title": null,
-          "reason": "僅說明供應限制與未來營收目標，屬於持續性背景說明，未揭示新決策"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 7,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 4,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 7,
-        "ok": 4,
-        "fixed": 3,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1852,
-          1754,
-          1647
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1778,
-            "completion_tokens": 789,
-            "total_tokens": 2567
-          },
-          {
-            "prompt_tokens": 1693,
-            "completion_tokens": 539,
-            "total_tokens": 2232
-          },
-          {
-            "prompt_tokens": 1585,
-            "completion_tokens": 93,
-            "total_tokens": 1678
-          }
-        ],
-        "items": [
-          {
-            "title": "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制",
-            "verdict": "fix",
-            "returned": {
-              "title": "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制",
-              "body": "美國參議院銀行委員會於 12 月 2 日表示，商務部長 Howard Lutnick 將於 12 月 17 日接受參議員質詢，主題聚焦 Nvidia 晶片出口管制。"
-            },
-            "reason": "body 含有未於 RSS 描述中出現的「閉門會議」等資訊，需刪除。",
-            "new_title": "美國商務部長 Lutnick 將於 12 月 17 日接受參議院質詢，聚焦 Nvidia 晶片出口管制"
-          },
-          {
-            "title": "Meta 計畫向 Crux AI 租用 TPU，金額或達數百億美元",
-            "verdict": "fix",
-            "returned": {
-              "title": "Meta 計畫向 Crux AI 租用 TPU，金額或達數十億美元",
-              "body": "Meta 正在與 AI 基礎設施供應商 Crux AI 談判租用 TPU，交易金額可能高達數十億美元。"
-            },
-            "reason": "原文僅提及金額可能達數十億美元，非數百億美元。",
-            "new_title": "Meta 計畫向 Crux AI 租用 TPU，金額或達數十億美元"
-          },
-          {
-            "title": "參議員 Warren 批評 Nvidia CEO 黃仁勳在中國晶片銷售與特朗普關係",
-            "verdict": "fix",
-            "returned": {
-              "title": "參議員 Warren 批評 Nvidia CEO 黃仁勳在中國晶片銷售與特朗普關係",
-              "body": "美國參議員 Elizabeth Warren（D-MA）指責 Nvidia CEO 黃仁勳在中國晶片銷售以及與前總統特朗普的關係上存在問題，並將此議題框架為國家安全與政治風險。"
-            },
-            "reason": "原文未提及資訊披露問題，需刪除相關內容。",
-            "new_title": "參議員 Warren 批評 Nvidia CEO 黃仁勳在中國晶片銷售與特朗普關係"
-          }
-        ],
-        "desc_only_sent": 4
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 3,
-        "removed": 0,
-        "chain_nodes_dropped": 2,
-        "chains_cleared": 0,
-        "sentences_dropped": 6,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-            "action": "chain_node_removed",
-            "reason": "原文無：華為｜華為 AI 晶片 需求↑",
-            "removed": false
-          },
-          {
-            "sec": "hw",
-            "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：台積電、聯電｜國產 AI 晶片供應商的晶圓代工需求↑，尤其是台積電與聯電的先進製程訂單可能受惠。",
-            "removed": false
-          },
-          {
-            "sec": "hw",
-            "title": "美國限制先進 AI 晶片出口，騰訊、阿里巴巴與字節跳動轉向國產 AI 晶片",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：中國｜Nvidia 在中國市場的出貨量↓。",
-            "removed": false
-          },
-          {
-            "sec": "corp",
-            "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-            "action": "chain_node_removed",
-            "reason": "原文無：台積電｜台積電 先進製程產能↑",
-            "removed": false
-          },
-          {
-            "sec": "corp",
-            "title": "Qualcomm 受供應限制，難以滿足 2027 財年 50 億美元資料中心晶片需求",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：TSMC｜TSMC 及其他代工廠的先進製程需求將因 Qualcomm 訂單上升而 ↑，導致晶圓代工產能緊張。",
-            "removed": false
-          },
-          {
-            "sec": "app",
-            "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-            "action": "sentence_removed:body",
-            "reason": "原文無：Verge｜Zocdoc 執行長 Oliver Kharraz 在 The Verge 的 podcast 中透露，Zocdoc 已開放 AI 代理人介面，並正規劃未來醫療預約可能更依賴 AI 代理人而非傳統網站。",
-            "removed": false
-          },
-          {
-            "sec": "app",
-            "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：AWS、CDN、Azure｜Zocdoc 減少對傳統網站托管與 CDN 服務的需求，導致相關雲端基礎設施供應商（如 AWS、Azure）需求可能下降。",
-            "removed": false
-          },
-          {
-            "sec": "app",
-            "title": "Zocdoc CEO 預備 AI 代理人時代，網站重要性下降",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：Nvidia｜AI 代理人平台需要高效能運算資源，提升 GPU 供應鏈（如 Nvidia）出貨量。",
-            "removed": false
-          }
-        ]
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "date": "2026-12-04",
-      "generated_at": "2026-12-04T00:12:34.233459+08:00"
     }
   ]
 }
