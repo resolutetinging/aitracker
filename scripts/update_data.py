@@ -4590,6 +4590,21 @@ def _gate_snapshot(data):
                 snap[id(item)] = (sec, item, item.get('rating'), (item.get('source') or '').strip())
     return snap
 
+def _gate_item_url(item, snap_src=''):
+    """12-17：閘門紀錄帶卡片原始來源網址（日後追查誤刪用）。優先用快照時的 source，
+    其次 validate_sources 清空前記下的原網址；只回傳字串，取不到回空字串。"""
+    try:
+        u = snap_src if isinstance(snap_src, str) else ''
+        if not u.strip() and isinstance(item, dict):
+            s = item.get('source')
+            u = s if isinstance(s, str) else ''
+            if not u.strip():
+                o = _ORIG_SOURCES.get(id(item)) or ''
+                u = o if isinstance(o, str) else ''
+        return u.strip()
+    except Exception:
+        return ''
+
 def _gate_reason(gate, title, action):
     """盡量帶出該關自己記的理由；沒有就回傳通用說明。"""
     try:
@@ -4637,7 +4652,8 @@ def _run_gate(name, fn, data, *args):
                 else:
                     continue
             events.append({'section': sec, 'title': title[:60], 'gate': name,
-                           'action': action, 'reason': _gate_reason(name, title, action)})
+                           'action': action, 'reason': _gate_reason(name, title, action),
+                           'url': _gate_item_url(item, src)})
         for ev in events:
             if len(log) < GATE_LOG_MAX:
                 log.append(ev)
@@ -5454,12 +5470,13 @@ def scope_expanded(sentence, ctx, title=''):
                         out.append(msg)
     return out
 
-def _eg_log(sec, title, action, reason):
+def _eg_log(sec, title, action, reason, url=''):
     try:
         log = RUN_STATS.setdefault('gate_removed', [])
         if len(log) < GATE_LOG_MAX:
             log.append({'section': sec, 'title': (title or '')[:60], 'gate': 'entity_gate',
-                        'action': action, 'reason': (reason or '')[:120]})
+                        'action': action, 'reason': (reason or '')[:120],
+                        'url': url if isinstance(url, str) else ''})
     except Exception:
         pass
 
@@ -5538,7 +5555,7 @@ def entity_gate(data, news_by_cat):
                         body_ev = next((r for a, r in events if a.endswith(':body')), events[0][1])
                         _gate_reason_set('entity_gate', title, 'body 全部句子含原文沒有的實體或範圍擴大：' + body_ev)
                     for action, reason in events:
-                        _eg_log(sec, title, action, reason)
+                        _eg_log(sec, title, action, reason, _gate_item_url(item))
                         if len(stats['items']) < 30:
                             stats['items'].append({'sec': sec, 'title': title[:60], 'action': action,
                                                    'reason': reason[:120], 'removed': removed})
@@ -5892,7 +5909,8 @@ def future_date_gate(data, news_by_cat=None):
                             log = RUN_STATS.setdefault('gate_removed', [])
                             if len(log) < GATE_LOG_MAX:
                                 log.append({'section': sec, 'title': title[:60], 'gate': 'future_date_gate',
-                                            'action': f'sentence_removed:{field}', 'reason': reason[:120]})
+                                            'action': f'sentence_removed:{field}', 'reason': reason[:120],
+                                            'url': _gate_item_url(item)})
                         except Exception:
                             pass
                         if len(stats['items']) < 30:
