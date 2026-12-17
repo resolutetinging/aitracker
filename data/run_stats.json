@@ -2,57 +2,57 @@
   "runs": [
     {
       "feeds": {
-        "Semiconductor": 55,
-        "CSP/CapEx": 45,
+        "Semiconductor": 57,
+        "CSP/CapEx": 48,
         "App/AI": 24,
-        "gnews-chip": 20,
+        "gnews-chip": 24,
         "gnews-dc": 25,
         "gnews-app": 19
       },
       "digest_filtered": 1,
-      "after_dedup": 176,
+      "after_dedup": 186,
       "buckets": {
-        "hw": 35,
-        "corp": 129,
-        "app": 8
+        "hw": 34,
+        "corp": 139,
+        "app": 10
       },
       "news_char_budget": {
         "hw": 6000,
-        "corp": 5234,
+        "corp": 5292,
         "app": 6000
       },
       "news_context": {
         "hw": {
           "mode": "pack",
           "budget": 6000,
-          "candidates": 35,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 12,
+          "candidates": 34,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 11,
           "partial_cut": 0,
-          "chars_sent": 5836,
+          "chars_sent": 5757,
           "dropped": 23
         },
         "corp": {
           "mode": "pack",
-          "budget": 5234,
-          "candidates": 129,
-          "full_text_total": 4,
+          "budget": 5292,
+          "candidates": 139,
+          "full_text_total": 5,
           "full_text_sent": 3,
-          "sent": 13,
+          "sent": 12,
           "partial_cut": 0,
-          "chars_sent": 5234,
-          "dropped": 116
+          "chars_sent": 5139,
+          "dropped": 127
         },
         "app": {
           "mode": "pack",
           "budget": 6000,
-          "candidates": 8,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 8,
+          "candidates": 10,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 10,
           "partial_cut": 0,
-          "chars_sent": 4247,
+          "chars_sent": 4883,
           "dropped": 0
         }
       },
@@ -60,88 +60,73 @@
       "llm_items": {
         "hw": 2,
         "corp": 4,
-        "app": 2
+        "app": 1
       },
       "llm_usage": {
         "hw": {
-          "prompt_tokens": 4950,
-          "completion_tokens": 1329,
-          "total_tokens": 6279
+          "prompt_tokens": 4942,
+          "completion_tokens": 1431,
+          "total_tokens": 6373
         },
         "corp": {
-          "prompt_tokens": 5204,
-          "completion_tokens": 1825,
-          "total_tokens": 7029
+          "prompt_tokens": 5216,
+          "completion_tokens": 2136,
+          "total_tokens": 7352
         },
         "app": {
-          "prompt_tokens": 4515,
-          "completion_tokens": 1238,
-          "total_tokens": 5753
+          "prompt_tokens": 4801,
+          "completion_tokens": 586,
+          "total_tokens": 5387
         }
       },
       "gate_removed": [
         {
           "section": "hw",
-          "title": "Nvidia 因美國出口規範暫停向中國出貨多款 AI 晶片",
-          "gate": "enforce_headline_only",
-          "action": "rating core→opp",
-          "reason": "素材只有標題，core 上限 opp"
+          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared",
+          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
+        },
+        {
+          "section": "hw",
+          "title": "SpaceX 與 Broadcom 合作於台積電打造 AI 晶片，預計 2028 年中量產",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：aiweekly.co",
+          "url": "https://aiweekly.co/alerts/spacex-enlists-broadcom-for-ai-chip-at-tsmc-eyeing-mid-2028"
         },
         {
           "section": "corp",
-          "title": "STMicroelectronics 與 Amazon 簽署多億美元 AI 資料中心激光晶片供應合約",
+          "title": "SpaceX 與 Broadcom 合作開發 AI 晶片，預計 2028 年中量產",
           "gate": "deepen_thin_cards",
           "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：wtvbam.com"
+          "reason": "來源網域不可信且找不到可信替代來源：aiweekly.co",
+          "url": "https://aiweekly.co/alerts/spacex-enlists-broadcom-for-ai-chip-at-tsmc-eyeing-mid-2028"
         },
         {
-          "section": "corp",
-          "title": "UMC 與 Silicon Box 展示 AI 晶片面板級封裝技術",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：grafa.com"
-        },
-        {
-          "section": "app",
-          "title": "Polsinelli 法律事務所導入 Thomson Reuters CoCounsel Legal AI",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：thomsonreuters.com"
-        },
-        {
-          "section": "app",
-          "title": "大型醫院廣泛使用 AI 進行帳單與保險理賠",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信（超出權威性名額未搜尋）：healthcaredive.com"
-        },
-        {
-          "section": "corp",
-          "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
+          "section": "hw",
+          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
           "gate": "enforce_desc_only",
           "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 因美國出口規範暫停向中國出貨多款 AI 晶片",
-          "gate": "numeric_gate",
-          "action": "removed",
-          "reason": "body 數字無原文出處：5000、6000"
-        },
-        {
-          "section": "hw",
-          "title": "美國將背面電源交付技術列入 AI 晶片出口管制清單，台灣除外",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆報導美國對背面電源交付技術的出口管制政策，屬同一事件"
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
         },
         {
           "section": "corp",
-          "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
-          "gate": "analysis_fill",
-          "action": "removed",
-          "reason": "impact 英文詞 IT 不在 title/body"
+          "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.datacenterdynamics.com/en/news/anthropic-signs-15-year-lease-for-macaquire-data-center-in-sydney-australia/"
+        },
+        {
+          "section": "hw",
+          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise",
+          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
         }
       ],
       "llm_failed": {
@@ -157,7 +142,7 @@
         },
         "corp": {
           "core": 1,
-          "opp": 0,
+          "opp": 2,
           "noise": 0
         },
         "app": {
@@ -166,13 +151,13 @@
           "noise": 1
         }
       },
-      "placeholders": 2,
+      "placeholders": 1,
       "feed_errors": [
         {
           "label": "Semiconductor",
           "host": "www.digitimes.com",
           "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 39, column 49; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
+          "detail": "not well-formed (invalid token): line 226, column 49; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
         },
         {
           "label": "App/AI",
@@ -190,60 +175,61 @@
       "gnews_feed_times": [
         {
           "label": "gnews-chip",
-          "at": "2026-12-17T00:00:49+08:00"
+          "at": "2026-12-17T09:47:28+08:00"
         },
         {
           "label": "gnews-dc",
-          "at": "2026-12-17T00:00:50+08:00"
+          "at": "2026-12-17T09:47:28+08:00"
         },
         {
           "label": "gnews-app",
-          "at": "2026-12-17T00:00:50+08:00"
+          "at": "2026-12-17T09:47:29+08:00"
         }
       ],
       "source_funnel": {
         "semiengineering.com": {
-          "candidates": 7,
-          "dropped_unmatched": 3
+          "candidates": 5,
+          "dropped_unmatched": 2
         },
         "eetimes.com": {
-          "candidates": 3,
+          "candidates": 4,
           "dropped_unmatched": 2,
-          "sent": 1
+          "sent": 2
         },
         "theregister.com": {
-          "candidates": 10,
-          "dropped_unmatched": 3,
+          "candidates": 11,
+          "dropped_unmatched": 1,
           "sent": 3
         },
         "cnbc.com": {
-          "candidates": 15,
+          "candidates": 17,
           "dropped_unmatched": 4,
           "sent": 3,
           "final": 1
         },
         "datacenterdynamics.com": {
-          "candidates": 12,
-          "sent": 3
+          "candidates": 14,
+          "sent": 6,
+          "final": 2
         },
         "techcrunch.com": {
-          "candidates": 11,
-          "sent": 1
+          "candidates": 11
         },
         "theverge.com": {
-          "candidates": 7,
+          "candidates": 8,
           "dropped_unmatched": 1
         },
         "gnews-chip": {
-          "candidates": 20,
-          "sent": 9
+          "candidates": 24,
+          "sent": 5
         },
         "gnews-dc": {
-          "candidates": 23
+          "candidates": 25,
+          "sent": 2
         },
         "gnews-app": {
           "candidates": 19,
-          "sent": 4
+          "sent": 5
         },
         "spectrum.ieee.org": {
           "candidates": 4,
@@ -259,102 +245,108 @@
         "tomshardware.com": {
           "candidates": 17,
           "dropped_unmatched": 3,
-          "sent": 7
+          "sent": 6
         },
-        "ainvest.com": {
-          "candidates": 2,
-          "dropped_unmatched": 1
-        },
-        "techtarget.com": {
+        "investinglive.com": {
           "candidates": 1
         },
-        "economictimes.indiatimes.com": {
+        "seekingalpha.com": {
           "candidates": 1
         },
-        "streetinsider.com": {
+        "inkl.com": {
           "candidates": 1
         },
-        "finance.yahoo.com": {
-          "candidates": 2,
-          "dropped_unmatched": 2
+        "markets.businessinsider.com": {
+          "candidates": 1
+        },
+        "askfuzz.ai": {
+          "candidates": 1,
+          "sent": 1
         },
         "discoveryalert.com": {
           "candidates": 1
         },
+        "ainvest.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 1
+        },
+        "tradingkey.com": {
+          "candidates": 1
+        },
         "企業採用": {
           "candidates": 5,
-          "dropped_unmatched": 4
+          "dropped_unmatched": 3
         },
         "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 1,
-          "sent": 2
+          "candidates": 3,
+          "dropped_unmatched": 3
         }
       },
-      "ddg": 19,
+      "ddg": 18,
       "corp_layers": {
         "candidates": {
-          "capex": 37,
-          "supply": 9,
-          "policy": 8,
-          "other": 75
+          "capex": 41,
+          "supply": 10,
+          "policy": 12,
+          "other": 76
         },
         "sent": {
-          "supply": 3,
-          "capex": 3,
-          "policy": 4,
-          "other": 3
+          "capex": 4,
+          "supply": 4,
+          "policy": 2,
+          "other": 2
         }
       },
-      "unmatched_dropped": 31,
+      "unmatched_dropped": 27,
       "gnews_decode": {
-        "attempted": 15,
-        "ok": 14,
-        "failed": 1,
-        "rate_limited": true,
-        "skipped": 11,
+        "attempted": 12,
+        "ok": 12,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
         "skipped_cap": 0,
         "backoff_count": 0,
         "backoff_wait_sec": 0,
-        "started_at": "2026-12-17T00:00:53+08:00"
+        "started_at": "2026-12-17T09:47:33+08:00"
       },
       "headline_only": {
-        "fetch_failed": 3,
+        "fetch_failed": 1,
         "thin_summary": 64,
         "fetch_failed_desc_kept": 0,
         "fail_reasons": {
-          "http_401": 1,
-          "video_page": 1,
           "http_403": 1
         }
       },
       "main_call_estimate": {
         "hw": {
           "news_char_budget": 6000,
-          "est_prompt_tokens": 4977,
+          "est_prompt_tokens": 4957,
           "est_completion_tokens": 1170,
           "safety": 300,
-          "est_total_tokens": 6447,
+          "est_total_tokens": 6427,
           "target": 6800
         },
         "corp": {
-          "news_char_budget": 5234,
-          "est_prompt_tokens": 5229,
+          "news_char_budget": 5292,
+          "est_prompt_tokens": 5194,
           "est_completion_tokens": 1270,
           "safety": 300,
-          "est_total_tokens": 6799,
+          "est_total_tokens": 6764,
           "target": 6800
         },
         "app": {
           "news_char_budget": 6000,
-          "est_prompt_tokens": 4593,
+          "est_prompt_tokens": 4744,
           "est_completion_tokens": 910,
           "safety": 300,
-          "est_total_tokens": 5803,
+          "est_total_tokens": 5954,
           "target": 6800
         }
       },
-      "llm_tokens_total": 30313,
+      "llm_tokens_total": 31838,
       "retry": {
         "hw": {
           "tried": false,
@@ -390,169 +382,87 @@
           "noise": 0
         },
         "app": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "gate_reasons": {
-        "enforce_headline_only": {
-          "Nvidia 因美國出口規範暫停向中國出貨多款 AI 晶片": "素材只有標題，core 上限 opp"
-        },
-        "deepen_thin_cards": {
-          "大型醫院廣泛使用 AI 進行帳單與保險理賠": "來源網域不可信（超出權威性名額未搜尋）：healthcaredive.com",
-          "STMicroelectronics 與 Amazon 簽署多億美元 AI 資料中心激光晶片供應合約": "來源網域不可信且找不到可信替代來源：wtvbam.com",
-          "Polsinelli 法律事務所導入 Thomson Reuters CoCounsel Legal AI": "來源網域不可信且找不到可信替代來源：thomsonreuters.com",
-          "UMC 與 Silicon Box 展示 AI 晶片面板級封裝技術": "來源網域不可信且找不到可信替代來源：grafa.com"
-        },
-        "enforce_desc_only": {
-          "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "Nvidia 因美國出口規範暫停向中國出貨多款 AI 晶片": "body 數字無原文出處：5000、6000"
-        },
-        "analysis_fill": {
-          "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議": "impact 英文詞 IT 不在 title/body"
+          "core": 0,
+          "opp": 0,
+          "noise": 1
         }
       },
       "headline_only_cards": {
-        "marked": 1,
-        "downgraded": 1,
-        "body_trimmed": 1,
+        "marked": 0,
+        "downgraded": 0,
         "scrubbed": 0
       },
       "deepen": {
-        "candidates": 6,
+        "candidates": 5,
         "rewritten": 1,
         "fetch_failed": 2,
         "llm_failed": 0,
-        "alt_tried": 5,
+        "alt_tried": 4,
         "alt_found": 0,
         "alt_used": 0,
         "alt_sources": [],
         "max_cards": 8,
         "thin_total": 3,
         "over_limit": 0,
-        "gn_queries": 10,
-        "ddgs_queries": 5,
+        "gn_queries": 3,
+        "ddgs_queries": 4,
         "alt_by_stage": {
           "materials": 0,
           "gnews": 0,
           "ddgs": 0
         },
-        "alt_rejected_date": 1,
+        "alt_rejected_date": 0,
         "alt_title_rejected": 0,
         "alt_title_kept_old": 0,
         "alt_rejected_domain": [
-          {
-            "host": "thestar.com.my",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "money.usnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "investing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "galvnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "the-european.eu",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "theolympian.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "heraldsun.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "tradingview.com",
-            "stage": "gnews_source"
-          },
           {
             "host": "finance.biggo.com",
             "stage": "gnews_source"
           },
           {
-            "host": "news.futunn.com",
+            "host": "fourweekmba.com",
             "stage": "gnews_source"
           },
           {
-            "host": "lufkindailynews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "finance.yahoo.com",
+            "host": "briefs.co",
             "stage": "ddgs"
-          },
-          {
-            "host": "thenews.com.pk",
-            "stage": "ddgs"
-          },
-          {
-            "host": "webwire.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "technode.global",
-            "stage": "materials"
-          },
-          {
-            "host": "evertiq.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "streetinsider.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "joplinglobe.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "mlq.ai",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "eeherald.com",
-            "stage": "gnews_source"
           }
         ]
       },
       "source_authority": {
-        "checked": 8,
+        "checked": 5,
         "unknown_host": 0,
-        "low_authority": 4,
+        "low_authority": 2,
         "replaced": 0,
-        "removed": 3,
-        "removed_unsearched": 1,
+        "removed": 2,
+        "removed_unsearched": 0,
         "max_cards": 3,
         "hosts": [
-          "wtvbam.com",
-          "grafa.com",
-          "thomsonreuters.com",
-          "healthcaredive.com"
+          "aiweekly.co",
+          "aiweekly.co"
         ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "SpaceX 與 Broadcom 合作於台積電打造 AI 晶片，預計 2028 年中量產": "來源網域不可信且找不到可信替代來源：aiweekly.co",
+          "SpaceX 與 Broadcom 合作開發 AI 晶片，預計 2028 年中量產": "來源網域不可信且找不到可信替代來源：aiweekly.co"
+        },
+        "enforce_desc_only": {
+          "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能": "素材只有 RSS 描述，core 上限 opp",
+          "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶": "素材只有 RSS 描述，core 上限 opp"
+        }
       },
       "stale_source": {
         "days": 14,
         "checked": 4,
         "removed": 0,
         "unknown_original": 0,
-        "fetched_for_date": 1,
+        "fetched_for_date": 3,
         "alt_rejected_stale": 0,
         "alt_rejected_unknown": 0,
         "by_how": {
-          "meta": 1,
-          "url": 2,
-          "feed": 1
+          "feed": 3,
+          "url": 1
         },
         "samples": [],
         "unknown_samples": [],
@@ -560,47 +470,32 @@
         "body_old_samples": []
       },
       "desc_only_cards": {
-        "marked": 1,
-        "downgraded": 1,
+        "marked": 3,
+        "downgraded": 2,
         "body_trimmed": 0,
-        "scrubbed": 1
+        "scrubbed": 3
       },
       "numeric_gate": {
         "runs": 2,
-        "removed": 1,
-        "sentences_dropped": 1,
+        "removed": 0,
+        "sentences_dropped": 0,
         "contradiction_removed": 0,
         "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Nvidia 因美國出口規範暫停向中國出貨多款 AI 晶片",
-            "reason": "body 數字無原文出處：5000、6000",
-            "removed": true
-          }
-        ]
+        "items": []
       },
       "scrub_skipped": {
-        "fix_chains": 1,
-        "validate_impact": 1
+        "fix_chains": 3,
+        "validate_impact": 2
       },
-      "dedup_audit": [
-        {
-          "title": "美國將背面電源交付技術列入 AI 晶片出口管制清單，台灣除外",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "美國對背面電源交付 EDA 工具與製程配方實施全球出口管制",
-          "reason": "兩篇皆報導美國對背面電源交付技術的出口管制政策，屬同一事件"
-        }
-      ],
+      "dedup_audit": [],
       "fact_audit": {
         "mode": "enforce",
-        "checked": 2,
+        "checked": 3,
         "suspect_cards": 0,
         "tense_flags": 0,
         "no_material": 0,
         "low_coverage": {
-          "checked": 1,
+          "checked": 2,
           "suspect_cards": 0,
           "skipped_enforce": 0
         },
@@ -608,55 +503,47 @@
         "title_suspect_cards": 0,
         "removed": 0,
         "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
-            "source": "https://www.datacenterdynamics.com/en/news/aws-signs-agreement-to-establish-100mw-of-data-center-capacity-in-singapore/",
-            "rating": "opp",
-            "coverage": "low_coverage",
-            "suspects": [],
-            "undetermined": [
-              "100 兆"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          }
-        ]
+        "items": []
       },
       "llm_fact_check": {
         "enabled": true,
-        "calls": 1,
+        "calls": 2,
         "failed_calls": 0,
-        "checked": 2,
-        "ok": 1,
+        "checked": 4,
+        "ok": 3,
         "fixed": 1,
         "dropped": 0,
         "missing": 0,
         "skipped_over_budget": 0,
         "est_prompt_tokens": [
-          1868
+          1378,
+          2049
         ],
         "usage": [
           {
-            "prompt_tokens": 1755,
-            "completion_tokens": 436,
-            "total_tokens": 2191
+            "prompt_tokens": 1413,
+            "completion_tokens": 320,
+            "total_tokens": 1733
+          },
+          {
+            "prompt_tokens": 1933,
+            "completion_tokens": 223,
+            "total_tokens": 2156
           }
         ],
         "items": [
           {
-            "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
+            "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
             "verdict": "fix",
             "returned": {
-              "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
-              "body": "AWS 簽署協議，在新加坡建立 100 兆瓦的資料中心容量，協議簽署對象為新加坡經濟發展局。"
+              "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
+              "body": "TSMC 的 226 億美元德州晶圓廠正推動美國晶圓製造更深入 AI 驅動的擴張，與 Samsung 及 SpaceX 同屬本土供應鏈布局。"
             },
-            "reason": "body 包含未於 RSS 描述中出現的資訊，已修正為僅保留描述內容。",
-            "new_title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議"
+            "reason": "BODY 包含未於 RSS 描述中出現的資訊，需僅保留描述內容，且限制為最多兩句。",
+            "new_title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能"
           }
         ],
-        "desc_only_sent": 1
+        "desc_only_sent": 3
       },
       "entity_gate": {
         "runs": 1,
@@ -681,19 +568,24 @@
         "items": []
       },
       "analysis_fill": {
-        "tried": 1,
-        "filled": 0,
-        "removed": 1,
+        "tried": 2,
+        "filled": 2,
+        "removed": 0,
         "items": [
           {
-            "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心建設協議",
-            "result": "removed",
-            "reason": "impact 英文詞 IT 不在 title/body"
+            "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發",
+            "result": "filled",
+            "reason": "補：impact、insight"
           }
         ]
       },
       "date": "2026-12-17",
-      "generated_at": "2026-12-17T00:12:12.184168+08:00"
+      "generated_at": "2026-12-17T09:59:48.182923+08:00"
     },
     {
       "feeds": {

@@ -4,24 +4,25 @@
     "is_sunday": false,
     "hw": [
       {
-        "title": "今日無相關晶片新聞",
-        "layer": "",
-        "body": "今日無相關晶片新聞。",
+        "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
+        "layer": "capacity_commitment",
+        "body": "TSMC 的 226 億美元德州晶圓廠正推動美國晶圓製造更深入 AI 驅動的擴張，與 Samsung 及 SpaceX 同屬本土供應鏈布局。",
         "impact": "",
         "rating": "noise",
         "insight": "",
-        "source_label": "",
-        "source": ""
+        "source_label": "—",
+        "source": "",
+        "desc_only": true
       }
     ],
     "corp": [
       {
-        "title": "Apple 與 Micron 簽署 85 億美元記憶體供應協議",
+        "title": "Apple 與 Micron 簽署 85 億美元記憶體合約，供應美國弗吉尼亞廠製造的手機調變器專用記憶體",
         "layer": "supply chain",
-        "body": "Apple 與 Micron 簽署 85 億美元記憶體供應協議，Micron 將於其位於維吉尼亞的工廠為 Apple 的行動調變器製造專用記憶體，預計 2028 年開始投產，並將在當地創造超過 3,100 個工作機會。",
-        "impact": "此協議將提升美國記憶體產能，支援 Apple 手機調變器的記憶體需求，進一步緩解全球記憶體短缺對終端消費電子的壓力，同時帶動維吉尼亞地區就業與相關供應鏈上游的原料需求上升。",
+        "body": "Apple 與 Micron 簽署 85 億美元記憶體合約，Micron 將於弗吉尼亞廠製造供手機調變器使用的專用記憶體，預計 2028 年開始投產，將創造逾 3,100 個就業機會。",
+        "impact": "Micron 在美國的記憶體產能提升，將直接供應 Apple 手機調變器所需記憶體，降低對海外供應的依賴，並因產能擴張帶動當地就業↑，進一步支撐美國高階硬體製造供應鏈。",
         "rating": "core",
-        "insight": "投資者可關注美國記憶體供應鏈的擴張與相關企業的成長機會。",
+        "insight": "投資者可關注美國記憶體供應鏈擴張帶來的成長機會。",
         "source_label": "CNBC",
         "source": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
         "chain": [
@@ -30,106 +31,99 @@
             "type": "up"
           },
           {
-            "label": "維吉尼亞 工廠就業↑",
+            "label": "Apple 手機調變器供應↑",
             "type": "up"
           },
           {
-            "label": "Apple 手機調變器 記憶體供應↑",
+            "label": "Virginia 地區就業↑",
             "type": "up"
           }
         ]
       },
       {
-        "title": "聯電與 Silicon Box 合作推進 AI 晶片面板級封裝",
-        "layer": "supply chain",
-        "body": "聯電 (UMC) 表示，將與新加坡的 Silicon Box 合作，推進面板級封裝技術的商業化，以緩解 AI 晶片的產能限制。合作結合 Silicon Box 的面板級重分佈層中介層平台，以及聯電的矽橋與深溝槽電容 (DTC) 技術，並在 Silicon Box 的新加坡廠擴大生產。",
-        "impact": "聯電的 DTC 技術有機會讓營收從成熟製程擴展到 AI 市場 (↑)；Silicon Box 表示可在維持高良率下提高產量 (↑)，AI 晶片客戶能把中介層封裝設計轉入其產能。",
+        "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
+        "layer": "capex",
+        "body": "Anthropic 與 IC3 SuperWest 簽訂為期 15 年的租約，將成為悉尼 Macaquire 資料中心的唯一租戶。此資料中心位於澳洲悉尼，預計提供大規模 AI 訓練與推論算力。",
+        "impact": "Anthropic 簽署 15 年租約成為唯一租戶，可能提升資料中心的算力需求，進而帶動上游 AI 伺服器、晶片與電力供應的需求 ↑；同時因為租約長期且獨占，其他潛在租戶的進入機會下降，可能使同區域的競爭租賃需求 ↓。",
         "rating": "opp",
-        "insight": "留意聯電先進封裝業務進展；聯電預期 2029 年 AI 相關業務將占整體營收逾 25%。",
-        "source_label": "Taipei Times",
-        "source": "https://www.taipeitimes.com/News/biz/archives/2026/12/17/2003869585"
+        "insight": "長期且獨占的 AI 訓練算力需求，可能使相關硬體與能源供應鏈受惠。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/anthropic-signs-15-year-lease-for-macaquire-data-center-in-sydney-australia/",
+        "thin_source": true,
+        "desc_only": true
       },
       {
-        "title": "意法半導體與 AWS 簽署第二份雷射晶片供應合約",
-        "layer": "supply chain",
-        "body": "意法半導體 (STMicroelectronics) 宣布與 AWS 達成第二份多年期、金額達數十億美元的合作，供應雲端光互連用的雷射產品。意法將以其製程研發、產品設計與量產能力，開發並大量供應 AI 資料中心用的 InP CW 雷射產品，並向 AWS 發行最多 1,360 萬股普通股的認股權證。",
-        "impact": "意法半導體成為 AWS 光互連平台的策略供應商 (↑)；認股權證將依 AWS 採購雷射產品的付款額分批生效，AWS 可在七年內以每股 40.7966 美元的初始行使價行使。",
+        "title": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發",
+        "layer": "policy",
+        "body": "美國能源部宣布提供 1910 萬美元資金，資助包括 GridCARE 與 Google 背書的 Tapestry 在內的多個項目，推動 AI 技術在電網互聯與管理上的應用。資金將用於開發 AI 演算法與實驗平台，以提升電網的即時調度與可靠性。",
+        "impact": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發，可能提升 AI 演算法與平台在電網即時調度的應用，帶動上游 AI 軟硬體供應與電網設備升級需求 ↑；若技術成熟，傳統電網管理方式的需求可能下降，相關維護與人力成本 ↓。",
         "rating": "opp",
-        "insight": "留意意法半導體雷射產品的量產進度與 AWS 採購金額。",
-        "source_label": "STMicroelectronics (SEC 6-K)",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000932787/000094787126001106/ss7174419_6k-2.htm"
-      },
-      {
-        "title": "AWS 與新加坡經濟發展局簽署 100MW 資料中心容量備忘錄",
-        "layer": "CapEx & infrastructure",
-        "body": "AWS 與新加坡經濟發展局 (EDB) 簽署備忘錄 (MOU)，擬再配置 100MW 的資料中心容量給 AWS，雙方正在敲定配置條款。新增容量將服務新加坡企業、公部門機構及區域客戶日益增長的雲端與 AI 需求。",
-        "impact": "AWS 在新加坡的資料中心容量擬增加 100MW (↑)，用以因應雲端與 AI 需求；目前僅為備忘錄，配置條款尚未敲定。",
-        "rating": "opp",
-        "insight": "留意配置條款何時敲定；Amazon 在 2024 至 2028 年於新加坡另投資 120 億新加坡元。",
-        "source_label": "AWS 新聞中心",
-        "source": "https://press.aboutamazon.com/aws/2026/12/aws-and-edb-sign-memorandum-of-understanding-on-proposed-100mw-of-new-data-centre-capacity-in-singapore"
+        "insight": "AI 在電網領域的研發投入增加，相關技術供應商或有成長機會。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/us-doe-awards-191m-in-funding-to-advance-ai-powered-grid-interconnection-technologies/",
+        "thin_source": true,
+        "desc_only": true
       }
     ],
     "app": [
       {
-        "title": "KFF：約六成美國醫院以 AI 協助帳單與理賠",
-        "layer": "app",
-        "body": "KFF 報告指出，約 6 成受調醫院在 2025 年以 AI 協助帳單與保險理賠，包括草擬保險事前核准申請與建議計費代碼。超過半數的受訪醫院以 AI 自動化帳單流程，45% 用來產生計費代碼，30% 用來草擬事前核准申請；90% 正考慮把 AI 用於營收週期管理。",
-        "impact": "AI 可能降低帳單人力成本 (↓)，但也有研究指出，它可能因建議較昂貴的治療、並透過更有效率的排程增加病人量，而推高整體醫療支出 (↑)；對醫療成本的最終影響仍待觀察。",
-        "rating": "opp",
-        "insight": "留意 Epic 病歷系統用戶採用率較高（為其他系統用戶的兩倍以上），以及 AI 對醫療成本的實際影響。",
-        "source_label": "Healthcare Dive",
-        "source": "https://www.healthcaredive.com/news/most-hospitals-use-ai-for-billing-sparking-questions-about-healthcare-cost/877371/"
+        "title": "本日無相關app新聞",
+        "layer": "",
+        "body": "今日該分類無足夠具體新聞素材可供分析。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": "",
+        "chain": [
+          {
+            "label": "無相關新聞",
+            "type": "up"
+          }
+        ]
       }
     ],
     "glossary_new": [
       {
-        "term": "背面電源交付技術",
-        "full": "Backside Power Delivery",
-        "def": "一種將電力供應於晶片背面的封裝技術，可提升高效能 AI 晶片的功率密度與散熱表現。",
-        "why": "此技術是新一代 AI 晶片的關鍵組件，受美國出口管制影響將改變全球供應鏈布局。",
+        "term": "AI 晶片",
+        "full": "Artificial Intelligence Chip",
+        "def": "專為人工智慧運算需求設計的處理器，具備高效能矩陣運算與大量記憶體帶寬。",
+        "why": "AI 晶片是資料中心與邊緣運算加速 AI 工作負載的關鍵硬體，供應鏈變動直接影響 AI 服務的成本與可用性。",
         "category": "hardware"
       },
       {
-        "term": "AI 晶片出口管制",
-        "full": "AI Chip Export Controls",
-        "def": "美國政府對特定高階人工智慧晶片及相關封裝技術的跨境銷售設定限制，以防止先進技術流向特定國家。",
-        "why": "管制政策直接影響晶圓代工、封裝與系統整合廠商的訂單流向與產能配置。",
+        "term": "TSMC",
+        "full": "Taiwan Semiconductor Manufacturing Company",
+        "def": "全球領先的晶圓代工廠，提供先進製程（如 5 奈米、3 奈米）給各類半導體設計公司。",
+        "why": "TSMC 的產能配置決定了高階 AI 晶片的供應能力，是 AI 基礎設施供應鏈的核心節點。",
         "category": "semiconductor"
       },
       {
-        "term": "光學連接",
-        "full": "Optical Interconnect",
-        "def": "利用光纖或激光技術在資料中心內部傳輸資料，取代傳統銅線以提升傳輸速率與降低功耗。",
-        "why": "光學連接是 AI 資料中心提升效能的關鍵技術，需求增長直接影響相關晶片與封裝供應鏈。",
+        "term": "Broadcom",
+        "full": "Broadcom Inc.",
+        "def": "美國半導體公司，提供多元化的晶片與基礎設施解決方案，近期涉足 AI 晶片設計。",
+        "why": "Broadcom 進入 AI 晶片領域意味著市場競爭格局可能改變，對供應鏈上下游產生連鎖影響。",
+        "category": "role"
+      },
+      {
+        "term": "specialty memory",
+        "full": "專用記憶體",
+        "def": "針對特定應用（如手機調變器、車用系統）設計的高頻寬、低延遲記憶體，通常具備特殊介面與功耗管理。",
+        "why": "專用記憶體可提升終端設備的效能與功耗表現，對手機晶片供應鏈具有重要影響。",
         "category": "hardware"
       },
       {
-        "term": "面板級封裝",
-        "full": "Panel-Level Packaging",
-        "def": "將多顆晶片與被動元件在單一大型基板上同時封裝的技術，可縮短組裝流程並提升散熱效能。",
-        "why": "此封裝方式可支援高密度 AI 晶片模組，對先進封裝廠商與系統整合商具重大影響。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "激光晶片",
-        "full": "Laser Chip",
-        "def": "用於光學訊號產生與調變的半導體元件，常見於高速資料傳輸與光通訊應用。",
-        "why": "隨著資料中心向光學連接轉型，激光晶片需求快速成長，成為 AI 基礎設施供應鏈的新焦點。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "CoCounsel Legal",
-        "full": "Thomson Reuters 提供的法律 AI 平台",
-        "def": "一套結合自然語言處理與法律知識的 AI 系統，協助律師快速檢索、分析與草擬法律文件。",
-        "why": "可顯著提升律師工作效率，降低案件處理成本。",
+        "term": "AI 驅動電網互聯技術",
+        "full": "利用人工智慧優化電網連接與調度的技術",
+        "def": "透過機器學習模型即時分析電力需求與供應，協助電網管理者做出快速調度決策，提升系統穩定性與效率。",
+        "why": "此技術可減少傳統硬體升級需求，為雲端 AI 服務與電力設備製造商開啟新市場。",
         "category": "ai_technique"
       },
       {
-        "term": "AI 帳單",
-        "full": "人工智慧輔助的醫療帳單與保險理賠系統",
-        "def": "利用機器學習模型自動化醫療費用編碼、費用核對與保險理賠流程，減少人工錯誤。",
-        "why": "提升醫院行政效率，降低營運成本，並加速保險理賠。",
+        "term": "靜默招聘凍結",
+        "full": "silent hiring freeze",
+        "def": "企業在未公開裁員的情況下，停止新員工招聘，導致職位空缺持續增加。",
+        "why": "此現象顯示 AI 企業化採用可能改變勞動市場需求，影響人才供應鏈。",
         "category": "ai_technique"
       }
     ],
