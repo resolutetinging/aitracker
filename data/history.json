@@ -1,5 +1,123 @@
 [
   {
+    "date": "2026-12-19",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
+        "layer": "strategic",
+        "body": "Micron Technology 表示沒有與中國客戶的戰略記憶體合約。",
+        "impact": "下游 AI 晶片製造商需另尋記憶體供應來源，可能提升其他供應商（如 Samsung）在中國的市場佔有率↑。",
+        "rating": "opp",
+        "insight": "戰略合約終止為 Micron 在中國的記憶體營收帶來下行壓力。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261218VL225/micron-earnings-2027-demand-samsung.html",
+        "chain": [
+          {
+            "label": "Micron 記憶體出貨↓",
+            "type": "down"
+          },
+          {
+            "label": "Samsung 記憶體出貨↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
+        "layer": "capex",
+        "body": "Nvidia 正向美國以外的雲端服務商提議保留資料中心伺服器的所有權，並與雲端業者共享營收。此方案據 Bloomberg 報導。",
+        "impact": "若雲端服務商接受 Nvidia 的所有權保留與營收分成模式，Nvidia 可直接掌握海外資料中心硬體供應鏈，供應鏈上游的伺服器零件需求可能 ↑，而雲端業者的資本支出 ↓，因其不需全額購置設備。",
+        "rating": "opp",
+        "insight": "Nvidia 透過所有權保留與營收分成，將加深在海外 AI 計算基礎建設的掌控力。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261218VL209/nvidia-revenue-business-rubin-data-center.html",
+        "chain": [
+          {
+            "label": "Nvidia 海外伺服器營收分成↑",
+            "type": "up"
+          },
+          {
+            "label": "雲端業者資本支出↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
+        "layer": "policy",
+        "body": "Nvidia 正要求雲端供應商上報已知或疑似違反美國出口管制的情形，據 CNBC 取得的文件顯示。",
+        "impact": "Nvidia 要求雲端供應商上報違規情形，將使供應鏈合規審查流程 ↑，相關零組件與軟體供應商需加強出口管制文件與追蹤，可能導致合規成本 ↑。",
+        "rating": "opp",
+        "insight": "加強合規報告將提升 Nvidia 在美國出口管制下的風險管理能力。",
+        "source_label": "CNBC",
+        "source": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+        "chain": [
+          {
+            "label": "Nvidia 合規監控↑",
+            "type": "up"
+          },
+          {
+            "label": "新雲端供應商合規成本↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "GPU‑hour租賃",
+        "full": "GPU per hour rental",
+        "def": "以每小時計費的 GPU 使用模式，客戶不擁有硬體所有權，只支付實際使用時長的費用。",
+        "why": "此模式降低了硬體資本支出，並可透過租賃控制先進 GPU 的跨境流通。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "SCA",
+        "full": "Strategic Customer Agreement",
+        "def": "戰略客戶合約是供應商與大客戶簽訂的長期供貨協議，通常包含固定價格與供貨量。",
+        "why": "SCA 的有無直接決定記憶體供應鏈的穩定性與產能配置。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "營收分成模式",
+        "full": "Revenue-sharing model",
+        "def": "硬體供應商保留設備所有權，與使用者共享產生的營收，降低使用者的資本支出。",
+        "why": "Nvidia 透過此模式在海外市場維持硬體掌控，同時開拓持續收入來源。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "出口管制合規報告",
+        "full": "Export control compliance reporting",
+        "def": "要求供應鏈下游企業主動上報可能違反出口管制的交易或客戶資訊。",
+        "why": "Nvidia 要求雲端供應商上報違規情形，以符合美國日益嚴格的 AI 晶片出口限制。",
+        "category": "policy"
+      },
+      {
+        "term": "AI Contextualization",
+        "full": "人工智慧情境化",
+        "def": "利用人工智慧技術自動整理與解釋大量資料，以提供決策者在特定情境下的關鍵資訊。",
+        "why": "在併購與投資決策中，可快速提供精準背景，縮短分析時間。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-18",
     "is_sunday": false,
     "hw": [
@@ -775,88 +893,5 @@
       }
     ],
     "weekly_summary": "HW：Nvidia 以租賃方式供應 AI 系統防止晶片流向中國，OpenAI 在上海成立供應鏈公司聚焦硬體本地化。\nCORP：本週主要巨頭在美國與中國布局大型資料中心與硬體供應鏈，分別包括CoreWeave 192.5MW佛羅里達新建設、AWS 150英畝科羅拉多土地購置、OpenAI在上海成立供應鏈公司。\n下週看點：留意Meta與Nvidia的PyTorch效能提升是否轉化為實際雲端服務訂單。\nAPP：Databricks 以 AI 引擎切入金融核心工作流程，StarCompliance 與 Workday 合作推動合規自動化。\n用戶洞察：本週有兩則 AI 應用新聞分別聚焦金融決策與合規自動化。"
-  },
-  {
-    "date": "2026-12-12",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "亞太地區GPU需求激增 同時面臨美國出口管制壓力",
-        "layer": "compliance_risk",
-        "body": "隨著美國加強AI晶片出口管制，亞太地區的GPU供應鏈正承受更嚴格的出貨審查與高階GPU短缺的雙重壓力。供應鏈消息指出，這些限制正影響台灣的AI伺服器製造商。",
-        "impact": "美國加強AI晶片出口管制導致亞太地區高階GPU出貨審查更嚴格，↑ 台灣AI伺服器製造商的零件取得難度，可能造成產能 ↓，而下游AI應用服務商則面臨供應短缺而需尋找替代方案。",
-        "rating": "opp",
-        "insight": "若美國管制持續，相關供應鏈上游零件緊張，投資者可關注本地替代晶片或供應鏈彈性提升的企業。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261211PD208/gpu-supply-chain-demand-taiwan-nvidia.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
-        "layer": "capex",
-        "body": "Google 將於 2028 年在 MIT 新的 Quantum Systems Laboratory 安裝其首座大學基地量子計算系統。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "—",
-        "source": "",
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "富士通發表物理 AI 平台 協調多機人工作",
-        "layer": "app",
-        "body": "富士通於 2026 年 12 月 9 日宣布推出一套物理 AI 平台，透過軟體層讓多台機器人能共同規劃與共享工作任務。此平台針對製造、物流與零售等勞動力短缺領域設計，旨在提升機器人協作效率與安全性。",
-        "impact": "富士通的物理 AI 平台透過軟體協調多台機器人，共享任務規劃，↑ 製造、物流與零售等領域的機器人協作效率，可能導致人力需求 ↓，同時提升產線與倉儲的產能與安全性。",
-        "rating": "opp",
-        "insight": "平台若成功商用，相關機器人零組件與系統整合供應商可能受惠，值得留意其上下游供應鏈的發展。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261211VL202/fujitsu-labor-robot-retail-manufacturing.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "AI Overwatch Act",
-        "full": "Artificial Intelligence Overwatch Act",
-        "def": "美國立法提案，旨在加強對先進 AI 晶片與相關技術的出口監管，以防止關鍵技術被用於對美國安全構成威脅的用途。",
-        "why": "該法案將直接影響 AI 晶片的跨境交易，改變供應鏈的出口合規成本。",
-        "category": "policy"
-      },
-      {
-        "term": "Quantum Systems Laboratory",
-        "full": "MIT Quantum Systems Laboratory",
-        "def": "麻省理工學院新建的量子計算實驗室，將成為大學與產業合作的量子硬體測試平台。",
-        "why": "提供先進量子電腦的部署環境，推動量子技術在學術與商業領域的應用。",
-        "category": "hardware"
-      },
-      {
-        "term": "MATCH Act",
-        "full": "Manufacturing and Technology Competitiveness Act",
-        "def": "美國法案，聚焦提升國內半導體製造與技術競爭力，包含對關鍵設備與晶片的出口管制條款。",
-        "why": "與 AI 晶片出口管制措施共同構成新政策框架，影響全球半導體供應鏈。",
-        "category": "policy"
-      },
-      {
-        "term": "Genie Context Engine",
-        "full": "Genie Context Engine",
-        "def": "Databricks 為金融服務打造的 AI 推理引擎，內含本體論、智慧代理人與基準評估問題，支援特定風險與合規場景。",
-        "why": "提供金融機構即時、精準的 AI 輔助決策，降低風險與合規成本。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "物理 AI 平台",
-        "full": "Physical AI Platform",
-        "def": "富士通開發的軟體層，讓多台機器人透過 AI 演算法協同規劃與共享工作，以解決製造、物流與零售的勞動力短缺問題。",
-        "why": "提升機器人協作效率，降低企業人力成本，推動自動化升級。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
   }
 ]
