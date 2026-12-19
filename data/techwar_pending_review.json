@@ -1,6 +1,52 @@
 {
-  "checked_at": "2026-12-13",
-  "items": [],
-  "no_change_summary": "近期動態：現有資料仍準確，未找到具體新聞可支援新增或變更項目。；採購／供應流向：現有採購／供應流向資料仍與最新新聞一致，無需更新。；關鍵企業：經核對新聞片段，現有關鍵企業資料仍然準確，未發現需新增或更新的項目。；資本與人才管制：現有資本與人才管制資料仍準確，未見新聞提供的具體變更。",
+  "checked_at": "2026-12-20",
+  "items": [
+    {
+      "target_field": "procurement_flows",
+      "data": {
+        "title": "NVIDIA AI 晶片經新加坡 Megaspeed 轉運至中國",
+        "summary": "美國司法部指控新加坡雲端公司 Megaspeed（亦稱 A-Speed Infotech）協助將受管制的 NVIDIA AI 晶片走私至中國終端，用於 AI 伺服器。",
+        "nodes": [
+          {
+            "label": "NVIDIA",
+            "sub": "美國晶片製造商",
+            "role": "hw"
+          },
+          {
+            "label": "Megaspeed (A-Speed Infotech)",
+            "sub": "新加坡雲端服務公司",
+            "role": "pkg"
+          },
+          {
+            "label": "中國終端買家",
+            "sub": "未具名中國客戶",
+            "role": "end"
+          }
+        ],
+        "arrows": [
+          "→",
+          "→"
+        ],
+        "src": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
+        "src_note": ""
+      },
+      "reason": "新聞《How China Obtained Billions of Dollars of Export-Controlled AI Chips—and How to Stop It》指出 Nvidia 晶片透過新加坡公司 Megaspeed (A-Speed Infotech) 走私至中國，提供了具體的供應流向，可作為新增項目。"
+    },
+    {
+      "target_field": "key_companies",
+      "data": {
+        "name": "台積電（TSMC）",
+        "role": "全球先進製程晶圓代工龍頭，NVIDIA H100/B200等AI晶片與蘋果、超微",
+        "desc": "在美國德州新建先進製程晶圓廠，並持續擴大亞利桑那投資，以加強美國本土產能。",
+        "exposure": "高度曝險——身處美中科技戰核心，中國廠營運與美國供應鏈政策皆受年度許可證不確定性牽動。",
+        "policy_actions": "美國投資22.6億美元於德州新廠，擴大在美產能。",
+        "risk": "高度曝險——因美國投資擴張，仍受美中政策變動影響。",
+        "src": "https://www.thestreet.com/investing/stocks/tsmc-taiwan-semiconductor-manufacturing",
+        "src_note": ""
+      },
+      "reason": "新聞指出台積電在美國投入 22.6 億美元建設新廠，擴大美國先進製程產能，需在資料中加入此最新投資與相關政策行動說明。"
+    }
+  ],
+  "no_change_summary": "",
   "category_failures": []
 }
