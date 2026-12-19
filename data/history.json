@@ -1,5 +1,114 @@
 [
   {
+    "date": "2026-12-20",
+    "is_sunday": true,
+    "hw": [
+      {
+        "title": "美國擴大對台AI伺服器貿易的出口封鎖",
+        "layer": "export_control",
+        "body": "華盛頓最新的出口封鎖名單涉及台灣的 AI 伺服器貿易，並列出兩家公司，其執行長今年在台灣因涉及非法出貨基於 Nvidia 的伺服器而被起訴。",
+        "impact": "因美國擴大對台 AI 伺服器的出口封鎖，預計 Nvidia 的晶片供應上游會 ↓，台灣相關 AI 伺服器製造商的產能與出貨亦可能 ↓，進而影響下游使用這些伺服器的 AI 服務與系統整合商需求。",
+        "rating": "opp",
+        "insight": "投資者應留意涉及 Nvidia 晶片與台灣 AI 伺服器供應鏈的公司可能面臨風險。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261219VL201/taiwan-supermicro-2026-nvidia.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Microsoft因NSA警示將量子抗性加密推進至2027年",
+        "layer": "Policy & regulation",
+        "body": "Microsoft宣布將量子抗性加密的目標期限提前至2027年底，因AI模型快速進步威脅線上安全，並引用微軟執行長Satya Nadella的說法。",
+        "impact": "Microsoft 加速量子抗性計畫可能促使雲端服務供應商與安全軟體公司加快相關加密解決方案的開發。",
+        "rating": "opp",
+        "insight": "投資者可關注提供後量子加密技術與安全軟體的公司，因其需求預計因 Microsoft 的時間表提前而顯著成長。",
+        "source_label": "CNBC",
+        "source": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+        "chain": [
+          {
+            "label": "Microsoft 後量子加密計畫↑",
+            "type": "up"
+          },
+          {
+            "label": "加密貨幣交易平台使用量↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Apple申請在美國愛荷華州瓦基建置第二座資料中心",
+        "layer": "CapEx & infrastructure",
+        "body": "Apple申請在美國愛荷華州瓦基建置第二座資料中心，該公司擴大於2024年啟動的校園。",
+        "impact": "Apple 於美國愛荷華州瓦基申請建置第二座資料中心，將帶動當地建築與電力需求 ↑，相關建材、工程與能源供應商可能受惠，同時也可能提升該區域資料中心設備與網路服務的需求。",
+        "rating": "opp",
+        "insight": "可關注當地建材、電力與資料中心相關設備供應商的成長機會。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/apple-files-to-build-second-data-center-in-waukee-iowa/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "本日無相關app新聞",
+        "layer": "noise",
+        "body": "今日該分類無足夠具體新聞素材可供分析。",
+        "impact": null,
+        "rating": "noise",
+        "insight": "無",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "Ascend AI晶片",
+        "full": "華為自有的人工智慧加速晶片系列",
+        "def": "Ascend系列是華為開發的AI加速器，用於資料中心與雲端運算，可支援深度學習模型的推論與訓練。",
+        "why": "華為的出貨目標顯示其在AI晶片市場的擴張，將影響全球AI硬體供應鏈格局。",
+        "category": "hardware"
+      },
+      {
+        "term": "Export blocklist",
+        "full": "美國出口管制封鎖名單",
+        "def": "美國政府公布的限制特定公司或產品出口的清單，旨在防止關鍵技術流向特定國家或實體。",
+        "why": "最新的封鎖名單將台灣AI伺服器公司列入，直接影響該產業的國際貿易與供應鏈布局。",
+        "category": "role"
+      },
+      {
+        "term": "多代理證明者-驗證者框架",
+        "full": "Multi-Agent Prover-Verifier Framework",
+        "def": "一種結合多個智能代理進行證明與驗證的架構，用於半導體製程的根因分析。",
+        "why": "可加速故障定位，提高良率，對製造供應鏈具直接效益。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "InP光子晶體光纖",
+        "full": "Indium Phosphide Photonic Crystal Fiber",
+        "def": "以磷化銦材料製成的光子晶體光纖，具備高頻寬與低延遲特性，適用於AI資料中心的光互連。",
+        "why": "支撐大規模AI運算的高速資料傳輸，是未來資料中心關鍵基礎設施。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "後量子密碼學",
+        "full": "Post-Quantum Cryptography",
+        "def": "在量子電腦出現後仍能保持安全性的加密技術，包含量子硬化演算法與硬體。",
+        "why": "隨著量子計算威脅提升，企業必須提前部署以保護資料與交易安全。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Pharma 5.0",
+        "full": "Pharma 5.0",
+        "def": "結合人工智慧、數位雙生、協作機器人與多組學資料的藥物研發與生產平台。",
+        "why": "提供更快速、精準的藥物發現與製造流程，提升產業效率。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": "HW：華為2027年AI晶片出貨目標突破200萬顆、NVIDIA加強合規防止中國遠端存取、以及美國擴大對台AI伺服器出口封鎖，三大訊號共同重塑AI硬體供應鏈格局。\n下週看點：留意Microsoft是否能於2027年前完成量子抗性加密的關鍵里程碑。\nAPP：本週未見具體AI應用於產業的發布。\n用戶洞察：使用者關注AI在藥物研發與製造的實際落地案例。"
+  },
+  {
     "date": "2026-12-19",
     "is_sunday": false,
     "hw": [
@@ -793,105 +902,5 @@
       }
     ],
     "weekly_summary": null
-  },
-  {
-    "date": "2026-12-13",
-    "is_sunday": true,
-    "hw": [
-      {
-        "title": "今日無相關晶片新聞",
-        "layer": "",
-        "body": "今日無相關晶片新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "corp": [
-      {
-        "title": "OpenAI於上海設立供應鏈子公司聚焦硬體採購",
-        "layer": "supply chain",
-        "body": "OpenAI在上海註冊成立Aolian (Shanghai) Supply Chain Management Co.，主要負責供應鏈管理、採購與電子硬體銷售。此舉顯示OpenAI在中國的業務焦點轉向硬體供應鏈，而非直接提供ChatGPT服務。",
-        "impact": "在上海設立供應鏈子公司將提升硬體零件供應商的訂單量（↑），同時因 OpenAI 轉向硬體採購而可能減少對雲端服務供應商的需求（↓），此舉將使上游硬體供應鏈活絡、下游服務需求相對下降。",
-        "rating": "core",
-        "insight": "OpenAI在中國布局硬體供應鏈，將加速其模型部署並削減成本。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261211VL216/openai-hardware-chatgpt-shanghai-luxshare.html"
-      },
-      {
-        "title": "Meta與Nvidia合作提升PyTorch訓練效能以加速Muse模型",
-        "layer": "ai_technique",
-        "body": "Meta與Nvidia在部落格發表多項改進，使PyTorch在訓練Meta開源的Muse Spark模型時實現顯著加速。該效能提升針對AI模型訓練，預計可縮短訓練時間並降低算力成本。",
-        "impact": "Meta 與 Nvidia 的效能優化使 PyTorch 訓練 Muse Spark 模型的時間縮短（↑），進而降低算力使用量與成本（↓），有助於加速模型開發與部署，提升上游 GPU 需求的效率，同時減少下游算力支出。",
-        "rating": "core",
-        "insight": "Meta與Nvidia的效能優化可能使PyTorch成為AI訓練的主流選擇。",
-        "source_label": "The Register",
-        "source": "https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245"
-      },
-      {
-        "title": "CoreWeave計畫在佛羅里達Indiantown建設192.5MW資料中心",
-        "layer": "CapEx & infrastructure",
-        "body": "CoreWeave與開發夥伴Fontainebleau Digital及Warfield 18 LLC合作，預計在佛羅里達Indiantown興建容量192.5MW的資料中心。",
-        "impact": "在佛羅里達 Indiantown 建置 192.5MW 資料中心將提升當地電力與建築材料需求（↑），同時擴大資料中心服務供給，可能壓縮區域內其他雲服務供應商的市場份額（↓）。",
-        "rating": "opp",
-        "insight": "若該資料中心如期完工，將提升該區域的算力供應能力，對雲端基礎建設需求形成正向支撐。",
-        "source_label": "DataCenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/coreweave-plans-1925mw-data-center-in-indiantown-florida/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "整合電腦系統",
-        "full": "Integrated Computer System",
-        "def": "將 GPU、CPU、記憶體與散熱等硬體組件整合成完整的 AI 計算平台，供雲端服務商直接租用。",
-        "why": "此模式改變了傳統硬體銷售流程，影響供應鏈上下游的資金流與產能配置。",
-        "category": "hardware"
-      },
-      {
-        "term": "硬體租賃模式",
-        "full": "Hardware Leasing Model",
-        "def": "供應商保有硬體所有權，客戶以租賃方式使用設備，通常伴隨服務與維護合約。",
-        "why": "租賃模式可降低客戶前期資本支出，同時讓供應商持續掌握技術與市場控制權。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "PyTorch",
-        "full": "Python深度學習框架",
-        "def": "一套開源的深度學習框架，廣泛用於AI模型的開發與訓練，支援GPU加速。",
-        "why": "Meta與Nvidia的效能優化提升了其在AI訓練市場的競爭力。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI加速器",
-        "full": "人工智慧專用運算加速晶片",
-        "def": "針對深度學習推論與訓練設計的專用晶片，提供高效能計算與低功耗特性。",
-        "why": "AI加速器的需求推動先進封裝與玻璃基板材料的市場成長。",
-        "category": "hardware"
-      },
-      {
-        "term": "Workday Partner Program",
-        "full": "Workday Partner Program",
-        "def": "Workday 的合作夥伴計畫，允許第三方軟體供應商將其解決方案整合至 Workday 平台，擴展功能與服務範圍。",
-        "why": "加入計畫的供應商可直接觸及 Workday 的企業客戶，提升市場滲透率。",
-        "category": "role"
-      }
-    ],
-    "weekly_summary": "HW：Nvidia 以租賃方式供應 AI 系統防止晶片流向中國，OpenAI 在上海成立供應鏈公司聚焦硬體本地化。\nCORP：本週主要巨頭在美國與中國布局大型資料中心與硬體供應鏈，分別包括CoreWeave 192.5MW佛羅里達新建設、AWS 150英畝科羅拉多土地購置、OpenAI在上海成立供應鏈公司。\n下週看點：留意Meta與Nvidia的PyTorch效能提升是否轉化為實際雲端服務訂單。\nAPP：Databricks 以 AI 引擎切入金融核心工作流程，StarCompliance 與 Workday 合作推動合規自動化。\n用戶洞察：本週有兩則 AI 應用新聞分別聚焦金融決策與合規自動化。"
   }
 ]
