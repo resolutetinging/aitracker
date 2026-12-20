@@ -1,5 +1,127 @@
 [
   {
+    "date": "2026-12-21",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "今日無相關晶片新聞",
+        "layer": "",
+        "body": "今日無相關晶片新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "corp": [
+      {
+        "title": "美國將 Nvidia 背書的 Ubitus 列入實體清單",
+        "layer": "Policy & regulation",
+        "body": "美國政府將 GPU 雲端服務商 Ubitus 加入實體清單，Ubitus 由 Nvidia、騰訊與索尼創投共同出資。",
+        "impact": "Ubitus 被列入美國實體清單，可能限制其取得 Nvidia 及其他美國技術的供應，導致雲端 GPU 服務供應受阻 (↓)，進而影響依賴該服務的下游雲端應用與 AI 訓練客戶的運算資源取得 (↓)。",
+        "rating": "opp",
+        "insight": "實體清單限制可能削弱 Nvidia 在雲端 GPU 市場的佈局。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261219VL202.html",
+        "chain": [
+          {
+            "label": "Nvidia GPU 雲端服務需求↓",
+            "type": "down"
+          },
+          {
+            "label": "Ubitus 供應受限↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Google 與 Micron 發表多代理證明者‑驗證者框架以加速半導體製程根因分析",
+        "layer": "AI technique",
+        "body": "Google 與 Micron Technology 共同發表題為《多代理證明者‑驗證者框架於半導體製程根因分析》的技術論文，針對製程良率與測量偏差的即時追溯提出新方法。該框架結合多代理系統以自動定位導致問題的上游設備與感測器。",
+        "impact": "Google 與 Micron 的多代理證明者‑驗證者框架可即時追溯製程良率與測量偏差，預期能協助晶圓廠快速定位上游設備與感測器問題，提升製程良率與設備稼動率 (↑)，下游晶片設計與代工客戶則可縮短良率改善的時間窗口，提升交付可靠性 (↑)。",
+        "rating": "opp",
+        "insight": "此 AI 根因分析框架有望提升半導體製程效率，間接降低整體供應鏈成本。",
+        "source_label": "Semi Engineering",
+        "source": "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/",
+        "chain": [
+          {
+            "label": "Micron 製程良率↑",
+            "type": "up"
+          },
+          {
+            "label": "Google 雲端分析服務需求↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 晶片出口管制",
+        "full": "Artificial Intelligence Chip Export Controls",
+        "def": "美國政府對高性能 AI 晶片的跨境出口設定的審核與限制措施，旨在防止先進技術被用於軍事或其他敏感用途。",
+        "why": "嚴格的管制會直接影響晶片製造商的國際銷售與供應鏈布局。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "Megaspeed",
+        "full": "Megaspeed Technologies",
+        "def": "新加坡的半導體公司，涉及 AI 晶片的設計與製造，近期被美國司法部調查是否違反出口管制。",
+        "why": "其合規狀況可能影響相關供應鏈公司的出口資格與市場份額。",
+        "category": "role"
+      },
+      {
+        "term": "多代理證明者‑驗證者框架",
+        "full": "Multi-Agent Prover-Verifier Framework",
+        "def": "一種結合多個智能代理的系統，用於在半導體製程中自動驗證與證明根因分析的正確性。",
+        "why": "可縮短故障追溯時間，提升製程良率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "InP 光子晶圓",
+        "full": "Indium Phosphide Photonic Wafer",
+        "def": "以磷化銦材料製作的光子晶圓，常用於高速光互連與光通信模組。",
+        "why": "支援 AI 資料中心的高速光傳輸，降低延遲與功耗。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "GLM-5.3-Flash",
+        "full": "General Language Model 5.3 Flash",
+        "def": "由開源社群開發的中型大型語言模型，具備快速推論與較低資源需求的特性，適合在本地硬體上執行。",
+        "why": "此模型在 Netdata 的故障診斷測試中證明能以 100% 準確率定位根因，顯示開源 LLM 的實務價值。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "RTX Pro 6000",
+        "full": "NVIDIA RTX Pro 6000 GPU",
+        "def": "NVIDIA 針對專業工作站推出的高效能顯示卡，支援大量並行運算與 AI 推論工作負載。",
+        "why": "兩顆 RTX Pro 6000 為執行 GLM-5.3-Flash 提供足夠算力，使 Netdata 能在測試中達成 100% 準確率。",
+        "category": "hardware"
+      },
+      {
+        "term": "Netdata",
+        "full": "Netdata 開源觀測平台",
+        "def": "提供即時系統與應用程式監控的開源軟體，近期加入機器學習模組以自動化故障根因分析。",
+        "why": "結合開源 LLM 後，Netdata 能以更低成本提供高精度的故障診斷服務，提升其在企業市場的競爭力。",
+        "category": "software"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-20",
     "is_sunday": true,
     "hw": [
@@ -803,102 +925,6 @@
         "def": "台灣的碳排放交易試點平台，參與企業可透過購買或出售排放配額管理碳足跡。",
         "why": "對半導體與製造業的能源成本與供應鏈碳排放管理產生直接影響。",
         "category": "semiconductor"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-14",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Samsung 計畫於2027年在德州啟動2納米晶片大規模量產",
-        "layer": "capacity",
-        "body": "Samsung Electronics 正在籌備於2027年在美國德州建立2納米先進製程的量產線，屆時將使用EUV光刻技術提升先進製程產能。",
-        "impact": "Samsung 在美國的先進製程產能↑，帶動當地OSAT與光刻機供應商需求↑；上游設備與材料供應鏈因美國產能擴張而受益。",
-        "rating": "core",
-        "insight": "美國先進製程產能的擴增將提升Samsung在AI晶片供應鏈的地緣安全性。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261211VL214/texas-samsung-tsmc-tesla-production.html",
-        "chain": [
-          {
-            "label": "Samsung 2nm 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "TSMC 2nm 市占↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Nvidia 與 Emerald AI 於美國維吉尼亞建設 Aurora 資料中心，預計 2027 年全線運作時可減少 20% 電力需求",
-        "layer": "capex_infrastructure",
-        "body": "位於維吉尼亞州 Manassas 的 Aurora 資料中心將於 2027 年達到全面營運，屆時在電網受壓時可自動降低約 20% 的電力需求。",
-        "impact": "此節能設計降低對區域電網的負載↑，減少電力供應商需擴充容量的壓力。",
-        "rating": "core",
-        "insight": "Nvidia 透過節能資料中心示範，提升 AI 計算的能源效益，可能成為業界新標準。",
-        "source_label": "IEEE Spectrum",
-        "source": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-        "chain": []
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "2納米製程",
-        "full": "2納米先進製程",
-        "def": "指晶圓製造的技術節點，特徵尺寸約為2奈米，屬於目前最先進的製程技術。",
-        "why": "此製程可提升晶片效能與能效，是AI與高效能運算晶片的關鍵。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "整合式電腦系統",
-        "full": "整合式電腦系統（Integrated Computer System）",
-        "def": "將GPU、CPU、記憶體與存儲等硬體元件打包成完整解決方案，供客戶直接部署使用。",
-        "why": "可降低客戶自行組裝的複雜度，同時有助於防止單顆GPU的非法轉售。",
-        "category": "hardware"
-      },
-      {
-        "term": "vRAN",
-        "full": "Virtualized Radio Access Network",
-        "def": "將無線接取網路的硬體功能以軟體方式虛擬化，允許在通用伺服器上部署，提升彈性與成本效益。",
-        "why": "vRAN 是 5G/6G 網路升級的關鍵技術，影響通信晶片與網路設備供應鏈。",
-        "category": "hardware"
-      },
-      {
-        "term": "Granite Rapids",
-        "full": "Samsung AI‑RAN 晶片平台",
-        "def": "Samsung 針對 AI 驅動的無線接取網路所設計的高效能處理器，支援即時訊號處理與機器學習推論。",
-        "why": "此晶片的出現可能改變通信晶片市場格局，挑戰傳統供應商。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Aurora 資料中心",
-        "full": "Nvidia 與 Emerald AI 合作的彈性能源資料中心",
-        "def": "位於美國維吉尼亞的資料中心，具備在電網緊張時自動降低約 20% 電力需求的功能。",
-        "why": "示範了 AI 計算與能源管理的結合，對電力供應鏈與資料中心設計產生示範效應。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "資安防護",
-        "full": "資訊安全防護",
-        "def": "針對資訊系統的漏洞與攻擊進行偵測、預防與回應的技術與措施。",
-        "why": "醫療影像資料屬高度敏感，資安防護直接影響患者隱私與醫院信任。",
-        "category": "ai_technique"
       }
     ],
     "weekly_summary": null

@@ -2,6 +2,697 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 67,
+        "CSP/CapEx": 47,
+        "App/AI": 18,
+        "gnews-chip": 21,
+        "gnews-dc": 22,
+        "gnews-app": 10
+      },
+      "digest_filtered": 1,
+      "after_dedup": 168,
+      "buckets": {
+        "hw": 47,
+        "corp": 115,
+        "app": 11
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 5384,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 47,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 5888,
+          "dropped": 36
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 5384,
+          "candidates": 115,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5250,
+          "dropped": 102
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 11,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 5709,
+          "dropped": 0
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 3,
+        "corp": 4,
+        "app": 1
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4789,
+          "completion_tokens": 1657,
+          "total_tokens": 6446
+        },
+        "corp": {
+          "prompt_tokens": 5137,
+          "completion_tokens": 2261,
+          "total_tokens": 7398
+        },
+        "app": {
+          "prompt_tokens": 4654,
+          "completion_tokens": 1164,
+          "total_tokens": 5818
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "美國參議院通過更嚴格 AI 晶片出口管制法案",
+          "gate": "enforce_headline_only",
+          "action": "rating core→opp",
+          "reason": "素材只有標題，core 上限 opp",
+          "url": "https://seekingalpha.com/news/4684857-senate-passes-tougher-ai-chip-export-controls-raising-risks-for-nvidia"
+        },
+        {
+          "section": "corp",
+          "title": "Google 在烏拉圭投資 8.5 億美元建設新資料中心",
+          "gate": "enforce_headline_only",
+          "action": "rating core→opp",
+          "reason": "素材只有標題，core 上限 opp",
+          "url": "https://www.datacenterdynamics.com/en/news/google-launches-850m-data-center-in-uruguay/"
+        },
+        {
+          "section": "corp",
+          "title": "STMicroelectronics 收購 Almae 激光技術以擴大 InP 光子產能",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared",
+          "url": "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/"
+        },
+        {
+          "section": "hw",
+          "title": "美國參議院通過更嚴格 AI 晶片出口管制法案",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：seekingalpha.com",
+          "url": "https://seekingalpha.com/news/4684857-senate-passes-tougher-ai-chip-export-controls-raising-risks-for-nvidia"
+        },
+        {
+          "section": "hw",
+          "title": "Nvidia 因美司法部調查中國 AI 晶片走私被傳喚作證",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：abcnews.com",
+          "url": "https://abcnews.com/Politics/nvidia-subpoenaed-justice-department-part-investigation-alleged-china/story?id=138602407"
+        },
+        {
+          "section": "corp",
+          "title": "STMicroelectronics 收購 Almae 激光技術以擴大 InP 光子產能",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/"
+        },
+        {
+          "section": "corp",
+          "title": "STMicroelectronics 收購 Almae 激光技術以擴大 InP 光子產能",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise",
+          "url": "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/"
+        },
+        {
+          "section": "corp",
+          "title": "STMicroelectronics 收購 Almae 激光技術以擴大 InP 光子產能",
+          "gate": "drop_stale_placeholders",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/"
+        },
+        {
+          "section": "app",
+          "title": "開源大型語言模型在故障根因診斷中達到 100% 正確率",
+          "gate": "entity_gate",
+          "action": "sentence_removed:impact",
+          "reason": "原文無：NVIDIA｜上游供應商 NVIDIA RTX Pro 6000 GPU 需求因 AI 故障診斷工具的採用而上升，提升顯示卡出貨量；Netdata 平台的效能提升使企業可縮短系統當機排除時間，降低停機成本。",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820"
+        },
+        {
+          "section": "corp",
+          "title": "Google 在烏拉圭投資 8.5 億美元建設新資料中心",
+          "gate": "title_echo_gate",
+          "action": "removed",
+          "reason": "內文只重講標題，沒有額外資訊",
+          "url": "https://www.datacenterdynamics.com/en/news/google-launches-850m-data-center-in-uruguay/"
+        },
+        {
+          "section": "hw",
+          "title": "Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張",
+          "gate": "analysis_fill",
+          "action": "removed",
+          "reason": "impact 英文詞 PC 不在 title/body",
+          "url": "https://www.theregister.com/systems/2026/12/18/micron-says-memory-prices-will-keep-rising-dram-supply-will-get-worse-and-its-sold-next-years-hbm-already/5317583"
+        },
+        {
+          "section": "app",
+          "title": "開源大型語言模型在故障根因診斷中達到 100% 正確率",
+          "gate": "analysis_fill",
+          "action": "removed",
+          "reason": "impact 英文詞 IT 不在 title/body",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        },
+        "corp": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 2,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "venturebeat.com",
+          "error": "HTTP 429",
+          "detail": "Too Many Requests"
+        },
+        {
+          "label": "Semiconductor",
+          "host": "spectrum.ieee.org",
+          "error": "zero_kept",
+          "detail": "items=30 bytes=335179"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-21T00:00:55+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-21T00:00:55+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-21T00:00:56+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 2,
+          "final": 1
+        },
+        "eetimes.com": {
+          "candidates": 3,
+          "dropped_unmatched": 2,
+          "sent": 2
+        },
+        "digitimes.com": {
+          "candidates": 18,
+          "dropped_unmatched": 6,
+          "sent": 13,
+          "final": 1
+        },
+        "theregister.com": {
+          "candidates": 13,
+          "dropped_unmatched": 7,
+          "sent": 3
+        },
+        "cnbc.com": {
+          "candidates": 16,
+          "dropped_unmatched": 4,
+          "sent": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 18,
+          "sent": 2
+        },
+        "techcrunch.com": {
+          "candidates": 11,
+          "sent": 2
+        },
+        "arstechnica.com": {
+          "candidates": 1
+        },
+        "theverge.com": {
+          "candidates": 5,
+          "sent": 1
+        },
+        "gnews-chip": {
+          "candidates": 21,
+          "sent": 4
+        },
+        "gnews-dc": {
+          "candidates": 22
+        },
+        "gnews-app": {
+          "candidates": 9,
+          "sent": 1
+        },
+        "technologyreview.com": {
+          "candidates": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 1
+        },
+        "tomshardware.com": {
+          "candidates": 10,
+          "dropped_unmatched": 2,
+          "sent": 3
+        },
+        "finance.yahoo.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "ainvest.com": {
+          "candidates": 1
+        },
+        "inkl.com": {
+          "candidates": 1
+        },
+        "unite.ai": {
+          "candidates": 1
+        },
+        "fool.com": {
+          "candidates": 1
+        },
+        "business.woonsocketcall.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "arkansasonline.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 3,
+          "dropped_unmatched": 3
+        },
+        "應用落地": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 1
+        }
+      },
+      "ddg": 18,
+      "corp_layers": {
+        "candidates": {
+          "capex": 41,
+          "supply": 10,
+          "policy": 12,
+          "other": 52
+        },
+        "sent": {
+          "supply": 4,
+          "other": 4,
+          "capex": 2,
+          "policy": 3
+        }
+      },
+      "unmatched_dropped": 30,
+      "gnews_decode": {
+        "attempted": 9,
+        "ok": 9,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-21T00:00:59+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 60,
+        "fetch_failed_desc_kept": 6,
+        "fail_reasons": {
+          "http_403": 4,
+          "invalid_text": 3,
+          "error": 1
+        }
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4922,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6392,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 5384,
+          "est_prompt_tokens": 5205,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6775,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4875,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6085,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 36708,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 0,
+          "noise": 0
+        }
+      },
+      "gate_reasons": {
+        "enforce_headline_only": {
+          "美國參議院通過更嚴格 AI 晶片出口管制法案": "素材只有標題，core 上限 opp",
+          "Google 在烏拉圭投資 8.5 億美元建設新資料中心": "素材只有標題，core 上限 opp"
+        },
+        "deepen_thin_cards": {
+          "美國參議院通過更嚴格 AI 晶片出口管制法案": "來源網域不可信且找不到可信替代來源：seekingalpha.com",
+          "Nvidia 因美司法部調查中國 AI 晶片走私被傳喚作證": "來源網域不可信且找不到可信替代來源：abcnews.com"
+        },
+        "enforce_desc_only": {
+          "STMicroelectronics 收購 Almae 激光技術以擴大 InP 光子產能": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "numeric_gate": {
+          "Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張": "body 數字無原文出處：55.15 億",
+          "美國將 Nvidia 背書的 Ubitus 列入實體清單": "body 數字無原文出處：170 億"
+        },
+        "title_echo_gate": {
+          "Google 在烏拉圭投資 8.5 億美元建設新資料中心": "內文只重講標題，沒有額外資訊"
+        },
+        "analysis_fill": {
+          "Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張": "impact 英文詞 PC 不在 title/body",
+          "開源大型語言模型在故障根因診斷中達到 100% 正確率": "impact 英文詞 IT 不在 title/body"
+        }
+      },
+      "headline_only_cards": {
+        "marked": 2,
+        "downgraded": 2,
+        "body_trimmed": 2,
+        "scrubbed": 1
+      },
+      "deepen": {
+        "candidates": 4,
+        "rewritten": 1,
+        "fetch_failed": 2,
+        "llm_failed": 0,
+        "alt_tried": 4,
+        "alt_found": 1,
+        "alt_used": 1,
+        "alt_sources": [
+          {
+            "orig_host": "digitimes.com",
+            "alt_host": "theregister.com"
+          }
+        ],
+        "max_cards": 8,
+        "thin_total": 3,
+        "over_limit": 0,
+        "gn_queries": 6,
+        "ddgs_queries": 3,
+        "alt_by_stage": {
+          "materials": 1,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "modernghana.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "abc.net.au",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "newscord.org",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "aibusiness.com",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 7,
+        "unknown_host": 0,
+        "low_authority": 2,
+        "replaced": 0,
+        "removed": 2,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "seekingalpha.com",
+          "abcnews.com"
+        ]
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 6,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 2,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "meta": 3,
+          "feed": 2,
+          "jsonld": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 1,
+        "body_trimmed": 0,
+        "scrubbed": 0
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 2,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張",
+            "reason": "body 數字無原文出處：55.15 億",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "美國將 Nvidia 背書的 Ubitus 列入實體清單",
+            "reason": "body 數字無原文出處：170 億",
+            "removed": false
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 2,
+        "validate_impact": 1
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 5,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 5,
+        "fixed": 0,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1713,
+          1899,
+          1793
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1692,
+            "completion_tokens": 175,
+            "total_tokens": 1867
+          },
+          {
+            "prompt_tokens": 1805,
+            "completion_tokens": 276,
+            "total_tokens": 2081
+          },
+          {
+            "prompt_tokens": 1724,
+            "completion_tokens": 83,
+            "total_tokens": 1807
+          }
+        ],
+        "items": [],
+        "desc_only_sent": 0
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 4,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "app",
+            "title": "開源大型語言模型在故障根因診斷中達到 100% 正確率",
+            "action": "sentence_removed:impact",
+            "reason": "原文無：NVIDIA｜上游供應商 NVIDIA RTX Pro 6000 GPU 需求因 AI 故障診斷工具的採用而上升，提升顯示卡出貨量；Netdata 平台的效能提升使企業可縮短系統當機排除時間，降低停機成本。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 1,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Google 在烏拉圭投資 8.5 億美元建設新資料中心",
+            "headline_only": true
+          }
+        ]
+      },
+      "analysis_fill": {
+        "tried": 4,
+        "filled": 2,
+        "removed": 2,
+        "items": [
+          {
+            "title": "美國將 Nvidia 背書的 Ubitus 列入實體清單",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Google 與 Micron 發表多代理證明者‑驗證者框架以加速半導體製程根因分析",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張",
+            "result": "removed",
+            "reason": "impact 英文詞 PC 不在 title/body"
+          },
+          {
+            "title": "開源大型語言模型在故障根因診斷中達到 100% 正確率",
+            "result": "removed",
+            "reason": "impact 英文詞 IT 不在 title/body"
+          }
+        ]
+      },
+      "date": "2026-12-21",
+      "generated_at": "2026-12-21T00:14:24.854644+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 77,
         "CSP/CapEx": 50,
         "App/AI": 19,
@@ -8977,707 +9668,6 @@
       },
       "date": "2026-12-08",
       "generated_at": "2026-12-08T00:12:18.131996+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 68,
-        "CSP/CapEx": 46,
-        "App/AI": 23,
-        "gnews-chip": 19,
-        "gnews-dc": 24,
-        "gnews-app": 13
-      },
-      "digest_filtered": 1,
-      "after_dedup": 170,
-      "buckets": {
-        "hw": 55,
-        "corp": 107,
-        "app": 14
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 4825,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 55,
-          "full_text_total": 6,
-          "full_text_sent": 4,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5981,
-          "dropped": 43
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 4825,
-          "candidates": 107,
-          "full_text_total": 4,
-          "full_text_sent": 3,
-          "sent": 13,
-          "partial_cut": 0,
-          "chars_sent": 4721,
-          "dropped": 94
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 14,
-          "full_text_total": 2,
-          "full_text_sent": 2,
-          "sent": 14,
-          "partial_cut": 0,
-          "chars_sent": 5434,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 4,
-        "app": 3
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5040,
-          "completion_tokens": 1988,
-          "total_tokens": 7028
-        },
-        "corp": {
-          "prompt_tokens": 5261,
-          "completion_tokens": 2354,
-          "total_tokens": 7615
-        },
-        "app": {
-          "prompt_tokens": 4878,
-          "completion_tokens": 1494,
-          "total_tokens": 6372
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "app",
-          "title": "AWS 推出 Greenlight 安全軟體與免費 AI 模型 Ergo 以降低企業成本",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：enterpriseai.economictimes.indiatimes.com"
-        },
-        {
-          "section": "app",
-          "title": "2027 年將迎來代理式 AI 時代",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：ramaonhealthcare.com"
-        },
-        {
-          "section": "app",
-          "title": "Lloyds Banking Group 準備擴大代理式 AI 應用",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：fintechmagazine.com"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "OCP發布800VDC與液冷AI資料中心新規格",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "TSMC追加1000億美元於亞利桑那晶圓廠建設",
-          "gate": "remove_repeated_stories",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-          "gate": "downgrade_low_quality",
-          "action": "rating core→opp",
-          "reason": "rating core→opp"
-        },
-        {
-          "section": "hw",
-          "title": "Micron 退出手機 3D NAND 市場 專注資料中心 SSD",
-          "gate": "llm_fact_check",
-          "action": "removed",
-          "reason": "drop：卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
-        },
-        {
-          "section": "corp",
-          "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
-          "gate": "recheck_fixed_items",
-          "action": "rating core→opp",
-          "reason": "rating core→opp"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：AWS｜AWS GPU 需求↑"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-          "gate": "entity_gate",
-          "action": "chain_cleared",
-          "reason": "刪節點後剩 1 個，整條清空"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-          "gate": "entity_gate",
-          "action": "sentence_removed:body",
-          "reason": "原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-          "gate": "entity_gate",
-          "action": "removed",
-          "reason": "body 全部句子含原文沒有的實體或範圍擴大：原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=75082"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-07T00:00:45+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-07T00:00:46+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-07T00:00:46+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 1
-        },
-        "eetimes.com": {
-          "candidates": 6,
-          "dropped_unmatched": 4,
-          "sent": 2
-        },
-        "digitimes.com": {
-          "candidates": 20,
-          "dropped_unmatched": 4,
-          "sent": 11,
-          "final": 2
-        },
-        "theregister.com": {
-          "candidates": 10,
-          "dropped_unmatched": 3,
-          "sent": 1
-        },
-        "cnbc.com": {
-          "candidates": 17,
-          "dropped_unmatched": 5,
-          "sent": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 13,
-          "sent": 2
-        },
-        "techcrunch.com": {
-          "candidates": 14,
-          "sent": 5
-        },
-        "theverge.com": {
-          "candidates": 8,
-          "dropped_unmatched": 3
-        },
-        "gnews-chip": {
-          "candidates": 18,
-          "sent": 6
-        },
-        "gnews-dc": {
-          "candidates": 23
-        },
-        "gnews-app": {
-          "candidates": 13,
-          "sent": 4
-        },
-        "spectrum.ieee.org": {
-          "candidates": 1
-        },
-        "technologyreview.com": {
-          "candidates": 1
-        },
-        "datacenterknowledge.com": {
-          "candidates": 1
-        },
-        "tomshardware.com": {
-          "candidates": 11,
-          "dropped_unmatched": 4,
-          "sent": 4
-        },
-        "whitehouse.gov": {
-          "candidates": 1
-        },
-        "briefasia.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "note.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "anysilicon.com": {
-          "candidates": 1
-        },
-        "lapaasvoice.com": {
-          "candidates": 1
-        },
-        "sourceability.com": {
-          "candidates": 1
-        },
-        "企業採用": {
-          "candidates": 2,
-          "dropped_unmatched": 1,
-          "sent": 1
-        },
-        "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 4
-        },
-        "chosun.com": {
-          "final": 1
-        }
-      },
-      "ddg": 13,
-      "corp_layers": {
-        "candidates": {
-          "capex": 41,
-          "supply": 10,
-          "policy": 6,
-          "other": 50
-        },
-        "sent": {
-          "other": 3,
-          "supply": 4,
-          "capex": 3,
-          "policy": 3
-        }
-      },
-      "unmatched_dropped": 28,
-      "gnews_decode": {
-        "attempted": 14,
-        "ok": 14,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-07T00:00:50+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 6,
-        "thin_summary": 61,
-        "fetch_failed_desc_kept": 5,
-        "fail_reasons": {
-          "http_403": 7,
-          "invalid_text": 2,
-          "http_405": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5088,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6558,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 4825,
-          "est_prompt_tokens": 5190,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6760,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4959,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6169,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 39223,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 4,
-          "opp": 0,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 7,
-        "rewritten": 2,
-        "fetch_failed": 3,
-        "llm_failed": 0,
-        "alt_tried": 6,
-        "alt_found": 1,
-        "alt_used": 1,
-        "alt_sources": [
-          {
-            "orig_host": "techcrunch.com",
-            "alt_host": "cnbc.com"
-          }
-        ],
-        "max_cards": 8,
-        "thin_total": 6,
-        "over_limit": 0,
-        "gn_queries": 11,
-        "ddgs_queries": 4,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 1,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 3,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 1,
-        "alt_rejected_domain": [
-          {
-            "host": "gfmag.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "computing.co.uk",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ffnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cdomagazine.tech",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "finance.yahoo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "foxbusiness.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "app.dealroom.co",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "gamesbeat.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "techbuzz.ai",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "explainx.ai",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "azfamily.com",
-            "stage": "gnews_source"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 9,
-        "unknown_host": 0,
-        "low_authority": 3,
-        "replaced": 0,
-        "removed": 3,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": [
-          "enterpriseai.economictimes.indiatimes.com",
-          "ramaonhealthcare.com",
-          "fintechmagazine.com"
-        ]
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "AWS 推出 Greenlight 安全軟體與免費 AI 模型 Ergo 以降低企業成本": "來源網域不可信且找不到可信替代來源：enterpriseai.economictimes.indiatimes.com",
-          "2027 年將迎來代理式 AI 時代": "來源網域不可信且找不到可信替代來源：ramaonhealthcare.com",
-          "Lloyds Banking Group 準備擴大代理式 AI 應用": "來源網域不可信且找不到可信替代來源：fintechmagazine.com"
-        },
-        "enforce_desc_only": {
-          "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名": "素材只有 RSS 描述，core 上限 opp",
-          "OCP發布800VDC與液冷AI資料中心新規格": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "llm_fact_check": {
-          "Micron 退出手機 3D NAND 市場 專注資料中心 SSD": "drop：卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
-        },
-        "entity_gate": {
-          "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體": "body 全部句子含原文沒有的實體或範圍擴大：原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。"
-        }
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 6,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 0,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "jsonld": 3,
-          "meta": 2,
-          "url": 1
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "desc_only_cards": {
-        "marked": 2,
-        "downgraded": 2,
-        "body_trimmed": 0,
-        "scrubbed": 2
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 2,
-        "validate_impact": 2
-      },
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 5,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 2,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 2,
-        "failed_calls": 0,
-        "checked": 5,
-        "ok": 1,
-        "fixed": 3,
-        "dropped": 1,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          2082,
-          1700
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1977,
-            "completion_tokens": 409,
-            "total_tokens": 2386
-          },
-          {
-            "prompt_tokens": 1698,
-            "completion_tokens": 757,
-            "total_tokens": 2455
-          }
-        ],
-        "items": [
-          {
-            "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
-            "verdict": "fix",
-            "returned": {
-              "title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名",
-              "body": "Nvidia 向阿里巴巴、騰訊、百度與比亞迪等提出 H200 晶片銷售計畫，並列出兩家鮮為人知的中國公司作為伺服器製造商，這兩家公司被一位美國資深立法者形容為「假」OEM。"
-            },
-            "reason": "原文僅提供 RSS 描述，卡片內容加入了未在描述中出現的細節，需僅保留描述資訊。",
-            "new_title": "Nvidia H200 中國伺服器 OEM 兩家不明廠商列名"
-          },
-          {
-            "title": "Micron 退出手機 3D NAND 市場 專注資料中心 SSD",
-            "verdict": "drop",
-            "reason": "卡片中多項資訊（如 2025 年決策、裁減中國團隊、UFS 5.0 停止開發等）未在原始素材中出現，且無法僅依原文修正。"
-          },
-          {
-            "title": "OCP發布800VDC與液冷AI資料中心新規格",
-            "verdict": "fix",
-            "returned": {
-              "title": "OCP推出支援800V直流電與液冷的AI資料中心新規格",
-              "body": "此規格為台灣開啟800V直流電與液冷的窗口，因AI運算提升每機架功耗，現有資料中心建築難以改造。"
-            },
-            "reason": "標題與內容加入未在RSS描述中提及的聯合發布資訊，需僅根據描述修正。",
-            "new_title": "OCP推出支援800V直流電與液冷的AI資料中心新規格"
-          },
-          {
-            "title": "AI需求激增致大廠爭奪TSMC晶圓，十月營收升59.7%",
-            "verdict": "fix",
-            "returned": {
-              "title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂",
-              "body": "因AI需求的擔憂，全球大型科技公司正爭奪TSMC的晶圓。"
-            },
-            "reason": "原標題與內文包含未在RSS描述中出現的營收成長數字，需刪除未支撐的資訊。",
-            "new_title": "大型科技公司爭奪TSMC晶圓，因AI需求擔憂"
-          }
-        ],
-        "desc_only_sent": 2
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 2,
-        "removed": 1,
-        "chain_nodes_dropped": 1,
-        "chains_cleared": 1,
-        "sentences_dropped": 1,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-            "action": "chain_node_removed",
-            "reason": "原文無：AWS｜AWS GPU 需求↑",
-            "removed": true
-          },
-          {
-            "sec": "corp",
-            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-            "action": "chain_cleared",
-            "reason": "刪節點後剩 1 個，整條清空",
-            "removed": true
-          },
-          {
-            "sec": "corp",
-            "title": "Nvidia僅在東南亞小型雲端業者部署GPU追蹤軟體",
-            "action": "sentence_removed:body",
-            "reason": "原文無：AWS、Azure｜Nvidia執行長黃仁勳在美國國會聽證會透露，Nvidia的GPU追蹤軟體僅部署於東南亞少數區域雲端業者，未被美國大型雲服務商（如AWS、Azure）接受。",
-            "removed": true
-          }
-        ]
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "date": "2026-12-07",
-      "generated_at": "2026-12-07T00:13:28.472648+08:00"
     }
   ]
 }
