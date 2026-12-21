@@ -71,6 +71,8 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     'bernama.com', 'bernamabiz.com', 'theedgemalaysia.com',
     # 12-14 放寬：全國性主流新聞（由來：pbs.org、spectrumnews1.com 黃仁勳國會作證卡被誤刪）
     'pbs.org', 'npr.org', 'nbcnews.com', 'cbsnews.com', 'abcnews.go.com', 'cnn.com', 'politico.com',
+    # 12-21：ABC News 文章網址也用 abcnews.com（12-21 Nvidia 遭司法部傳喚卡被判不可信）
+    'abcnews.com',
     'thehill.com', 'latimes.com', 'usatoday.com', 'spectrumnews1.com', 'economictimes.indiatimes.com',
     'japantimes.co.jp', 'straitstimes.com',
 ))
@@ -246,6 +248,23 @@ KNOWN_TERMS = ["HBM","CoWoS","CSP","OSAT","VLA 模型",
 #   失敗只印警告，資料照樣往下生成）
 # ══════════════════════════════════════════════════════════════════
 RUN_STATS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'run_stats.json')
+# 12-21 閘門短期黑名單：被生成後閘門整卡移除的卡，把素材網址（＋原文標題輔助）記進 data/gate_rejected.json，
+#    保留 GATE_REJECT_DAYS 天（涵蓋 RSS 72 小時視窗）；隔天在送進 LLM 前（fetch_news 全文抓取之後）預先過濾同網址素材，
+#    不讓「必死題材」每天佔 LLM 名額（由來：Google 烏拉圭 DCD 12-19～21 三天都被 title_echo 刪）。
+#    例外（素材明顯變豐富就不過濾，程式判斷不靠 LLM）：素材等級 只有標題(0) < 只有 RSS 描述(1) < 全文(2)，
+#    今天等級較高；或等級相同且素材字數 ≥ 紀錄的 GATE_REJECT_RICHER_RATIO 倍、且多出 ≥ GATE_REJECT_RICHER_MIN_CHARS 字。
+#    不記錄的閘門：analysis_fill（LLM 補寫隨機，隔天可能通過）、drop_stale_placeholders／validate_sources（來源失效可能是暫時連線問題），
+#    以及理由含漏答／例外／失敗等暫時性錯誤者；補深的「名額用完未搜尋」「找不到可信替代來源」（可能是搜尋 429）也不記（12-21 審查 N1）。
+#    有效期：載入 GATE_REJECT_DAYS 天內、早於今天的紀錄（預設 4＝實際生效前 3 天）。
+#    檔案缺失或損壞一律退回不過濾。回復：環境變數 GATE_REJECT_FILTER=0（不過濾也不寫檔）。
+GATE_REJECT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gate_rejected.json')
+GATE_REJECT_FILTER = os.environ.get('GATE_REJECT_FILTER', '').strip() != '0'
+GATE_REJECT_DAYS = _env_int('GATE_REJECT_DAYS', 4)
+GATE_REJECT_MAX = 200
+GATE_REJECT_RICHER_RATIO = 1.5
+GATE_REJECT_RICHER_MIN_CHARS = 200
+GATE_REJECT_SKIP_GATES = frozenset(('analysis_fill', 'drop_stale_placeholders', 'validate_sources'))
+GATE_REJECT_SKIP_REASON = re.compile(r'漏答|例外|失敗|Groq|timeout|逾時|Exception|Error|未搜尋|找不到可信替代來源')
 
 RUN_STATS = {
     'feeds': {},
@@ -308,7 +327,8 @@ RSS_FEEDS = [
     ("App/AI",       "https://feeds.arstechnica.com/arstechnica/technology-lab"),
     ("App/AI",       "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("App/AI",       "https://techcrunch.com/category/artificial-intelligence/feed/"),
-    ("App/AI",       "https://venturebeat.com/category/ai/feed/"),  # 企業 AI 採用與垂直行業落地
+    # 12-15：venturebeat.com 自 12-02（紀錄起點）起每天 HTTP 429（換 UA、本機也 429），改用 Wired AI 專區
+    ("App/AI",       "https://www.wired.com/feed/tag/ai/latest/rss"),  # Wired AI（AI 應用與產業動態）
     # ── Google News RSS 主題查詢（覆蓋面大，補齊 app 類長期擠不進的缺口）───
     ("gnews-chip", "https://news.google.com/rss/search?q=AI+chip+OR+semiconductor+when:1d&hl=en-US&gl=US&ceid=US:en"),
     ("gnews-dc",   "https://news.google.com/rss/search?q=%22data+center%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en"),
@@ -320,6 +340,32 @@ RSS_FEEDS = [
     ("Semiconductor", "https://www.tomshardware.com/feeds/all"),        # Tom's Hardware（301→200，urllib 預設會跟隨轉址）
     # 註：HPCwire（https://www.hpcwire.com/feed/）實測回傳 403 Cloudflare 人機驗證頁，非有效 RSS，捨棄不加入
 ]
+
+# 12-21 新興應用（app）來源端調整（使用者選 A：調整來源，不放寬閘門、不改補抓門檻）：
+#    舊 gnews-app 查詢（AI adoption enterprise/healthcare/fintech）回來的幾乎都是新聞稿站、地方站，
+#    12-01～21 app 區 20 次刪除中 16 次是 deepen_thin_cards 判來源不可信。改成限定主流科技／通訊社網域
+#    （site:，皆在 DEEPEN_ALT_ALLOWED_DOMAINS）的 AI 產品上線／部署／垂直應用查詢；舊查詢改名 gnews-app-vertical
+#    保留、排序降為中優先。app 分流關鍵字另加 APP_ROUTE_EXTRA_PAT（AI 產品／功能上線、代理、聊天機器人、自駕等）。
+#    回復：環境變數 APP_MAINSTREAM=0（查詢、分流關鍵字、來源排序全部回到舊版）。
+APP_MAINSTREAM = os.environ.get('APP_MAINSTREAM', '').strip() != '0'
+#    網域只放「沒有直接 RSS」的主流媒體（The Verge／TechCrunch／Wired／Ars 已是 App/AI 直接 feed，不重複抓）。
+#    12-21 實測：查詢詞加 bank／retail 會混進大量 Reuters 財經新聞、when:1d 放在網域群組前面會失效，故固定此寫法。
+#    Google News 依相關度排序、72 小時內的只佔約 3 成 → gnews-app 掃描上限放寬為 RSS_ITEM_SCAN（其他 feed 仍掃 25 則）。
+APP_MAINSTREAM_SITES = ('cnbc.com', 'engadget.com', 'zdnet.com', 'reuters.com', 'apnews.com', 'axios.com',
+                        'businessinsider.com', 'fortune.com', 'computerworld.com')
+APP_MAINSTREAM_QUERY = ('AI (launches OR "rolls out" OR chatbot OR assistant OR agent OR app) ('
+                        + ' OR '.join('site:' + d for d in APP_MAINSTREAM_SITES) + ') when:1d')
+RSS_ITEM_SCAN = {'gnews-app': 100} if APP_MAINSTREAM else {}
+RSS_ITEM_KEEP_MAX = 25
+
+def _gnews_search_url(q):
+    from urllib.parse import quote_plus
+    return 'https://news.google.com/rss/search?q=' + quote_plus(q) + '&hl=en-US&gl=US&ceid=US:en'
+
+if APP_MAINSTREAM:
+    RSS_FEEDS = [(('gnews-app-vertical', u) if lb == 'gnews-app' else (lb, u)) for lb, u in RSS_FEEDS]
+    _i = next(i for i, (lb, _) in enumerate(RSS_FEEDS) if lb == 'gnews-app-vertical')
+    RSS_FEEDS.insert(_i, ('gnews-app', _gnews_search_url(APP_MAINSTREAM_QUERY)))
 
 # 硬體供應鏈關鍵字（hw 分類必須命中其中之一）
 HW_KEYWORDS = [
@@ -406,6 +452,24 @@ CATEGORY_ROUTE_PATS = {
         re.IGNORECASE
     ),
 }
+# 12-21（APP_MAINSTREAM）：主流科技媒體的 AI 應用新聞（產品／功能上線、代理、聊天機器人、自駕、企業導入）
+#    多半不含上面的垂直產業詞，補一組分流關鍵字（只加進 app，不影響 hw／corp）。
+APP_ROUTE_EXTRA_PAT = re.compile(
+    r'\bai[- ](?:assistant|agent|feature|app|tool|chatbot|mode|glasses|search|companion|model|wearable)s?\b|'
+    r'\bchatbots?\b|\bchatgpt\b|\bgemini\b|\bclaude\b|\bcopilot\b|\bmeta ai\b|\bgrok\b|\bsiri\b|\balexa\b|'
+    r'\bagentic\b|\bai[- ](?:powered|driven|enabled)\b|\brolls? out\b|\bnow lets\b|'
+    r'\blaunch(?:es|ed)?\b[^|]{0,60}?\b(?:ai|agents?|assistants?|apps?|chatbots?)\b|'
+    r'\bdriverless\b|\brobotaxis?\b|autonomous (?:truck|vehicle|driving)|\bhumanoid\b|'
+    r'customer (?:service|support)|enterprise ai|AI 應用|AI 助理|聊天機器人|自駕',
+    re.IGNORECASE
+)
+# gnews-app 主流媒體查詢的結果，標題本身須有 AI 字樣（Google News 會鬆散比對，12-21 實測混進 AP 的 UnitedHealthcare 槍擊案判決）
+APP_MAINSTREAM_TITLE_AI_PAT = re.compile(
+    r'\bai\b|artificial intelligence|chatgpt|\bgemini\b|\bclaude\b|openai|anthropic|\bagents?\b|\bagentic\b|'
+    r'chatbots?|copilot|\bllms?\b|machine learning|robotaxi|driverless|humanoid', re.IGNORECASE)
+if APP_MAINSTREAM:
+    CATEGORY_ROUTE_PATS['app'] = re.compile(
+        CATEGORY_ROUTE_PATS['app'].pattern + '|' + APP_ROUTE_EXTRA_PAT.pattern, re.IGNORECASE)
 
 # corp 桶選材 80/20 原則用：全球市占領先巨頭清單（中英文皆收，命中即視為「巨頭」）。
 # 用於 route_snippets 內把 corp 桶排序、讓 enrich_with_full_text 的 round-robin
@@ -485,11 +549,14 @@ HW_SOURCE_PRIORITY = {
     'semiengineering.com': 2, 'cnbc.com': 2,
 }
 APP_SOURCE_PRIORITY = {
-    'gnews-app': 0, 'technologyreview.com': 0, 'venturebeat.com': 0,
+    'gnews-app': 0, 'technologyreview.com': 0, 'venturebeat.com': 0, 'wired.com': 0,
     'theverge.com': 0, 'arstechnica.com': 0, 'techcrunch.com': 0,
     '企業採用': 0, '應用落地': 0,
     'semiengineering.com': 2, 'cnbc.com': 2,
 }
+if APP_MAINSTREAM:
+    # 12-21：gnews-app 改為主流網域查詢（高優先）；舊垂直查詢 gnews-app-vertical 降為中優先
+    APP_SOURCE_PRIORITY['gnews-app-vertical'] = 1
 BUCKET_SOURCE_PRIORITY = {'hw': HW_SOURCE_PRIORITY, 'app': APP_SOURCE_PRIORITY}
 # 同話題判定：標題關鍵詞共享 >= 2 個，或 Jaccard >= 0.3，視為同話題；同話題最多 2 條排前面
 TOPIC_SHARED_KW_MIN = 2
@@ -589,16 +656,31 @@ def route_snippets(snippets):
     hw/app 桶另以 rank_bucket 排序（來源分級、輪流取、同話題上限）。"""
     buckets = {'hw': [], 'corp': [], 'app': []}
     unmatched = []
+    dropped_unmatched = 0
     for s in snippets:
         hit_any = False
+        # 12-21（APP_MAINSTREAM）：gnews-app 是專為 app 區抓的主流媒體查詢，只分進 app；
+        #    沒命中 app 關鍵字就丟棄，不外溢到 hw／corp（避免一般科技新聞稀釋巨頭區）
+        only_app = APP_MAINSTREAM and s.startswith('[gnews-app]')
+        if only_app and not APP_MAINSTREAM_TITLE_AI_PAT.search(_entry_title(s)):
+            dropped_unmatched += 1
+            continue
         for cat, pat in CATEGORY_ROUTE_PATS.items():
+            if only_app and cat != 'app':
+                continue
             if pat.search(s):
                 buckets[cat].append(s)
                 hit_any = True
         if not hit_any:
+            if only_app:
+                dropped_unmatched += 1
+                try:
+                    _funnel_add('dropped_unmatched', _snippet_source_key(s))
+                except Exception:
+                    pass
+                continue
             unmatched.append(s)
     sizes = {k: len(v) for k, v in buckets.items()}
-    dropped_unmatched = 0
     for s in unmatched:
         target = min(sizes, key=lambda k: sizes[k])
         sizes[target] += 1
@@ -723,7 +805,10 @@ def fetch_rss():
             # Handle both RSS and Atom
             items = root.findall('.//item') or root.findall('.//atom:entry', ns)
             kept = 0
-            for item in items[:25]:
+            # 12-21：RSS_ITEM_SCAN 指定的 feed 掃描較多則（仍最多保留 RSS_ITEM_KEEP_MAX 則）；其餘 feed 照舊掃前 25 則
+            for item in items[:RSS_ITEM_SCAN.get(label, 25)]:
+                if kept >= RSS_ITEM_KEEP_MAX:
+                    break
                 title = (item.findtext('title') or item.findtext('atom:title',namespaces=ns) or '').strip()
                 desc  = (item.findtext('description') or item.findtext('summary') or
                          item.findtext('atom:summary',namespaces=ns) or '').strip()
@@ -1835,7 +1920,157 @@ def fetch_news(recent_titles=None, recent_urls=None):
     except Exception as e:
         # 11-16：全文抓取／GN 解碼任何例外都退回 RSS 摘要，不中斷管線
         print(f"  ⚠ 全文抓取失敗，改用 RSS 摘要（不影響資料生成）：{e}")
+    # 12-21：閘門短期黑名單（全文抓取之後才判斷素材是否變豐富）；任何錯誤退回不過濾
+    if GATE_REJECT_FILTER:
+        try:
+            buckets = filter_gate_rejected(buckets, load_gate_rejected())
+        except Exception as e:
+            print(f"  ⚠ 閘門黑名單過濾失敗（略過，不過濾）：{e}")
     return {cat: "\n\n".join(buckets[cat]) for cat in ['hw', 'corp', 'app']}
+
+
+# ── 12-21 閘門短期黑名單（GATE_REJECT_FILTER）──────────────────────────────
+def _gr_title_key(t):
+    return re.sub(r'[\W_]+', ' ', (t or '').lower()).strip()
+
+def _gr_date_ok(d):
+    try:
+        datetime.strptime(d, '%Y-%m-%d')
+        return True
+    except Exception:
+        return False
+
+def _gr_cutoff():
+    return (NOW - timedelta(days=max(GATE_REJECT_DAYS, 1))).strftime('%Y-%m-%d')
+
+def _gr_valid(r):
+    return (isinstance(r, dict) and isinstance(r.get('date'), str) and _gr_date_ok(r['date'])
+            and isinstance(r.get('url'), str) and r['url'].startswith('http')
+            and r.get('level') in (0, 1, 2) and isinstance(r.get('length'), int)
+            and isinstance(r.get('title', ''), str))
+
+def _gr_read_file(path=None):
+    """讀 gate_rejected.json；不存在／損壞／格式不符回 []（並記 run_stats.gate_reject.load_error）。"""
+    path = path or GATE_REJECT_PATH
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            obj = json.load(f)
+        recs = obj.get('records') if isinstance(obj, dict) else None
+        if not isinstance(recs, list):
+            raise ValueError('records 不是陣列')
+        return [r for r in recs if _gr_valid(r)]
+    except FileNotFoundError:
+        return []
+    except Exception as e:
+        try:
+            RUN_STATS.setdefault('gate_reject', {})['load_error'] = f"{type(e).__name__}: {e}"[:160]
+        except Exception:
+            pass
+        print(f"  ⚠ gate_rejected.json 讀取失敗（不過濾）：{e}")
+        return []
+
+def load_gate_rejected(path=None):
+    """有效期內（近 GATE_REJECT_DAYS 天、不含今天自身）的黑名單紀錄。"""
+    cutoff = _gr_cutoff()
+    return [r for r in _gr_read_file(path) if cutoff < r['date'] < DATE_STR]
+
+def _entry_richness(entry):
+    """素材條目的 (等級, 字數, 正規化網址, 原文標題)。等級：0 只有標題、1 只有 RSS 描述、2 全文。取不到回 None。"""
+    idx = _fa_index_materials({'hw': entry})
+    if not idx:
+        return None
+    key, m = next(iter(idx.items()))
+    level = 2 if m.get('full') else (0 if m.get('headline_only') else 1)
+    return level, len(m.get('text') or ''), key, m.get('title') or ''
+
+def _gr_is_richer(level, length, rec):
+    if level > rec['level']:
+        return True
+    return (level == rec['level'] and length >= rec['length'] * GATE_REJECT_RICHER_RATIO
+            and length - rec['length'] >= GATE_REJECT_RICHER_MIN_CHARS)
+
+def filter_gate_rejected(buckets, records):
+    """依黑名單過濾各桶素材：網址相同（或網址不同但原文標題正規化後相同、長度 ≥ 20）且素材沒有明顯變豐富 → 丟掉。"""
+    st = RUN_STATS.setdefault('gate_reject', {})
+    st.update({'loaded': len(records), 'filtered': 0, 'kept_richer': 0, 'items': []})
+    if not records:
+        return buckets
+    by_url = {}
+    by_title = {}
+    for r in records:
+        by_url.setdefault(_norm_url(r['url']), r)
+        tk = _gr_title_key(r.get('title'))
+        if len(tk) >= 20:
+            by_title.setdefault(tk, r)
+    out = {}
+    for cat, lst in buckets.items():
+        kept = []
+        for e in lst:
+            try:
+                rich = _entry_richness(e)
+            except Exception:
+                rich = None
+            rec = None
+            if rich:
+                rec = by_url.get(rich[2]) or by_title.get(_gr_title_key(rich[3]))
+            if rec is None:
+                kept.append(e)
+                continue
+            richer = _gr_is_richer(rich[0], rich[1], rec)
+            if richer:
+                st['kept_richer'] += 1
+                kept.append(e)
+            else:
+                st['filtered'] += 1
+            if len(st['items']) < 20:
+                st['items'].append({'section': cat, 'url': rich[2][:200], 'gate': rec.get('gate', ''),
+                                    'rejected_on': rec['date'], 'action': 'kept_richer' if richer else 'filtered',
+                                    'level': [rec['level'], rich[0]], 'length': [rec['length'], rich[1]]})
+        out[cat] = kept
+    if st['filtered'] or st['kept_richer']:
+        print(f"  → 閘門黑名單：過濾 {st['filtered']} 條、素材變豐富保留 {st['kept_richer']} 條")
+    return out
+
+def update_gate_rejected(news_by_cat, path=None):
+    """把本次 gate_removed 中整卡移除（action=removed）的卡寫進黑名單：保留近 GATE_REJECT_DAYS 天、
+    今天的舊紀錄以本次覆蓋（同日重跑）。只記素材找得到的網址（要記素材等級與字數供隔天比較）。DRY_RUN 不寫。"""
+    if DRY_RUN or not GATE_REJECT_FILTER:
+        return None
+    path = path or GATE_REJECT_PATH
+    cutoff = _gr_cutoff()
+    recs = [r for r in _gr_read_file(path) if cutoff < r['date'] < DATE_STR]
+    idx = _fa_index_materials(news_by_cat)
+    seen = set()
+    added = skipped = 0
+    for ev in RUN_STATS.get('gate_removed') or []:
+        if not isinstance(ev, dict) or ev.get('action') != 'removed':
+            continue
+        gate = ev.get('gate') or ''
+        if gate in GATE_REJECT_SKIP_GATES or GATE_REJECT_SKIP_REASON.search(str(ev.get('reason') or '')):
+            skipped += 1
+            continue
+        key = _norm_url(ev.get('url') or '')
+        m = idx.get(key)
+        if not key.startswith('http') or m is None or key in seen:
+            skipped += 1
+            continue
+        seen.add(key)
+        level = 2 if m.get('full') else (0 if m.get('headline_only') else 1)
+        recs.append({'date': DATE_STR, 'url': key, 'title': (m.get('title') or '')[:200],
+                     'card_title': (ev.get('title') or '')[:60], 'gate': gate,
+                     'reason': str(ev.get('reason') or '')[:120], 'level': level,
+                     'length': len(m.get('text') or '')})
+        added += 1
+    recs = recs[-GATE_REJECT_MAX:]
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump({'version': 1, 'days': GATE_REJECT_DAYS, 'records': recs}, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+    try:
+        RUN_STATS.setdefault('gate_reject', {}).update({'recorded': added, 'record_skipped': skipped})
+    except Exception:
+        pass
+    return recs
 
 
 def get_recent_titles(history, days=3, max_titles=30):
@@ -2458,7 +2693,7 @@ def fix_chains(data):
             model="openai/gpt-oss-120b",
             reasoning_effort="low",
             messages=[
-                {"role":"system","content":"只輸出純JSON陣列，不加任何說明或markdown。"},
+                {"role":"system","content":"只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                 {"role":"user","content":prompt}
             ],
             temperature=0.3, max_tokens=800,
@@ -2605,7 +2840,7 @@ def dedup_and_freshness_check(data, recent_items):
             model="openai/gpt-oss-120b",
             reasoning_effort="low",
             messages=[
-                {"role": "system", "content": "只輸出純JSON物件，不加任何說明或markdown。"},
+                {"role": "system", "content": "只輸出純JSON物件，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.1, max_tokens=1000,
@@ -2764,31 +2999,76 @@ def check_url(url, timeout=6):
             if method == 'HEAD' and e.code in (403, 405):
                 continue  # HEAD 被拒，試 GET
             return False
-        except Exception:
+        except Exception as e:
             _CHECK_URL_STATE['last_code'] = None
+            # 12-21：區分「連線逾時／連線錯誤（沒有 HTTP 狀態碼）」與其他錯誤（例：網址格式錯）
+            if _is_conn_error(e):
+                _CHECK_URL_STATE['last_error'] = 'timeout' if _is_timeout_error(e) else 'conn_error'
+            else:
+                _CHECK_URL_STATE['last_error'] = 'other'
             return False
     return False
 
-_CHECK_URL_STATE = {'last_code': None}
+def _is_timeout_error(e):
+    import socket
+    if isinstance(e, (TimeoutError, socket.timeout)):
+        return True
+    r = getattr(e, 'reason', None)
+    return isinstance(r, (TimeoutError, socket.timeout)) or 'timed out' in str(e).lower()
+
+def _is_conn_error(e):
+    """12-21：逾時、DNS／TCP／TLS 連線失敗、伺服器中途斷線（http.client 例外）都算連線錯誤；
+    HTTPError 已在上面另外處理，不會走到這裡。"""
+    import http.client
+    if isinstance(e, urllib.error.HTTPError):
+        return False
+    return isinstance(e, (urllib.error.URLError, OSError, http.client.HTTPException)) or _is_timeout_error(e)
+
+_CHECK_URL_STATE = {'last_code': None, 'last_error': None}
+# 12-21：eetimes 文章頁對腳本逾時（curl 回 HTTP/2 INTERNAL_ERROR），網址出自當天素材卻被當失效清空來源
+#    （12-17～21 共 6 張真新聞消失）。素材網址遇逾時／連線錯誤也比照擋爬蟲保留；非素材網址行為不變。
+#    回復：環境變數 KEEP_SOURCE_ON_TIMEOUT=0。
+KEEP_SOURCE_ON_TIMEOUT = os.environ.get('KEEP_SOURCE_ON_TIMEOUT', '').strip() != '0'
 # 11-16：1116 試跑 FT、Tech in Asia 等站對機器人回 401/403，validate_sources 把來源清空、
 # downgrade_unsourced 再降 noise，畫面出現「真實標題的 noise 卡、來源—」。網址若原封不動出現在
 # 當天素材（來自 RSS 或 Google News 解碼），代表是真實文章，只是擋爬蟲 → 保留來源。
 BOT_BLOCK_CODES = (401, 403, 429, 451)
 _MATERIAL_URLS = set()
 
+def _source_kept_log(kind, section, item, url, why):
+    """12-21：validate_sources 保留來源的紀錄（run_stats.source_kept：bot_block／kept_on_timeout 計數＋明細最多 20 筆）。
+    只記錄，失敗吞掉。"""
+    try:
+        st = RUN_STATS.setdefault('source_kept', {'bot_block': 0, 'kept_on_timeout': 0, 'items': []})
+        st[kind] = st.get(kind, 0) + 1
+        if len(st['items']) < 20:
+            st['items'].append({'section': section, 'title': (item.get('title') or '')[:60],
+                                'action': kind, 'why': str(why), 'url': url})
+    except Exception:
+        pass
+
 def validate_sources(data):
     """驗證所有 NewsItem 的 source URL；失效者清空 source/source_label。
-    例外：網址在當天素材中（_MATERIAL_URLS）且失敗原因是 401/403/429/451（擋爬蟲）時保留。"""
+    例外：網址在當天素材中（_MATERIAL_URLS）且失敗原因是 401/403/429/451（擋爬蟲），
+    或（12-21）連線逾時／連線錯誤（沒有 HTTP 狀態碼，KEEP_SOURCE_ON_TIMEOUT）時保留。"""
     for section in ['hw', 'corp', 'app']:
         for item in data.get(section, []):
             url = item.get('source', '')
             if not url or not isinstance(url, str):
                 continue
             _CHECK_URL_STATE['last_code'] = None
+            _CHECK_URL_STATE['last_error'] = None
             if check_url(url):
                 print(f"  ✓ {url[:60]}")
             elif _CHECK_URL_STATE.get('last_code') in BOT_BLOCK_CODES and _norm_url(url) in _MATERIAL_URLS:
                 print(f"  ✓ 擋爬蟲（HTTP {_CHECK_URL_STATE['last_code']}）但網址出自當天素材，保留：{url[:60]}")
+                _source_kept_log('bot_block', section, item, url, _CHECK_URL_STATE['last_code'])
+            elif (KEEP_SOURCE_ON_TIMEOUT and _CHECK_URL_STATE.get('last_code') is None
+                  and _CHECK_URL_STATE.get('last_error') in ('timeout', 'conn_error')
+                  and _norm_url(url) in _MATERIAL_URLS):
+                _err = _CHECK_URL_STATE['last_error']
+                print(f"  ✓ 連線{'逾時' if _err == 'timeout' else '錯誤'}但網址出自當天素材，保留：{url[:60]}")
+                _source_kept_log('kept_on_timeout', section, item, url, _err)
             else:
                 print(f"  ✗ 無效 URL，已清空：{url[:60]}")
                 item['source'] = ''
@@ -5662,6 +5942,13 @@ AF_ITEMS_MAX = 30
 _AF_GENERIC = {'ai', 'gpu', 'gpus', 'cpu', 'tpu', 'npu', 'asic', 'hbm', 'dram', 'nand', 'ssd', 'cowos',
                'osat', 'csp', 'capex', 'asp', 'ic', 'pcb', 'abf', 'euv', 'idm', 'oem', 'odm', 'ems',
                'llm', 'genai', 'api', 'saas', 'roi', 'r&d', 'b2b', 'ip'}
+# 12-21：清單用途＝「產業通用縮寫，impact／insight 提到時不必出自 title/body」（放寬方向）。
+#    12-18、12-21 誤刪：IoT（Anthropic 硬體標準卡）、PC（Micron 財報卡）、IT（app 區故障診斷卡）都是通用詞不是公司名。
+#    美國（12-16 OpenAI 新聯邦機構卡）：原文只寫「聯邦／federal」→ 美國別名補 聯邦、federal、american、washington、華盛頓、美方。
+#    回復：環境變數 AF_GENERIC_EXT=0（兩項都回到舊清單）。
+AF_GENERIC_EXT = os.environ.get('AF_GENERIC_EXT', '').strip() != '0'
+if AF_GENERIC_EXT:
+    _AF_GENERIC |= {'pc', 'pcs', 'it', 'iot'}
 # 12-07 審查：中文公司／地名不在 title/body（含其英文別名）即不合格；中文數量詞須原字串出現
 _AF_ZH_NAMES = {
     '台積電': ('台積', 'tsmc'), '三星': ('samsung',), '海力士': ('hynix',), '美光': ('micron',),
@@ -5679,6 +5966,8 @@ _AF_ZH_NAMES = {
     '印度': ('india',), '越南': ('vietnam',), '墨西哥': ('mexico',), '馬來西亞': ('malaysia',),
     '德州': ('texas',), '中東': ('middle east', '沙烏地', 'saudi', '阿聯', 'uae'),
 }
+if AF_GENERIC_EXT:
+    _AF_ZH_NAMES['美國'] = _AF_ZH_NAMES['美國'] + ('聯邦', 'federal', 'american', 'washington', '華盛頓', '美方')
 def _af_has(alias, src_l):
     """英文別名用字邊界比對（避免 ase 命中 increase、us 命中 status）；中文別名用子字串"""
     if alias.isascii():
@@ -6001,7 +6290,7 @@ def _call_groq_fact_check(prompt):
                 model=model,
                 reasoning_effort=FACT_CHECK_REASONING,
                 messages=[
-                    {"role": "system", "content": "只輸出純JSON陣列，不加任何說明或markdown。全程繁體中文。"},
+                    {"role": "system", "content": "只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.1,
@@ -6784,7 +7073,7 @@ def context_gate(card, raw, materials, stats, card_en_title=''):
 
 
 CONTEXT_SEMANTIC_MAX_TOKENS = 2000
-_CTX_SEM_SYSTEM = "只輸出純JSON陣列，不加任何說明或markdown。全程繁體中文。"
+_CTX_SEM_SYSTEM = "只輸出純JSON陣列，不加任何說明或markdown。一律使用繁體中文與台灣用語，禁用簡體字與中國大陸用語（如 視頻、軟件、信息、網絡、質量、默認）。"
 
 def _ctx_semantic_prompt(batch):
     head = (
@@ -7607,6 +7896,11 @@ if __name__ == '__main__':
             final[section] = tally
         RUN_STATS['final'] = final
         RUN_STATS['placeholders'] = placeholders
+        # 12-21：閘門短期黑名單寫檔（GATE_REJECT_FILTER=0 或 DRY_RUN 不寫）；失敗不影響主流程
+        try:
+            update_gate_rejected(news_by_cat)
+        except Exception as _gre:
+            print(f"  ⚠ 閘門黑名單寫入失敗（不影響資料生成）：{_gre}")
         save_run_stats(RUN_STATS)
         print("  → data/run_stats.json 已更新")
     except Exception as e:
