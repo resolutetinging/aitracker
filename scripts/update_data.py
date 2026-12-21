@@ -254,7 +254,9 @@ RUN_STATS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 
 #    例外（素材明顯變豐富就不過濾，程式判斷不靠 LLM）：素材等級 只有標題(0) < 只有 RSS 描述(1) < 全文(2)，
 #    今天等級較高；或等級相同且素材字數 ≥ 紀錄的 GATE_REJECT_RICHER_RATIO 倍、且多出 ≥ GATE_REJECT_RICHER_MIN_CHARS 字。
 #    不記錄的閘門：analysis_fill（LLM 補寫隨機，隔天可能通過）、drop_stale_placeholders／validate_sources（來源失效可能是暫時連線問題），
-#    以及理由含漏答／例外／失敗等暫時性錯誤者。檔案缺失或損壞一律退回不過濾。回復：環境變數 GATE_REJECT_FILTER=0（不過濾也不寫檔）。
+#    以及理由含漏答／例外／失敗等暫時性錯誤者；補深的「名額用完未搜尋」「找不到可信替代來源」（可能是搜尋 429）也不記（12-21 審查 N1）。
+#    有效期：載入 GATE_REJECT_DAYS 天內、早於今天的紀錄（預設 4＝實際生效前 3 天）。
+#    檔案缺失或損壞一律退回不過濾。回復：環境變數 GATE_REJECT_FILTER=0（不過濾也不寫檔）。
 GATE_REJECT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gate_rejected.json')
 GATE_REJECT_FILTER = os.environ.get('GATE_REJECT_FILTER', '').strip() != '0'
 GATE_REJECT_DAYS = _env_int('GATE_REJECT_DAYS', 4)
@@ -262,7 +264,7 @@ GATE_REJECT_MAX = 200
 GATE_REJECT_RICHER_RATIO = 1.5
 GATE_REJECT_RICHER_MIN_CHARS = 200
 GATE_REJECT_SKIP_GATES = frozenset(('analysis_fill', 'drop_stale_placeholders', 'validate_sources'))
-GATE_REJECT_SKIP_REASON = re.compile(r'漏答|例外|失敗|Groq|timeout|逾時|Exception|Error')
+GATE_REJECT_SKIP_REASON = re.compile(r'漏答|例外|失敗|Groq|timeout|逾時|Exception|Error|未搜尋|找不到可信替代來源')
 
 RUN_STATS = {
     'feeds': {},
