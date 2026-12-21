@@ -339,6 +339,32 @@ RSS_FEEDS = [
     # 註：HPCwire（https://www.hpcwire.com/feed/）實測回傳 403 Cloudflare 人機驗證頁，非有效 RSS，捨棄不加入
 ]
 
+# 12-21 新興應用（app）來源端調整（使用者選 A：調整來源，不放寬閘門、不改補抓門檻）：
+#    舊 gnews-app 查詢（AI adoption enterprise/healthcare/fintech）回來的幾乎都是新聞稿站、地方站，
+#    12-01～21 app 區 20 次刪除中 16 次是 deepen_thin_cards 判來源不可信。改成限定主流科技／通訊社網域
+#    （site:，皆在 DEEPEN_ALT_ALLOWED_DOMAINS）的 AI 產品上線／部署／垂直應用查詢；舊查詢改名 gnews-app-vertical
+#    保留、排序降為中優先。app 分流關鍵字另加 APP_ROUTE_EXTRA_PAT（AI 產品／功能上線、代理、聊天機器人、自駕等）。
+#    回復：環境變數 APP_MAINSTREAM=0（查詢、分流關鍵字、來源排序全部回到舊版）。
+APP_MAINSTREAM = os.environ.get('APP_MAINSTREAM', '').strip() != '0'
+#    網域只放「沒有直接 RSS」的主流媒體（The Verge／TechCrunch／Wired／Ars 已是 App/AI 直接 feed，不重複抓）。
+#    12-21 實測：查詢詞加 bank／retail 會混進大量 Reuters 財經新聞、when:1d 放在網域群組前面會失效，故固定此寫法。
+#    Google News 依相關度排序、72 小時內的只佔約 3 成 → gnews-app 掃描上限放寬為 RSS_ITEM_SCAN（其他 feed 仍掃 25 則）。
+APP_MAINSTREAM_SITES = ('cnbc.com', 'engadget.com', 'zdnet.com', 'reuters.com', 'apnews.com', 'axios.com',
+                        'businessinsider.com', 'fortune.com', 'computerworld.com')
+APP_MAINSTREAM_QUERY = ('AI (launches OR "rolls out" OR chatbot OR assistant OR agent OR app) ('
+                        + ' OR '.join('site:' + d for d in APP_MAINSTREAM_SITES) + ') when:1d')
+RSS_ITEM_SCAN = {'gnews-app': 100} if APP_MAINSTREAM else {}
+RSS_ITEM_KEEP_MAX = 25
+
+def _gnews_search_url(q):
+    from urllib.parse import quote_plus
+    return 'https://news.google.com/rss/search?q=' + quote_plus(q) + '&hl=en-US&gl=US&ceid=US:en'
+
+if APP_MAINSTREAM:
+    RSS_FEEDS = [(('gnews-app-vertical', u) if lb == 'gnews-app' else (lb, u)) for lb, u in RSS_FEEDS]
+    _i = next(i for i, (lb, _) in enumerate(RSS_FEEDS) if lb == 'gnews-app-vertical')
+    RSS_FEEDS.insert(_i, ('gnews-app', _gnews_search_url(APP_MAINSTREAM_QUERY)))
+
 # 硬體供應鏈關鍵字（hw 分類必須命中其中之一）
 HW_KEYWORDS = [
     "hbm","cowos","tsmc","nvidia","amd","intel","sk hynix","micron","samsung foundry",
@@ -424,6 +450,24 @@ CATEGORY_ROUTE_PATS = {
         re.IGNORECASE
     ),
 }
+# 12-21（APP_MAINSTREAM）：主流科技媒體的 AI 應用新聞（產品／功能上線、代理、聊天機器人、自駕、企業導入）
+#    多半不含上面的垂直產業詞，補一組分流關鍵字（只加進 app，不影響 hw／corp）。
+APP_ROUTE_EXTRA_PAT = re.compile(
+    r'\bai[- ](?:assistant|agent|feature|app|tool|chatbot|mode|glasses|search|companion|model|wearable)s?\b|'
+    r'\bchatbots?\b|\bchatgpt\b|\bgemini\b|\bclaude\b|\bcopilot\b|\bmeta ai\b|\bgrok\b|\bsiri\b|\balexa\b|'
+    r'\bagentic\b|\bai[- ](?:powered|driven|enabled)\b|\brolls? out\b|\bnow lets\b|'
+    r'\blaunch(?:es|ed)?\b[^|]{0,60}?\b(?:ai|agents?|assistants?|apps?|chatbots?)\b|'
+    r'\bdriverless\b|\brobotaxis?\b|autonomous (?:truck|vehicle|driving)|\bhumanoid\b|'
+    r'customer (?:service|support)|enterprise ai|AI 應用|AI 助理|聊天機器人|自駕',
+    re.IGNORECASE
+)
+# gnews-app 主流媒體查詢的結果，標題本身須有 AI 字樣（Google News 會鬆散比對，12-21 實測混進 AP 的 UnitedHealthcare 槍擊案判決）
+APP_MAINSTREAM_TITLE_AI_PAT = re.compile(
+    r'\bai\b|artificial intelligence|chatgpt|\bgemini\b|\bclaude\b|openai|anthropic|\bagents?\b|\bagentic\b|'
+    r'chatbots?|copilot|\bllms?\b|machine learning|robotaxi|driverless|humanoid', re.IGNORECASE)
+if APP_MAINSTREAM:
+    CATEGORY_ROUTE_PATS['app'] = re.compile(
+        CATEGORY_ROUTE_PATS['app'].pattern + '|' + APP_ROUTE_EXTRA_PAT.pattern, re.IGNORECASE)
 
 # corp 桶選材 80/20 原則用：全球市占領先巨頭清單（中英文皆收，命中即視為「巨頭」）。
 # 用於 route_snippets 內把 corp 桶排序、讓 enrich_with_full_text 的 round-robin
@@ -508,6 +552,9 @@ APP_SOURCE_PRIORITY = {
     '企業採用': 0, '應用落地': 0,
     'semiengineering.com': 2, 'cnbc.com': 2,
 }
+if APP_MAINSTREAM:
+    # 12-21：gnews-app 改為主流網域查詢（高優先）；舊垂直查詢 gnews-app-vertical 降為中優先
+    APP_SOURCE_PRIORITY['gnews-app-vertical'] = 1
 BUCKET_SOURCE_PRIORITY = {'hw': HW_SOURCE_PRIORITY, 'app': APP_SOURCE_PRIORITY}
 # 同話題判定：標題關鍵詞共享 >= 2 個，或 Jaccard >= 0.3，視為同話題；同話題最多 2 條排前面
 TOPIC_SHARED_KW_MIN = 2
@@ -607,16 +654,31 @@ def route_snippets(snippets):
     hw/app 桶另以 rank_bucket 排序（來源分級、輪流取、同話題上限）。"""
     buckets = {'hw': [], 'corp': [], 'app': []}
     unmatched = []
+    dropped_unmatched = 0
     for s in snippets:
         hit_any = False
+        # 12-21（APP_MAINSTREAM）：gnews-app 是專為 app 區抓的主流媒體查詢，只分進 app；
+        #    沒命中 app 關鍵字就丟棄，不外溢到 hw／corp（避免一般科技新聞稀釋巨頭區）
+        only_app = APP_MAINSTREAM and s.startswith('[gnews-app]')
+        if only_app and not APP_MAINSTREAM_TITLE_AI_PAT.search(_entry_title(s)):
+            dropped_unmatched += 1
+            continue
         for cat, pat in CATEGORY_ROUTE_PATS.items():
+            if only_app and cat != 'app':
+                continue
             if pat.search(s):
                 buckets[cat].append(s)
                 hit_any = True
         if not hit_any:
+            if only_app:
+                dropped_unmatched += 1
+                try:
+                    _funnel_add('dropped_unmatched', _snippet_source_key(s))
+                except Exception:
+                    pass
+                continue
             unmatched.append(s)
     sizes = {k: len(v) for k, v in buckets.items()}
-    dropped_unmatched = 0
     for s in unmatched:
         target = min(sizes, key=lambda k: sizes[k])
         sizes[target] += 1
@@ -741,7 +803,10 @@ def fetch_rss():
             # Handle both RSS and Atom
             items = root.findall('.//item') or root.findall('.//atom:entry', ns)
             kept = 0
-            for item in items[:25]:
+            # 12-21：RSS_ITEM_SCAN 指定的 feed 掃描較多則（仍最多保留 RSS_ITEM_KEEP_MAX 則）；其餘 feed 照舊掃前 25 則
+            for item in items[:RSS_ITEM_SCAN.get(label, 25)]:
+                if kept >= RSS_ITEM_KEEP_MAX:
+                    break
                 title = (item.findtext('title') or item.findtext('atom:title',namespaces=ns) or '').strip()
                 desc  = (item.findtext('description') or item.findtext('summary') or
                          item.findtext('atom:summary',namespaces=ns) or '').strip()

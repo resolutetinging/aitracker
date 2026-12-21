@@ -295,5 +295,76 @@ class TestAbcNewsDomain(unittest.TestCase):
             self.assertTrue(ud._alt_domain_allowed(u), u)
 
 
+class TestAppMainstream(unittest.TestCase):
+    """第 4 項：gnews-app 主流網域查詢、app 分流關鍵字、gnews-app 只進 app、掃描上限。"""
+
+    def test_feeds(self):
+        feeds = dict(ud.RSS_FEEDS)
+        self.assertIn('site%3Acnbc.com', feeds['gnews-app'])
+        self.assertIn('when%3A1d', feeds['gnews-app'])
+        self.assertIn('AI+adoption+enterprise', feeds['gnews-app-vertical'])
+        self.assertEqual(ud.APP_SOURCE_PRIORITY['gnews-app-vertical'], 1)
+        for d in ud.APP_MAINSTREAM_SITES:   # 查詢網域都必須是可信網域
+            self.assertTrue(ud._alt_domain_allowed('https://' + d), d)
+
+    def test_route_mainstream_app_news(self):
+        cases = [
+            '[App/AI] OpenAI adds live video chat to ChatGPT — users can show ChatGPT | SOURCE_URL:https://techcrunch.com/a',
+            '[App/AI] Kodiak launches daily driverless freight runs in Texas — x | SOURCE_URL:https://www.theverge.com/b',
+            '[App/AI] Google launches Gemini minis, AI assistants for work — x | SOURCE_URL:https://techcrunch.com/c',
+        ]
+        b = ud.route_snippets(cases)
+        self.assertEqual(len(b['app']), 3)
+
+    def test_route_hw_not_app(self):
+        s = '[Semiconductor] TSMC ramps 2nm wafer output — capacity | SOURCE_URL:https://www.digitimes.com/x'
+        b = ud.route_snippets([s])
+        self.assertNotIn(s, b['app'])
+
+    def test_gnews_app_only_app(self):
+        good = '[gnews-app] Anthropic rolls out dictation tool for desktop - Reuters — x | SOURCE_URL:https://news.google.com/rss/articles/A'
+        bad = '[gnews-app] Microsoft speeds up post-quantum encryption overhaul - Reuters — x | SOURCE_URL:https://news.google.com/rss/articles/B'
+        b = ud.route_snippets([good, bad])
+        self.assertIn(good, b['app'])
+        self.assertNotIn(good, b['corp'])
+        self.assertFalse(any(bad in v for v in b.values()))
+        # 標題沒有 AI 字樣的 gnews-app 結果（Google News 鬆散比對）不進任何桶
+        noai = ('[gnews-app] Luigi Mangione gets more than 35 years in prison in the killing of '
+                "UnitedHealthcare's CEO - AP News — x | SOURCE_URL:https://news.google.com/rss/articles/C")
+        b = ud.route_snippets([noai])
+        self.assertFalse(any(noai in v for v in b.values()))
+
+    def test_scan_limit(self):
+        from email.utils import format_datetime
+        now = ud.datetime.now(ud.timezone.utc)
+        old = format_datetime(now - ud.timedelta(days=10))
+        new = format_datetime(now - ud.timedelta(hours=2))
+        items = ''.join('<item><title>OpenAI app %d</title><description>d</description><link>https://x.example/%d</link>'
+                        '<pubDate>%s</pubDate></item>' % (i, i, old if i < 30 else new) for i in range(60))
+        raw = ('<rss><channel>' + items + '</channel></rss>').encode()
+
+        class R:
+            def __init__(self, b): self.b = b
+            def read(self): return self.b
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        with mock.patch.object(ud, 'RSS_FEEDS', [('gnews-app', 'https://news.google.com/rss/search?q=a'),
+                                                 ('App/AI', 'https://feed.example/rss')]), \
+                mock.patch('urllib.request.urlopen', side_effect=lambda *a, **k: R(raw)):
+            out = ud.fetch_rss()
+        self.assertEqual(sum(1 for x in out if x.startswith('[gnews-app]')), ud.RSS_ITEM_KEEP_MAX)
+        self.assertEqual(sum(1 for x in out if x.startswith('[App/AI]')), 0)   # 其他 feed 仍只掃前 25 則
+
+    def test_switch_off(self):
+        import subprocess
+        code = ('import sys; sys.path.insert(0, %r); import update_data as u; d = dict(u.RSS_FEEDS); '
+                'print("gnews-app-vertical" in d, "site%%3A" in d["gnews-app"], u.RSS_ITEM_SCAN, '
+                'bool(u.CATEGORY_ROUTE_PATS["app"].search("OpenAI adds live video chat to ChatGPT")))'
+                % os.path.join(HERE, '..', 'scripts'))
+        env = dict(os.environ, APP_MAINSTREAM='0')
+        out = subprocess.run([sys.executable, '-c', code], env=env, capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip().splitlines()[-1], 'False False {} False')
+
+
 if __name__ == '__main__':
     unittest.main()
