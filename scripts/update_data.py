@@ -2765,31 +2765,76 @@ def check_url(url, timeout=6):
             if method == 'HEAD' and e.code in (403, 405):
                 continue  # HEAD 被拒，試 GET
             return False
-        except Exception:
+        except Exception as e:
             _CHECK_URL_STATE['last_code'] = None
+            # 12-21：區分「連線逾時／連線錯誤（沒有 HTTP 狀態碼）」與其他錯誤（例：網址格式錯）
+            if _is_conn_error(e):
+                _CHECK_URL_STATE['last_error'] = 'timeout' if _is_timeout_error(e) else 'conn_error'
+            else:
+                _CHECK_URL_STATE['last_error'] = 'other'
             return False
     return False
 
-_CHECK_URL_STATE = {'last_code': None}
+def _is_timeout_error(e):
+    import socket
+    if isinstance(e, (TimeoutError, socket.timeout)):
+        return True
+    r = getattr(e, 'reason', None)
+    return isinstance(r, (TimeoutError, socket.timeout)) or 'timed out' in str(e).lower()
+
+def _is_conn_error(e):
+    """12-21：逾時、DNS／TCP／TLS 連線失敗、伺服器中途斷線（http.client 例外）都算連線錯誤；
+    HTTPError 已在上面另外處理，不會走到這裡。"""
+    import http.client
+    if isinstance(e, urllib.error.HTTPError):
+        return False
+    return isinstance(e, (urllib.error.URLError, OSError, http.client.HTTPException)) or _is_timeout_error(e)
+
+_CHECK_URL_STATE = {'last_code': None, 'last_error': None}
+# 12-21：eetimes 文章頁對腳本逾時（curl 回 HTTP/2 INTERNAL_ERROR），網址出自當天素材卻被當失效清空來源
+#    （12-17～21 共 6 張真新聞消失）。素材網址遇逾時／連線錯誤也比照擋爬蟲保留；非素材網址行為不變。
+#    回復：環境變數 KEEP_SOURCE_ON_TIMEOUT=0。
+KEEP_SOURCE_ON_TIMEOUT = os.environ.get('KEEP_SOURCE_ON_TIMEOUT', '').strip() != '0'
 # 11-16：1116 試跑 FT、Tech in Asia 等站對機器人回 401/403，validate_sources 把來源清空、
 # downgrade_unsourced 再降 noise，畫面出現「真實標題的 noise 卡、來源—」。網址若原封不動出現在
 # 當天素材（來自 RSS 或 Google News 解碼），代表是真實文章，只是擋爬蟲 → 保留來源。
 BOT_BLOCK_CODES = (401, 403, 429, 451)
 _MATERIAL_URLS = set()
 
+def _source_kept_log(kind, section, item, url, why):
+    """12-21：validate_sources 保留來源的紀錄（run_stats.source_kept：bot_block／kept_on_timeout 計數＋明細最多 20 筆）。
+    只記錄，失敗吞掉。"""
+    try:
+        st = RUN_STATS.setdefault('source_kept', {'bot_block': 0, 'kept_on_timeout': 0, 'items': []})
+        st[kind] = st.get(kind, 0) + 1
+        if len(st['items']) < 20:
+            st['items'].append({'section': section, 'title': (item.get('title') or '')[:60],
+                                'action': kind, 'why': str(why), 'url': url})
+    except Exception:
+        pass
+
 def validate_sources(data):
     """驗證所有 NewsItem 的 source URL；失效者清空 source/source_label。
-    例外：網址在當天素材中（_MATERIAL_URLS）且失敗原因是 401/403/429/451（擋爬蟲）時保留。"""
+    例外：網址在當天素材中（_MATERIAL_URLS）且失敗原因是 401/403/429/451（擋爬蟲），
+    或（12-21）連線逾時／連線錯誤（沒有 HTTP 狀態碼，KEEP_SOURCE_ON_TIMEOUT）時保留。"""
     for section in ['hw', 'corp', 'app']:
         for item in data.get(section, []):
             url = item.get('source', '')
             if not url or not isinstance(url, str):
                 continue
             _CHECK_URL_STATE['last_code'] = None
+            _CHECK_URL_STATE['last_error'] = None
             if check_url(url):
                 print(f"  ✓ {url[:60]}")
             elif _CHECK_URL_STATE.get('last_code') in BOT_BLOCK_CODES and _norm_url(url) in _MATERIAL_URLS:
                 print(f"  ✓ 擋爬蟲（HTTP {_CHECK_URL_STATE['last_code']}）但網址出自當天素材，保留：{url[:60]}")
+                _source_kept_log('bot_block', section, item, url, _CHECK_URL_STATE['last_code'])
+            elif (KEEP_SOURCE_ON_TIMEOUT and _CHECK_URL_STATE.get('last_code') is None
+                  and _CHECK_URL_STATE.get('last_error') in ('timeout', 'conn_error')
+                  and _norm_url(url) in _MATERIAL_URLS):
+                _err = _CHECK_URL_STATE['last_error']
+                print(f"  ✓ 連線{'逾時' if _err == 'timeout' else '錯誤'}但網址出自當天素材，保留：{url[:60]}")
+                _source_kept_log('kept_on_timeout', section, item, url, _err)
             else:
                 print(f"  ✗ 無效 URL，已清空：{url[:60]}")
                 item['source'] = ''
