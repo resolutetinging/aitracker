@@ -246,6 +246,21 @@ KNOWN_TERMS = ["HBM","CoWoS","CSP","OSAT","VLA 模型",
 #   失敗只印警告，資料照樣往下生成）
 # ══════════════════════════════════════════════════════════════════
 RUN_STATS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'run_stats.json')
+# 12-21 閘門短期黑名單：被生成後閘門整卡移除的卡，把素材網址（＋原文標題輔助）記進 data/gate_rejected.json，
+#    保留 GATE_REJECT_DAYS 天（涵蓋 RSS 72 小時視窗）；隔天在送進 LLM 前（fetch_news 全文抓取之後）預先過濾同網址素材，
+#    不讓「必死題材」每天佔 LLM 名額（由來：Google 烏拉圭 DCD 12-19～21 三天都被 title_echo 刪）。
+#    例外（素材明顯變豐富就不過濾，程式判斷不靠 LLM）：素材等級 只有標題(0) < 只有 RSS 描述(1) < 全文(2)，
+#    今天等級較高；或等級相同且素材字數 ≥ 紀錄的 GATE_REJECT_RICHER_RATIO 倍、且多出 ≥ GATE_REJECT_RICHER_MIN_CHARS 字。
+#    不記錄的閘門：analysis_fill（LLM 補寫隨機，隔天可能通過）、drop_stale_placeholders／validate_sources（來源失效可能是暫時連線問題），
+#    以及理由含漏答／例外／失敗等暫時性錯誤者。檔案缺失或損壞一律退回不過濾。回復：環境變數 GATE_REJECT_FILTER=0（不過濾也不寫檔）。
+GATE_REJECT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gate_rejected.json')
+GATE_REJECT_FILTER = os.environ.get('GATE_REJECT_FILTER', '').strip() != '0'
+GATE_REJECT_DAYS = _env_int('GATE_REJECT_DAYS', 4)
+GATE_REJECT_MAX = 200
+GATE_REJECT_RICHER_RATIO = 1.5
+GATE_REJECT_RICHER_MIN_CHARS = 200
+GATE_REJECT_SKIP_GATES = frozenset(('analysis_fill', 'drop_stale_placeholders', 'validate_sources'))
+GATE_REJECT_SKIP_REASON = re.compile(r'漏答|例外|失敗|Groq|timeout|逾時|Exception|Error')
 
 RUN_STATS = {
     'feeds': {},
@@ -1836,7 +1851,157 @@ def fetch_news(recent_titles=None, recent_urls=None):
     except Exception as e:
         # 11-16：全文抓取／GN 解碼任何例外都退回 RSS 摘要，不中斷管線
         print(f"  ⚠ 全文抓取失敗，改用 RSS 摘要（不影響資料生成）：{e}")
+    # 12-21：閘門短期黑名單（全文抓取之後才判斷素材是否變豐富）；任何錯誤退回不過濾
+    if GATE_REJECT_FILTER:
+        try:
+            buckets = filter_gate_rejected(buckets, load_gate_rejected())
+        except Exception as e:
+            print(f"  ⚠ 閘門黑名單過濾失敗（略過，不過濾）：{e}")
     return {cat: "\n\n".join(buckets[cat]) for cat in ['hw', 'corp', 'app']}
+
+
+# ── 12-21 閘門短期黑名單（GATE_REJECT_FILTER）──────────────────────────────
+def _gr_title_key(t):
+    return re.sub(r'[\W_]+', ' ', (t or '').lower()).strip()
+
+def _gr_date_ok(d):
+    try:
+        datetime.strptime(d, '%Y-%m-%d')
+        return True
+    except Exception:
+        return False
+
+def _gr_cutoff():
+    return (NOW - timedelta(days=max(GATE_REJECT_DAYS, 1))).strftime('%Y-%m-%d')
+
+def _gr_valid(r):
+    return (isinstance(r, dict) and isinstance(r.get('date'), str) and _gr_date_ok(r['date'])
+            and isinstance(r.get('url'), str) and r['url'].startswith('http')
+            and r.get('level') in (0, 1, 2) and isinstance(r.get('length'), int)
+            and isinstance(r.get('title', ''), str))
+
+def _gr_read_file(path=None):
+    """讀 gate_rejected.json；不存在／損壞／格式不符回 []（並記 run_stats.gate_reject.load_error）。"""
+    path = path or GATE_REJECT_PATH
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            obj = json.load(f)
+        recs = obj.get('records') if isinstance(obj, dict) else None
+        if not isinstance(recs, list):
+            raise ValueError('records 不是陣列')
+        return [r for r in recs if _gr_valid(r)]
+    except FileNotFoundError:
+        return []
+    except Exception as e:
+        try:
+            RUN_STATS.setdefault('gate_reject', {})['load_error'] = f"{type(e).__name__}: {e}"[:160]
+        except Exception:
+            pass
+        print(f"  ⚠ gate_rejected.json 讀取失敗（不過濾）：{e}")
+        return []
+
+def load_gate_rejected(path=None):
+    """有效期內（近 GATE_REJECT_DAYS 天、不含今天自身）的黑名單紀錄。"""
+    cutoff = _gr_cutoff()
+    return [r for r in _gr_read_file(path) if cutoff < r['date'] < DATE_STR]
+
+def _entry_richness(entry):
+    """素材條目的 (等級, 字數, 正規化網址, 原文標題)。等級：0 只有標題、1 只有 RSS 描述、2 全文。取不到回 None。"""
+    idx = _fa_index_materials({'hw': entry})
+    if not idx:
+        return None
+    key, m = next(iter(idx.items()))
+    level = 2 if m.get('full') else (0 if m.get('headline_only') else 1)
+    return level, len(m.get('text') or ''), key, m.get('title') or ''
+
+def _gr_is_richer(level, length, rec):
+    if level > rec['level']:
+        return True
+    return (level == rec['level'] and length >= rec['length'] * GATE_REJECT_RICHER_RATIO
+            and length - rec['length'] >= GATE_REJECT_RICHER_MIN_CHARS)
+
+def filter_gate_rejected(buckets, records):
+    """依黑名單過濾各桶素材：網址相同（或網址不同但原文標題正規化後相同、長度 ≥ 20）且素材沒有明顯變豐富 → 丟掉。"""
+    st = RUN_STATS.setdefault('gate_reject', {})
+    st.update({'loaded': len(records), 'filtered': 0, 'kept_richer': 0, 'items': []})
+    if not records:
+        return buckets
+    by_url = {}
+    by_title = {}
+    for r in records:
+        by_url.setdefault(_norm_url(r['url']), r)
+        tk = _gr_title_key(r.get('title'))
+        if len(tk) >= 20:
+            by_title.setdefault(tk, r)
+    out = {}
+    for cat, lst in buckets.items():
+        kept = []
+        for e in lst:
+            try:
+                rich = _entry_richness(e)
+            except Exception:
+                rich = None
+            rec = None
+            if rich:
+                rec = by_url.get(rich[2]) or by_title.get(_gr_title_key(rich[3]))
+            if rec is None:
+                kept.append(e)
+                continue
+            richer = _gr_is_richer(rich[0], rich[1], rec)
+            if richer:
+                st['kept_richer'] += 1
+                kept.append(e)
+            else:
+                st['filtered'] += 1
+            if len(st['items']) < 20:
+                st['items'].append({'section': cat, 'url': rich[2][:200], 'gate': rec.get('gate', ''),
+                                    'rejected_on': rec['date'], 'action': 'kept_richer' if richer else 'filtered',
+                                    'level': [rec['level'], rich[0]], 'length': [rec['length'], rich[1]]})
+        out[cat] = kept
+    if st['filtered'] or st['kept_richer']:
+        print(f"  → 閘門黑名單：過濾 {st['filtered']} 條、素材變豐富保留 {st['kept_richer']} 條")
+    return out
+
+def update_gate_rejected(news_by_cat, path=None):
+    """把本次 gate_removed 中整卡移除（action=removed）的卡寫進黑名單：保留近 GATE_REJECT_DAYS 天、
+    今天的舊紀錄以本次覆蓋（同日重跑）。只記素材找得到的網址（要記素材等級與字數供隔天比較）。DRY_RUN 不寫。"""
+    if DRY_RUN or not GATE_REJECT_FILTER:
+        return None
+    path = path or GATE_REJECT_PATH
+    cutoff = _gr_cutoff()
+    recs = [r for r in _gr_read_file(path) if cutoff < r['date'] < DATE_STR]
+    idx = _fa_index_materials(news_by_cat)
+    seen = set()
+    added = skipped = 0
+    for ev in RUN_STATS.get('gate_removed') or []:
+        if not isinstance(ev, dict) or ev.get('action') != 'removed':
+            continue
+        gate = ev.get('gate') or ''
+        if gate in GATE_REJECT_SKIP_GATES or GATE_REJECT_SKIP_REASON.search(str(ev.get('reason') or '')):
+            skipped += 1
+            continue
+        key = _norm_url(ev.get('url') or '')
+        m = idx.get(key)
+        if not key.startswith('http') or m is None or key in seen:
+            skipped += 1
+            continue
+        seen.add(key)
+        level = 2 if m.get('full') else (0 if m.get('headline_only') else 1)
+        recs.append({'date': DATE_STR, 'url': key, 'title': (m.get('title') or '')[:200],
+                     'card_title': (ev.get('title') or '')[:60], 'gate': gate,
+                     'reason': str(ev.get('reason') or '')[:120], 'level': level,
+                     'length': len(m.get('text') or '')})
+        added += 1
+    recs = recs[-GATE_REJECT_MAX:]
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump({'version': 1, 'days': GATE_REJECT_DAYS, 'records': recs}, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+    try:
+        RUN_STATS.setdefault('gate_reject', {}).update({'recorded': added, 'record_skipped': skipped})
+    except Exception:
+        pass
+    return recs
 
 
 def get_recent_titles(history, days=3, max_titles=30):
@@ -7653,6 +7818,11 @@ if __name__ == '__main__':
             final[section] = tally
         RUN_STATS['final'] = final
         RUN_STATS['placeholders'] = placeholders
+        # 12-21：閘門短期黑名單寫檔（GATE_REJECT_FILTER=0 或 DRY_RUN 不寫）；失敗不影響主流程
+        try:
+            update_gate_rejected(news_by_cat)
+        except Exception as _gre:
+            print(f"  ⚠ 閘門黑名單寫入失敗（不影響資料生成）：{_gre}")
         save_run_stats(RUN_STATS)
         print("  → data/run_stats.json 已更新")
     except Exception as e:
