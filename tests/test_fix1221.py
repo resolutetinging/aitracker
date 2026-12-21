@@ -211,5 +211,89 @@ class TestGateRejected(unittest.TestCase):
             self.assertIn('data/gate_rejected.json', f.read())
 
 
+# 第 3 項回測素材：12-16／12-18／12-21 四張被 analysis_fill 誤刪的卡（run_stats 只留 title 與理由，
+# impact 原文未保存 → 以「卡片標題＋依標題事實寫的 body」為 src，impact 含當天被判不合格的那個詞）。
+# Micron 卡 body 取自 dryrun/cmp-main-1220 同一則新聞的真實卡。
+AF_CASES = [
+    ('美國',
+     'OpenAI 高層說明 AI 安全標準與新聯邦機構構想',
+     'OpenAI 高層說明公司的 AI 安全標準，並提出設立新聯邦機構監管前沿模型的構想。',
+     'OpenAI 提出由新聯邦機構制定 AI 安全標準，若美國採納，前沿模型業者的合規成本 ↑，雲端與晶片採購規劃需納入審查時程。'),
+    ('IoT',
+     'Anthropic 將 Model Hardware Standard 擴展至網路裝置與低功耗晶片，Arm 為共同開發者',
+     'Anthropic 將其 Model Hardware Standard 擴展到網路裝置與低功耗晶片，Arm 為共同開發者。',
+     'Anthropic 與 Arm 把硬體標準延伸到低功耗晶片，IoT 與網路裝置端的 AI 推論晶片設計需求 ↑，Arm 架構授權受惠。'),
+    ('PC',
+     'Micron 公布 Q1 FY27 營收 636 億美元 並警示 2027 記憶體供應更緊張',
+     'Micron 於2027財年第一季報告營收達 636 億美元；CEO Sanjay Mehrotra 表示，2027 年 DRAM 供應將較 2026 年更為緊張，NAND 亦持續短缺。',
+     'Micron 警示 2027 年 DRAM 供應更緊張，記憶體優先供給 AI 伺服器，PC 與手機的記憶體採購成本 ↑，終端品牌毛利承壓。'),
+    ('IT',
+     '開源大型語言模型在故障根因診斷中達到 100% 正確率',
+     '研究顯示開源權重大型語言模型在故障根因診斷測試中達到 100% 正確率，與前沿模型相當。',
+     '開源模型在故障根因診斷達 100% 正確率，企業 IT 維運可改用自架模型，降低對前沿模型 API 的依賴。'),
+]
+
+
+class TestAnalysisFillGeneric(unittest.TestCase):
+    """第 3a 項：_AF_GENERIC 補 pc／it／iot、美國別名補 聯邦 等；真正新增的公司／數字仍擋。"""
+
+    def test_four_cases_now_pass(self):
+        for word, title, body, impact in AF_CASES:
+            self.assertIsNone(ud._af_check_text('impact', impact, title + '\n' + body), word)
+
+    def test_four_cases_failed_before(self):
+        old_generic = ud._AF_GENERIC - {'pc', 'pcs', 'it', 'iot'}
+        old_names = dict(ud._AF_ZH_NAMES)
+        old_names['美國'] = ('u.s.', 'us', 'united states', '華府', '白宮', '商務部')
+        with mock.patch.object(ud, '_AF_GENERIC', old_generic), mock.patch.object(ud, '_AF_ZH_NAMES', old_names):
+            for word, title, body, impact in AF_CASES:
+                r = ud._af_check_text('impact', impact, title + '\n' + body)
+                self.assertIsNotNone(r, word)
+                self.assertIn(word, r)
+
+    def test_still_blocks_new_entities_and_numbers(self):
+        title, body = AF_CASES[2][1], AF_CASES[2][2]
+        src = title + '\n' + body
+        bad = [
+            'Micron 警示 2027 年 DRAM 供應更緊張，Samsung 與 PC 品牌的記憶體採購成本 ↑，終端毛利承壓。',
+            'Micron 警示 2027 年 DRAM 供應更緊張，三星與 PC 品牌的記憶體採購成本 ↑，終端毛利承壓。',
+            'Micron 警示 DRAM 供應更緊張，PC 出貨將減少 15%，終端品牌的記憶體採購成本 ↑，毛利承壓。',
+            'Micron 警示 DRAM 供應更緊張，中國 PC 品牌的記憶體採購成本 ↑，終端品牌毛利承壓明顯。',
+            'Micron 警示 DRAM 供應更緊張，PC 品牌的記憶體採購成本 ↑，相關股價可能承壓下跌。',
+            '記憶體 ↑',   # 太短（空泛）
+        ]
+        for t in bad:
+            self.assertIsNotNone(ud._af_check_text('impact', t, src), t)
+
+    def test_us_alias_needs_source_support(self):
+        src = 'OpenAI 說明 AI 安全標準\nOpenAI 高層說明公司的 AI 安全標準。'
+        self.assertIsNotNone(ud._af_check_text('impact', 'OpenAI 的 AI 安全標準若被美國採納，前沿模型業者合規成本 ↑。', src))
+
+    def test_mei_yuan_not_alias(self):
+        """「美元」不可讓「美國」通過（別名不收單字「美」）。"""
+        src = 'X 公司投資 10 億美元\nX 公司投資 10 億美元擴產。'
+        self.assertIsNotNone(ud._af_check_text('impact', 'X 公司投資 10 億美元擴產，美國供應鏈在地化需求 ↑，相關設備採購增加。', src))
+
+
+class TestAbcNewsDomain(unittest.TestCase):
+    """第 3b 項：abcnews.com 可信；比對為「網域等於或為其子網域」，不誤放行相似網域。"""
+
+    def test_abcnews(self):
+        self.assertTrue(ud._alt_domain_allowed('https://abcnews.com/Business/nvidia-subpoena/story?id=1'))
+        self.assertTrue(ud._alt_domain_allowed('https://www.abcnews.com/x'))
+        self.assertTrue(ud._alt_domain_allowed('https://abcnews.go.com/x'))
+        self.assertTrue(ud._source_authoritative('https://abcnews.com/x'))
+
+    def test_lookalike_rejected(self):
+        for u in ('https://evilabcnews.com/x', 'https://abcnews.com.evil.io/x', 'https://notreuters.com/a',
+                  'https://reuters.com.example.net/a', 'https://fakecnn.com/a'):
+            self.assertFalse(ud._alt_domain_allowed(u), u)
+
+    def test_subdomains_ok(self):
+        for u in ('https://www.reuters.com/a', 'https://edition.cnn.com/a', 'https://asia.nikkei.com/a',
+                  'https://en.yna.co.kr/a', 'https://english.kyodonews.net/a'):
+            self.assertTrue(ud._alt_domain_allowed(u), u)
+
+
 if __name__ == '__main__':
     unittest.main()

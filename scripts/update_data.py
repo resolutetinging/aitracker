@@ -71,6 +71,8 @@ DEEPEN_ALT_ALLOWED_DOMAINS = frozenset((
     'bernama.com', 'bernamabiz.com', 'theedgemalaysia.com',
     # 12-14 放寬：全國性主流新聞（由來：pbs.org、spectrumnews1.com 黃仁勳國會作證卡被誤刪）
     'pbs.org', 'npr.org', 'nbcnews.com', 'cbsnews.com', 'abcnews.go.com', 'cnn.com', 'politico.com',
+    # 12-21：ABC News 文章網址也用 abcnews.com（12-21 Nvidia 遭司法部傳喚卡被判不可信）
+    'abcnews.com',
     'thehill.com', 'latimes.com', 'usatoday.com', 'spectrumnews1.com', 'economictimes.indiatimes.com',
     'japantimes.co.jp', 'straitstimes.com',
 ))
@@ -5873,6 +5875,13 @@ AF_ITEMS_MAX = 30
 _AF_GENERIC = {'ai', 'gpu', 'gpus', 'cpu', 'tpu', 'npu', 'asic', 'hbm', 'dram', 'nand', 'ssd', 'cowos',
                'osat', 'csp', 'capex', 'asp', 'ic', 'pcb', 'abf', 'euv', 'idm', 'oem', 'odm', 'ems',
                'llm', 'genai', 'api', 'saas', 'roi', 'r&d', 'b2b', 'ip'}
+# 12-21：清單用途＝「產業通用縮寫，impact／insight 提到時不必出自 title/body」（放寬方向）。
+#    12-18、12-21 誤刪：IoT（Anthropic 硬體標準卡）、PC（Micron 財報卡）、IT（app 區故障診斷卡）都是通用詞不是公司名。
+#    美國（12-16 OpenAI 新聯邦機構卡）：原文只寫「聯邦／federal」→ 美國別名補 聯邦、federal、american、washington、華盛頓、美方。
+#    回復：環境變數 AF_GENERIC_EXT=0（兩項都回到舊清單）。
+AF_GENERIC_EXT = os.environ.get('AF_GENERIC_EXT', '').strip() != '0'
+if AF_GENERIC_EXT:
+    _AF_GENERIC |= {'pc', 'pcs', 'it', 'iot'}
 # 12-07 審查：中文公司／地名不在 title/body（含其英文別名）即不合格；中文數量詞須原字串出現
 _AF_ZH_NAMES = {
     '台積電': ('台積', 'tsmc'), '三星': ('samsung',), '海力士': ('hynix',), '美光': ('micron',),
@@ -5890,6 +5899,8 @@ _AF_ZH_NAMES = {
     '印度': ('india',), '越南': ('vietnam',), '墨西哥': ('mexico',), '馬來西亞': ('malaysia',),
     '德州': ('texas',), '中東': ('middle east', '沙烏地', 'saudi', '阿聯', 'uae'),
 }
+if AF_GENERIC_EXT:
+    _AF_ZH_NAMES['美國'] = _AF_ZH_NAMES['美國'] + ('聯邦', 'federal', 'american', 'washington', '華盛頓', '美方')
 def _af_has(alias, src_l):
     """英文別名用字邊界比對（避免 ase 命中 increase、us 命中 status）；中文別名用子字串"""
     if alias.isascii():
