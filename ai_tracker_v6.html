@@ -507,6 +507,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   .tw-cmp-lead{justify-content:flex-start;}
 }
 @media(max-width:700px){.tw-sc-wrap{grid-template-columns:1fr;}}
+/* 12-21：寬版兩欄逐列對齊（前導文字、第 n 張卡同高）；窄版單欄不套用；不支援 subgrid 的瀏覽器維持原排版 */
+@supports (grid-template-rows:subgrid){@media(min-width:701px){.tw-sc-wrap{row-gap:10px;}.tw-sc-col{display:grid;grid-template-rows:subgrid;grid-row:span var(--tw-sc-rows,7);row-gap:10px;}.tw-sc-col .tw-sc-flag{margin-bottom:0;}.tw-sc-col .tw-gc-list{display:contents;}}}
 
 /* ── App sector focus ── */
 .app-sector-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
@@ -2115,12 +2117,16 @@ function twGameChangerCard(gc){
     ${gc.src_note ? `<div class="nv-event-note">⚠️ ${_arcEsc(gc.src_note)}</div>` : ''}
   </div>`;
 }
+// 12-21：兩欄的前導文字一律條列（原本單句時改成純段落，與另一欄條列不一致），
+// 且 .tw-sc-ov 一律輸出（空也佔一列），讓兩欄用 subgrid 逐列對齊
 function twSupplyChainCol(d, flagLabel){
   if(!d) return '';
   const gcHtml = (d.game_changers||[]).map(twGameChangerCard).join('') || '<div class="empty-state">尚無資料</div>';
+  const ovParts = d.overview ? twSplitSentences(d.overview) : [];
+  const ovHtml = ovParts.length ? `<ul class="tw-bl">${ovParts.map(p=>`<li>${_arcEsc(p)}</li>`).join('')}</ul>` : '';
   return `<div class="tw-sc-col">
     <div class="tw-sc-flag">${flagLabel}</div>
-    ${d.overview ? twBulletList(d.overview) : ''}
+    <div class="tw-sc-ov">${ovHtml}</div>
     <div class="tw-gc-list">${gcHtml}</div>
   </div>`;
 }
@@ -2167,7 +2173,9 @@ function twSupplyChainSummary(summary){
 function twSupplyChainCard(sc){
   if(!sc) return '<div class="empty-state">尚無資料</div>';
   const summaryHtml = twSupplyChainSummary(sc.summary);
-  return `${summaryHtml}<div class="tw-sc-wrap">${twSupplyChainCol(sc.us,'🇺🇸 美國')}${twSupplyChainCol(sc.china,'🇨🇳 中國')}</div>`;
+  // 12-21：列數＝國旗＋前導文字＋較多那欄的卡片數，供 subgrid 對齊（--tw-sc-rows）
+  const nGc = Math.max(1, ((sc.us||{}).game_changers||[]).length, ((sc.china||{}).game_changers||[]).length);
+  return `${summaryHtml}<div class="tw-sc-wrap" style="--tw-sc-rows:${nGc+2}">${twSupplyChainCol(sc.us,'🇺🇸 美國')}${twSupplyChainCol(sc.china,'🇨🇳 中國')}</div>`;
 }
 
 // 09-23：國際供應鏈流向地圖——世界地圖線稿（簡化自Wikimedia公共領域海岸線素材，
