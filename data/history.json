@@ -1,5 +1,208 @@
 [
   {
+    "date": "2026-12-23",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "三星取得Cubixel全息檢測系統 用於HBM量產線",
+        "layer": "hw",
+        "body": "三星電子已收到與韓國設備製造商Cubixel共同開發的全息檢測系統。該系統採用飛行式掃描全息技術（FSH），將部署於HBM封裝的量產線。此設備旨在提升高頻寬記憶體（HBM）封裝的良率與檢測精度。",
+        "impact": "三星在HBM封裝量產線導入Cubixel的全息檢測系統，預計可提升檢測精度與良率，進而↑上游晶圓供應商的出貨需求，同時↓下游客戶因良率提升而降低不良品返修成本。",
+        "rating": "opp",
+        "insight": "全息檢測系統將加速HBM產能擴張，提升供應鏈穩定性。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261222VL229/samsung-inspection-hbm-equipment-production.html",
+        "chain": [
+          {
+            "label": "Samsung HBM 檢測良率↑",
+            "type": "up"
+          },
+          {
+            "label": "Cubixel 全息檢測系統部署↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Intel獲中國雲巨頭約220億美元AI GPU訂單",
+        "layer": "hw",
+        "body": "據報導，Intel在Crescent Island平台上獲得來自阿里巴巴、字節跳動與騰訊等中國雲服務商的AI加速器訂單，總金額最高可達220億美元。這些訂單涉及超過兩百萬顆AI GPU。Intel將在該平台提供自家製造的AI晶片。",
+        "impact": "Intel獲得中國雲服務商的大量AI GPU訂單，若訂單如報導所示落實，將↑對AI晶片製造的產能需求，帶動上游晶圓與封裝廠的出貨，同時↓中國雲服務商對外購GPU的依賴度。",
+        "rating": "core",
+        "insight": "大額AI GPU訂單將推動Intel在先進製程的產能擴張，改變中國AI硬體供應格局。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+        "chain": [
+          {
+            "label": "Intel AI GPU 訂單額↑",
+            "type": "up"
+          },
+          {
+            "label": "Alibaba AI 計算需求↑",
+            "type": "up"
+          },
+          {
+            "label": "ByteDance AI 服務擴張↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "美國國會通過法案加嚴先進晶片與智慧技術對華出口管制",
+        "layer": "hw",
+        "body": "美國國會已通過廣泛立法，進一步收緊對先進晶片與人工智慧技術的出口管制，針對包括 Nvidia、東京電子與 ASML 等公司，因擔憂中國仍取得 Nvidia 最先進產品而加強限制。",
+        "impact": "美國加嚴先進晶片與AI技術出口管制，若對Nvidia、東京電子與ASML等公司實施限制，可能↓這些公司的對華出貨量，進而↑中國本土或替代供應鏈的研發與採購需求。",
+        "rating": "core",
+        "insight": "投資人應留意 Nvidia 受限的中國市場銷售可能拖累相關設備供應商與代工廠的需求。",
+        "source_label": "asia.nikkei.com",
+        "source": "https://asia.nikkei.com/politics/international-relations/us-congress-passes-sweeping-controls-on-chip-exports-to-china",
+        "chain": [
+          {
+            "label": "Nvidia 晶片出口↓",
+            "type": "down"
+          },
+          {
+            "label": "東京電子 設備需求↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "意大利監管機構調查Google與Microsoft訂閱條款變更",
+        "layer": "policy",
+        "body": "意大利競爭管理局（AGCM）本週宣布正調查Google的Gemini AI服務與Microsoft的Xbox Game Pass訂閱，懷疑兩家公司在變更使用量限制與計算方式時未充分告知消費者，且未提供取消或維持原條款的選項。Google於5月的I/O大會說明，使用量將依使用者請求所需的計算資源而非提交的提示數量計算，且使用上限每五小時刷新，直至達到每週上限；Microsoft則因在Xbox Cloud Gaming上設定計時器而受檢視。",
+        "impact": "若調查導致服務條款須調整，可能降低企業與消費者對雲端AI運算與雲端遊戲的需求，進而使相關資料中心與GPU供應鏈需求下降，預期硬體採購量↓。",
+        "rating": "core",
+        "insight": "投資者應關注雲端AI與雲端遊戲相關硬體供應鏈的需求變化，因監管壓力可能抑制成長。",
+        "source_label": "The Register",
+        "source": "https://www.theregister.com/saas/2026/12/22/italy-probes-google-and-microsoft-over-moving-subscription-goalposts/5318161",
+        "chain": [
+          {
+            "label": "Google Gemini 計算資源需求↓",
+            "type": "down"
+          },
+          {
+            "label": "Microsoft Xbox Cloud Gaming 需求↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "自訂AI晶片預計2027年首次超越AI GPU銷量",
+        "layer": "ai_technique",
+        "body": "報告指出，預計2027年自訂AI晶片的銷量將首次超過AI GPU，Google的TPU與Nvidia的HBM供應將共同占全球HBM供應的71.9%。此趨勢顯示大型平台正加速自研AI晶片以降低對第三方GPU的依賴。",
+        "impact": "報告預測2027年自訂AI晶片銷量將首次超過AI GPU，若趨勢持續，將↑大型平台對自研晶片的需求，↓對Nvidia GPU的依賴，同時↑相關晶圓與HBM供應鏈的出貨量。",
+        "rating": "core",
+        "insight": "自訂AI晶片的崛起將重新分配HBM市場份額，利好供應商同時挑戰傳統GPU廠商。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/google-tpus-will-close-in-on-nvidias-hbm-share-for-ai-accelerators-next-year-report-claims-the-two-companies-will-consume-71-9-percent-of-global-hbm-supply-in-2027",
+        "chain": [
+          {
+            "label": "Google TPU 市占率↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia HBM 需求↑",
+            "type": "up"
+          },
+          {
+            "label": "自訂 AI 晶片 銷量預測↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "Meta 推出 Muse Network 讓個人 AI 代理人互相協作",
+        "layer": "AI 服務",
+        "body": "Meta 推出 Muse Network，讓使用者的個人 AI 代理人共同工作",
+        "impact": "Meta推出Muse Network讓個人AI代理人協作，若平台獲得廣泛使用，可能↑對AI運算資源與相關雲端服務的需求，進而↑上游算力供應商的出貨，同時↓傳統單一AI服務提供者的市場佔有率。",
+        "rating": "opp",
+        "insight": "Meta 的跨代理協作功能將推動社交 AI 服務的商業化，提升對雲端算力的需求。",
+        "source_label": "Engadget",
+        "source": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
+        "chain": [
+          {
+            "label": "Meta Muse Network 代理人互動↑",
+            "type": "up"
+          },
+          {
+            "label": "使用者協作效率↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "AI 代理人協助打擊詐騙 可同時管理上萬名受害者",
+        "layer": "安全防護",
+        "body": "詐騙防治者使用 AI 代理人來打擊線上詐騙",
+        "impact": "AI 代理人協助詐騙防治者自動化篩選與回應，可提升受害者支援效率，預期上游的客服與技術資源需求會 ↓，而下游受害者獲得即時協助的機會會 ↑，有助於減少詐騙案件的擴散。",
+        "rating": "opp",
+        "insight": "AI 代理人在詐騙防護的規模化應用將顯著拉高算力與雲端資源需求。",
+        "source_label": "AP News",
+        "source": "https://apnews.com/projects/ai-scam-personas/",
+        "chain": [
+          {
+            "label": "AI 代理人 詐騙攔截效率↑",
+            "type": "up"
+          },
+          {
+            "label": "受害者管理規模↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "Crescent Island",
+        "full": "Intel AI 加速器平台",
+        "def": "Intel 針對人工智慧工作負載推出的硬體平台，整合自家製造的AI晶片與軟體堆疊。",
+        "why": "平台獲得大額中國雲端訂單，顯示其在全球AI硬體市場的競爭力。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI晶片出口管制",
+        "full": "美國限制先進AI晶片出口的法規",
+        "def": "美國新通過的法規要求晶片製造商追蹤並限制最先進AI晶片的出口，以防止技術流向受限制國家。",
+        "why": "此規範將改變全球AI晶片供應鏈，迫使受影響國家尋找替代供應或自行研發。",
+        "category": "policy"
+      },
+      {
+        "term": "自訂AI晶片",
+        "full": "由大型平台自行設計的人工智慧加速器",
+        "def": "如Google的TPU等，由平台公司自行開發的AI專用晶片，旨在提升效能並降低對第三方GPU的依賴。",
+        "why": "自訂晶片的崛起將重新分配市場份額，影響HBM需求與傳統GPU供應商的競爭力。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Muse Network",
+        "full": "Meta 的跨代理人協作平台",
+        "def": "一項讓使用者的個人 AI 代理人能與受信任對象的代理人互相溝通、共同完成任務的服務。",
+        "why": "提升社交 AI 的實用性與使用者黏著度。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 代理人",
+        "full": "人工智慧驅動的自動化程式",
+        "def": "可在不間斷的情況下執行特定任務，如詐騙偵測或資訊搜尋，並可大量複製以擴大作業規模。",
+        "why": "在安全防護與客服等領域提供高效、低成本的自動化解決方案。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Edge AI",
+        "full": "在終端設備上執行的人工智慧運算",
+        "def": "將 AI 推理與分析直接部署於醫療影像設備、監測裝置等邊緣硬體，減少雲端傳輸延遲。",
+        "why": "支援即時醫療診斷與遠端監測，推動相關硬體與晶片需求。",
+        "category": "hardware"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-22",
     "is_sunday": false,
     "hw": [
@@ -786,154 +989,6 @@
         "full": "silent hiring freeze",
         "def": "企業在未公開裁員的情況下，停止新員工招聘，導致職位空缺持續增加。",
         "why": "此現象顯示 AI 企業化採用可能改變勞動市場需求，影響人才供應鏈。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-16",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Perplexity 完成 350 億美元估值融資，獲 Nvidia 大幅支持",
-        "layer": "strategic_supplier_decision",
-        "body": "AI 搜尋新創 Perplexity 完成新一輪融資，估值達 350 億美元，Nvidia 為主要投資者之一，該公司正擴大企業業務並深化與 Nvidia 的技術合作。",
-        "impact": "Nvidia 作為主要投資者，將加深與 Perplexity 在 AI 推理晶片與軟硬體整合上的合作。",
-        "rating": "opp",
-        "insight": "Nvidia 的資金與技術投入可能推動其 AI 加速卡在企業搜尋市場的滲透率。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261215VL217/nvidia-revenue-funding-startup-technology.html",
-        "chain": [
-          {
-            "label": "Perplexity 企業業務↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia 技術合作↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Nvidia 轉為租賃模式供應雲端運算硬體",
-        "layer": "strategic_supplier_decision",
-        "body": "Nvidia 將停止直接向海外區域雲端營運商銷售先進電腦系統，改為保留硬體所有權並以租賃方式提供存取權，據 Bloomberg 報導此政策已於近期實施。",
-        "impact": "Nvidia 改以租賃方式提供硬體，導致其直接向海外雲端營運商的硬體出貨量可能 ↓，而雲端營運商需支付租賃費用，成本結構可能 ↑，進而影響上下游供應鏈的資金流與庫存管理。",
-        "rating": "opp",
-        "insight": "投資者應關注此租賃模式對 Nvidia 現金流與雲端供應鏈合作夥伴的長期財務影響。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261215PD208/nvidia-chips-cloud-hardware-policy-technology.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Oracle 宣稱 AI 建設資金至 2030 年全額到位",
-        "layer": "CapEx & infrastructure",
-        "body": "Oracle 表示其 AI 建設計畫已在 2030 年前全額資金到位，然而仍有未完成的績效義務顯示資本支出與營收之間的差距。",
-        "impact": "Oracle 宣稱 AI 建設資金已全額到位，短期內可能促使相關硬體與服務的採購需求 ↑，但因仍有未完成的績效義務，長期營收貢獻尚未明朗，供應鏈需求的持續性仍具不確定性。",
-        "rating": "opp",
-        "insight": "需留意 Oracle AI 計畫的實際執行進度，以判斷相關硬體供應商的訂單穩定性。",
-        "source_label": "TechCrunch",
-        "source": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "Nvidia 暫停向中國出貨多款 AI 晶片",
-        "layer": "policy & regulation",
-        "body": "Nvidia 正在暫停向中國出貨多款 AI 晶片，儘管依現行美國出口管制法規仍可合法銷售。",
-        "impact": "Nvidia 暫停向中國出貨多款 AI 晶片，使中國本地 AI 晶片需求可能 ↓，同時其他可供應區域的需求可能因轉移而 ↑，導致全球 AI 晶片供應鏈出現區域性需求重新分配。",
-        "rating": "opp",
-        "insight": "關注中國市場的替代晶片供應與其他廠商是否能填補此缺口，可能改變區域供應鏈格局。",
-        "source_label": "TechCrunch",
-        "source": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": "",
-        "chain": [
-          {
-            "label": "相關應用新聞缺乏↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Digital Twin",
-        "full": "數位孿生",
-        "def": "利用虛擬模型模擬實體製程或設備的運作，以加速設計與優化流程。",
-        "why": "可縮短晶圓廠開發週期，提升產能利用率。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Omniverse",
-        "full": "Nvidia Omniverse 平台",
-        "def": "Nvidia 提供的即時協同 3D 模擬與渲染平台，支援 AI 驅動的虛擬環境建構。",
-        "why": "被晶圓代工與設計公司採用，可加速製程模擬與驗證。",
-        "category": "software"
-      },
-      {
-        "term": "HBM4E",
-        "full": "高頻寬記憶體第 4 代增強版",
-        "def": "新一代高頻寬記憶體，提供更高的資料傳輸速率與容量。",
-        "why": "對 AI 加速卡與高效能運算平台的記憶體需求呈現上升趨勢。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI 安全標準",
-        "full": "Artificial Intelligence Safety Standards",
-        "def": "政府或產業制定的規範，要求 AI 系統在開發與部署過程中必須符合特定的安全與倫理要求。",
-        "why": "確保 AI 技術不會對社會造成不可預測的風險，影響相關硬體與軟體供應鏈的合規需求。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Fully funded",
-        "full": "Fully funded",
-        "def": "公司已確保未來特定期間內的資本支出全部由現有資金或已承諾的資金來源覆蓋，不需額外融資。",
-        "why": "顯示企業對大型項目（如 AI 基礎建設）的長期投入信心，影響上下游硬體需求。",
-        "category": "role"
-      },
-      {
-        "term": "AI 晶片出貨暫停",
-        "full": "AI Chip Shipment Pause",
-        "def": "廠商因政策、商業或其他因素暫時停止向特定市場（如中國）出貨 AI 專用晶片的行為。",
-        "why": "會改變目標市場的供應鏈結構，促使本地替代方案加速發展。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Expense Card Controls",
-        "full": "費用卡控管",
-        "def": "利用虛擬卡、即時支出監控與 AI 詐騙偵測技術，對企業員工或客戶的費用卡進行限制與審核的解決方案。",
-        "why": "可降低企業因卡片濫用或詐騙造成的財務損失，提升資金使用效率。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Virtual Card",
-        "full": "虛擬卡",
-        "def": "不具實體卡片形態的一次性或多次使用的支付卡號，常用於線上交易以提升安全性。",
-        "why": "減少實體卡片被盜用的風險，配合 AI 偵測可即時阻止可疑交易。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI Fraud Detection",
-        "full": "人工智慧詐騙偵測",
-        "def": "利用機器學習模型分析交易行為，快速辨識並阻止可能的詐騙活動。",
-        "why": "提升金融機構與企業的風險管理能力，降低詐騙損失。",
         "category": "ai_technique"
       }
     ],
