@@ -1,5 +1,128 @@
 [
   {
+    "date": "2026-12-24",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "韓國晶片設備對華出口受美國限制，競爭者本土化加速",
+        "layer": "export_controls",
+        "body": "韓國半導體設備對中國的出口持續上升，但美國擬議的出口管制可能限制未來訂單與售後收入。Hanmi Semiconductor 於 2026 年在上海的 SEMICON China 展示其產品。",
+        "impact": "韓國設備供應商的對華出口量將下降（↓）。",
+        "rating": "opp",
+        "insight": "投資者應關注美國出口管制對韓國設備廠商營收的下行風險。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261223VL222/south-korea-equipment-exports-revenue-2026.html",
+        "chain": [
+          {
+            "label": "Hanmi Semiconductor 本土需求↑",
+            "type": "up"
+          },
+          {
+            "label": "韓國晶片設備對華出口受限↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 考慮在阿爾巴尼亞建置資料中心",
+        "layer": "data_center_development",
+        "body": "Nvidia 本月率團隊拜訪阿爾巴尼亞的 Elbasan 與 Durrës，該國總理表示 Nvidia 正在評估在阿爾巴尼亞設立資料中心的可能性。",
+        "impact": "若 Nvidia 在阿爾巴尼亞落實資料中心，將提升當地電力與建築需求 (↑)，同時帶動上游 GPU、伺服器零組件的採購量 (↑)。下游則可能因本地化運算資源提升，促進當地雲端服務與 AI 應用的發展 (↑)。",
+        "rating": "opp",
+        "insight": "關注阿爾巴尼亞能源基礎建設與供應鏈能否配合 Nvidia 需求，可能形成區域性 AI 產業聚落。",
+        "source_label": "DataCenterDynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/nvidia-mulls-development-of-data-center-in-albania-countrys-prime-minister-says/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "今日無相關巨頭新聞",
+        "layer": "",
+        "body": "今日無相關巨頭新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "app": [
+      {
+        "title": "Anthropic 釋出 Claude Opus 5.6 與 Claude Sonnet 5.6 並加入保守安全機制",
+        "layer": "app",
+        "body": "Anthropic 於本週一正式發布 Claude Opus 5.6 與 Claude Sonnet 5.6，兩款被稱為公司迄今最智慧的 AI 模型。公司同時宣布將 Claude 阻止用於預訓練新模型，並在生物與數學等高風險領域實施「保守」安全防護。",
+        "impact": "Anthropic 加入保守安全機制可能降低高風險領域的即時使用率 (↓)，但同時提升模型在敏感產業的合規性與信任度，進而促使相關企業增加採購意願 (↑)。",
+        "rating": "core",
+        "insight": "投資者應關注 AI 安全防護技術供應商的成長機會。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+        "chain": [
+          {
+            "label": "Anthropic Claude Opus 5.6 功能↑",
+            "type": "up"
+          },
+          {
+            "label": "Claude 安全防護限制新訓練↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Friend 推出 AI 項鍊服務 月費 999 美元",
+        "layer": "app",
+        "body": "Friend 近期將 AI 項鍊與軟體服務的月費提升至 999 美元，年費約 11,988 美元，較先前的 249 美元月費跳升逾 750 美元，硬體亦升級為 40 小時電池續航與更佳揚聲器辨識。",
+        "impact": "高額月費可能抑制新用戶採購意願，導致項鍊硬體需求下降，進一步影響電池與揚聲器模組供應商的出貨量↓，最終影響相關零組件供應鏈的營收。",
+        "rating": "opp",
+        "insight": "投資人應警惕此高價策略可能抑制市場需求，進而對供應鏈造成壓力。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+        "chain": [
+          {
+            "label": "Friend AI pendant 電池供應商 ↓",
+            "type": "down"
+          },
+          {
+            "label": "Friend AI pendant 揚聲器模組供應商 ↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "MATCH Act",
+        "full": "Manufacturing and Advanced Technology Control for High‑Performance Computing Act",
+        "def": "美國於 2026 年通過的法案，針對高功率 AI 晶片實施出口限制，以防止先進計算技術被用於對美國構成安全威脅的用途。",
+        "why": "此法案直接影響 AI 晶片的全球供應鏈，限制美國公司向中國等敏感市場出口高階 GPU。",
+        "category": "policy"
+      },
+      {
+        "term": "Data Center Incentive",
+        "full": "Mississippi Data Center Incentive Program",
+        "def": "密西西比州提供的稅收優惠計畫，對獲認證的資料中心在計算設備與軟體上免除營業稅與使用稅。",
+        "why": "該計畫降低了大型資料中心的建設成本，吸引像 CoreWeave 這類 AI 計算服務商在當地投資。",
+        "category": "policy"
+      },
+      {
+        "term": "Claude Opus 5.6",
+        "full": "Anthropic 研發的高階大型語言模型",
+        "def": "Anthropic 於 2024 年推出的最新大型語言模型，具備更高的推理與安全控制能力。",
+        "why": "代表 AI 模型在安全與效能上的新標準，影響算力需求與安全技術市場。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 項鍊",
+        "full": "結合可穿戴硬體與持續雲端 AI 服務的裝置",
+        "def": "一種佩戴於頸部的裝置，透過雲端 AI 提供個人化對話與資訊服務，通常包含微處理器、電池與無線通訊模組。",
+        "why": "高價位的 AI 可穿戴產品將推動高階硬體供應鏈的需求。",
+        "category": "hardware"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-23",
     "is_sunday": false,
     "hw": [
@@ -859,136 +982,6 @@
         "full": "AI 應用程式建構平台",
         "def": "允許使用者透過低程式碼或無程式碼方式快速生成 AI 應用的軟體平台，強調易用性與快速部署。",
         "why": "G2 報告中提及的市場趨勢，提供背景資訊。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-17",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-        "layer": "capacity_commitment",
-        "body": "TSMC 的 226 億美元德州晶圓廠正推動美國晶圓製造更深入 AI 驅動的擴張，與 Samsung 及 SpaceX 同屬本土供應鏈布局。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "—",
-        "source": "",
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Apple 與 Micron 簽署 85 億美元記憶體合約，供應美國弗吉尼亞廠製造的手機調變器專用記憶體",
-        "layer": "supply chain",
-        "body": "Apple 與 Micron 簽署 85 億美元記憶體合約，Micron 將於弗吉尼亞廠製造供手機調變器使用的專用記憶體，預計 2028 年開始投產，將創造逾 3,100 個就業機會。",
-        "impact": "Micron 在美國的記憶體產能提升，將直接供應 Apple 手機調變器所需記憶體，降低對海外供應的依賴，並因產能擴張帶動當地就業↑，進一步支撐美國高階硬體製造供應鏈。",
-        "rating": "core",
-        "insight": "投資者可關注美國記憶體供應鏈擴張帶來的成長機會。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
-        "chain": [
-          {
-            "label": "Micron 記憶體產能↑",
-            "type": "up"
-          },
-          {
-            "label": "Apple 手機調變器供應↑",
-            "type": "up"
-          },
-          {
-            "label": "Virginia 地區就業↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
-        "layer": "capex",
-        "body": "Anthropic 與 IC3 SuperWest 簽訂為期 15 年的租約，將成為悉尼 Macaquire 資料中心的唯一租戶。此資料中心位於澳洲悉尼，預計提供大規模 AI 訓練與推論算力。",
-        "impact": "Anthropic 簽署 15 年租約成為唯一租戶，可能提升資料中心的算力需求，進而帶動上游 AI 伺服器、晶片與電力供應的需求 ↑；同時因為租約長期且獨占，其他潛在租戶的進入機會下降，可能使同區域的競爭租賃需求 ↓。",
-        "rating": "opp",
-        "insight": "長期且獨占的 AI 訓練算力需求，可能使相關硬體與能源供應鏈受惠。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/anthropic-signs-15-year-lease-for-macaquire-data-center-in-sydney-australia/",
-        "thin_source": true,
-        "desc_only": true
-      },
-      {
-        "title": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發",
-        "layer": "policy",
-        "body": "美國能源部宣布提供 1910 萬美元資金，資助包括 GridCARE 與 Google 背書的 Tapestry 在內的多個項目，推動 AI 技術在電網互聯與管理上的應用。資金將用於開發 AI 演算法與實驗平台，以提升電網的即時調度與可靠性。",
-        "impact": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發，可能提升 AI 演算法與平台在電網即時調度的應用，帶動上游 AI 軟硬體供應與電網設備升級需求 ↑；若技術成熟，傳統電網管理方式的需求可能下降，相關維護與人力成本 ↓。",
-        "rating": "opp",
-        "insight": "AI 在電網領域的研發投入增加，相關技術供應商或有成長機會。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/us-doe-awards-191m-in-funding-to-advance-ai-powered-grid-interconnection-technologies/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "本日無相關app新聞",
-        "layer": "",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": "",
-        "chain": [
-          {
-            "label": "無相關新聞",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "AI 晶片",
-        "full": "Artificial Intelligence Chip",
-        "def": "專為人工智慧運算需求設計的處理器，具備高效能矩陣運算與大量記憶體帶寬。",
-        "why": "AI 晶片是資料中心與邊緣運算加速 AI 工作負載的關鍵硬體，供應鏈變動直接影響 AI 服務的成本與可用性。",
-        "category": "hardware"
-      },
-      {
-        "term": "TSMC",
-        "full": "Taiwan Semiconductor Manufacturing Company",
-        "def": "全球領先的晶圓代工廠，提供先進製程（如 5 奈米、3 奈米）給各類半導體設計公司。",
-        "why": "TSMC 的產能配置決定了高階 AI 晶片的供應能力，是 AI 基礎設施供應鏈的核心節點。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Broadcom",
-        "full": "Broadcom Inc.",
-        "def": "美國半導體公司，提供多元化的晶片與基礎設施解決方案，近期涉足 AI 晶片設計。",
-        "why": "Broadcom 進入 AI 晶片領域意味著市場競爭格局可能改變，對供應鏈上下游產生連鎖影響。",
-        "category": "role"
-      },
-      {
-        "term": "specialty memory",
-        "full": "專用記憶體",
-        "def": "針對特定應用（如手機調變器、車用系統）設計的高頻寬、低延遲記憶體，通常具備特殊介面與功耗管理。",
-        "why": "專用記憶體可提升終端設備的效能與功耗表現，對手機晶片供應鏈具有重要影響。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI 驅動電網互聯技術",
-        "full": "利用人工智慧優化電網連接與調度的技術",
-        "def": "透過機器學習模型即時分析電力需求與供應，協助電網管理者做出快速調度決策，提升系統穩定性與效率。",
-        "why": "此技術可減少傳統硬體升級需求，為雲端 AI 服務與電力設備製造商開啟新市場。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "靜默招聘凍結",
-        "full": "silent hiring freeze",
-        "def": "企業在未公開裁員的情況下，停止新員工招聘，導致職位空缺持續增加。",
-        "why": "此現象顯示 AI 企業化採用可能改變勞動市場需求，影響人才供應鏈。",
         "category": "ai_technique"
       }
     ],
