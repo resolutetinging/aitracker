@@ -5968,10 +5968,17 @@ _AF_ZH_NAMES = {
 }
 if AF_GENERIC_EXT:
     _AF_ZH_NAMES['美國'] = _AF_ZH_NAMES['美國'] + ('聯邦', 'federal', 'american', 'washington', '華盛頓', '美方')
+    # 12-23：12-23 digitimes「三星與SK hynix在華升級記憶體產能」卡原文只寫「在華」，impact 寫「中國」被整卡刪除（同一別名表補漏）
+    _AF_ZH_NAMES['中國'] = _AF_ZH_NAMES['中國'] + ('在華', '中資', '中企', 'chinese')
+# 中文別名的排除後綴：「在華盛頓」「在華府」是美國，不可讓「中國」通過
+_AF_ALIAS_NOT_FOLLOWED = {'在華': ('盛頓', '府')}
 def _af_has(alias, src_l):
     """英文別名用字邊界比對（避免 ase 命中 increase、us 命中 status）；中文別名用子字串"""
     if alias.isascii():
         return re.search(r'(?<![a-z])' + re.escape(alias) + r'(?![a-z])', src_l) is not None
+    bad = _AF_ALIAS_NOT_FOLLOWED.get(alias)
+    if bad:
+        return re.search(re.escape(alias) + '(?!' + '|'.join(map(re.escape, bad)) + ')', src_l) is not None
     return alias in src_l
 
 _AF_ZH_NUM_PAT = re.compile(r'[一二兩三四五六七八九十百千萬億半]+(?:成|倍|家|座|年|季|個月|週|億|萬|%)')
