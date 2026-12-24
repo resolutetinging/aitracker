@@ -1,0 +1,397 @@
+{
+ "note": "半導體影響分數 SIS v0 固定題庫。expected 由 12-21 規劃書回測原型 sis.py 產生，與規劃書第 1.4 節表格一致；改規則前後都要跑 tests/test_semi_impact.py。",
+ "cards18": [
+  {
+   "date": "2026-12-16",
+   "sec": "hw",
+   "verdict": "符合",
+   "title": "Perplexity 完成 350 億美元估值融資，獲 Nvidia 大幅支持",
+   "body": "AI 搜尋新創 Perplexity 完成新一輪融資，估值達 350 億美元，Nvidia 為主要投資者之一，該公司正擴大企業業務並深化與 Nvidia 的技術合作。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-16",
+   "sec": "hw",
+   "verdict": "符合",
+   "title": "Nvidia 轉為租賃模式供應雲端運算硬體",
+   "body": "Nvidia 將停止直接向海外區域雲端營運商銷售先進電腦系統，改為保留硬體所有權並以租賃方式提供存取權，據 Bloomberg 報導此政策已於近期實施。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-16",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Oracle 宣稱 AI 建設資金至 2030 年全額到位",
+   "body": "Oracle 表示其 AI 建設計畫已在 2030 年前全額資金到位，然而仍有未完成的績效義務顯示資本支出與營收之間的差距。",
+   "expected": "B"
+  },
+  {
+   "date": "2026-12-16",
+   "sec": "corp",
+   "verdict": "部分",
+   "title": "Nvidia 暫停向中國出貨多款 AI 晶片",
+   "body": "Nvidia 正在暫停向中國出貨多款 AI 晶片，儘管依現行美國出口管制法規仍可合法銷售。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-17",
+   "sec": "corp",
+   "verdict": "部分",
+   "title": "Apple 與 Micron 簽署 85 億美元記憶體合約，供應美國弗吉尼亞廠製造的手機調變器專用記憶體",
+   "body": "Apple 與 Micron 簽署 85 億美元記憶體合約，Micron 將於弗吉尼亞廠製造供手機調變器使用的專用記憶體，預計 2028 年開始投產，將創造逾 3,100 個就業機會。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-17",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
+   "body": "Anthropic 與 IC3 SuperWest 簽訂為期 15 年的租約，將成為悉尼 Macaquire 資料中心的唯一租戶。此資料中心位於澳洲悉尼，預計提供大規模 AI 訓練與推論算力。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-17",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發",
+   "body": "美國能源部宣布提供 1910 萬美元資金，資助包括 GridCARE 與 Google 背書的 Tapestry 在內的多個項目，推動 AI 技術在電網互聯與管理上的應用。資金將用於開發 AI 演算法與實驗平台，以提升電網的即時調度與可靠性。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-18",
+   "sec": "hw",
+   "verdict": "部分",
+   "title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響",
+   "body": "美國再次收緊半導體出口管制，業界關注中國自駕晶片製造商是否受牽連。Horizon Robotics 與 Black Sesame 表示其自駕晶片未受新 BIS 規則影響。",
+   "expected": "B"
+  },
+  {
+   "date": "2026-12-18",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
+   "body": "此和解金為迄今 COPPA 相關罰款最高金額。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-18",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
+   "body": "Entergy Louisiana 已獲得批准，將建設七座天然氣發電廠，總容量 5.2GW，以供應 Meta 位於路易斯安那州 Richland Parish 的 Hyperion 資料中心，該中心規模為 5GW。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-19",
+   "sec": "hw",
+   "verdict": "部分",
+   "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
+   "body": "Micron Technology 表示沒有與中國客戶的戰略記憶體合約。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-19",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
+   "body": "Nvidia 正向美國以外的雲端服務商提議保留資料中心伺服器的所有權，並與雲端業者共享營收。此方案據 Bloomberg 報導。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-19",
+   "sec": "corp",
+   "verdict": "符合",
+   "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
+   "body": "Nvidia 正要求雲端供應商上報已知或疑似違反美國出口管制的情形，據 CNBC 取得的文件顯示。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-20",
+   "sec": "hw",
+   "verdict": "符合",
+   "title": "美國擴大對台AI伺服器貿易的出口封鎖",
+   "body": "華盛頓最新的出口封鎖名單涉及台灣的 AI 伺服器貿易，並列出兩家公司，其執行長今年在台灣因涉及非法出貨基於 Nvidia 的伺服器而被起訴。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-20",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Microsoft因NSA警示將量子抗性加密推進至2027年",
+   "body": "Microsoft宣布將量子抗性加密的目標期限提前至2027年底，因AI模型快速進步威脅線上安全，並引用微軟執行長Satya Nadella的說法。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-20",
+   "sec": "corp",
+   "verdict": "不符",
+   "title": "Apple申請在美國愛荷華州瓦基建置第二座資料中心",
+   "body": "Apple申請在美國愛荷華州瓦基建置第二座資料中心，該公司擴大於2024年啟動的校園。",
+   "expected": "C"
+  },
+  {
+   "date": "2026-12-21",
+   "sec": "corp",
+   "verdict": "符合",
+   "title": "美國將 Nvidia 背書的 Ubitus 列入實體清單",
+   "body": "美國政府將 GPU 雲端服務商 Ubitus 加入實體清單，Ubitus 由 Nvidia、騰訊與索尼創投共同出資。",
+   "expected": "A"
+  },
+  {
+   "date": "2026-12-21",
+   "sec": "corp",
+   "verdict": "部分",
+   "title": "Google 與 Micron 發表多代理證明者‑驗證者框架以加速半導體製程根因分析",
+   "body": "Google 與 Micron Technology 共同發表題為《多代理證明者‑驗證者框架於半導體製程根因分析》的技術論文，針對製程良率與測量偏差的即時追溯提出新方法。該框架結合多代理系統以自動定位導致問題的上游設備與感測器。",
+   "expected": "C"
+  }
+ ],
+ "sample40": [
+  {
+   "i": 0,
+   "text": "🧭 TeraWulf’s $5.25B Notes, Firebird ~$8B Armenia Plan, CoreWeave $4.3B Loan - Global Data Center Hub — 🧭 TeraWulf’s $5.25B Notes, Firebird ~$8B Armenia Plan, CoreWeave $4.3B Loan&nbsp;&nbsp;Global Data Center Hub",
+   "expected": "C"
+  },
+  {
+   "i": 1,
+   "text": "Micron offers year-end reassurance on AI buildout. But skepticism remains — Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+   "expected": "A"
+  },
+  {
+   "i": 2,
+   "text": "LG Electronics Wins Meta Instagram-Dedicated AI Chip Order, Beating Broadcom as Partner - BigGo Finance — LG Electronics Wins Meta Instagram-Dedicated AI Chip Order, Beating Broadcom as Partner&nbsp;&nbsp;BigGo Finance",
+   "expected": "A"
+  },
+  {
+   "i": 3,
+   "text": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months — Tesla's semiconductor R&D facility will be larger than the Albany NanoTech R&D complex and is set to cost $8 billion, according to a report.",
+   "expected": "B"
+  },
+  {
+   "i": 4,
+   "text": "Free open-source tool revives Nvidia gaming laptops stuck at 210 MHz with impossible 752W power readings — A free GitHub tool gets Nvidia GeForce laptop GPUs stuck at 210 MHz boosting again by working around false power readings.",
+   "expected": "C"
+  },
+  {
+   "i": 5,
+   "text": "What Microsoft Stock's Analyst Upgrades Mean For Shareholders - Simply Wall St — What Microsoft Stock's Analyst Upgrades Mean For Shareholders&nbsp;&nbsp;Simply Wall St",
+   "expected": "C"
+  },
+  {
+   "i": 6,
+   "text": "People are going viral turning GPT-6.3 Astra into a surveillance machine — From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to un",
+   "expected": "C"
+  },
+  {
+   "i": 7,
+   "text": "US markets news: Micron posts stellar earnings - yet shares fall post results - Why are investors dumping AI chip stock? - Livemint — US markets news: Micron posts stellar earnings - yet shares fall post results - Why are investors dumping AI chip stock?&nbsp;&nbsp;Livemint",
+   "expected": "A"
+  },
+  {
+   "i": 8,
+   "text": "GPUs in Greenhouses — The Netherlands has found a new home for compute",
+   "expected": "C"
+  },
+  {
+   "i": 9,
+   "text": "STMicro Hopes Its Manufacturing Expertise Will Unlock Optical Connectivity for AI — Acquiring Almae's laser capabilities, STMicroelectronics aims to scale InP production to meet growing demand from hyperscalers, starting with AWS.\nThe post STMicro Hopes Its Manufacturing Expertise Wi",
+   "expected": "C"
+  },
+  {
+   "i": 10,
+   "text": "Japan's chip materials suppliers boost capacity for AI packaging — Japanese semiconductor materials suppliers are expanding production of wafer-processing tapes and insulating materials as increasingly complex artificial intelligence (AI) chips drive demand for advan",
+   "expected": "B"
+  },
+  {
+   "i": 11,
+   "text": "Apple teams up with Micron on US-made memory in a supply chain move with double significance — Micron Technology and Apple are expanding their strategic partnership. Apple will make a direct financial commitment of about US$8.5 billion to buy low-power memory made at Micron's plant in Manassas,",
+   "expected": "A"
+  },
+  {
+   "i": 12,
+   "text": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning — The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened encryption systems.",
+   "expected": "C"
+  },
+  {
+   "i": 13,
+   "text": "Google launches $850m data center in Uruguay — Construction began in 2024",
+   "expected": "C"
+  },
+  {
+   "i": 14,
+   "text": "Memory shortage pushes brand-new gaming PCs to ship with used RAM — Unitcom introduced the Memory Re line of gaming PCs, which paired an AMD Ryzen 7 5700X CPU with a single refurbished 16GB DDR4-3200 memory module.",
+   "expected": "A"
+  },
+  {
+   "i": 15,
+   "text": "Nvidia’s board told to testify publicly about chip smuggling next year — Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China.",
+   "expected": "A"
+  },
+  {
+   "i": 16,
+   "text": "5 big analyst AI moves: Anthropic named top pick, Microsoft seen as a dip buy - Yahoo Finance — 5 big analyst AI moves: Anthropic named top pick, Microsoft seen as a dip buy&nbsp;&nbsp;Yahoo Finance",
+   "expected": "C"
+  },
+  {
+   "i": 17,
+   "text": "Sen. Jim Justice calls for GOP humility, AI guardrails and data center protections in Bloomberg interview - WV News — Sen. Jim Justice calls for GOP humility, AI guardrails and data center protections in Bloomberg interview&nbsp;&nbsp;WV News",
+   "expected": "C"
+  },
+  {
+   "i": 18,
+   "text": "JX Advanced Metals to expand InP substrate capacity tenfold — Japan's JX Advanced Metals has approved JPY120 billion (approx. US$741 million) in capital spending to expand production of indium phosphide (InP) substrates, a key material for optical communications",
+   "expected": "B"
+  },
+  {
+   "i": 19,
+   "text": "Foxconn interview, part 3: can Taiwan become quantum's TSMC? — Taiwan's quantum industry has moved from watching to following, but it still trails its rivals in investment and ecosystem maturity. The US has tech giants, national labs, universities and venture cap",
+   "expected": "C"
+  },
+  {
+   "i": 20,
+   "text": "Iren launches cloud service in Canada — Iren's cloud platform is now live at its Mackenzie data center",
+   "expected": "C"
+  },
+  {
+   "i": 21,
+   "text": "OpenAI eyes retail investors in new job posting ahead of expected IPO — The person hired will report to OpenAI's head of investor relations and \"shape how retail investors understand OpenAI's business and long-term strategy.\"",
+   "expected": "C"
+  },
+  {
+   "i": 22,
+   "text": "Gaming PC stuffed inside an outdoor air conditioning unit runs 30C cooler on the RTX 3080 GPU — TrashBench carved out the internals of an old AC outdoor unit and put an Intel Core i9-14900K and RTX 3080 inside.",
+   "expected": "C"
+  },
+  {
+   "i": 23,
+   "text": "G20 Miami Sets ‘Back to Basics’ Tone as US–China Truce Looms Over 2027 Outlook — Underlying trade imbalances continue to fuel friction. US Census Bureau data showed the US goods trade deficit with China ...",
+   "expected": "C"
+  },
+  {
+   "i": 24,
+   "text": "AI Data Center Stocks in 2027: Why Access to Electricity Could Determine the Winners - Coinpaper — AI Data Center Stocks in 2027: Why Access to Electricity Could Determine the Winners&nbsp;&nbsp;Coinpaper",
+   "expected": "C"
+  },
+  {
+   "i": 25,
+   "text": "ERCOT pushes Texas data center grid connection study results back to October 2027 — Expects to undertake the studies from April to October next year",
+   "expected": "C"
+  },
+  {
+   "i": 26,
+   "text": "Huawei's Planned AI Chip Expansion Faces Memory Supply Constraints — Reuters reported on December 18, 2026, citing three people familiar with the matter, that Huawei has told suppliers it aims to ship more than 2 millio",
+   "expected": "A"
+  },
+  {
+   "i": 27,
+   "text": "Anthropic Stock Hits $2 Trillion: What Would It Take to Reach $3 Trillion? - Coinpaper — Anthropic Stock Hits $2 Trillion: What Would It Take to Reach $3 Trillion?&nbsp;&nbsp;Coinpaper",
+   "expected": "C"
+  },
+  {
+   "i": 28,
+   "text": "Pollution from Elon Musk’s data center can be seen from space - AFRO News — Pollution from Elon Musk’s data center can be seen from space&nbsp;&nbsp;AFRO News",
+   "expected": "C"
+  },
+  {
+   "i": 29,
+   "text": "3 Semiconductor Stocks Riding AI Chip Demand Through Global Trade Growth - Simply Wall St — 3 Semiconductor Stocks Riding AI Chip Demand Through Global Trade Growth&nbsp;&nbsp;Simply Wall St",
+   "expected": "C"
+  },
+  {
+   "i": 30,
+   "text": "3 AI Chip Equipment Stocks To Watch As Big Tech Keeps Spending - Yahoo Finance",
+   "expected": "B"
+  },
+  {
+   "i": 31,
+   "text": "Nvidia begins to lay out terms for 'regional cloud providers' — Chip company is planning to lease systems rather than sell Vera Rubin GPUs to providers",
+   "expected": "C"
+  },
+  {
+   "i": 32,
+   "text": "Steve Eisman Warns AI Slowdown Could Trigger Credit Crunch, Recession And Consumer Crisis — ‘It Won’t Be Pretty’ - TradingView — Steve Eisman Warns AI Slowdown Could Trigger Credit Crunch, Recession And Consumer Crisis — ‘It Won’t Be Pretty’&nbsp;&nbsp;TradingView",
+   "expected": "C"
+  },
+  {
+   "i": 33,
+   "text": "Rebellions taps Taiwan supply chain for global sovereign AI push — South Korean AI chip startup Rebellions is accelerating its expansion into the public sector, seeking to improve the commercial competitiveness of its internally developed neural processing units (NPU",
+   "expected": "A"
+  },
+  {
+   "i": 34,
+   "text": "Government Plans AI Data Center in Himalayas Amid Environmental Concerns - Ratopati — Government Plans AI Data Center in Himalayas Amid Environmental Concerns&nbsp;&nbsp;Ratopati",
+   "expected": "C"
+  },
+  {
+   "i": 35,
+   "text": "Cathie Wood Just Sold Nvidia and Bought This Chip Stock. Should You Follow Her Lead? - Yahoo Finance — Cathie Wood Just Sold Nvidia and Bought This Chip Stock. Should You Follow Her Lead?&nbsp;&nbsp;Yahoo Finance",
+   "expected": "C"
+  },
+  {
+   "i": 36,
+   "text": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet — After decades in decline, New York's Rust Belt finds itself at the center of the AI buildout. But can Micron spark a revival?",
+   "expected": "C"
+  },
+  {
+   "i": 37,
+   "text": "NHI uncertainty puts medical aid costs in focus - thenational.co.za — NHI uncertainty puts medical aid costs in focus&nbsp;&nbsp;thenational.co.za",
+   "expected": "C"
+  },
+  {
+   "i": 38,
+   "text": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation — Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
+   "expected": "C"
+  },
+  {
+   "i": 39,
+   "text": "Anthropic announces new voice features, days after OpenAI's buzzy Skydive launch — The company unveiled \"quick write,\" which allows users to talk instead of type into \"almost any app or website\" on a computer, and updates to its voice mode.",
+   "expected": "C"
+  }
+ ],
+ "baseline1222": {
+  "note": "12-22 批（v3.62 首跑，使用者說「還不錯」）hw／corp 非 noise 卡；cards 取自 repo data/history.json，candidates 為同一網址原文 og:title＋og:description（12-23 curl），模擬 RSS 候選格式。known_conflict：Amazon–Instinct（AI 購物代理新創，非晶片商）依使用者 12-24 規則①（巨頭與晶片商簽合約至少 B）不適用，corp 判 C；同題 12-22 由 app 區承接（app 不套 SIS）。",
+  "cards": [
+   {
+    "sec": "hw",
+    "rating": "core",
+    "title": "Samsung 在美國德州擴建 HBM 基礎晶圓與先進封裝產能，未包含 DRAM 晶圓廠",
+    "body": "Samsung Electronics 計畫在德州製造高頻寬記憶體（HBM）基礎晶圓，並擴增先進封裝（Si‑Bridge）產能。根據最新的美國投資計畫，該方案未包括 DRAM 晶圓廠，因應華盛頓要求南韓晶片廠提升美國產能。",
+    "source": "https://www.digitimes.com/news/a20261221VL221/samsung-usa-investment-dram-hbm-fab.html"
+   },
+   {
+    "sec": "corp",
+    "rating": "core",
+    "title": "美國參議院通過新晶片出口管制法案，阻止 Nvidia、AMD 高階 GPU 出口中國",
+    "body": "美國參議院於凌晨通過多項出口管制法案，旨在阻止 Nvidia 與 AMD 等公司將先進晶片與 AI GPU 以及相關製程工具銷往中國及其他關切國家。此套法案結合 AI Overwatch Act、Chip Security Act 與 Match Act 等條文，預計將限制高階晶片的跨境流通。",
+    "source": "https://www.tomshardware.com/tech-industry/policy/u-s-senate-passes-overnight-chip-export-control-package-targeting-china-five-act-measure-aims-to-block-nvidia-blackwell-gpus-restrict-chipmaking-tool-servicing-and-add-chip-tracking"
+   },
+   {
+    "sec": "corp",
+    "rating": "opp",
+    "title": "Amazon 與 Instinct 簽署 AI 購物代理合作協議",
+    "body": "Amazon 宣布與新創公司 Instinct 簽署人工智慧購物代理合作協議，Instinct 將即時在其應用程式與文字型代理工具中顯示來自 Amazon Alexa AI 的購物建議，並在聊天視窗中呈現可能包含 Amazon 廣告的商品推薦。",
+    "source": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+   }
+  ],
+  "candidates": [
+   {
+    "sec": "hw",
+    "source": "https://www.digitimes.com/news/a20261221VL221/samsung-usa-investment-dram-hbm-fab.html",
+    "text": "[Semiconductor] Samsung's US HBM push stops short of DRAM fab — Samsung Electronics plans to manufacture high-bandwidth memory (HBM) base dies and expand advanced packaging capacity in Texas, but its latest US investment plan does not include a DRAM wafer fab, as Washington presses South Korean chipmakers to expand domestic memory production. | SOURCE_URL:https://www.digitimes.com/news/a20261221VL221/samsung-usa-investment-dram-hbm-fab.html"
+   },
+   {
+    "sec": "corp",
+    "source": "https://www.tomshardware.com/tech-industry/policy/u-s-senate-passes-overnight-chip-export-control-package-targeting-china-five-act-measure-aims-to-block-nvidia-blackwell-gpus-restrict-chipmaking-tool-servicing-and-add-chip-tracking",
+    "text": "[Semiconductor] U.S. Senate passes overnight chip export control package targeting China — five-act measure aims to block Nvidia Blackwell GPUs, restrict chipmaking tool servicing, and add chip tracking — It seems that Congress is taking AI chip export controls in its own hands. | SOURCE_URL:https://www.tomshardware.com/tech-industry/policy/u-s-senate-passes-overnight-chip-export-control-package"
+   },
+   {
+    "sec": "corp",
+    "source": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+    "text": "[CSP/CapEx] Amazon strikes AI shopping deal with Instinct, ending ban on outside agents — It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site. | SOURCE_URL:https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+   }
+  ],
+  "known_conflict": [
+   "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+  ]
+ }
+}
