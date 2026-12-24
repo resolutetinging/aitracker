@@ -1,0 +1,166 @@
+🚀 開始更新 AI Tracker（2026-12-25）...
+📋 筆記 Gist 快照備份...
+  → DRY_RUN：不寫 data/notes_backup.json
+  → 近三日標題 19 條、來源網址 18 條（NO-REPEAT 用）
+📰 抓取新聞（含近日預過濾、分類分流）...
+  → RSS feeds...
+  RSS Semiconductor(semiengineering.com): 10 items, 5 kept (72h filter)
+  RSS Semiconductor(www.eetimes.com): 10 items, 6 kept (72h filter)
+  RSS Semiconductor(www.digitimes.com): 67 items, 20 kept (72h filter)
+  RSS Semiconductor(www.theregister.com): 50 items, 10 kept (72h filter)
+  RSS Semiconductor(www.cnbc.com): 30 items, 18 kept (72h filter)
+  RSS CSP/CapEx(www.datacenterdynamics.com): 20 items, 16 kept (72h filter)
+  RSS 403 改用完整 UA 重試成功（techcrunch.com）
+  RSS CSP/CapEx(techcrunch.com): 20 items, 13 kept (72h filter)
+  RSS CSP/CapEx(www.cnbc.com): 30 items, 18 kept (72h filter)
+  RSS App/AI(feeds.arstechnica.com): 20 items, 0 kept (72h filter)
+  RSS App/AI(www.theverge.com): 10 items, 7 kept (72h filter)
+  RSS 403 改用完整 UA 重試成功（techcrunch.com）
+  RSS App/AI(techcrunch.com): 20 items, 13 kept (72h filter)
+  RSS App/AI(www.wired.com): 10 items, 4 kept (72h filter)
+  RSS gnews-chip(news.google.com): 100 items, 23 kept (72h filter)
+  RSS gnews-dc(news.google.com): 100 items, 24 kept (72h filter)
+  RSS gnews-app(news.google.com): 100 items, 25 kept (72h filter)
+  RSS gnews-app-vertical(news.google.com): 38 items, 17 kept (72h filter)
+  RSS Semiconductor(spectrum.ieee.org): 30 items, 1 kept (72h filter)
+  RSS App/AI(www.technologyreview.com): 10 items, 3 kept (72h filter)
+  RSS CSP/CapEx(www.datacenterknowledge.com): 50 items, 5 kept (72h filter)
+  RSS Semiconductor(www.tomshardware.com): 50 items, 14 kept (72h filter)
+  → RSS 取得 242 條
+  → DuckDuckGo...
+  DDG '產業投資': 5 results
+  DDG '出口管制': 5 results
+  DDG '企業採用': 5 results
+  DDG '應用落地': 5 results
+  → DDG 取得 20 條
+  → 去重後 224 條
+  → 預過濾舊新聞 3 條（標題重疊）+ 4 條（來源網址相同）
+  → 預過濾後剩 217 條
+  → 分類分流：hw 48 / corp 133 / app 41 條（其中 31 條無命中，47 條丟棄）
+  → 半導體影響重排 hw／corp（讓位 {'hw': 0, 'corp': 9}）
+  → 已抓取 12 篇完整內文取代薄摘要（三分類輪流分配，非先到先贏）
+  → Google News 解碼：嘗試 12、成功 12；標記 HEADLINE_ONLY：全文失敗 5 條、描述只有標題 82 條
+  → 合計 451 行新聞摘要
+  → 高信號素材 149 條（門檻：3）
+🤖 呼叫 Groq API（hw→corp→app，一分類一次）...
+  → hw 送進 LLM：14/48 條候選（全文 4/4），5969/6000 字，截掉 34 條
+  → hw 完成，4 則
+  → 避開 TPM 限流，休息 65 秒...
+  → corp 送進 LLM：18/133 條候選（全文 3/6），7874/8000 字，截掉 115 條
+  → corp 送進 LLM：10/133 條候選（全文 3/6），4565/4592 字，截掉 123 條
+  → corp 完成，3 則
+  → 避開 TPM 限流，休息 65 秒...
+  → app 送進 LLM：14/41 條候選（全文 2/2），5854/6000 字，截掉 27 條
+  → app 完成，3 則
+  → 硬體 4 / 巨頭 3 / 應用 3 則
+🏷 HEADLINE_ONLY 卡片（core 上限 opp）...
+  → HEADLINE_ONLY：1 張卡只有標題素材，其中 0 張 core→opp
+🔗 驗證 source URL...
+  ✓ https://www.digitimes.com/news/a20261224PD225/tsmc-expansion
+  ✓ https://www.digitimes.com/news/a20261224PD221/accton-supply-
+  ✓ https://www.digitimes.com/news/a20261224VL225/sk-hynix-hbm-p
+  ✓ https://www.digitimes.com/news/a20261224VL223/samsung-2027-1
+  ✓ https://finance.yahoo.com/technology/ai/articles/asml-holdin
+  ✓ 擋爬蟲（HTTP 403）但網址出自當天素材，保留：https://www.datacenterdynamics.com/en/news/pjms-capacity-sho
+  ✓ 擋爬蟲（HTTP 403）但網址出自當天素材，保留：https://www.datacenterdynamics.com/en/news/coreweave-plans-1
+  ✓ https://www.wired.com/story/theres-good-news-and-bad-news-in
+  ✓ https://www.zdnet.com/innovation/copilot-users-new-app-deadl
+  ✓ 擋爬蟲（HTTP 401）但網址出自當天素材，保留：https://www.reuters.com/business/openai-resumes-internal-exp
+📖 補深薄卡（補抓全文重寫）／來源權威性查證...
+  → 補深：7 張卡片只有短摘要或來源不可信，補抓全文重寫…
+  ⚠ Google News 解碼遇到 HTTP 429，等待 45 秒後重試（第 1 次）
+  ⚠ Google News 解碼遇到 HTTP 429，等待 60 秒後重試（第 2 次）
+  ⚠ Google News 解碼連續遇到 HTTP 429（或退避額度／次數用完），本次執行停止所有後續解碼
+  → 補深替代來源：uk.finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：ca.finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：sg.finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：sg.finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：mugglehead.com 不在可信網域白名單，跳過
+  → 補深替代來源：asktraders.com 不在可信網域白名單，跳過
+  → 補深替代來源：livemint.com 不在可信網域白名單，跳過
+  → 補深替代來源：en.bloomingbit.io 不在可信網域白名單，跳過
+  → 補深替代來源：247wallst.com 不在可信網域白名單，跳過
+  → 補深替代來源：uk.finance.yahoo.com 不在可信網域白名單，跳過
+  → 補深替代來源：seekingalpha.com 不在可信網域白名單，跳過
+  → 來源權威性：finance.yahoo.com 不可信、無替代來源，移除：美國國會通過 AI 晶片出口管制，ASML 受波及
+  ✓ 補深重寫：Samsung 計畫 2027 年啟動 1.4nm 晶圓試產線　挑戰 TSMC 
+  → 補深：全文抓取失敗，標記僅摘要：PJM 電力容量缺口擴大至 16.3GW，資料中心需求推升
+  → 補深替代來源：constructionreviewonline.com 不在可信網域白名單，跳過
+  → 補深替代來源：constructionreviewonline.com 不在可信網域白名單，跳過
+  → 補深：全文抓取失敗，標記僅摘要：CoreWeave 計畫在密西西比投資 140MW 資料中心，預算最高 61億美
+  → 補深：全文抓取失敗，標記僅摘要：AWS Trainium 3 供應鏈正常　Accton 受美國 BIS 列名未影
+  ✓ 補深重寫：SK Hynix 擴大韓國 Probe Card 供應商布局　因 HBM 需求激
+  → 補深替代來源：tbsnews.net 不在可信網域白名單，跳過
+  → 補深替代來源：digg.com 不在可信網域白名單，跳過
+  → 補深替代來源：m.economictimes.com 不在可信網域白名單，跳過
+  → 補深：全文抓取失敗，標記僅摘要：OpenAI 重新啟用內部使用的 AI 模型
+🗓 來源新鮮度閘門（來源發布日距執行日 > 14 天移除）...
+🏷 DESC_ONLY 卡片（只有 RSS 描述，core 上限 opp、body 最多 2 句）...
+  → DESC_ONLY：3 張卡只有 RSS 描述素材，其中 2 張 core→opp
+🔢 數字閘門（title/body 數字一致且出自原文）...
+  ✂ 數字閘門[corp] PJM 電力容量缺口擴大至 16.3GW，資料中心需求推升：body 數字無原文出處：較去年（原文無比較基準）
+  ✂ 數字閘門[corp] CoreWeave 計畫在密西西比投資 140MW 資料中心，預算最高 61億美：body 數字無原文出處：2027 年
+📉 品質管線（降評低品質條目）...
+🔍 body 品質檢核...
+  → body 品質檢核通過
+🔍 impact 品質檢核（換句話說偵測）...
+  → impact 品質檢核通過
+🚨 幻覺 pattern 攔截...
+  → 幻覺 pattern 檢核通過
+🎯 HW 區跑偏偵測...
+  ↓ HW 跑偏降評→opp：AWS Trainium 3 供應鏈正常　Accton 受美國 BIS 列名未影響出貨
+🔤 禁句 pattern 攔截...
+🔁 跨條目重複偵測...
+🔗 跨分類同網址重複移除...
+  → 跨分類同網址重複檢核通過
+🔎 body 聲明 LLM 驗證...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 64 秒...
+  → body 驗證失敗（略過）：Expecting value: line 1 column 1 (char 0)
+🔗 supply chain 品質檢核...
+  → 3 條 chain 不合格，重新生成…
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  ✓ 台灣代工利用率突破90%　TSMC與聯電同步調升價格
+  ✓ Anthropic OSS Scanner 協助開源專案找缺陷並提供修補建議
+  ✓ Microsoft 要求 Copilot 手機應用使用者於 12 月 31 日前更新
+  → 共修正 3 條
+🔎 impact 因果驗證...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → impact 驗證失敗：Unterminated string starting at: line 1 column 133 (char 132)
+🧠 語意去重/新鮮度檢核...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 語意去重/新鮮度檢核通過
+🔍 主角矛盾偵測...
+  ✕ 主角矛盾移除：'對競爭對手而言，統一平台可能提升 Microsoft 在企業 AI 助手市場的佔有率，對其他 AI 助手供應商形成壓力。' (microsoft 是主角)
+  → 共修正 1 筆主角矛盾 impact
+🧹 佔位卡攔截（真實卡存在時移除並存佔位卡）...
+🧾 原文比對稽核（FACT_CHECK_MODE=enforce）...
+  → 原文比對（enforce）：檢查 9 張，疑似補寫 0 張（其中摘要素材 0/4），語氣疑慮 0 張，標題疑似 0 張，無素材 0 張，整張移除 0 張
+🕵 LLM 查核關卡（逐則對照原文）...
+  → 查核 hw：4 則（估 2181＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 查核 corp：2 則（估 1426＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 查核 app：3 則（估 2308＋4000 tokens）
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → LLM 查核：檢查 9 則，ok 7、修正 2、移除 0、漏答 0、超出預算略過 0、呼叫失敗 0
+🔤 查核修正過的卡片重跑既有文字閘門...
+  → 幻覺 pattern 檢核通過
+  → body 品質檢核通過
+🔢 數字閘門（查核修正後再跑一次）...
+🏢 實體閘門（公司／組織／地點須出自原文、數字句範圍不得擴大）...
+  ✂ 實體閘門[hw] 台灣代工利用率突破90%　TSMC與聯電同步調升價格：sentence_removed:body 原文無：Digitimes｜根據 Digitimes 報導，2026 年第一季至今，台灣晶圓代工廠的產能利用率已超過 90%。
+  ✂ 實體閘門[hw] Samsung 計畫 2027 年啟動 1.4nm 晶圓試產：chain_node_removed 原文無：ASML｜ASML EUV 光源供應↑
+  ✂ 實體閘門[hw] Samsung 計畫 2027 年啟動 1.4nm 晶圓試產：sentence_removed:impact 原文無：ASML｜此舉將提升對先進光刻設備（如 ASML EUV）的需求↑，同時為使用先進製程的晶片設計公司提供新供應來源，可能分散部分客戶
+📅 未來日期閘門（晚於執行日的日期須有未來語氣）...
+  ✂ 未來日期閘門[app] Microsoft 要求 Copilot 手機應用使用者於 ：未來日期無未來語氣：12 月 31 日（執行日 2026-12-25）｜Microsoft 宣布已完成合併個人版與工作版兩套 Copilot 手機應用，並設定使
+🏷 HEADLINE_ONLY 卡片決定性清理（impact／insight／chain 清空、body 1 句）...
+🏷 DESC_ONLY 卡片決定性清理（impact／insight／chain 清空、body 最多 2 句）...
+🪞 標題複述閘門（body 只重講標題的卡移除）...
+✍ 補寫分析（缺 impact／insight 的 core／opp 卡，限用 title＋body 事實；不合格移除）...
+  → 避開 TPM 限流，距上一個 Groq 請求未滿 65 秒，休息 65 秒...
+  → 補寫分析：待補 4、補上 4、移除 0
+  → DRY_RUN：不寫 data/run_stats.json
+  → data/run_stats.json 已更新
+  → DRY_RUN 結果已寫入 /home/runner/work/aitracker/aitracker/scripts/../dryrun/result_20261225_0053.json
+✅ 完成（DRY_RUN：未寫 data/、未寄信、未推 Notion）
