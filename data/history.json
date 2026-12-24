@@ -1,5 +1,170 @@
 [
   {
+    "date": "2026-12-25",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "SK Hynix 加速挑選韓國探針卡供應商以因應 HBM 需求激增",
+        "layer": "supplier",
+        "body": "SK Hynix 正在加緊資格審核韓國本地的探針卡供應商，以支援高頻寬記憶體（HBM）產能。",
+        "impact": "此舉將直接提升 HBM 產線的探針卡供應穩定性（↑供應），降低單一供應商斷供風險，並帶動上游探針卡製造商的需求上升，促進相關材料與測試設備廠商的訂單增長（↑訂單）。",
+        "rating": "core",
+        "insight": "多元化探針卡供應有助於緩解 HBM 供應瓶頸，支撐 AI 晶片產能擴張。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261224VL225/sk-hynix-hbm-probe-card-demand-probe.html",
+        "chain": [
+          {
+            "label": "SK Hynix HBM 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "FormFactor 探針卡供應↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "中國 2026 前 11 個月晶圓製造設備進口創 315 億美元新高",
+        "layer": "import",
+        "body": "根據 SemiAnalysis 的統計，2026 年前 11 個月中國進口半導體製造設備總值達到 315 億美元，創下歷史新高。此金額涵蓋光刻、沉積、測試等全套晶圓製程設備，顯示中國持續加大對先進製程的資本投入。",
+        "impact": "大量設備進口將提升中國本土晶圓廠的產能建設速度（↑產能），下游 AI 晶片設計公司將受益於更快的製程供應，縮短產品上市時間（↓上市時間），加劇全球晶圓代工競爭。",
+        "rating": "opp",
+        "insight": "中國設備進口激增將加速本土先進製程布局，重塑全球晶圓供應鏈格局。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys",
+        "chain": [
+          {
+            "label": "中國晶圓製造設備進口↑",
+            "type": "up"
+          },
+          {
+            "label": "光刻機供應商出貨↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "台灣代工廠利用率突破 90% 促使 TSMC 與 UMC 提價",
+        "layer": "capacity",
+        "body": "2026 年度至今，台灣晶圓代工廠的產能利用率已超過 90%，主要受 AI 資料中心對先進與成熟製程以及先進封裝需求的推動。TSMC 與 UMC 因需求強勁宣布調升晶圓價格，以反映供需緊張的市場狀況。",
+        "impact": "高利用率直接導致晶圓價格上升（↑價格），提升代工廠的營收與毛利率（↑營收）。下游 AI 系統整合商則面臨成本上升壓力（↑成本），可能將部分費用轉嫁給終端客戶。",
+        "rating": "core",
+        "insight": "持續高利用率與提價將提升台灣代工的盈利空間，同時加劇下游 AI 產業的成本壓力。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261224PD225/tsmc-expansion-capacity-umc-taiwan.html",
+        "chain": [
+          {
+            "label": "TSMC 晶圓價格↑",
+            "type": "up"
+          },
+          {
+            "label": "UMC 晶圓價格↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "今日無相關巨頭新聞",
+        "layer": "",
+        "body": "今日無相關巨頭新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "app": [
+      {
+        "title": "Anthropic OSS Scanner 協助開源專案自動修補程式漏洞",
+        "layer": "app",
+        "body": "Anthropic 表示，從十月到 12 月 15 日期間，OSS Scanner 已有 594 個開源專案加入，發送 85,077 份漏洞報告，其中 25%（約 21,337 份）已完成修補；在高或嚴重等級的 14%（約 12,253 份）報告中，已有 36% 完成修補。",
+        "impact": "OSS Scanner 的廣泛使用將提升開源安全供應鏈的防護能力，直接降低軟體原始碼供應商的安全風險 (↑安全性)。隨著更多開源套件採用此工具，安全測試服務商的需求將上升 (↑服務需求)。最終，企業在部署第三方軟體時的合規成本可能下降，提升整體資訊產業的競爭力 (↑市場接受度)。",
+        "rating": "core",
+        "insight": "AI 驗證與自動修補工具的商業化將加速軟體安全市場的成長。",
+        "source_label": "Wired",
+        "source": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+        "chain": [
+          {
+            "label": "Anthropic OSS Scanner 漏洞修補效率↑",
+            "type": "up"
+          },
+          {
+            "label": "開源專案開發成本↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+        "layer": "app",
+        "body": "Microsoft 宣布已完成合併兩個舊版 Copilot 應用程式的工作，並於 8 月首次提出合併計畫。若未更新，舊版應用將無法再存取服務。",
+        "impact": "企業客戶的內部部署與培訓需求也會因新版功能調整而增加（↑支援成本）。",
+        "rating": "opp",
+        "insight": "統一的 Copilot 應用將加速企業採用 AI 助手，提升 Microsoft 相關服務收入。",
+        "source_label": "ZDNET",
+        "source": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft/",
+        "chain": [
+          {
+            "label": "Microsoft Copilot 更新需求↑",
+            "type": "up"
+          },
+          {
+            "label": "未更新使用者服務中斷↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "探針卡",
+        "full": "Probe Card",
+        "def": "用於半導體測試階段的介面卡，將測試信號傳遞至晶圓上的每個測試點。",
+        "why": "HBM 產線的測試需求高，探針卡供應緊張會直接影響記憶體產能。",
+        "category": "hardware"
+      },
+      {
+        "term": "先進封裝",
+        "full": "Advanced Packaging",
+        "def": "將多顆晶片或記憶體堆疊、互連的技術，提升效能與密度。",
+        "why": "AI 資料中心需求推動先進封裝，直接拉高代工廠與封測廠的產能利用率。",
+        "category": "hardware"
+      },
+      {
+        "term": "矽光子",
+        "full": "Silicon Photonics",
+        "def": "利用矽基材製作光學元件的技術，可在資料中心內實現高速光學互連，降低傳統電氣傳輸的功耗與延遲。",
+        "why": "隨著 AI 訓練與推論對帶寬需求激增，矽光子成為提升資料中心效能的關鍵技術。",
+        "category": "hardware"
+      },
+      {
+        "term": "利用率",
+        "full": "Utilization Rate",
+        "def": "代工廠在一定期間內實際生產晶圓的比例，反映產能使用的緊張程度。",
+        "why": "利用率超過 90% 表示市場需求強勁，供應緊張會推高晶圓價格與上游材料需求。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "OSS Scanner",
+        "full": "Open‑Source Software Scanner",
+        "def": "Anthropic 提供的免費工具，可自動掃描開源程式碼中的安全缺陷並生成修補建議。",
+        "why": "有助於提升整體開源軟體供應鏈的安全性，降低企業因漏洞遭受攻擊的風險。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Copilot",
+        "full": "Microsoft Copilot",
+        "def": "Microsoft 旗下的 AI 助手應用，整合於個人與企業工作流程中，提供文字、程式碼等生成服務。",
+        "why": "統一平台可降低使用者學習成本，提升 AI 助手在企業數位化轉型中的滲透率。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-24",
     "is_sunday": false,
     "hw": [
@@ -860,128 +1025,6 @@
         "full": "人工智慧情境化",
         "def": "利用人工智慧技術自動整理與解釋大量資料，以提供決策者在特定情境下的關鍵資訊。",
         "why": "在併購與投資決策中，可快速提供精準背景，縮短分析時間。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-18",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "美國再次收緊半導體出口管制，中國自駕晶片製造商稱未受影響",
-        "layer": "export_control",
-        "body": "美國再次收緊半導體出口管制，業界關注中國自駕晶片製造商是否受牽連。Horizon Robotics 與 Black Sesame 表示其自駕晶片未受新 BIS 規則影響。",
-        "impact": "美國收緊半導體出口管制可能使供應中國自駕晶片的美國關鍵技術與設備↓，但 Horizon Robotics 與 Black Sesame 表示其晶片未受新 BIS 規則影響，短期內對其下游自駕車應用的供應鏈影響可能有限。",
-        "rating": "opp",
-        "insight": "投資者應留意美國政策若進一步擴大，可能增加中國自駕晶片供應鏈的合規風險。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261217PD233/chips-horizon-robotics-chipmakers-automakers-production.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Google 同意支付 10 億美元和解金，因未取得兒童家長同意即啟用 Gemini 兒童版",
-        "layer": "policy",
-        "body": "此和解金為迄今 COPPA 相關罰款最高金額。",
-        "impact": "Google 因未取得兒童家長同意而支付 10 億美元和解金，顯示其在兒童數據合規上的成本↑，可能導致相關服務的開發與營運成本上升，進而影響其廣告與雲端服務的下游客戶成本。",
-        "rating": "core",
-        "insight": "投資人應留意 Google 兒童 AI 合規風險可能抑制相關硬體需求，短期內對 AI 晶片供應鏈形成下行壓力。",
-        "source_label": "The Register",
-        "source": "https://www.theregister.com/ai-and-ml/2026/12/17/google-agrees-1b-payout-after-switching-gemini-on-for-kids/5317278",
-        "chain": []
-      },
-      {
-        "title": "Entergy 獲批七座天然氣電廠為 Meta 5GW Hyperion 資料中心供電",
-        "layer": "capex",
-        "body": "Entergy Louisiana 已獲得批准，將建設七座天然氣發電廠，總容量 5.2GW，以供應 Meta 位於路易斯安那州 Richland Parish 的 Hyperion 資料中心，該中心規模為 5GW。",
-        "impact": "Entergy 在路易斯安那州建置七座 5.2GW 天然氣發電廠供應 Meta 5GW Hyperion 資料中心，將提升天然氣需求↑，同時為 Meta 提供穩定電力供應，可能降低其他電力供應商在該區域的市場份額。",
-        "rating": "opp",
-        "insight": "能源公司與大型雲端客戶的長期供電合約可能成為穩定收益來源，值得關注相關公司的營運前景。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "信任使 AI 加速在半導體工程中成為可能",
-        "layer": "semiconductor",
-        "body": "Calibre 使用 AI 加速半導體驗證與製造，同時維持工程師信賴的準確度與可靠性。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "—",
-        "source": "",
-        "desc_only": true
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "LPDDR5X",
-        "full": "Low Power Double Data Rate 5X",
-        "def": "一種高頻寬、低功耗的行動裝置記憶體標準，適用於手機與調變器等高效能應用。",
-        "why": "Apple選用此規格以提升自家調變器的資料傳輸速度與能源效率。",
-        "category": "hardware"
-      },
-      {
-        "term": "2奈米製程",
-        "full": "2 Nanometer Process Technology",
-        "def": "先進的半導體製程技術，晶體管尺寸約為2奈米，可提供更高的效能與能效比。",
-        "why": "台積電在美國建設2奈米廠可為AI晶片提供更先進的製造能力，提升供應鏈韌性。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "AI晶片封裝",
-        "full": "Artificial Intelligence Chip Packaging",
-        "def": "將AI晶片與散熱、電源等元件整合的封裝技術，關鍵在於提升散熱效能與封裝密度。",
-        "why": "Micron與Wolfspeed的合作旨在加速AI晶片的高效能封裝，支援資料中心需求。",
-        "category": "hardware"
-      },
-      {
-        "term": "Hyperion",
-        "full": "Meta 的 5GW 資料中心項目名稱",
-        "def": "Meta 在美國路易斯安那州建置的超大型資料中心，計畫提供 5GW 計算容量以支撐其 AI 服務。",
-        "why": "大型資料中心需求推動能源與基礎建設供應鏈的投資。",
-        "category": "hardware"
-      },
-      {
-        "term": "Gemini",
-        "full": "Google 針對兒童推出的 AI 聊天機器人",
-        "def": "Google 開發的對話式 AI 產品，因未取得家長同意即向 13 歲以下使用者開放，引發 FTC 介入。",
-        "why": "涉及隱私與合規議題，影響平台的產品設計與市場策略。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Model Hardware Standard (MHS)",
-        "full": "Anthropic 與 Arm 共同制定的 AI 代理人硬體標準",
-        "def": "一套針對 AI 代理人在實體裝置上運行的硬體規範，旨在統一低功耗晶片與網路化裝置的介面與性能要求。",
-        "why": "標準化有助於加速 AI 應用在邊緣裝置的部署，擴大相關晶片與軟體供應鏈的市場規模。",
-        "category": "hardware"
-      },
-      {
-        "term": "Brilyant",
-        "full": "Brilyant AI 平台",
-        "def": "一套針對製造業的人工智慧解決方案，透過數據分析與優化演算法提升生產效率與成本效益。",
-        "why": "說明本次新聞中 AI 節省成本的技術來源。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Calibre",
-        "full": "Calibre EDA 工具",
-        "def": "由 Mentor Graphics（現屬 Siemens）提供的電子設計自動化（EDA）軟體，廣泛用於半導體驗證與製造流程。",
-        "why": "本新聞的 AI 加速功能即植入於此工具，影響半導體供應鏈。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI App Builder",
-        "full": "AI 應用程式建構平台",
-        "def": "允許使用者透過低程式碼或無程式碼方式快速生成 AI 應用的軟體平台，強調易用性與快速部署。",
-        "why": "G2 報告中提及的市場趨勢，提供背景資訊。",
         "category": "ai_technique"
       }
     ],

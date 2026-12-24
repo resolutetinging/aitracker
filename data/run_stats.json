@@ -2,6 +2,674 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 74,
+        "CSP/CapEx": 53,
+        "App/AI": 28,
+        "gnews-chip": 22,
+        "gnews-dc": 22,
+        "gnews-app": 25,
+        "gnews-app-vertical": 16
+      },
+      "digest_filtered": 1,
+      "after_dedup": 206,
+      "buckets": {
+        "hw": 48,
+        "corp": 122,
+        "app": 38
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4584,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 48,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5765,
+          "dropped": 35
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4584,
+          "candidates": 122,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 4553,
+          "dropped": 111
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 38,
+          "full_text_total": 5,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5888,
+          "dropped": 26
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 3,
+        "corp": 4,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5013,
+          "completion_tokens": 1931,
+          "total_tokens": 6944
+        },
+        "corp": {
+          "prompt_tokens": 5279,
+          "completion_tokens": 1730,
+          "total_tokens": 7009
+        },
+        "app": {
+          "prompt_tokens": 4989,
+          "completion_tokens": 1450,
+          "total_tokens": 6439
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "corp",
+          "title": "Tower Semiconductor 投資 40 億美元布局矽光子以搶佔 AI 資料中心市場",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：finance.biggo.com",
+          "url": "https://finance.biggo.com/news/04e60319-1428-4c0b-be54-28276b432dec"
+        },
+        {
+          "section": "corp",
+          "title": "Qualcomm 預估 2027 年非手機收入將增超 60%，目標資料中心營收 50 億美元",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：247wallst.com",
+          "url": "https://247wallst.com/investing/2026/12/24/this-chip-stock-could-benefit-as-ai-moves-beyond-the-data-center/"
+        },
+        {
+          "section": "corp",
+          "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi/"
+        },
+        {
+          "section": "corp",
+          "title": "台灣代工利用率突破 90% 並同步提升晶圓價格",
+          "gate": "remove_cross_item_url_duplicates",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.digitimes.com/news/a20261224PD225/tsmc-expansion-capacity-umc-taiwan.html"
+        },
+        {
+          "section": "hw",
+          "title": "中國 2026 前 11 個月晶圓製造設備進口創 315 億美元新高",
+          "gate": "dedup_and_freshness_check",
+          "action": "rating core→opp",
+          "reason": "僅敘述進口統計數據，未包含當前的新決策或行動，屬於背景說明",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys"
+        },
+        {
+          "section": "app",
+          "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+          "gate": "entity_gate",
+          "action": "sentence_removed:impact",
+          "reason": "原文無：Google、Play｜新版 Copilot 需要重新下載安裝，將提升 App Store 與 Google Play 的下載流量（↑下載量）。",
+          "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft/"
+        },
+        {
+          "section": "app",
+          "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+          "gate": "future_date_gate",
+          "action": "sentence_removed:body",
+          "reason": "未來日期無未來語氣：12 月 31 日（執行日 2026-12-25）｜個人帳號使用者若要繼續使用 Copilot 手機應用，必須在 12 月 31 日前下載新版更新。",
+          "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft/"
+        },
+        {
+          "section": "corp",
+          "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+          "gate": "title_echo_gate",
+          "action": "removed",
+          "reason": "內文只重講標題，沒有額外資訊",
+          "url": "https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi/"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 2,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        },
+        "app": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75519"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-25T00:00:57+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-25T00:00:58+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-25T00:00:58+08:00"
+        },
+        {
+          "label": "gnews-app-vertical",
+          "at": "2026-12-25T00:00:59+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 5,
+          "dropped_unmatched": 3
+        },
+        "eetimes.com": {
+          "candidates": 6,
+          "dropped_unmatched": 1,
+          "sent": 2
+        },
+        "digitimes.com": {
+          "candidates": 20,
+          "dropped_unmatched": 8,
+          "sent": 6,
+          "final": 2
+        },
+        "theregister.com": {
+          "candidates": 9,
+          "dropped_unmatched": 3
+        },
+        "cnbc.com": {
+          "candidates": 18,
+          "dropped_unmatched": 5
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 2
+        },
+        "techcrunch.com": {
+          "candidates": 13,
+          "sent": 6
+        },
+        "theverge.com": {
+          "candidates": 5,
+          "sent": 3
+        },
+        "wired.com": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 1,
+          "final": 1
+        },
+        "gnews-chip": {
+          "candidates": 21,
+          "sent": 6
+        },
+        "gnews-dc": {
+          "candidates": 21,
+          "sent": 2
+        },
+        "gnews-app": {
+          "candidates": 22,
+          "dropped_unmatched": 14,
+          "sent": 4
+        },
+        "gnews-app-vertical": {
+          "candidates": 16
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 5
+        },
+        "tomshardware.com": {
+          "candidates": 12,
+          "dropped_unmatched": 3,
+          "sent": 3,
+          "final": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 3
+        },
+        "en.people.cn": {
+          "candidates": 1
+        },
+        "newsable.asianetnews.com": {
+          "candidates": 1
+        },
+        "yahoo.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 3,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "zdnet.com": {
+          "final": 1
+        }
+      },
+      "ddg": 10,
+      "corp_layers": {
+        "candidates": {
+          "capex": 42,
+          "supply": 5,
+          "policy": 12,
+          "other": 63
+        },
+        "sent": {
+          "supply": 3,
+          "capex": 3,
+          "policy": 3,
+          "other": 2
+        }
+      },
+      "unmatched_dropped": 45,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 1,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-25T00:01:02+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 11,
+        "thin_summary": 71,
+        "fetch_failed_desc_kept": 7,
+        "fail_reasons": {
+          "http_401": 3,
+          "http_403": 10,
+          "error": 2,
+          "video_page": 1,
+          "invalid_text": 1
+        }
+      },
+      "gate_reject": {
+        "loaded": 6,
+        "filtered": 0,
+        "kept_richer": 0,
+        "items": [],
+        "recorded": 2,
+        "record_skipped": 2
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5038,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6508,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4584,
+          "est_prompt_tokens": 5201,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6771,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5064,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6274,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 37345,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 3,
+          "opp": 0,
+          "noise": 0
+        },
+        "corp": {
+          "core": 3,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "source_kept": {
+        "bot_block": 1,
+        "kept_on_timeout": 0,
+        "items": [
+          {
+            "section": "corp",
+            "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+            "action": "bot_block",
+            "why": "403",
+            "url": "https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi/"
+          }
+        ]
+      },
+      "deepen": {
+        "candidates": 3,
+        "rewritten": 0,
+        "fetch_failed": 1,
+        "llm_failed": 0,
+        "alt_tried": 3,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 1,
+        "over_limit": 0,
+        "gn_queries": 6,
+        "ddgs_queries": 3,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "finance.yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "moomoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "constructionreviewonline.com",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 9,
+        "unknown_host": 0,
+        "low_authority": 2,
+        "replaced": 0,
+        "removed": 2,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "finance.biggo.com",
+          "247wallst.com"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "Tower Semiconductor 投資 40 億美元布局矽光子以搶佔 AI 資料中心市場": "來源網域不可信且找不到可信替代來源：finance.biggo.com",
+          "Qualcomm 預估 2027 年非手機收入將增超 60%，目標資料中心營收 50 億美元": "來源網域不可信且找不到可信替代來源：247wallst.com"
+        },
+        "enforce_desc_only": {
+          "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "title_echo_gate": {
+          "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元": "內文只重講標題，沒有額外資訊"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 7,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 1,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 3,
+          "meta": 3,
+          "feed": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 1,
+        "body_trimmed": 0,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [
+        {
+          "title": "中國 2026 前 11 個月晶圓製造設備進口創 315 億美元新高",
+          "section": "hw",
+          "action": "downgraded",
+          "matched_title": null,
+          "reason": "僅敘述進口統計數據，未包含當前的新決策或行動，屬於背景說明"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 6,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 6,
+        "ok": 3,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2120,
+          1337,
+          2212
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 2033,
+            "completion_tokens": 487,
+            "total_tokens": 2520
+          },
+          {
+            "prompt_tokens": 1402,
+            "completion_tokens": 317,
+            "total_tokens": 1719
+          },
+          {
+            "prompt_tokens": 2066,
+            "completion_tokens": 530,
+            "total_tokens": 2596
+          }
+        ],
+        "items": [
+          {
+            "title": "SK Hynix 加速挑選韓國探針卡供應商以因應 HBM 需求激增",
+            "verdict": "fix",
+            "returned": {
+              "title": "SK Hynix 加速挑選韓國探針卡供應商以因應 HBM 需求激增",
+              "body": "SK Hynix 正在加緊資格審核韓國本地的探針卡供應商，以支援高頻寬記憶體（HBM）產能。"
+            },
+            "reason": "BODY 中加入了未在原文提及的 FormFactor 於 2026 年 SWTest Asia 展示探針卡技術之資訊，需刪除。",
+            "new_title": "SK Hynix 加速挑選韓國探針卡供應商以因應 HBM 需求激增"
+          },
+          {
+            "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+            "verdict": "fix",
+            "returned": {
+              "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+              "body": "CoreWeave 計畫在密西西比州 Ellisville 建置 140MW 資料中心，將花費最多 61 億美元。"
+            },
+            "reason": "BODY 含有原始 RSS 描述未提及的資訊（如成為公司在美國最大單一建設計畫），需刪除。",
+            "new_title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元"
+          },
+          {
+            "title": "Anthropic OSS Scanner 協助開源專案自動修補程式漏洞",
+            "verdict": "fix",
+            "returned": {
+              "title": "Anthropic OSS Scanner 協助開源專案自動修補程式漏洞",
+              "body": "Anthropic 表示，從十月到 12 月 15 日期間，OSS Scanner 已有 594 個開源專案加入，發送 85,077 份漏洞報告，其中 25%（約 21,337 份）已完成修補；在高或嚴重等級的 14%（約 12,253 份）報告中，已有 36% 完成修補。"
+            },
+            "reason": "原文未提及「縮短除錯時間」或「修補效果受限需持續優化模型」等資訊，需刪除未根據原文的敘述。",
+            "new_title": "Anthropic OSS Scanner 協助開源專案自動修補程式漏洞"
+          }
+        ],
+        "desc_only_sent": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 5,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "app",
+            "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+            "action": "sentence_removed:impact",
+            "reason": "原文無：Google、Play｜新版 Copilot 需要重新下載安裝，將提升 App Store 與 Google Play 的下載流量（↑下載量）。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 1,
+        "removed": 0,
+        "items": [
+          {
+            "sec": "app",
+            "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+            "field": "body",
+            "reason": "未來日期無未來語氣：12 月 31 日（執行日 2026-12-25）｜個人帳號使用者若要繼續使用 Copilot 手機應用，必須在 12 月 31 日前下載新版更新。"
+          }
+        ]
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 1,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
+            "headline_only": false
+          }
+        ]
+      },
+      "analysis_fill": {
+        "tried": 0,
+        "filled": 0,
+        "removed": 0,
+        "items": []
+      },
+      "date": "2026-12-25",
+      "generated_at": "2026-12-25T00:12:32.682986+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 86,
         "CSP/CapEx": 54,
         "App/AI": 34,
@@ -9449,723 +10117,6 @@
       },
       "date": "2026-12-12",
       "generated_at": "2026-12-12T00:13:50.799479+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 65,
-        "CSP/CapEx": 49,
-        "App/AI": 25,
-        "gnews-chip": 23,
-        "gnews-dc": 25,
-        "gnews-app": 21
-      },
-      "digest_filtered": 0,
-      "after_dedup": 193,
-      "buckets": {
-        "hw": 39,
-        "corp": 140,
-        "app": 11
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5030,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 39,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 5988,
-          "dropped": 28
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5030,
-          "candidates": 140,
-          "full_text_total": 6,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 4980,
-          "dropped": 128
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 11,
-          "full_text_total": 1,
-          "full_text_sent": 1,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 4388,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 3,
-        "corp": 3,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5042,
-          "completion_tokens": 1441,
-          "total_tokens": 6483
-        },
-        "corp": {
-          "prompt_tokens": 5313,
-          "completion_tokens": 1956,
-          "total_tokens": 7269
-        },
-        "app": {
-          "prompt_tokens": 4653,
-          "completion_tokens": 787,
-          "total_tokens": 5440
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Nvidia CEO 黃仁勳赴美國國會說明 AI 晶片出口調查",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：spectrumnews1.com"
-        },
-        {
-          "section": "corp",
-          "title": "中國電動車廠 Nio 自研 AI 晶片仍在海外代工",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：evworld.com"
-        },
-        {
-          "section": "app",
-          "title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "台積電 11 月營收因 AI 晶片需求躍升 63.5%",
-          "gate": "numeric_gate",
-          "action": "removed",
-          "reason": "body 數字無原文出處：561.91 億、5047.52 億"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：台積電｜台積電 先進製程產能↓"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：Samsung｜Samsung 記憶體需求↓"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-          "gate": "entity_gate",
-          "action": "chain_node_removed",
-          "reason": "原文無：AMD｜AMD 晶片訂單↓"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 875, column 49; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-11T00:00:57+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-11T00:00:57+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-11T00:00:58+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 8,
-          "dropped_unmatched": 4
-        },
-        "eetimes.com": {
-          "candidates": 8,
-          "dropped_unmatched": 4,
-          "sent": 2
-        },
-        "theregister.com": {
-          "candidates": 14,
-          "dropped_unmatched": 5,
-          "sent": 2,
-          "final": 1
-        },
-        "cnbc.com": {
-          "candidates": 14,
-          "dropped_unmatched": 3,
-          "final": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 14,
-          "sent": 3
-        },
-        "techcrunch.com": {
-          "candidates": 15,
-          "sent": 2,
-          "final": 1
-        },
-        "arstechnica.com": {
-          "candidates": 1
-        },
-        "theverge.com": {
-          "candidates": 8,
-          "dropped_unmatched": 1
-        },
-        "gnews-chip": {
-          "candidates": 23,
-          "sent": 10
-        },
-        "gnews-dc": {
-          "candidates": 24
-        },
-        "gnews-app": {
-          "candidates": 20,
-          "sent": 3
-        },
-        "spectrum.ieee.org": {
-          "candidates": 1
-        },
-        "technologyreview.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "datacenterknowledge.com": {
-          "candidates": 6,
-          "sent": 1
-        },
-        "tomshardware.com": {
-          "candidates": 19,
-          "dropped_unmatched": 3,
-          "sent": 7,
-          "final": 1
-        },
-        "insidermonkey.com": {
-          "candidates": 1
-        },
-        "ainvest.com": {
-          "candidates": 2
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "askfuzz.ai": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "shinkim.com": {
-          "candidates": 1
-        },
-        "mt.co.kr": {
-          "candidates": 1
-        },
-        "taipeitimes.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "biz.heraldcorp.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "lokmattimes.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 4,
-          "sent": 1
-        },
-        "應用落地": {
-          "candidates": 2,
-          "dropped_unmatched": 2
-        }
-      },
-      "ddg": 17,
-      "corp_layers": {
-        "candidates": {
-          "capex": 54,
-          "supply": 9,
-          "policy": 6,
-          "other": 71
-        },
-        "sent": {
-          "supply": 5,
-          "policy": 1,
-          "capex": 3,
-          "other": 3
-        }
-      },
-      "unmatched_dropped": 28,
-      "gnews_decode": {
-        "attempted": 14,
-        "ok": 14,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-11T00:01:02+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 4,
-        "thin_summary": 72,
-        "fetch_failed_desc_kept": 0,
-        "fail_reasons": {
-          "http_403": 3
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5013,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6483,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5030,
-          "est_prompt_tokens": 5205,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6775,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4629,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 5839,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 37491,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        },
-        "corp": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 0,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 5,
-        "rewritten": 2,
-        "fetch_failed": 1,
-        "llm_failed": 0,
-        "alt_tried": 4,
-        "alt_found": 1,
-        "alt_used": 1,
-        "alt_sources": [
-          {
-            "orig_host": "spectrumnews1.com",
-            "alt_host": "theregister.com"
-          }
-        ],
-        "max_cards": 8,
-        "thin_total": 2,
-        "over_limit": 0,
-        "gn_queries": 6,
-        "ddgs_queries": 3,
-        "alt_by_stage": {
-          "materials": 1,
-          "gnews": 0,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 0,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "mainlinemedianews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "krcrtv.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cnn.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "abcnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "npr.org",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "semafor.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "mashable.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "thehill.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ms.now",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "msn.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "finance.biggo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "rareearthexchanges.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "merics.org",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "trendsgroup.org",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "tradersunion.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "finance.yahoo.com",
-            "stage": "ddgs"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 7,
-        "unknown_host": 0,
-        "low_authority": 3,
-        "replaced": 1,
-        "removed": 2,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": [
-          "spectrumnews1.com",
-          "spectrumnews1.com",
-          "evworld.com"
-        ]
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 5,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 0,
-        "alt_rejected_stale": 1,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "url": 3,
-          "meta": 2
-        },
-        "samples": [
-          {
-            "title": "How a Chinese plastics hub shapes Tesla’s supply chain – and moulds the modern world - South China Morning Post",
-            "host": "news.google.com",
-            "date": "2026-04-23",
-            "how": "feed",
-            "path": "alt_gnews_proper",
-            "note": "替代來源過舊，拒絕"
-          }
-        ],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "Nvidia CEO 黃仁勳赴美國國會說明 AI 晶片出口調查": "來源網域不可信且找不到可信替代來源：spectrumnews1.com",
-          "中國電動車廠 Nio 自研 AI 晶片仍在海外代工": "來源網域不可信且找不到可信替代來源：evworld.com"
-        },
-        "enforce_desc_only": {
-          "AI藥物發現新創Valkai完成15億美元估值的B輪融資": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "TSMC 11 月營收因 AI 晶片需求激增 63.5%　": "body 數字無原文出處：5047.52 億",
-          "台積電 11 月營收因 AI 晶片需求躍升 63.5%": "body 數字無原文出處：561.91 億、5047.52 億"
-        }
-      },
-      "desc_only_cards": {
-        "marked": 1,
-        "downgraded": 1,
-        "body_trimmed": 1,
-        "scrubbed": 1
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 1,
-        "sentences_dropped": 2,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "TSMC 11 月營收因 AI 晶片需求激增 63.5%　",
-            "reason": "body 數字無原文出處：5047.52 億",
-            "removed": false
-          },
-          {
-            "sec": "corp",
-            "title": "台積電 11 月營收因 AI 晶片需求躍升 63.5%",
-            "reason": "body 數字無原文出處：561.91 億、5047.52 億",
-            "removed": true
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 1,
-        "validate_impact": 1
-      },
-      "dedup_audit": [],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 4,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 1,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 1,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "TSMC 11 月營收因 AI 晶片需求激增 63.5%　",
-            "source": "https://www.cnbc.com/2026/12/10/tsmcs-trade-surge-november.html",
-            "rating": "core",
-            "coverage": "full",
-            "suspects": [],
-            "undetermined": [],
-            "tense_flag": false,
-            "title_suspects": [
-              "TSMC 11"
-            ]
-          }
-        ]
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 2,
-        "failed_calls": 0,
-        "checked": 4,
-        "ok": 2,
-        "fixed": 2,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          2804,
-          1357
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 2517,
-            "completion_tokens": 718,
-            "total_tokens": 3235
-          },
-          {
-            "prompt_tokens": 1385,
-            "completion_tokens": 409,
-            "total_tokens": 1794
-          }
-        ],
-        "items": [
-          {
-            "title": "Nvidia CEO 黃仁勳將再度出席美國國會情報特別委員會說明出口調查",
-            "verdict": "fix",
-            "returned": {
-              "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-              "body": "Nvidia 在 Form 8‑K 披露，黃仁勳的薪資降至 1 美元，並在辭職時放棄約 1.89 億美元未歸屬股權；公司在 Form 10‑Q 提及仍在審查對台灣的產品交付，可能面臨罰款與懲罰，且黃仁勳將於本週四再次出席美國眾議院情報特別委員會。"
-            },
-            "reason": "卡片中加入了原文未提及的「出口調查」及罰款金額比例等資訊，需刪除未支撐內容並保留原文事實。",
-            "new_title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會"
-          },
-          {
-            "title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資",
-            "verdict": "fix",
-            "returned": {
-              "title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資",
-              "body": "Valkai 由 29 歲的 Vignesh Rajendrin 於週三宣布完成 Series B 融資，估值 15 億美元，投資者包括 Sequoia、Index 與 a16z。"
-            },
-            "reason": "BODY 含有未在 RSS 描述中出現的日期與其他細節，需僅保留描述資訊。",
-            "new_title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資"
-          }
-        ],
-        "desc_only_sent": 1
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 3,
-        "removed": 0,
-        "chain_nodes_dropped": 3,
-        "chains_cleared": 1,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-            "action": "chain_node_removed",
-            "reason": "原文無：台積電｜台積電 先進製程產能↓",
-            "removed": false
-          },
-          {
-            "sec": "hw",
-            "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-            "action": "chain_node_removed",
-            "reason": "原文無：Samsung｜Samsung 記憶體需求↓",
-            "removed": false
-          },
-          {
-            "sec": "hw",
-            "title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-            "action": "chain_node_removed",
-            "reason": "原文無：AMD｜AMD 晶片訂單↓",
-            "removed": false
-          }
-        ]
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "analysis_fill": {
-        "tried": 1,
-        "filled": 1,
-        "removed": 0,
-        "items": [
-          {
-            "title": "AI藥物發現新創Valkai完成15億美元估值的B輪融資",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          }
-        ]
-      },
-      "date": "2026-12-11",
-      "generated_at": "2026-12-11T00:14:32.843194+08:00"
     }
   ]
 }
