@@ -3,26 +3,6 @@
  "days": 4,
  "records": [
   {
-   "date": "2026-12-22",
-   "url": "https://www.digitimes.com/news/a20261221VL220/micron-expansion-infrastructure-manufacturing-2026.html",
-   "title": "Micron's US$9 billion Japan expansion strains local infrastructure",
-   "card_title": "Micron 在日本廣島投資約 1.5 兆日圓（約 93 億美元）擴建晶圓廠，推升在地基礎設施需求",
-   "gate": "numeric_gate",
-   "reason": "標題數字無原文出處：1.5 兆",
-   "level": 1,
-   "length": 273
-  },
-  {
-   "date": "2026-12-22",
-   "url": "https://www.datacenterdynamics.com/en/news/ferc-approves-natural-gas-pipeline-set-to-power-oracles-25gw-project-jupiter-data-center-in-new-mexico",
-   "title": "FERC approves natural gas pipeline set to power Oracle's 2.5GW Project Jupiter data center in New Mexico",
-   "card_title": "FERC 批准天然氣管線，將為 Oracle 在新墨西哥的 2.5GW Project Jupiter 資料中心供應燃料",
-   "gate": "title_echo_gate",
-   "reason": "內文只重講標題，沒有額外資訊",
-   "level": 1,
-   "length": 149
-  },
-  {
    "date": "2026-12-23",
    "url": "https://www.bbc.com/news/articles/ckq66r34m9z0o",
    "title": "China and EU criticise US move to restrict AI chip exports - BBC",
@@ -81,6 +61,56 @@
    "reason": "內文只重講標題，沒有額外資訊",
    "level": 1,
    "length": 105
+  },
+  {
+   "date": "2026-12-26",
+   "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft",
+   "title": "Copilot users must sign in to its new app by Dec. 31 – or else, warns Microsoft - ZDNET",
+   "card_title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+   "gate": "remove_repeated_stories",
+   "reason": "removed",
+   "level": 2,
+   "length": 1194
+  },
+  {
+   "date": "2026-12-26",
+   "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+   "title": "Trump will sign sweeping export controls bill despite reservations - NBC News",
+   "card_title": "川普將簽署新晶片出口管制法案 影響美國 AI 晶片供應鏈",
+   "gate": "remove_cross_item_url_duplicates",
+   "reason": "removed",
+   "level": 2,
+   "length": 1269
+  },
+  {
+   "date": "2026-12-26",
+   "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+   "title": "Nvidia AI chips hit glut in the wake of fresh US government restrictions",
+   "card_title": "美國新限制致 Nvidia AI 晶片供過於求　經銷商庫存激增",
+   "gate": "dedup_and_freshness_check",
+   "reason": "兩篇皆在說美國近期通過的晶片出口管制法案對 Nvidia AI 晶片的市場衝擊，屬同一事件",
+   "level": 2,
+   "length": 2782
+  },
+  {
+   "date": "2026-12-26",
+   "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report",
+   "title": "Megaspeed to face criminal charges in Singapore - report",
+   "card_title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+   "gate": "title_echo_gate",
+   "reason": "內文只重講標題，沒有額外資訊",
+   "level": 1,
+   "length": 125
+  },
+  {
+   "date": "2026-12-26",
+   "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update",
+   "title": "I tried Google Home’s big December update – now Gemini gets to the point - ZDNET",
+   "card_title": "Google Home 12 月更新強化 Gemini for Home",
+   "gate": "title_echo_gate",
+   "reason": "內文只重講標題，沒有額外資訊",
+   "level": 2,
+   "length": 1275
   }
  ]
 }

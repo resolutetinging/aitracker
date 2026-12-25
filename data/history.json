@@ -1,5 +1,144 @@
 [
   {
+    "date": "2026-12-26",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
+        "layer": "capacity_commitment",
+        "body": "此期間 AI 相關晶片需求提升，使台積電的晶圓出貨量顯著上升。報導未提及具體出貨量，但強調營收增速為「近兩倍」。",
+        "impact": "AI 需求提升直接帶動台積電晶圓代工產能利用率↑。",
+        "rating": "opp",
+        "insight": "AI 需求持續推高代工產能，台積電將成為 AI 基礎建設供應鏈的關鍵瓶頸。",
+        "source_label": "DigiTimes",
+        "source": "https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html",
+        "chain": [
+          {
+            "label": "TSMC 晶圓出貨量↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 晶片需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+        "layer": "export_control",
+        "body": "NBC News 報導，川普總統表示將簽署國會一致通過的全新晶片出口管制法案，並稱此法案可能帶來許多問題，但他不會使用否決權。",
+        "impact": "因美國將簽署全新晶片出口管制法案，預計對 AI 晶片的出口形成 ↑ 限制，導致海外 AI 廠商取得美國先進晶片的難度 ↑，進而使其下游應用如模型訓練與推論成本 ↑；同時美國本土晶片製造商的產能需求可能 ↑，供應鏈上游原料與設備需求亦可能 ↑。",
+        "rating": "core",
+        "insight": "美國晶片出口管制將重塑 AI 晶片供應鏈格局，促使非美供應商加速布局。",
+        "source_label": "NBC News",
+        "source": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+        "chain": [
+          {
+            "label": "美國 AI 晶片出口限制↑",
+            "type": "down"
+          },
+          {
+            "label": "美國 AI 晶片供應鏈不確定性↑",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "今日無相關巨頭新聞",
+        "layer": "",
+        "body": "今日無相關巨頭新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "app": [
+      {
+        "title": "Rabbit R1 以 OS3 軟體升級重生",
+        "layer": "consumer",
+        "body": "Rabbit 於 2024 年推出的 R1 AI 裝置因效能不足被評為 3/10，現在以全新 OS3 作業系統進行軟體升級。OS3 被稱為「代理式作業系統」，此前已於 9 月在 macOS、Windows 與 Linux 平台上發布。",
+        "impact": "OS3 升級將刺激 Rabbit R1 的出貨需求。",
+        "rating": "opp",
+        "insight": "軟體升級有望提升 R1 銷量，帶動相關硬體供應鏈需求。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+        "chain": [
+          {
+            "label": "Rabbit R1 軟體升級後效能↑",
+            "type": "up"
+          },
+          {
+            "label": "OS3 代理式作業系統支援↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 基礎建設",
+        "full": "Artificial Intelligence Infrastructure",
+        "def": "支撐 AI 訓練與推論的硬體與軟體資源，包括高效能 GPU、HBM 記憶體、資料中心伺服器等。",
+        "why": "AI 基礎建設需求直接驅動晶圓代工與先進封裝供應鏈的產能與投資決策。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "晶片出口管制",
+        "full": "Chip Export Controls",
+        "def": "政府對先進半導體產品的跨境銷售設定的限制，通常針對特定國家或用途。",
+        "why": "出口管制會改變供應鏈地理分布，影響上游代工與下游系統整合商的採購策略。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "供過於求",
+        "full": "Supply Glut",
+        "def": "市場上某類產品供應量超過需求，導致庫存累積與價格下跌。",
+        "why": "供過於求會壓縮供應鏈各層的毛利，並可能促使下游客戶加速採購。",
+        "category": "hardware"
+      },
+      {
+        "term": "自由現金流",
+        "full": "Free Cash Flow",
+        "def": "公司在扣除資本支出後可自由支配的現金，常用於評估企業的財務健康與投資能力。",
+        "why": "Oracle 自由現金流為負顯示資金壓力，影響其未來融資需求。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "資本支出提前",
+        "full": "Capital Expenditure Acceleration",
+        "def": "公司將原本計畫在未來期間的資本支出提前至當期，以加速建設或因市場需求變化。",
+        "why": "Oracle 於本季提前資本支出，導致自由現金流大幅下降。",
+        "category": "finance"
+      },
+      {
+        "term": "OS3",
+        "full": "Agentic Operating System",
+        "def": "一種針對 AI 代理設計的作業系統，提供跨平台的 AI 功能整合與管理。",
+        "why": "它讓 AI 裝置如 Rabbit R1 能在不同硬體上運行先進的代理技術，提升產品競爭力。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Gemini for Home",
+        "full": "Google Home 智慧助理的 Gemini 版本",
+        "def": "Google 為智慧家庭設備開發的 AI 語音助理，具備簡潔回應與視覺回饋功能。",
+        "why": "升級後可提升使用者互動體驗，促進智慧音箱與顯示器的銷售。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 商務中心",
+        "full": "Weimob AI Business Center",
+        "def": "Weimob 在香港設立的提供 AI 工具與培訓的服務平台，針對中小企業的數位化需求。",
+        "why": "透過集中資源加速企業導入 AI，帶動相關雲端與軟體供應鏈需求。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-25",
     "is_sunday": false,
     "hw": [
@@ -911,123 +1050,5 @@
       }
     ],
     "weekly_summary": "HW：華為2027年AI晶片出貨目標突破200萬顆、NVIDIA加強合規防止中國遠端存取、以及美國擴大對台AI伺服器出口封鎖，三大訊號共同重塑AI硬體供應鏈格局。\n下週看點：留意Microsoft是否能於2027年前完成量子抗性加密的關鍵里程碑。\nAPP：本週未見具體AI應用於產業的發布。\n用戶洞察：使用者關注AI在藥物研發與製造的實際落地案例。"
-  },
-  {
-    "date": "2026-12-19",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-        "layer": "strategic",
-        "body": "Micron Technology 表示沒有與中國客戶的戰略記憶體合約。",
-        "impact": "下游 AI 晶片製造商需另尋記憶體供應來源，可能提升其他供應商（如 Samsung）在中國的市場佔有率↑。",
-        "rating": "opp",
-        "insight": "戰略合約終止為 Micron 在中國的記憶體營收帶來下行壓力。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261218VL225/micron-earnings-2027-demand-samsung.html",
-        "chain": [
-          {
-            "label": "Micron 記憶體出貨↓",
-            "type": "down"
-          },
-          {
-            "label": "Samsung 記憶體出貨↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
-        "layer": "capex",
-        "body": "Nvidia 正向美國以外的雲端服務商提議保留資料中心伺服器的所有權，並與雲端業者共享營收。此方案據 Bloomberg 報導。",
-        "impact": "若雲端服務商接受 Nvidia 的所有權保留與營收分成模式，Nvidia 可直接掌握海外資料中心硬體供應鏈，供應鏈上游的伺服器零件需求可能 ↑，而雲端業者的資本支出 ↓，因其不需全額購置設備。",
-        "rating": "opp",
-        "insight": "Nvidia 透過所有權保留與營收分成，將加深在海外 AI 計算基礎建設的掌控力。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261218VL209/nvidia-revenue-business-rubin-data-center.html",
-        "chain": [
-          {
-            "label": "Nvidia 海外伺服器營收分成↑",
-            "type": "up"
-          },
-          {
-            "label": "雲端業者資本支出↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-        "layer": "policy",
-        "body": "Nvidia 正要求雲端供應商上報已知或疑似違反美國出口管制的情形，據 CNBC 取得的文件顯示。",
-        "impact": "Nvidia 要求雲端供應商上報違規情形，將使供應鏈合規審查流程 ↑，相關零組件與軟體供應商需加強出口管制文件與追蹤，可能導致合規成本 ↑。",
-        "rating": "opp",
-        "insight": "加強合規報告將提升 Nvidia 在美國出口管制下的風險管理能力。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
-        "chain": [
-          {
-            "label": "Nvidia 合規監控↑",
-            "type": "up"
-          },
-          {
-            "label": "新雲端供應商合規成本↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "GPU‑hour租賃",
-        "full": "GPU per hour rental",
-        "def": "以每小時計費的 GPU 使用模式，客戶不擁有硬體所有權，只支付實際使用時長的費用。",
-        "why": "此模式降低了硬體資本支出，並可透過租賃控制先進 GPU 的跨境流通。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "SCA",
-        "full": "Strategic Customer Agreement",
-        "def": "戰略客戶合約是供應商與大客戶簽訂的長期供貨協議，通常包含固定價格與供貨量。",
-        "why": "SCA 的有無直接決定記憶體供應鏈的穩定性與產能配置。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "營收分成模式",
-        "full": "Revenue-sharing model",
-        "def": "硬體供應商保留設備所有權，與使用者共享產生的營收，降低使用者的資本支出。",
-        "why": "Nvidia 透過此模式在海外市場維持硬體掌控，同時開拓持續收入來源。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "出口管制合規報告",
-        "full": "Export control compliance reporting",
-        "def": "要求供應鏈下游企業主動上報可能違反出口管制的交易或客戶資訊。",
-        "why": "Nvidia 要求雲端供應商上報違規情形，以符合美國日益嚴格的 AI 晶片出口限制。",
-        "category": "policy"
-      },
-      {
-        "term": "AI Contextualization",
-        "full": "人工智慧情境化",
-        "def": "利用人工智慧技術自動整理與解釋大量資料，以提供決策者在特定情境下的關鍵資訊。",
-        "why": "在併購與投資決策中，可快速提供精準背景，縮短分析時間。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
   }
 ]

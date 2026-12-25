@@ -2,6 +2,811 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 71,
+        "CSP/CapEx": 37,
+        "App/AI": 15,
+        "gnews-chip": 23,
+        "gnews-dc": 21,
+        "gnews-app": 25,
+        "gnews-app-vertical": 17
+      },
+      "digest_filtered": 1,
+      "after_dedup": 195,
+      "buckets": {
+        "hw": 39,
+        "corp": 112,
+        "app": 37
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4605,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 39,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5778,
+          "dropped": 26
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4605,
+          "candidates": 111,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 10,
+          "partial_cut": 0,
+          "chars_sent": 4570,
+          "dropped": 101
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 37,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5940,
+          "dropped": 25
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 4,
+        "corp": 3,
+        "app": 4
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 4946,
+          "completion_tokens": 1924,
+          "total_tokens": 6870
+        },
+        "corp": {
+          "prompt_tokens": 5142,
+          "completion_tokens": 1560,
+          "total_tokens": 6702
+        },
+        "app": {
+          "prompt_tokens": 4991,
+          "completion_tokens": 2200,
+          "total_tokens": 7191
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "corp",
+          "title": "Oracle 簽署 420 億美元雲基礎建設合約 同時自由現金流為負 244 億美元",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：realinvestmentadvice.com",
+          "url": "https://realinvestmentadvice.com/resources/blog/ai-data-center-risk-demand-isnt-the-problem-financing-is/"
+        },
+        {
+          "section": "corp",
+          "title": "美國對中國精密 AI 晶片出口限制衝擊 Nvidia 供應鏈",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-2-ai-infrastructure-091130534.html"
+        },
+        {
+          "section": "app",
+          "title": "Weimob 在香港開設 AI 商務中心支援中小企業",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：msn.com",
+          "url": "https://www.msn.com/en-sg/money/technology/weimob-opens-hong-kong-ai-business-center-for-smes/ar-AA2kjUcH?ocid=BingNewsVerp"
+        },
+        {
+          "section": "app",
+          "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
+          "gate": "remove_repeated_stories",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft/"
+        },
+        {
+          "section": "corp",
+          "title": "川普將簽署新晶片出口管制法案 影響美國 AI 晶片供應鏈",
+          "gate": "remove_cross_item_url_duplicates",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312"
+        },
+        {
+          "section": "hw",
+          "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
+          "gate": "dedup_and_freshness_check",
+          "action": "rating core→opp",
+          "reason": "報導的是已發生的營收成長與需求狀況，未包含新決策或新宣布",
+          "url": "https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html"
+        },
+        {
+          "section": "hw",
+          "title": "美國新限制致 Nvidia AI 晶片供過於求　經銷商庫存激增",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆在說美國近期通過的晶片出口管制法案對 Nvidia AI 晶片的市場衝擊，屬同一事件",
+          "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+        },
+        {
+          "section": "hw",
+          "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：DigiTimes｜根據 DigiTimes 報導，2026 年第三季台積電營收成長速度接近其他純代工廠的兩倍，主要因為 AI 基礎建設支出激增。",
+          "url": "https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html"
+        },
+        {
+          "section": "hw",
+          "title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+          "gate": "title_echo_gate",
+          "action": "removed",
+          "reason": "內文只重講標題，沒有額外資訊",
+          "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/"
+        },
+        {
+          "section": "app",
+          "title": "Google Home 12 月更新強化 Gemini for Home",
+          "gate": "title_echo_gate",
+          "action": "removed",
+          "reason": "內文只重講標題，沒有額外資訊",
+          "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update/"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        },
+        "app": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75519"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-26T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-26T00:00:53+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-26T00:00:53+08:00"
+        },
+        {
+          "label": "gnews-app-vertical",
+          "at": "2026-12-26T00:00:53+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 2,
+          "dropped_unmatched": 1
+        },
+        "eetimes.com": {
+          "candidates": 5,
+          "dropped_unmatched": 1,
+          "sent": 2
+        },
+        "digitimes.com": {
+          "candidates": 20,
+          "dropped_unmatched": 7,
+          "sent": 6,
+          "final": 1
+        },
+        "theregister.com": {
+          "candidates": 10,
+          "dropped_unmatched": 3,
+          "sent": 1
+        },
+        "cnbc.com": {
+          "candidates": 16,
+          "dropped_unmatched": 6
+        },
+        "datacenterdynamics.com": {
+          "candidates": 15,
+          "sent": 1
+        },
+        "techcrunch.com": {
+          "candidates": 3,
+          "sent": 3
+        },
+        "theverge.com": {
+          "candidates": 7,
+          "sent": 4,
+          "final": 1
+        },
+        "wired.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "gnews-chip": {
+          "candidates": 22,
+          "sent": 5
+        },
+        "gnews-dc": {
+          "candidates": 20,
+          "sent": 3
+        },
+        "gnews-app": {
+          "candidates": 24,
+          "dropped_unmatched": 14,
+          "sent": 3
+        },
+        "gnews-app-vertical": {
+          "candidates": 17
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 2
+        },
+        "tomshardware.com": {
+          "candidates": 13,
+          "dropped_unmatched": 2,
+          "sent": 4
+        },
+        "tradingkey.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 1
+        },
+        "unite.ai": {
+          "candidates": 1
+        },
+        "en.fnnews.com": {
+          "candidates": 1
+        },
+        "dawn.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "news.jkn.co.kr": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "indonesiabusinesspost.com": {
+          "candidates": 1
+        },
+        "tekedia.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 3,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 4,
+          "dropped_unmatched": 2,
+          "sent": 2
+        },
+        "nbcnews.com": {
+          "final": 1
+        }
+      },
+      "ddg": 19,
+      "corp_layers": {
+        "candidates": {
+          "capex": 32,
+          "supply": 5,
+          "policy": 11,
+          "other": 64
+        },
+        "sent": {
+          "capex": 2,
+          "policy": 3,
+          "supply": 2,
+          "other": 3
+        }
+      },
+      "unmatched_dropped": 43,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 13,
+        "failed": 1,
+        "rate_limited": true,
+        "skipped": 3,
+        "skipped_cap": 0,
+        "backoff_count": 1,
+        "backoff_wait_sec": 45,
+        "started_at": "2026-12-26T00:00:58+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 69,
+        "fetch_failed_desc_kept": 4,
+        "fail_reasons": {
+          "http_403": 6,
+          "http_401": 1,
+          "error": 1
+        }
+      },
+      "gate_reject": {
+        "loaded": 6,
+        "filtered": 1,
+        "kept_richer": 0,
+        "items": [
+          {
+            "section": "corp",
+            "url": "https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi",
+            "gate": "title_echo_gate",
+            "rejected_on": "2026-12-25",
+            "action": "filtered",
+            "level": [
+              1,
+              1
+            ],
+            "length": [
+              105,
+              105
+            ]
+          }
+        ],
+        "recorded": 5,
+        "record_skipped": 3
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 4991,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6461,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4605,
+          "est_prompt_tokens": 5202,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6772,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5031,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6241,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 38926,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 2,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 1,
+          "opp": 3,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "source_kept": {
+        "bot_block": 1,
+        "kept_on_timeout": 0,
+        "items": [
+          {
+            "section": "hw",
+            "title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+            "action": "bot_block",
+            "why": "403",
+            "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/"
+          }
+        ]
+      },
+      "deepen": {
+        "candidates": 5,
+        "rewritten": 1,
+        "fetch_failed": 1,
+        "llm_failed": 0,
+        "alt_tried": 4,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 3,
+        "over_limit": 0,
+        "gn_queries": 8,
+        "ddgs_queries": 4,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 2,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "asianews.network",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "bdtonline.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "vir.com.vn",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "fish4news.co.uk",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "remio.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "dukagjini.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "malaymail.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "digg.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "upi.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "modernghana.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "israelhayom.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "kmbc.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "msn.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "livemint.com",
+            "stage": "ddgs"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 11,
+        "unknown_host": 0,
+        "low_authority": 3,
+        "replaced": 0,
+        "removed": 3,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "realinvestmentadvice.com",
+          "finance.yahoo.com",
+          "msn.com"
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "Oracle 簽署 420 億美元雲基礎建設合約 同時自由現金流為負 244 億美元": "來源網域不可信且找不到可信替代來源：realinvestmentadvice.com",
+          "美國對中國精密 AI 晶片出口限制衝擊 Nvidia 供應鏈": "來源網域不可信且找不到可信替代來源：finance.yahoo.com",
+          "Weimob 在香港開設 AI 商務中心支援中小企業": "來源網域不可信且找不到可信替代來源：msn.com"
+        },
+        "llm_fact_check": {
+          "Google Home 12 月更新強化 Gemini for Home": "fix 無修正內容：標題與內文均需僅根據 RSS 描述內容，移除未在描述中出現的細節。"
+        },
+        "title_echo_gate": {
+          "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控": "內文只重講標題，沒有額外資訊",
+          "Google Home 12 月更新強化 Gemini for Home": "內文只重講標題，沒有額外資訊"
+        }
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 8,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 1,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 1,
+          "meta": 6,
+          "feed": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 0,
+        "body_trimmed": 1,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 0,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": []
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [
+        {
+          "title": "美國新限制致 Nvidia AI 晶片供過於求　經銷商庫存激增",
+          "section": "hw",
+          "action": "removed",
+          "matched_title": "美國國會通過法案加嚴先進晶片與智慧技術對華出口管制",
+          "reason": "兩篇皆在說美國近期通過的晶片出口管制法案對 Nvidia AI 晶片的市場衝擊，屬同一事件"
+        },
+        {
+          "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
+          "section": "hw",
+          "action": "downgraded",
+          "matched_title": null,
+          "reason": "報導的是已發生的營收成長與需求狀況，未包含新決策或新宣布"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 5,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 1,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+            "source": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+            "rating": "core",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [
+              "2026年12月20日"
+            ],
+            "tense_flag": false,
+            "title_suspects": []
+          },
+          {
+            "sec": "app",
+            "title": "Google Home 12 月更新強化 Gemini for Home",
+            "source": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update/",
+            "rating": "opp",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "Home 12"
+            ]
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 2,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 1,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2076,
+          2155
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 2012,
+            "completion_tokens": 724,
+            "total_tokens": 2736
+          },
+          {
+            "prompt_tokens": 2051,
+            "completion_tokens": 534,
+            "total_tokens": 2585
+          }
+        ],
+        "items": [
+          {
+            "title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+            "verdict": "fix",
+            "returned": {
+              "title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+              "body": "Megaspeed 將在新加坡面臨刑事指控，因被指與中國非法供應 Nvidia GPU 有關。"
+            },
+            "reason": "原文僅提供 RSS 描述，卡片內容加入未在描述中的細節，需僅保留描述資訊。",
+            "new_title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控"
+          },
+          {
+            "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+            "verdict": "fix",
+            "returned": {
+              "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+              "body": "NBC News 報導，川普總統表示將簽署國會一致通過的全新晶片出口管制法案，並稱此法案可能帶來許多問題，但他不會使用否決權。"
+            },
+            "reason": "卡片正文加入未在原文中出現的具體日期、即時生效等資訊，需僅保留原文支持的內容。",
+            "new_title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈"
+          },
+          {
+            "title": "Rabbit R1 以 OS3 軟體升級重生",
+            "verdict": "fix",
+            "returned": {
+              "title": "Rabbit R1 以 OS3 軟體升級重生",
+              "body": "Rabbit 於 2024 年推出的 R1 AI 裝置因效能不足被評為 3/10，現在以全新 OS3 作業系統進行軟體升級。OS3 被稱為「代理式作業系統」，此前已於 9 月在 macOS、Windows 與 Linux 平台上發布。"
+            },
+            "reason": "移除未在原文中提及的影響與洞見敘述。",
+            "new_title": "Rabbit R1 以 OS3 軟體升級重生"
+          },
+          {
+            "title": "Google Home 12 月更新強化 Gemini for Home",
+            "verdict": "fix_not_chinese",
+            "returned": {
+              "title": "Google Home 大幅更新 – Gemini 直奔要點",
+              "body": "I tried Google Home’s big December update – now Gemini gets to the point."
+            },
+            "reason": "標題與內文均需僅根據 RSS 描述內容，移除未在描述中出現的細節。",
+            "action": "general_scrub"
+          }
+        ],
+        "desc_only_sent": 1,
+        "fix_not_chinese": 1,
+        "fix_no_content": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 4,
+        "removed": 0,
+        "chain_nodes_dropped": 0,
+        "chains_cleared": 0,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
+            "action": "sentence_removed:body",
+            "reason": "原文無：DigiTimes｜根據 DigiTimes 報導，2026 年第三季台積電營收成長速度接近其他純代工廠的兩倍，主要因為 AI 基礎建設支出激增。",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 2,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
+            "headline_only": false
+          },
+          {
+            "sec": "app",
+            "title": "Google Home 12 月更新強化 Gemini for Home",
+            "headline_only": false
+          }
+        ]
+      },
+      "analysis_fill": {
+        "tried": 1,
+        "filled": 1,
+        "removed": 0,
+        "items": [
+          {
+            "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+            "result": "filled",
+            "reason": "補：impact"
+          }
+        ]
+      },
+      "date": "2026-12-26",
+      "generated_at": "2026-12-26T00:14:12.069287+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 74,
         "CSP/CapEx": 53,
         "App/AI": 28,
@@ -9438,685 +10243,6 @@
       },
       "date": "2026-12-13",
       "generated_at": "2026-12-13T00:12:10.622018+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 79,
-        "CSP/CapEx": 48,
-        "App/AI": 23,
-        "gnews-chip": 22,
-        "gnews-dc": 21,
-        "gnews-app": 16
-      },
-      "digest_filtered": 1,
-      "after_dedup": 198,
-      "buckets": {
-        "hw": 50,
-        "corp": 129,
-        "app": 10
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5088,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 50,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 5771,
-          "dropped": 39
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5088,
-          "candidates": 129,
-          "full_text_total": 2,
-          "full_text_sent": 2,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 4893,
-          "dropped": 117
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 10,
-          "full_text_total": 5,
-          "full_text_sent": 5,
-          "sent": 10,
-          "partial_cut": 0,
-          "chars_sent": 5141,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 3,
-        "corp": 4,
-        "app": 2
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4837,
-          "completion_tokens": 1629,
-          "total_tokens": 6466
-        },
-        "corp": {
-          "prompt_tokens": 5150,
-          "completion_tokens": 2629,
-          "total_tokens": 7779
-        },
-        "app": {
-          "prompt_tokens": 4654,
-          "completion_tokens": 1558,
-          "total_tokens": 6212
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared"
-        },
-        {
-          "section": "hw",
-          "title": "Broadcom 2026財年第四季營收創新高 35.4億美元",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：sdxcentral.com"
-        },
-        {
-          "section": "corp",
-          "title": "美國國會加緊 AI 晶片出口管制",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：briefs.co"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia CEO 黃仁勳於國會就 AI 晶片銷往中國接受質詢",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：pbs.org"
-        },
-        {
-          "section": "app",
-          "title": "Databricks 推出金融服務 AI 平台 Genie",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信（超出權威性名額未搜尋）：analyticsinsight.net"
-        },
-        {
-          "section": "app",
-          "title": "富士通發表物理 AI 平台 協調多機人工作",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心",
-          "gate": "numeric_gate",
-          "action": "removed",
-          "reason": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬"
-        },
-        {
-          "section": "corp",
-          "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 警告可能因台灣客戶出貨面臨出口管制罰款",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆提及 Nvidia 在 Form 10‑Q 中審查對台灣客戶的受管制產品出貨，可能面臨罰款"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "placeholders": 0,
-      "feed_errors": [
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-12T00:01:01+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-12T00:01:02+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-12T00:01:02+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 6,
-          "dropped_unmatched": 4
-        },
-        "eetimes.com": {
-          "candidates": 7,
-          "dropped_unmatched": 2,
-          "sent": 3
-        },
-        "digitimes.com": {
-          "candidates": 22,
-          "dropped_unmatched": 9,
-          "sent": 9,
-          "final": 2
-        },
-        "theregister.com": {
-          "candidates": 12,
-          "dropped_unmatched": 6
-        },
-        "cnbc.com": {
-          "candidates": 14,
-          "dropped_unmatched": 3,
-          "sent": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 13,
-          "sent": 1
-        },
-        "techcrunch.com": {
-          "candidates": 12,
-          "sent": 2
-        },
-        "arstechnica.com": {
-          "candidates": 1
-        },
-        "theverge.com": {
-          "candidates": 5
-        },
-        "gnews-chip": {
-          "candidates": 22,
-          "sent": 7
-        },
-        "gnews-dc": {
-          "candidates": 21
-        },
-        "gnews-app": {
-          "candidates": 16,
-          "sent": 2
-        },
-        "spectrum.ieee.org": {
-          "candidates": 1
-        },
-        "technologyreview.com": {
-          "candidates": 4,
-          "dropped_unmatched": 2,
-          "sent": 1
-        },
-        "datacenterknowledge.com": {
-          "candidates": 7,
-          "sent": 1
-        },
-        "tomshardware.com": {
-          "candidates": 15,
-          "dropped_unmatched": 6,
-          "sent": 4
-        },
-        "markets.businessinsider.com": {
-          "candidates": 1
-        },
-        "briefs.co": {
-          "candidates": 1
-        },
-        "insidermonkey.com": {
-          "candidates": 1
-        },
-        "ainvest.com": {
-          "candidates": 1
-        },
-        "technode.global": {
-          "candidates": 1
-        },
-        "telesurenglish.net": {
-          "candidates": 1
-        },
-        "techbuzz.ai": {
-          "candidates": 1
-        },
-        "coincentral.com": {
-          "candidates": 1
-        },
-        "news.sbs.co.kr": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "thailand-business-news.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 2,
-          "sent": 2
-        },
-        "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 5
-        }
-      },
-      "ddg": 20,
-      "corp_layers": {
-        "candidates": {
-          "capex": 49,
-          "supply": 7,
-          "policy": 6,
-          "other": 67
-        },
-        "sent": {
-          "policy": 4,
-          "capex": 3,
-          "supply": 2,
-          "other": 3
-        }
-      },
-      "unmatched_dropped": 41,
-      "gnews_decode": {
-        "attempted": 15,
-        "ok": 15,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-12T00:01:05+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 6,
-        "thin_summary": 67,
-        "fetch_failed_desc_kept": 4,
-        "fail_reasons": {
-          "http_403": 6,
-          "http_401": 1,
-          "invalid_text": 2,
-          "error": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4950,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6420,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5088,
-          "est_prompt_tokens": 5201,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6771,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4798,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6008,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 33862,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        },
-        "corp": {
-          "core": 2,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 1,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 7,
-        "rewritten": 1,
-        "fetch_failed": 3,
-        "llm_failed": 0,
-        "alt_tried": 6,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": [],
-        "max_cards": 8,
-        "thin_total": 4,
-        "over_limit": 0,
-        "gn_queries": 11,
-        "ddgs_queries": 5,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 0,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 0,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "phemex.com",
-            "stage": "decoded"
-          },
-          {
-            "host": "benzinga.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "constellationr.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ainvest.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "sg.finance.yahoo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ms.now",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "sentinelcolorado.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cbsnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "opb.org",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "krem.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "firstcoastnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "newschannel10.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "en.softonic.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "msn.com",
-            "stage": "ddgs"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 8,
-        "unknown_host": 0,
-        "low_authority": 4,
-        "replaced": 0,
-        "removed": 3,
-        "removed_unsearched": 1,
-        "max_cards": 3,
-        "hosts": [
-          "sdxcentral.com",
-          "briefs.co",
-          "pbs.org",
-          "analyticsinsight.net"
-        ]
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "Databricks 推出金融服務 AI 平台 Genie": "來源網域不可信（超出權威性名額未搜尋）：analyticsinsight.net",
-          "Broadcom 2026財年第四季營收創新高 35.4億美元": "來源網域不可信且找不到可信替代來源：sdxcentral.com",
-          "美國國會加緊 AI 晶片出口管制": "來源網域不可信且找不到可信替代來源：briefs.co",
-          "Nvidia CEO 黃仁勳於國會就 AI 晶片銷往中國接受質詢": "來源網域不可信且找不到可信替代來源：pbs.org"
-        },
-        "enforce_desc_only": {
-          "富士通發表物理 AI 平台 協調多機人工作": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬"
-        }
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 5,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 2,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "meta": 1,
-          "jsonld": 2,
-          "feed": 2
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "desc_only_cards": {
-        "marked": 3,
-        "downgraded": 1,
-        "body_trimmed": 1,
-        "scrubbed": 3
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 1,
-        "sentences_dropped": 0,
-        "contradiction_removed": 1,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "AWS 於科羅拉多州奧羅拉購得 150 英畝土地，投資 7875 萬美元建資料中心",
-            "reason": "標題與內文數字矛盾：7875 萬 vs 78.65 百萬",
-            "removed": true
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 3,
-        "validate_impact": 2
-      },
-      "dedup_audit": [
-        {
-          "title": "Nvidia 警告可能因台灣客戶出貨面臨出口管制罰款",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "Nvidia CEO 黃仁勳將出席美國眾議院情報特別委員會",
-          "reason": "兩篇皆提及 Nvidia 在 Form 10‑Q 中審查對台灣客戶的受管制產品出貨，可能面臨罰款"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 2,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 2,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 3,
-        "ok": 2,
-        "fixed": 1,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1383,
-          1360,
-          1391
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1383,
-            "completion_tokens": 225,
-            "total_tokens": 1608
-          },
-          {
-            "prompt_tokens": 1364,
-            "completion_tokens": 254,
-            "total_tokens": 1618
-          },
-          {
-            "prompt_tokens": 1391,
-            "completion_tokens": 249,
-            "total_tokens": 1640
-          }
-        ],
-        "items": [
-          {
-            "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
-            "verdict": "fix",
-            "returned": {
-              "title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦",
-              "body": "Google 將於 2028 年在 MIT 新的 Quantum Systems Laboratory 安裝其首座大學基地量子計算系統。"
-            },
-            "reason": "BODY 包含未於 RSS 描述中出現的資訊，已修正為僅保留描述內容。",
-            "new_title": "Google 計畫 2028 年在 MIT 量子系統實驗室部署量子電腦"
-          }
-        ],
-        "desc_only_sent": 3
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 0,
-        "removed": 0,
-        "chain_nodes_dropped": 0,
-        "chains_cleared": 0,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "analysis_fill": {
-        "tried": 2,
-        "filled": 2,
-        "removed": 0,
-        "items": [
-          {
-            "title": "亞太地區GPU需求激增 同時面臨美國出口管制壓力",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          },
-          {
-            "title": "富士通發表物理 AI 平台 協調多機人工作",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          }
-        ]
-      },
-      "date": "2026-12-12",
-      "generated_at": "2026-12-12T00:13:50.799479+08:00"
     }
   ]
 }
