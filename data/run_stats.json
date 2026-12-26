@@ -2,6 +2,954 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 54,
+        "CSP/CapEx": 19,
+        "App/AI": 12,
+        "gnews-chip": 19,
+        "gnews-dc": 22,
+        "gnews-app": 17,
+        "gnews-app-vertical": 12
+      },
+      "digest_filtered": 1,
+      "after_dedup": 156,
+      "buckets": {
+        "hw": 33,
+        "corp": 89,
+        "app": 24
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4171,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 31,
+          "full_text_total": 5,
+          "full_text_sent": 5,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5997,
+          "dropped": 19
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4171,
+          "candidates": 88,
+          "full_text_total": 7,
+          "full_text_sent": 3,
+          "sent": 9,
+          "partial_cut": 0,
+          "chars_sent": 4163,
+          "dropped": 79
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 24,
+          "full_text_total": 0,
+          "full_text_sent": 0,
+          "sent": 15,
+          "partial_cut": 0,
+          "chars_sent": 5726,
+          "dropped": 9
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 4,
+        "corp": 2,
+        "app": 3
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5185,
+          "completion_tokens": 1957,
+          "total_tokens": 7142
+        },
+        "corp": {
+          "prompt_tokens": 5247,
+          "completion_tokens": 1538,
+          "total_tokens": 6785
+        },
+        "app": {
+          "prompt_tokens": 5248,
+          "completion_tokens": 1625,
+          "total_tokens": 6873
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "中國警告美國半導體出口限制將擾亂全球供應鏈",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：forbesmiddleeast.com",
+          "url": "https://forbesmiddleeast.com/industry/economy/china-us-tech-tensions-escalate-over-new-semiconductor-export-restrictions"
+        },
+        {
+          "section": "corp",
+          "title": "中國警告美國新AI晶片出口限制將擾亂全球供應鏈",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：forbesmiddleeast.com",
+          "url": "https://forbesmiddleeast.com/industry/economy/china-us-tech-tensions-escalate-over-new-semiconductor-export-restrictions"
+        },
+        {
+          "section": "hw",
+          "title": "川普延長美中貿易停火至7月 同時審議限制AI晶片出口法案",
+          "gate": "downgrade_shallow_impact",
+          "action": "rating core→opp",
+          "reason": "rating core→opp",
+          "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+        },
+        {
+          "section": "hw",
+          "title": "川普延長美中貿易停火至7月 同時審議限制AI晶片出口法案",
+          "gate": "dedup_and_freshness_check",
+          "action": "removed",
+          "reason": "兩篇皆在報導川普與美國對華 AI 晶片出口限制的相關法案與行動，屬同一事件",
+          "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+        },
+        {
+          "section": "hw",
+          "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+          "gate": "fact_audit",
+          "action": "rating core→opp",
+          "reason": "suspects=Electronics 2026；fragment_restored",
+          "url": "https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html"
+        },
+        {
+          "section": "hw",
+          "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+          "gate": "entity_gate",
+          "action": "sentence_removed:body",
+          "reason": "原文無：Digitimes｜根據 Digitimes 報導，Samsung Electronics 2026 年的 HBM4 晶片出貨量顯著提升，使其在全球高頻寬記憶體市場與 SK Hynix 的領先差距大幅縮小。",
+          "url": "https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html"
+        },
+        {
+          "section": "app",
+          "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：Nvidia｜Nvidia GPU 需求↑",
+          "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+        },
+        {
+          "section": "app",
+          "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：TSMC｜TSMC 先進製程供應↑",
+          "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+        },
+        {
+          "section": "app",
+          "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+          "gate": "entity_gate",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空",
+          "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 3,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "Semiconductor",
+          "host": "semiengineering.com",
+          "error": "zero_kept",
+          "detail": "items=10 bytes=158454"
+        },
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75519"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-27T00:00:51+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-27T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-27T00:00:52+08:00"
+        },
+        {
+          "label": "gnews-app-vertical",
+          "at": "2026-12-27T00:00:53+08:00"
+        }
+      ],
+      "source_funnel": {
+        "eetimes.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "digitimes.com": {
+          "candidates": 19,
+          "dropped_unmatched": 9,
+          "sent": 7,
+          "final": 1
+        },
+        "theregister.com": {
+          "candidates": 7,
+          "dropped_unmatched": 1,
+          "sent": 2,
+          "final": 1
+        },
+        "cnbc.com": {
+          "candidates": 9,
+          "dropped_unmatched": 3
+        },
+        "datacenterdynamics.com": {
+          "candidates": 6,
+          "sent": 1,
+          "final": 1
+        },
+        "techcrunch.com": {
+          "candidates": 3,
+          "sent": 3
+        },
+        "theverge.com": {
+          "candidates": 5,
+          "sent": 3,
+          "final": 1
+        },
+        "wired.com": {
+          "candidates": 2,
+          "sent": 2,
+          "final": 2
+        },
+        "gnews-chip": {
+          "candidates": 19,
+          "sent": 8
+        },
+        "gnews-dc": {
+          "candidates": 21,
+          "sent": 1
+        },
+        "gnews-app": {
+          "candidates": 17,
+          "dropped_unmatched": 11,
+          "sent": 4
+        },
+        "gnews-app-vertical": {
+          "candidates": 12
+        },
+        "spectrum.ieee.org": {
+          "candidates": 1
+        },
+        "technologyreview.com": {
+          "candidates": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 1
+        },
+        "tomshardware.com": {
+          "candidates": 14,
+          "dropped_unmatched": 4,
+          "sent": 3
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "tradingkey.com": {
+          "candidates": 1
+        },
+        "ainvest.com": {
+          "candidates": 1,
+          "sent": 1
+        },
+        "fourweekmba.com": {
+          "candidates": 1
+        },
+        "msn.com": {
+          "candidates": 1
+        },
+        "newdelhitimes.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "shattered.io": {
+          "candidates": 1
+        },
+        "taipeitimes.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "kmib.co.kr": {
+          "candidates": 1
+        },
+        "wccftech.com": {
+          "candidates": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 5
+        },
+        "應用落地": {
+          "candidates": 3,
+          "dropped_unmatched": 2,
+          "sent": 1
+        }
+      },
+      "ddg": 18,
+      "corp_layers": {
+        "candidates": {
+          "capex": 31,
+          "supply": 3,
+          "policy": 6,
+          "other": 49
+        },
+        "sent": {
+          "capex": 2,
+          "supply": 3,
+          "policy": 1,
+          "other": 3
+        }
+      },
+      "unmatched_dropped": 40,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 15,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 7,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-27T00:00:55+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 54,
+        "fetch_failed_desc_kept": 0,
+        "fail_reasons": {
+          "http_401": 3,
+          "video_page": 1,
+          "http_403": 1
+        }
+      },
+      "gate_reject": {
+        "loaded": 9,
+        "filtered": 3,
+        "kept_richer": 0,
+        "items": [
+          {
+            "section": "hw",
+            "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report",
+            "gate": "title_echo_gate",
+            "rejected_on": "2026-12-26",
+            "action": "filtered",
+            "level": [
+              1,
+              1
+            ],
+            "length": [
+              125,
+              125
+            ]
+          },
+          {
+            "section": "hw",
+            "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+            "gate": "dedup_and_freshness_check",
+            "rejected_on": "2026-12-26",
+            "action": "filtered",
+            "level": [
+              2,
+              1
+            ],
+            "length": [
+              2782,
+              273
+            ]
+          },
+          {
+            "section": "corp",
+            "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report",
+            "gate": "title_echo_gate",
+            "rejected_on": "2026-12-26",
+            "action": "filtered",
+            "level": [
+              1,
+              1
+            ],
+            "length": [
+              125,
+              125
+            ]
+          }
+        ],
+        "recorded": 1,
+        "record_skipped": 2
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5157,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6627,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4171,
+          "est_prompt_tokens": 5218,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6788,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5132,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6342,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 52336,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 3,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 3,
+          "noise": 0
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "source_kept": {
+        "bot_block": 1,
+        "kept_on_timeout": 0,
+        "items": [
+          {
+            "section": "corp",
+            "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
+            "action": "bot_block",
+            "why": "403",
+            "url": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/"
+          }
+        ]
+      },
+      "deepen": {
+        "candidates": 8,
+        "rewritten": 5,
+        "fetch_failed": 2,
+        "llm_failed": 0,
+        "alt_tried": 5,
+        "alt_found": 2,
+        "alt_used": 2,
+        "alt_sources": [
+          {
+            "orig_host": "moneywise.com",
+            "alt_host": "cnbc.com"
+          },
+          {
+            "orig_host": "digitimes.com",
+            "alt_host": "theregister.com"
+          }
+        ],
+        "max_cards": 8,
+        "thin_total": 5,
+        "over_limit": 0,
+        "gn_queries": 6,
+        "ddgs_queries": 3,
+        "alt_by_stage": {
+          "materials": 2,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "kmib.co.kr",
+            "stage": "materials"
+          },
+          {
+            "host": "247wallst.com",
+            "stage": "materials"
+          },
+          {
+            "host": "newsbreak.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "nine.com.au",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "nacionale.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "indianexpress.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "businesstoday.com.my",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "devdiscourse.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "indiagazette.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "aa.com.tr",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cwibc.co.id",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "anews.com.tr",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "graphic.com.gh",
+            "stage": "ddgs"
+          },
+          {
+            "host": "indianewsnetwork.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "cyprus-mail.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "gbcghanaonline.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "english.mathrubhumi.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "sana.sy",
+            "stage": "ddgs"
+          },
+          {
+            "host": "hwbusters.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "mlq.ai",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 9,
+        "unknown_host": 0,
+        "low_authority": 3,
+        "replaced": 1,
+        "removed": 2,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "moneywise.com",
+          "forbesmiddleeast.com",
+          "forbesmiddleeast.com"
+        ]
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 7,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 1,
+        "alt_rejected_stale": 8,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 1,
+          "meta": 4,
+          "url": 1,
+          "feed": 1
+        },
+        "samples": [
+          {
+            "title": "Beijing blasts US ban on device testing in China, warns of supply chain hit - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-10-31",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "China Warns of Fragmented Supply Chains as Trade Tensions Grow - Bloomberg.com",
+            "host": "news.google.com",
+            "date": "2026-06-21",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "China urges US to drop sweeping drone tariffs, warns of supply chain fallout - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-08-20",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "Beijing denounces US chip curbs as threat to global supply chains - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-07-17",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "Beijing blasts US ban on device testing in China, warns of supply chain hit - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-10-31",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "China Warns of Fragmented Supply Chains as Trade Tensions Grow - Bloomberg.com",
+            "host": "news.google.com",
+            "date": "2026-06-21",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "China urges US to drop sweeping drone tariffs, warns of supply chain fallout - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-08-20",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          },
+          {
+            "title": "Beijing denounces US chip curbs as threat to global supply chains - South China Morning Post",
+            "host": "news.google.com",
+            "date": "2026-07-17",
+            "how": "feed",
+            "path": "alt_gnews_proper",
+            "note": "替代來源過舊，拒絕"
+          }
+        ],
+        "unknown_samples": [],
+        "body_old_date": 1,
+        "body_old_samples": [
+          {
+            "title": "川普延長美中貿易停火至7月 同時審議限制AI晶片出口法案",
+            "host": "cnbc.com",
+            "date": "2026-12-23",
+            "how": "url",
+            "path": "rss",
+            "note": "內文過去日期：1月10日、7月10日"
+          }
+        ]
+      },
+      "gate_reasons": {
+        "deepen_thin_cards": {
+          "中國警告美國新AI晶片出口限制將擾亂全球供應鏈": "來源網域不可信且找不到可信替代來源：forbesmiddleeast.com",
+          "中國警告美國半導體出口限制將擾亂全球供應鏈": "來源網域不可信且找不到可信替代來源：forbesmiddleeast.com"
+        },
+        "numeric_gate": {
+          "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距": "body 數字無原文出處：30"
+        }
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 0,
+        "body_trimmed": 0,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 1,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+            "reason": "body 數字無原文出處：30",
+            "removed": false
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [
+        {
+          "title": "川普延長美中貿易停火至7月 同時審議限制AI晶片出口法案",
+          "section": "hw",
+          "action": "removed",
+          "matched_title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
+          "reason": "兩篇皆在報導川普與美國對華 AI 晶片出口限制的相關法案與行動，屬同一事件"
+        }
+      ],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 6,
+        "suspect_cards": 1,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 1,
+        "removed": 0,
+        "fragment_restored": 1,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+            "source": "https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html",
+            "rating": "core",
+            "coverage": "full",
+            "suspects": [
+              "Electronics 2026"
+            ],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "Samsung 2026"
+            ],
+            "downgraded": true,
+            "action": "fragment_restored",
+            "dropped_body": "此舉顯示 Samsung 正加速其高階記憶體製程，以因應 AI 基礎建設的需求。"
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 6,
+        "ok": 3,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          2024,
+          1357,
+          2907
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1988,
+            "completion_tokens": 460,
+            "total_tokens": 2448
+          },
+          {
+            "prompt_tokens": 1411,
+            "completion_tokens": 558,
+            "total_tokens": 1969
+          },
+          {
+            "prompt_tokens": 2616,
+            "completion_tokens": 389,
+            "total_tokens": 3005
+          }
+        ],
+        "items": [
+          {
+            "title": "SK Hynix 計畫於2027年投入100億美元於外部AI與半導體基金",
+            "verdict": "fix",
+            "returned": {
+              "title": "SK Hynix 計畫於2027年投入100億美元於外部AI與半導體基金",
+              "body": "SK Hynix 預計於2027年以每季現金分期方式投入 100 億美元於外部管理的 AI 與半導體基金，旨在參與 AI 產業長期成長並提升投資報酬。作為高頻寬記憶體（HBM）最大供應商，該公司同時指出 DDR5 記憶體需求持續高漲。"
+            },
+            "reason": "原文未提及 DDR5 記憶體短缺將持續至至少 2030 年，屬於未有支撐的資訊，已予以刪除。",
+            "new_title": "SK Hynix 計畫於2027年投入100億美元於外部AI與半導體基金"
+          },
+          {
+            "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
+            "verdict": "fix",
+            "returned": {
+              "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
+              "body": "日本記憶體晶片公司Kioxia正在研究針對低軌道衛星SSD的宇宙輻射容錯韌體，以保護衛星免受輻射損害。該公司指出此問題目前鮮少被討論，屬於尚未充分了解的領域。"
+            },
+            "reason": "將「正開發」改為「正在研究」，與原始 RSS 描述的「studying」相符。",
+            "new_title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體"
+          },
+          {
+            "title": "Google Gemini AI Gems 轉為免費 Skills 供所有使用者",
+            "verdict": "fix",
+            "returned": {
+              "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+              "body": "Google 將 Gemini 內的 Gems 轉換為 Skills，且 Skills 會對所有 Gemini 使用者開放，無論是否付費。此變更取代了原先僅限付費使用者的 Gems，使用者可自行建立與匯入知識檔案，直接在 Gemini 介面上啟用自訂技能。"
+            },
+            "reason": "",
+            "new_title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用"
+          }
+        ],
+        "desc_only_sent": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 5,
+        "removed": 0,
+        "chain_nodes_dropped": 2,
+        "chains_cleared": 1,
+        "sentences_dropped": 1,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+            "action": "sentence_removed:body",
+            "reason": "原文無：Digitimes｜根據 Digitimes 報導，Samsung Electronics 2026 年的 HBM4 晶片出貨量顯著提升，使其在全球高頻寬記憶體市場與 SK Hynix 的領先差距大幅縮小。",
+            "removed": false
+          },
+          {
+            "sec": "app",
+            "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+            "action": "chain_node_removed",
+            "reason": "原文無：Nvidia｜Nvidia GPU 需求↑",
+            "removed": false
+          },
+          {
+            "sec": "app",
+            "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+            "action": "chain_node_removed",
+            "reason": "原文無：TSMC｜TSMC 先進製程供應↑",
+            "removed": false
+          },
+          {
+            "sec": "app",
+            "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+            "action": "chain_cleared",
+            "reason": "刪節點後剩 1 個，整條清空",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 4,
+        "filled": 4,
+        "removed": 0,
+        "items": [
+          {
+            "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+            "result": "filled",
+            "reason": "補：impact"
+          },
+          {
+            "title": "AI 工具加速手機軟體缺陷發現，導致更新頻率提升",
+            "result": "filled",
+            "reason": "補：impact"
+          }
+        ]
+      },
+      "weekly_numeric": {
+        "removed_numbers": []
+      },
+      "date": "2026-12-27",
+      "generated_at": "2026-12-27T00:19:00.286579+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 71,
         "CSP/CapEx": 37,
         "App/AI": 15,
@@ -9576,673 +10524,6 @@
       },
       "date": "2026-12-14",
       "generated_at": "2026-12-14T00:13:26.015779+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 81,
-        "CSP/CapEx": 46,
-        "App/AI": 24,
-        "gnews-chip": 22,
-        "gnews-dc": 23,
-        "gnews-app": 17
-      },
-      "digest_filtered": 1,
-      "after_dedup": 200,
-      "buckets": {
-        "hw": 45,
-        "corp": 127,
-        "app": 13
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 4534,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 45,
-          "full_text_total": 2,
-          "full_text_sent": 2,
-          "sent": 14,
-          "partial_cut": 0,
-          "chars_sent": 5984,
-          "dropped": 31
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 4534,
-          "candidates": 127,
-          "full_text_total": 6,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 4502,
-          "dropped": 115
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 13,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 5748,
-          "dropped": 2
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 4,
-        "app": 2
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 5132,
-          "completion_tokens": 1339,
-          "total_tokens": 6471
-        },
-        "corp": {
-          "prompt_tokens": 5218,
-          "completion_tokens": 2433,
-          "total_tokens": 7651
-        },
-        "app": {
-          "prompt_tokens": 4990,
-          "completion_tokens": 1381,
-          "total_tokens": 6371
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "app",
-          "title": "Databricks 推出 Genie for Financial Services 以 AI 加速金融核心工作流程",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：itvoice.in"
-        },
-        {
-          "section": "app",
-          "title": "StarCompliance 加入 Workday 夥伴計畫 以自動化金融合規服務",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：ffnews.com"
-        },
-        {
-          "section": "corp",
-          "title": "CoreWeave計畫在佛羅里達Indiantown建設192.5MW資料中心",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp"
-        },
-        {
-          "section": "corp",
-          "title": "AWS於科羅拉多Aurora購得150英畝土地，投資約7870萬美元",
-          "gate": "numeric_gate",
-          "action": "removed",
-          "reason": "標題數字無原文出處：7870萬"
-        },
-        {
-          "section": "hw",
-          "title": "OpenAI 在上海設立首家子公司 專注硬體供應鏈與採購",
-          "gate": "remove_cross_item_url_duplicates",
-          "action": "removed",
-          "reason": "removed"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 轉型 AI 計算系統租賃模式 防止晶片流向中國",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆說明 Nvidia 轉為租賃完整 AI 系統、保留所有權以防止晶片流向中國，屬同一次政策宣布"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "corp": {
-          "core": 2,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 2,
-      "feed_errors": [
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-13T00:00:49+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-13T00:00:50+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-13T00:00:50+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 6,
-          "dropped_unmatched": 4
-        },
-        "eetimes.com": {
-          "candidates": 6,
-          "dropped_unmatched": 2,
-          "sent": 2
-        },
-        "digitimes.com": {
-          "candidates": 22,
-          "dropped_unmatched": 10,
-          "sent": 7,
-          "final": 1
-        },
-        "theregister.com": {
-          "candidates": 14,
-          "dropped_unmatched": 5,
-          "sent": 5,
-          "final": 1
-        },
-        "cnbc.com": {
-          "candidates": 13,
-          "dropped_unmatched": 3,
-          "sent": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 14,
-          "sent": 3,
-          "final": 1
-        },
-        "techcrunch.com": {
-          "candidates": 13,
-          "sent": 2
-        },
-        "arstechnica.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "theverge.com": {
-          "candidates": 6,
-          "dropped_unmatched": 1
-        },
-        "gnews-chip": {
-          "candidates": 22,
-          "sent": 8
-        },
-        "gnews-dc": {
-          "candidates": 23
-        },
-        "gnews-app": {
-          "candidates": 17,
-          "sent": 2
-        },
-        "spectrum.ieee.org": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "technologyreview.com": {
-          "candidates": 3,
-          "dropped_unmatched": 2
-        },
-        "datacenterknowledge.com": {
-          "candidates": 4
-        },
-        "tomshardware.com": {
-          "candidates": 15,
-          "dropped_unmatched": 6,
-          "sent": 5
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "insidermonkey.com": {
-          "candidates": 1
-        },
-        "theglobeandmail.com": {
-          "candidates": 1
-        },
-        "markets.businessinsider.com": {
-          "candidates": 1
-        },
-        "technode.global": {
-          "candidates": 1
-        },
-        "nationalreview.com": {
-          "candidates": 1
-        },
-        "techxplore.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "bloomberg.com": {
-          "candidates": 1
-        },
-        "chinamoneynetwork.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "fox40.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 2,
-          "sent": 1
-        },
-        "應用落地": {
-          "candidates": 5,
-          "dropped_unmatched": 4
-        }
-      },
-      "ddg": 20,
-      "corp_layers": {
-        "candidates": {
-          "capex": 50,
-          "supply": 6,
-          "policy": 2,
-          "other": 69
-        },
-        "sent": {
-          "other": 5,
-          "supply": 2,
-          "capex": 3,
-          "policy": 2
-        }
-      },
-      "unmatched_dropped": 43,
-      "gnews_decode": {
-        "attempted": 15,
-        "ok": 13,
-        "failed": 1,
-        "rate_limited": true,
-        "skipped": 3,
-        "skipped_cap": 0,
-        "backoff_count": 1,
-        "backoff_wait_sec": 45,
-        "started_at": "2026-12-13T00:00:53+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 5,
-        "thin_summary": 63,
-        "fetch_failed_desc_kept": 2,
-        "fail_reasons": {
-          "http_401": 1,
-          "http_403": 4,
-          "error": 1,
-          "invalid_text": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5137,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6607,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 4534,
-          "est_prompt_tokens": 5202,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6772,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 5118,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6328,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 33077,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 1,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 0,
-        "body_trimmed": 1,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 5,
-        "rewritten": 1,
-        "fetch_failed": 2,
-        "llm_failed": 0,
-        "alt_tried": 5,
-        "alt_found": 1,
-        "alt_used": 1,
-        "alt_sources": [
-          {
-            "orig_host": "arise.tv",
-            "alt_host": "businesskorea.co.kr"
-          }
-        ],
-        "max_cards": 8,
-        "thin_total": 3,
-        "over_limit": 0,
-        "gn_queries": 9,
-        "ddgs_queries": 4,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 1,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 1,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "finance.biggo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "enterpriseai.economictimes.indiatimes.com",
-            "stage": "materials"
-          },
-          {
-            "host": "ffnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "internetnews.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "superpowerdaily.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "blocksandfiles.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "itbrief.asia",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "digitaltoday.co.kr",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "digg.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "finance.yahoo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "sg.finance.yahoo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "blockspace.media",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "theenergymag.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "cryptobriefing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "investing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "unite.ai",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "streetinsider.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "ng.investing.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "bisnow.com",
-            "stage": "ddgs"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 8,
-        "unknown_host": 0,
-        "low_authority": 3,
-        "replaced": 1,
-        "removed": 2,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": [
-          "arise.tv",
-          "itvoice.in",
-          "ffnews.com"
-        ]
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 6,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 2,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "meta": 2,
-          "jsonld": 2,
-          "feed": 2
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "Databricks 推出 Genie for Financial Services 以 AI 加速金融核心工作流程": "來源網域不可信且找不到可信替代來源：itvoice.in",
-          "StarCompliance 加入 Workday 夥伴計畫 以自動化金融合規服務": "來源網域不可信且找不到可信替代來源：ffnews.com"
-        },
-        "enforce_desc_only": {
-          "CoreWeave計畫在佛羅里達Indiantown建設192.5MW資料中心": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "AWS於科羅拉多Aurora購得150英畝土地，投資約7870萬美元": "標題數字無原文出處：7870萬"
-        }
-      },
-      "desc_only_cards": {
-        "marked": 1,
-        "downgraded": 1,
-        "body_trimmed": 0,
-        "scrubbed": 1
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 1,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "corp",
-            "title": "AWS於科羅拉多Aurora購得150英畝土地，投資約7870萬美元",
-            "reason": "標題數字無原文出處：7870萬",
-            "removed": true
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 1,
-        "validate_impact": 1
-      },
-      "dedup_audit": [
-        {
-          "title": "Nvidia 轉型 AI 計算系統租賃模式 防止晶片流向中國",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "黃仁勳向眾議院情報委員會承認晶片遭轉運，宣布不再向區域雲端業者出售 GPU",
-          "reason": "兩篇皆說明 Nvidia 轉為租賃完整 AI 系統、保留所有權以防止晶片流向中國，屬同一次政策宣布"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 3,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 1,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 1,
-        "failed_calls": 0,
-        "checked": 3,
-        "ok": 3,
-        "fixed": 0,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1966
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1847,
-            "completion_tokens": 193,
-            "total_tokens": 2040
-          }
-        ],
-        "items": [],
-        "desc_only_sent": 1
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 2,
-        "removed": 0,
-        "chain_nodes_dropped": 0,
-        "chains_cleared": 0,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "analysis_fill": {
-        "tried": 3,
-        "filled": 3,
-        "removed": 0,
-        "items": [
-          {
-            "title": "OpenAI於上海設立供應鏈子公司聚焦硬體採購",
-            "result": "filled",
-            "reason": "補：impact"
-          },
-          {
-            "title": "Meta與Nvidia合作提升PyTorch訓練效能以加速Muse模型",
-            "result": "filled",
-            "reason": "補：impact"
-          },
-          {
-            "title": "CoreWeave計畫在佛羅里達Indiantown建設192.5MW資料中心",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          }
-        ]
-      },
-      "weekly_numeric": {
-        "removed_numbers": []
-      },
-      "date": "2026-12-13",
-      "generated_at": "2026-12-13T00:12:10.622018+08:00"
     }
   ]
 }

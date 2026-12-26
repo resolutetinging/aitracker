@@ -1,5 +1,186 @@
 [
   {
+    "date": "2026-12-27",
+    "is_sunday": true,
+    "hw": [
+      {
+        "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
+        "layer": "HBM",
+        "body": "此舉顯示 Samsung 正加速其高階記憶體製程，以因應 AI 基礎建設的需求。",
+        "impact": "Samsung 加速 HBM4 出貨，使其高階記憶體供應 ↑，有助於緩解 AI 基礎建設對高頻寬記憶體的需求，進一步提升下游 AI 伺服器與加速卡的供應穩定性，同時也可能降低對 SK Hynix 的依賴度。",
+        "rating": "opp",
+        "insight": "HBM4 出貨加速將提升 Samsung 在 AI 記憶體市場的競爭力，並帶動上游晶圓代工與下游伺服器組裝需求。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html",
+        "chain": [
+          {
+            "label": "Samsung HBM4 出貨量↑",
+            "type": "up"
+          },
+          {
+            "label": "SK Hynix HBM4 市占↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "SK Hynix 計畫於2027年投入100億美元於外部AI與半導體基金",
+        "layer": "OSAT",
+        "body": "SK Hynix 預計於2027年以每季現金分期方式投入 100 億美元於外部管理的 AI 與半導體基金，旨在參與 AI 產業長期成長並提升投資報酬。作為高頻寬記憶體（HBM）最大供應商，該公司同時指出 DDR5 記憶體需求持續高漲。",
+        "impact": "DDR5 記憶體供應因需求持續高漲而保持緊張，可能影響伺服器與資料中心的組裝時程。",
+        "rating": "core",
+        "insight": "投資者可關注 SK Hynix 透過 AI 基金布局，可能提升其高頻寬記憶體營收前景。",
+        "source_label": "theregister.com",
+        "source": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+        "chain": [
+          {
+            "label": "SK Hynix 記憶體產能↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia GPU需求↑",
+            "type": "up"
+          },
+          {
+            "label": "DDR5 記憶體供應↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
+        "layer": "supply chain",
+        "body": "日本記憶體晶片公司Kioxia正在研究針對低軌道衛星SSD的宇宙輻射容錯韌體，以保護衛星免受輻射損害。該公司指出此問題目前鮮少被討論，屬於尚未充分了解的領域。",
+        "impact": "Kioxia 針對低軌道衛星 SSD 研發宇宙輻射容錯韌體，若成功可提升衛星儲存可靠度 ↑，使下游衛星營運商的資料安全風險下降，同時在韌體成熟前可能抑制相關 SSD 的大規模採購需求 ↓。",
+        "rating": "opp",
+        "insight": "投資者可留意太空通訊與衛星儲存技術的長期發展機會。",
+        "source_label": "Data Center Dynamics",
+        "source": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Meta 員工承認 AI 回答可能削減出版商流量",
+        "layer": "app",
+        "body": "在未經修飾的訴訟文件中，Meta 員工承認其 AI 模型會「去中介化」網站，並將使用者流量從出版商連結轉移走。Entrepreneur 雜誌指稱 Meta 使用了 71.5 萬頁內容訓練 Llama 4，且內部測試顯示只有 0.24% 的回應會引用外部來源。此舉導致與 Llama 回答最相似的書籍銷售下降 60%。",
+        "impact": "出版商網站流量因 Meta AI 的回答設計而下降，直接削減了網站廣告與訂閱收入；書籍銷售因讀者改用 AI 取得資訊而下滑。",
+        "rating": "opp",
+        "insight": "投資者應警惲 AI 內容抽取對傳統出版供應鏈的負面衝擊，相關企業可能面臨營收下滑。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+        "chain": [
+          {
+            "label": "Meta Llama 4 訓練資料↑",
+            "type": "up"
+          },
+          {
+            "label": "Entrepreneur 雜誌流量↓",
+            "type": "down"
+          },
+          {
+            "label": "書籍銷售↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
+        "layer": "app",
+        "body": "Google 將 Gemini 內的 Gems 轉換為 Skills，且 Skills 會對所有 Gemini 使用者開放，無論是否付費。此變更取代了原先僅限付費使用者的 Gems，使用者可自行建立與匯入知識檔案，直接在 Gemini 介面上啟用自訂技能。",
+        "impact": "Google 將 Gemini 的 Gems 轉為免費 Skills，讓所有使用者皆可自行建立與匯入知識檔案，預計會 ↑ Gemini 平台的使用率與生態系擴張，進一步刺激上游算力與雲端服務需求，同時下游應用開發者可更快速部署客製化 AI 功能。",
+        "rating": "opp",
+        "insight": "投資者可關注 Google Cloud 及其 GPU 供應鏈的成長機會。",
+        "source_label": "Wired",
+        "source": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+        "chain": []
+      },
+      {
+        "title": "AI 工具加速手機軟體缺陷發現，導致更新頻率提升",
+        "layer": "app",
+        "body": "Apple 於 6 月透露，AI 正加速發現手機作業系統漏洞，迫使 iPhone 必須縮短安全漏洞發現與更新之間的時間，改以單獨的安全性修補程式發布；同時 Google 亦在 9 月的 Android 更新中修補 180 項缺陷，且 Chrome 瀏覽器已將發佈週期從四週縮短至兩週，顯示 AI 正使手機軟體缺陷被更快找出與修補。",
+        "impact": "AI 加速手機作業系統漏洞偵測，使 iPhone 與 Android 的安全性修補程式發布頻率 ↑，下游手機使用者的安全風險下降，而上游軟體開發與測試流程則需更快迭代，以配合更頻繁的更新節奏。",
+        "rating": "opp",
+        "insight": "投資人可關注提供 AI 安全測試與漏洞修補服務的公司，因其需求因手機更新頻率提升而增長。",
+        "source_label": "Wired",
+        "source": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+        "chain": [
+          {
+            "label": "Apple iOS 更新頻率↑",
+            "type": "up"
+          },
+          {
+            "label": "Google Android 更新頻率↑",
+            "type": "up"
+          },
+          {
+            "label": "測試設備供應商需求↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 安全工具供應商需求↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "HBM4",
+        "full": "High-Bandwidth Memory 第四代",
+        "def": "HBM4 為高頻寬記憶體的最新代，提供比前代更高的資料傳輸速率與能效，主要供應給 AI 加速器與高效能運算平台。",
+        "why": "AI 伺服器對記憶體頻寬需求持續提升，HBM4 成為關鍵瓶頸解決方案。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "export_control",
+        "full": "半導體出口管制",
+        "def": "指政府對先進晶片及相關製造設備的跨境出口設定限制，以防止技術流向特定國家或地區。",
+        "why": "出口管制直接影響晶片製造商的市場布局與供應鏈結構。",
+        "category": "policy"
+      },
+      {
+        "term": "半導體出口限制",
+        "full": "對特定國家或用途的半導體產品出口實施的法律或規範",
+        "def": "美國政府為防止先進AI晶片被用於軍事或競爭用途，限制向中國等國家出口相關技術與產品。此舉會改變全球晶片供應鏈的流向與需求結構。",
+        "why": "影響美國與中國之間的晶片貿易，重新塑造供應鏈上游代工與下游應用的市場格局。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "宇宙輻射容錯韌體",
+        "full": "針對太空環境中高能輻射設計的容錯軟體",
+        "def": "在低軌道衛星的SSD中嵌入的韌體，能偵測並修復因宇宙輻射造成的資料錯誤，提升儲存可靠性。",
+        "why": "隨著衛星數據服務需求增加，可靠的儲存解決方案成為關鍵，該技術可為記憶體供應商開拓太空市場。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI Gems",
+        "full": "Google Gemini 的 AI 功能模組",
+        "def": "在 Google Gemini 平台中提供特定 AI 能力的模組，可被整合為 Skills 供使用者直接呼叫。",
+        "why": "作為免費 Skills 推出後，可降低開發者使用門檻，擴大 Google AI 生態系。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Skills",
+        "full": "Google Gemini 的可呼叫 AI 功能集合",
+        "def": "以即時呼叫方式提供的 AI 服務，使用者可在不付費的情況下使用。",
+        "why": "免費提供可促進大量應用開發，提升平台使用率。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI agents",
+        "full": "具備自主決策與執行任務的人工智慧模型",
+        "def": "在 Meta 與 Anthropic 等公司中，用於自動生成回應或執行特定任務的模型。",
+        "why": "其行為直接影響內容流量與安全監控，關係到供應鏈上下游的流量分配與合規成本。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": "HW：Samsung 2026 年 HBM4 出貨加速、東南亞後段產能擴張，以及美國新出口管制法案共同重塑 AI 晶片供應鏈。\nCORP：本週美國AI晶片出口限制與Kioxia太空韌體研發分別牽動供應鏈上游代工與衛星記憶體需求。\n下週看點：關注美國出口管制法案的立法進度以及Kioxia是否公布具體韌體測試結果。\nAPP：本週 AI 服務免費化與安全風險成為焦點，企業需在擴展功能與保護內容之間取得平衡。\n用戶洞察：Meta 員工指出 AI 可能削減出版商流量，Google 釋出免費 Gemini Skills，AI 加速手機更新頻率。"
+  },
+  {
     "date": "2026-12-26",
     "is_sunday": false,
     "hw": [
@@ -941,114 +1122,5 @@
       }
     ],
     "weekly_summary": null
-  },
-  {
-    "date": "2026-12-20",
-    "is_sunday": true,
-    "hw": [
-      {
-        "title": "美國擴大對台AI伺服器貿易的出口封鎖",
-        "layer": "export_control",
-        "body": "華盛頓最新的出口封鎖名單涉及台灣的 AI 伺服器貿易，並列出兩家公司，其執行長今年在台灣因涉及非法出貨基於 Nvidia 的伺服器而被起訴。",
-        "impact": "因美國擴大對台 AI 伺服器的出口封鎖，預計 Nvidia 的晶片供應上游會 ↓，台灣相關 AI 伺服器製造商的產能與出貨亦可能 ↓，進而影響下游使用這些伺服器的 AI 服務與系統整合商需求。",
-        "rating": "opp",
-        "insight": "投資者應留意涉及 Nvidia 晶片與台灣 AI 伺服器供應鏈的公司可能面臨風險。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261219VL201/taiwan-supermicro-2026-nvidia.html",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "Microsoft因NSA警示將量子抗性加密推進至2027年",
-        "layer": "Policy & regulation",
-        "body": "Microsoft宣布將量子抗性加密的目標期限提前至2027年底，因AI模型快速進步威脅線上安全，並引用微軟執行長Satya Nadella的說法。",
-        "impact": "Microsoft 加速量子抗性計畫可能促使雲端服務供應商與安全軟體公司加快相關加密解決方案的開發。",
-        "rating": "opp",
-        "insight": "投資者可關注提供後量子加密技術與安全軟體的公司，因其需求預計因 Microsoft 的時間表提前而顯著成長。",
-        "source_label": "CNBC",
-        "source": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
-        "chain": [
-          {
-            "label": "Microsoft 後量子加密計畫↑",
-            "type": "up"
-          },
-          {
-            "label": "加密貨幣交易平台使用量↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Apple申請在美國愛荷華州瓦基建置第二座資料中心",
-        "layer": "CapEx & infrastructure",
-        "body": "Apple申請在美國愛荷華州瓦基建置第二座資料中心，該公司擴大於2024年啟動的校園。",
-        "impact": "Apple 於美國愛荷華州瓦基申請建置第二座資料中心，將帶動當地建築與電力需求 ↑，相關建材、工程與能源供應商可能受惠，同時也可能提升該區域資料中心設備與網路服務的需求。",
-        "rating": "opp",
-        "insight": "可關注當地建材、電力與資料中心相關設備供應商的成長機會。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/apple-files-to-build-second-data-center-in-waukee-iowa/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "本日無相關app新聞",
-        "layer": "noise",
-        "body": "今日該分類無足夠具體新聞素材可供分析。",
-        "impact": null,
-        "rating": "noise",
-        "insight": "無",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Ascend AI晶片",
-        "full": "華為自有的人工智慧加速晶片系列",
-        "def": "Ascend系列是華為開發的AI加速器，用於資料中心與雲端運算，可支援深度學習模型的推論與訓練。",
-        "why": "華為的出貨目標顯示其在AI晶片市場的擴張，將影響全球AI硬體供應鏈格局。",
-        "category": "hardware"
-      },
-      {
-        "term": "Export blocklist",
-        "full": "美國出口管制封鎖名單",
-        "def": "美國政府公布的限制特定公司或產品出口的清單，旨在防止關鍵技術流向特定國家或實體。",
-        "why": "最新的封鎖名單將台灣AI伺服器公司列入，直接影響該產業的國際貿易與供應鏈布局。",
-        "category": "role"
-      },
-      {
-        "term": "多代理證明者-驗證者框架",
-        "full": "Multi-Agent Prover-Verifier Framework",
-        "def": "一種結合多個智能代理進行證明與驗證的架構，用於半導體製程的根因分析。",
-        "why": "可加速故障定位，提高良率，對製造供應鏈具直接效益。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "InP光子晶體光纖",
-        "full": "Indium Phosphide Photonic Crystal Fiber",
-        "def": "以磷化銦材料製成的光子晶體光纖，具備高頻寬與低延遲特性，適用於AI資料中心的光互連。",
-        "why": "支撐大規模AI運算的高速資料傳輸，是未來資料中心關鍵基礎設施。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "後量子密碼學",
-        "full": "Post-Quantum Cryptography",
-        "def": "在量子電腦出現後仍能保持安全性的加密技術，包含量子硬化演算法與硬體。",
-        "why": "隨著量子計算威脅提升，企業必須提前部署以保護資料與交易安全。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Pharma 5.0",
-        "full": "Pharma 5.0",
-        "def": "結合人工智慧、數位雙生、協作機器人與多組學資料的藥物研發與生產平台。",
-        "why": "提供更快速、精準的藥物發現與製造流程，提升產業效率。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": "HW：華為2027年AI晶片出貨目標突破200萬顆、NVIDIA加強合規防止中國遠端存取、以及美國擴大對台AI伺服器出口封鎖，三大訊號共同重塑AI硬體供應鏈格局。\n下週看點：留意Microsoft是否能於2027年前完成量子抗性加密的關鍵里程碑。\nAPP：本週未見具體AI應用於產業的發布。\n用戶洞察：使用者關注AI在藥物研發與製造的實際落地案例。"
   }
 ]
