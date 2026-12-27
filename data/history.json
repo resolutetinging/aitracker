@@ -1,5 +1,137 @@
 [
   {
+    "date": "2026-12-28",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "中國 MiniMax AI 加速器使用全國製造設計工具完成版圖",
+        "layer": "design",
+        "body": "中國 AI 研究機構 MiniMax 宣稱其 M4 AI 模型在 55 奈米製程上完成加速器版圖，全部使用七套中國本土設計工具完成。該加速器據稱在能效上比 Nvidia RTX Pro 6000 系列高出 7.86 倍，且目前僅在 FPGA 上驗證過。MiniMax 強調此成果展示了中國在 AI 晶片設計全流程的自給自足能力。",
+        "impact": "MiniMax 於 55 奈米完成全國製造設計工具的 AI 加速器版圖，若量產成功，將 ↑ 本土晶片設計與製造產能，↓ 對依賴外國設計工具的供應鏈需求，並可能促使上下游材料與封測廠商在中國本土化比例提升。",
+        "rating": "opp",
+        "insight": "本土化設計工具的成功或推動中國 AI 晶片供應鏈獨立。",
+        "source_label": "Tom's Hardware",
+        "source": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas",
+        "chain": [
+          {
+            "label": "MiniMax 加速器 能效↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia RTX Pro 6000 系列 市占↓",
+            "type": "down"
+          },
+          {
+            "label": "中國本土設計工具 市佔↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Samsung 與 SK Hynix 目標在東南亞擴增高階記憶體產能",
+        "layer": "capacity",
+        "body": "Samsung 與 SK Hynix 正在規劃於東南亞增設後段製造廠，以提升高階記憶體產能。該區域的地理位置與勞動成本優勢使其成為重要的投資目的地。",
+        "impact": "Samsung 與 SK Hynix 在東南亞增設後段製造廠，若投產，將 ↑ 該區域高階記憶體產能，↓ 先前集中於其他地區的產能需求，並可能帶動當地封測、測試與材料供應鏈的擴張。",
+        "rating": "opp",
+        "insight": "若東南亞投資順利，相關供應鏈企業可能受惠，值得關注其產能擴張進度與本地化配套。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261224PD226/samsung-sk-hynix-asia-capacity-high-end.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "本日無相關AI晶片供應鏈新聞",
+        "layer": "noise",
+        "body": "本日該分類無足夠具體新聞素材可供分析。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "app": [
+      {
+        "title": "Vibe Printing 以 AI 聊天機器人與 3D 列印打造居家製造新潮流",
+        "layer": "manufacturing",
+        "body": "在萬聖節前夕，Andrew Imm 使用 AI 聊天機器人產出設計指令，利用自家 3D 列印機為幼稚園孩子製作鑰匙圈，並持續以「vibe printing」方式在家中自行製造各式小物。美國關稅與能源運輸成本上升，使得國內製造設備與原料變貴，進口玩具與塑膠商品的成本亦同步提升，促使更多消費者與創客轉向居家製造。",
+        "impact": "AI 與 3D 列印的結合提升了本土列印機製造商的需求，帶動列印機與樹脂原料供應鏈上游的產能↑。",
+        "rating": "opp",
+        "insight": "投資者可關注居家製造相關設備與材料供應商的成長機會。",
+        "source_label": "Wired",
+        "source": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+        "chain": [
+          {
+            "label": "MakerBot 3D列印機 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "樹脂原料供應商 需求↑",
+            "type": "up"
+          },
+          {
+            "label": "Walmart 進口玩具需求↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "Export Controls Modernization Act",
+        "full": "Export Controls Modernization Act of 2026",
+        "def": "美國於 2026 年通過的法案，要求 AI 晶片在出口前必須加入位置驗證機制並接受更嚴格的審核。",
+        "why": "此法案直接影響 AI 晶片的全球供應鏈布局與合規成本。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI資料中心",
+        "full": "Artificial Intelligence Data Center",
+        "def": "專為 AI 工作負載設計的大規模計算設施，通常配備高效能 GPU、HBM 記憶體與大量電力供應。",
+        "why": "隨著生成式 AI 模型規模擴大，AI 資料中心成為算力供應的關鍵基礎設施，直接影響晶片與電力供應鏈需求。",
+        "category": "hardware"
+      },
+      {
+        "term": "AI硬體建設",
+        "full": "AI Hardware Buildout",
+        "def": "指企業為支援 AI 應用而投入的硬體資本支出，包括晶片、伺服器、資料中心與相關基礎設施。",
+        "why": "AI 硬體建設推動晶圓代工、封裝測試與電力供應鏈的需求增長，是判斷半導體產業景氣的重要指標。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "供應鏈緊張",
+        "full": "Supply Chain Tightness",
+        "def": "因需求激增或產能受限而導致的原材料、零組件供應不足現象，常伴隨價格上漲。",
+        "why": "在 AI 晶片需求快速上升的情況下，供應鏈緊張會提升代工與封測服務的價格，影響整體產業成本結構。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI 聊天機器人",
+        "full": "Artificial Intelligence Chatbot",
+        "def": "利用自然語言處理技術與使用者互動，提供即時回應與指令執行的軟體代理。",
+        "why": "在 Vibe Printing 中作為設計指令的前端，直接影響 3D 列印需求。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "3D 列印",
+        "full": "Three‑Dimensional Printing",
+        "def": "將數位模型逐層堆疊材料，製造實體物件的增材製造技術。",
+        "why": "是 Vibe Printing 及個人化 widget 產出實體原型的核心設備。",
+        "category": "hardware"
+      },
+      {
+        "term": "widget",
+        "full": "小型應用程式元件",
+        "def": "在手機或桌面環境中提供即時資訊或功能的可視化介面模組。",
+        "why": "Anthropic Claude 生成的 widget 展示了 AI 在 UI 設計上的直接商業應用。",
+        "category": "role"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-27",
     "is_sunday": true,
     "hw": [
@@ -997,128 +1129,6 @@
         "def": "Skydive 為 OpenAI 為 ChatGPT 開發的語音指令介面，允許使用者以語音與模型互動。",
         "why": "跨平台支援提升語音 AI 在 PC 市場的滲透率，牽動音訊硬體與雲端算力供應鏈。",
         "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-21",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "今日無相關晶片新聞",
-        "layer": "",
-        "body": "今日無相關晶片新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "corp": [
-      {
-        "title": "美國將 Nvidia 背書的 Ubitus 列入實體清單",
-        "layer": "Policy & regulation",
-        "body": "美國政府將 GPU 雲端服務商 Ubitus 加入實體清單，Ubitus 由 Nvidia、騰訊與索尼創投共同出資。",
-        "impact": "Ubitus 被列入美國實體清單，可能限制其取得 Nvidia 及其他美國技術的供應，導致雲端 GPU 服務供應受阻 (↓)，進而影響依賴該服務的下游雲端應用與 AI 訓練客戶的運算資源取得 (↓)。",
-        "rating": "opp",
-        "insight": "實體清單限制可能削弱 Nvidia 在雲端 GPU 市場的佈局。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261219VL202.html",
-        "chain": [
-          {
-            "label": "Nvidia GPU 雲端服務需求↓",
-            "type": "down"
-          },
-          {
-            "label": "Ubitus 供應受限↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Google 與 Micron 發表多代理證明者‑驗證者框架以加速半導體製程根因分析",
-        "layer": "AI technique",
-        "body": "Google 與 Micron Technology 共同發表題為《多代理證明者‑驗證者框架於半導體製程根因分析》的技術論文，針對製程良率與測量偏差的即時追溯提出新方法。該框架結合多代理系統以自動定位導致問題的上游設備與感測器。",
-        "impact": "Google 與 Micron 的多代理證明者‑驗證者框架可即時追溯製程良率與測量偏差，預期能協助晶圓廠快速定位上游設備與感測器問題，提升製程良率與設備稼動率 (↑)，下游晶片設計與代工客戶則可縮短良率改善的時間窗口，提升交付可靠性 (↑)。",
-        "rating": "opp",
-        "insight": "此 AI 根因分析框架有望提升半導體製程效率，間接降低整體供應鏈成本。",
-        "source_label": "Semi Engineering",
-        "source": "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/",
-        "chain": [
-          {
-            "label": "Micron 製程良率↑",
-            "type": "up"
-          },
-          {
-            "label": "Google 雲端分析服務需求↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "今日無相關應用新聞",
-        "layer": "",
-        "body": "今日無相關應用新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "AI 晶片出口管制",
-        "full": "Artificial Intelligence Chip Export Controls",
-        "def": "美國政府對高性能 AI 晶片的跨境出口設定的審核與限制措施，旨在防止先進技術被用於軍事或其他敏感用途。",
-        "why": "嚴格的管制會直接影響晶片製造商的國際銷售與供應鏈布局。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "Megaspeed",
-        "full": "Megaspeed Technologies",
-        "def": "新加坡的半導體公司，涉及 AI 晶片的設計與製造，近期被美國司法部調查是否違反出口管制。",
-        "why": "其合規狀況可能影響相關供應鏈公司的出口資格與市場份額。",
-        "category": "role"
-      },
-      {
-        "term": "多代理證明者‑驗證者框架",
-        "full": "Multi-Agent Prover-Verifier Framework",
-        "def": "一種結合多個智能代理的系統，用於在半導體製程中自動驗證與證明根因分析的正確性。",
-        "why": "可縮短故障追溯時間，提升製程良率。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "InP 光子晶圓",
-        "full": "Indium Phosphide Photonic Wafer",
-        "def": "以磷化銦材料製作的光子晶圓，常用於高速光互連與光通信模組。",
-        "why": "支援 AI 資料中心的高速光傳輸，降低延遲與功耗。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "GLM-5.3-Flash",
-        "full": "General Language Model 5.3 Flash",
-        "def": "由開源社群開發的中型大型語言模型，具備快速推論與較低資源需求的特性，適合在本地硬體上執行。",
-        "why": "此模型在 Netdata 的故障診斷測試中證明能以 100% 準確率定位根因，顯示開源 LLM 的實務價值。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "RTX Pro 6000",
-        "full": "NVIDIA RTX Pro 6000 GPU",
-        "def": "NVIDIA 針對專業工作站推出的高效能顯示卡，支援大量並行運算與 AI 推論工作負載。",
-        "why": "兩顆 RTX Pro 6000 為執行 GLM-5.3-Flash 提供足夠算力，使 Netdata 能在測試中達成 100% 準確率。",
-        "category": "hardware"
-      },
-      {
-        "term": "Netdata",
-        "full": "Netdata 開源觀測平台",
-        "def": "提供即時系統與應用程式監控的開源軟體，近期加入機器學習模組以自動化故障根因分析。",
-        "why": "結合開源 LLM 後，Netdata 能以更低成本提供高精度的故障診斷服務，提升其在企業市場的競爭力。",
-        "category": "software"
       }
     ],
     "weekly_summary": null
