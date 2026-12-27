@@ -1881,6 +1881,90 @@ def filter_recent(snippets, recent_titles, recent_urls=None):
     return filtered
 
 
+# ── 12-23 半導體影響選卡 階段 0／1（規劃書 aitracker-semi-impact-plan-1221.md）──────────────
+# SIS＝純程式關鍵字規則（scripts/semi_impact.py），不呼叫 LLM、不讀 impact／insight。
+# SEMI_SCORE_LOG（預設開）：候選、送出條目、最終卡的分級計數＋明細寫進 run_stats.semi_impact，只記錄不影響選材。
+# SEMI_PRESELECT（預設關，DRY_RUN 驗收後才改開）：route_snippets 之後、enrich_with_full_text 之前，
+#   依 SIS 重排 hw／corp 桶（A→B→讓位→C，同級維持原順序；原本的分層／來源分級成為同級內次序），
+#   讓全文名額與裝箱先給 A；加歸屬規則（供給／技術／出口管制歸 hw，需求／產業結構歸 corp）。app 桶不動。
+#   只排序、不刪除：C 排最後，預算有剩照樣會送。關閉時 buckets 原樣不動，輸出與改動前相同。
+# 回復：SEMI_PRESELECT=0；SEMI_SCORE_LOG=0 連記錄都關。任何例外都退回原排序，不中斷管線。
+SEMI_SCORE_LOG = os.environ.get('SEMI_SCORE_LOG', '').strip() != '0'
+SEMI_PRESELECT = True  # dryrun semi-p1
+SEMI_DETAIL_MAX = 20
+try:
+    import semi_impact as _semi
+except Exception as _semi_err:  # 模組缺失時兩個開關都視為關閉
+    print(f"  ⚠ semi_impact 載入失敗，半導體影響記錄／重排停用：{_semi_err}")
+    _semi = None
+
+
+def _semi_stats():
+    return RUN_STATS.setdefault('semi_impact', {'version': 'sis-v0', 'preselect': bool(SEMI_PRESELECT)})
+
+
+def semi_log_entries(stage, cat, entries):
+    """記錄某一段（candidates／sent）某分類的條目分級計數；sent 的 hw／corp 另記明細。純記錄。"""
+    if not (SEMI_SCORE_LOG and _semi):
+        return
+    try:
+        st = _semi_stats()
+        cnt = {'A': 0, 'B': 0, 'C': 0}
+        # 明細只記 sent 的 hw／corp（重排只作用在這兩桶），每分類前 SEMI_DETAIL_MAX 筆
+        det = (st.setdefault('sent_detail', {}).setdefault(cat, [])
+               if stage == 'sent' and cat in ('hw', 'corp') else None)
+        for e in entries or []:
+            s, b, main = _semi.grade(_semi.candidate_text(e))
+            cnt[b] += 1
+            if det is not None and len(det) < SEMI_DETAIL_MAX:
+                det.append({'band': b, 'score': s, 'type': main, 'title': _entry_title(e)[:90]})
+        st.setdefault(stage, {})[cat] = cnt
+    except Exception as e:
+        print(f"  ⚠ semi_impact 記錄失敗（{stage}/{cat}，不影響資料生成）：{e}")
+
+
+def semi_log_final(data):
+    """最終卡（title＋body）分級計數＋前 SEMI_DETAIL_MAX 筆明細；佔位卡不計、noise 計入但另標。純記錄。"""
+    if not (SEMI_SCORE_LOG and _semi):
+        return
+    try:
+        st = _semi_stats()
+        fin, det = {}, []
+        for sec in ('hw', 'corp', 'app'):
+            cnt = {'A': 0, 'B': 0, 'C': 0, 'noise': 0}
+            for it in data.get(sec, []) or []:
+                if not isinstance(it, dict) or _is_placeholder(it):
+                    continue
+                s, b, main = _semi.grade(_semi.card_text(it))
+                if it.get('rating') == 'noise':
+                    cnt['noise'] += 1
+                else:
+                    cnt[b] += 1
+                if len(det) < SEMI_DETAIL_MAX:
+                    det.append({'cat': sec, 'rating': it.get('rating'), 'band': b, 'score': s, 'type': main,
+                                'title': (it.get('title') or '')[:60]})
+            fin[sec] = cnt
+        st['final'] = fin
+        st['final_detail'] = det
+    except Exception as e:
+        print(f"  ⚠ semi_impact 記錄失敗（final，不影響資料生成）：{e}")
+
+
+def rank_by_semi_impact(buckets):
+    """SEMI_PRESELECT 開啟時依 SIS 重排 hw／corp 桶（見上方註解）；關閉或失敗時原樣回傳同一個物件。"""
+    if not (SEMI_PRESELECT and _semi):
+        return buckets
+    try:
+        new, rst = _semi.rank_buckets(buckets, cats=('hw', 'corp'))
+        if SEMI_SCORE_LOG:
+            _semi_stats()['yielded'] = rst.get('yielded', {})
+        print(f"  → 半導體影響重排 hw／corp（讓位 {rst.get('yielded', {})}）")
+        return new
+    except Exception as e:
+        print(f"  ⚠ 半導體影響重排失敗（維持原排序）：{e}")
+        return buckets
+
+
 def fetch_news(recent_titles=None, recent_urls=None):
     """回傳 {'hw':str,'corp':str,'app':str} 三分類各自的新聞素材文字（一分類一次 LLM 呼叫架構）。
     每篇文章先分流到 hw/corp/app 桶（可同時進多桶），全文抓取名額三分類輪流分配，
@@ -1914,6 +1998,10 @@ def fetch_news(recent_titles=None, recent_urls=None):
         print(f"  ⚠ 漏斗統計收集失敗（fetch_news/after_dedup，不影響資料生成）：{e}")
     # 分類分流：一篇文章可同時進多桶，三桶都沒命中的進素材最少的桶
     buckets = route_snippets(unique)
+    # 12-23：半導體影響分級記錄（SEMI_SCORE_LOG）與重排（SEMI_PRESELECT，預設關＝原樣）
+    for _c in ('hw', 'corp', 'app'):
+        semi_log_entries('candidates', _c, buckets.get(_c, []))
+    buckets = rank_by_semi_impact(buckets)
     # 對高信號候選抓取完整內文取代薄摘要，三分類輪流分配名額（不再先到先贏）
     try:
         buckets = enrich_with_full_text(buckets, max_fetch=12)
@@ -7673,6 +7761,7 @@ if __name__ == '__main__':
                     RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
             except Exception as _fe:
                 print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
+            semi_log_entries('sent', cat, _funnel_sent)  # 12-23：送出條目分級（純記錄）
             result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
                                                       avoid_items=data.get('hw'))
             RUN_STATS.setdefault('retry', {})[cat] = _retry_st
@@ -7903,6 +7992,7 @@ if __name__ == '__main__':
             final[section] = tally
         RUN_STATS['final'] = final
         RUN_STATS['placeholders'] = placeholders
+        semi_log_final(data)  # 12-23：最終卡分級（純記錄）
         # 12-21：閘門短期黑名單寫檔（GATE_REJECT_FILTER=0 或 DRY_RUN 不寫）；失敗不影響主流程
         try:
             update_gate_rejected(news_by_cat)
