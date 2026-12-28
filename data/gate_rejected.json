@@ -3,26 +3,6 @@
  "days": 4,
  "records": [
   {
-   "date": "2026-12-25",
-   "url": "https://www.digitimes.com/news/a20261224PD225/tsmc-expansion-capacity-umc-taiwan.html",
-   "title": "Taiwan foundry utilization tops 90%, TSMC and UMC raise prices",
-   "card_title": "台灣代工利用率突破 90% 並同步提升晶圓價格",
-   "gate": "remove_cross_item_url_duplicates",
-   "reason": "removed",
-   "level": 2,
-   "length": 287
-  },
-  {
-   "date": "2026-12-25",
-   "url": "https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi",
-   "title": "CoreWeave plans 140MW data center in Ellisville, Mississippi",
-   "card_title": "CoreWeave 計畫在密西西比建置 140MW AI 資料中心，投資上限 61 億美元",
-   "gate": "title_echo_gate",
-   "reason": "內文只重講標題，沒有額外資訊",
-   "level": 1,
-   "length": 105
-  },
-  {
    "date": "2026-12-26",
    "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft",
    "title": "Copilot users must sign in to its new app by Dec. 31 – or else, warns Microsoft - ZDNET",
@@ -91,6 +71,36 @@
    "reason": "內文只重講標題，沒有額外資訊",
    "level": 1,
    "length": 195
+  },
+  {
+   "date": "2026-12-29",
+   "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+   "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling - The Guardian",
+   "card_title": "新加坡起訴 Megaspeed 涉嫌走私價值 1.6184 億美元 AI 伺服器",
+   "gate": "numeric_gate",
+   "reason": "標題數字無原文出處：1.6184 億",
+   "level": 2,
+   "length": 1285
+  },
+  {
+   "date": "2026-12-29",
+   "url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him",
+   "title": "Trump says he won’t sign AI chips export control bill but it will become law without him - PBS",
+   "card_title": "川普拒簽 AI 晶片出口管制法案，將於 1 月 1 日自動生效",
+   "gate": "dedup_and_freshness_check",
+   "reason": "兩篇皆在報導同一項美國晶片出口管制法案的簽署與生效",
+   "level": 2,
+   "length": 1201
+  },
+  {
+   "date": "2026-12-29",
+   "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators",
+   "title": "Google DeepMind launches two ML models to relieve power congestion for grid operators",
+   "card_title": "Google DeepMind 推出兩款緩解電網擁塞的機器學習模型",
+   "gate": "title_echo_gate",
+   "reason": "內文只重講標題，沒有額外資訊",
+   "level": 0,
+   "length": 134
   }
  ]
 }
