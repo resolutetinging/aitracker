@@ -19,7 +19,7 @@
     },
     {
       "label": "晶片層（Chips）",
-      "items": "Vera CPU · Rosa CPU · Blackwell Ultra GPU · Grace Blackwell · BlueField-4/5 · Kyber Galaxy（太空運算平台）"
+      "items": "Vera CPU · Rosa CPU · Blackwell Ultra GPU · Rubin GPU · Grace Blackwell · BlueField-4/5 · Kyber Galaxy（太空運算平台）"
     }
   ],
   "pyramid_sources": [
@@ -34,6 +34,10 @@
     {
       "label": "nvidianews.nvidia.com",
       "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+    },
+    {
+      "label": "developer.nvidia.com",
+      "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
     }
   ],
   "cases_live": [
@@ -113,8 +117,8 @@
   "roadmap": [
     {
       "name": "Vera Rubin 平台（R100/VR200）",
-      "desc": "Blackwell後繼平台，7顆晶片+5套機架系統+1台超級電腦整合方案，HBM4 22TB/s、6th-gen NVLink，TSMC 3nm量產爬坡中",
-      "status": "⚠️ 是否已正式出貨各方說法不一：官方稱剛發表；供應鏈消息稱7月已交付北美科技巨頭；另有新財經報導提及已出貨，但尚無官方確認。供應方式：12/10 黃仁勳向眾議院情報委員會表示，計畫對「區域雲端業者」改以 Nvidia 保有所有權的整機系統供應 Vera Rubin，並以 Fleet Intelligence 驗證 GPU 身分與位置、定期實地檢查；適用範圍與租賃條件尚未公布（https://www.techtarget.com/news/nvidia-to-retain-ownership-of-ai-systems-sold-to-regional-cloud-providers/877117/）",
+      "desc": "Blackwell後繼平台，7顆晶片+5套機架系統+1台超級電腦整合方案；Rubin GPU 每顆最高 288GB HBM4、記憶體頻寬最高 22TB/s，搭配 NVLink 6（規格出處：https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/）",
+      "status": "已出貨：NVIDIA 2026-11-17 財報新聞稿稱 Vera Rubin NVL72 已量產並開始出貨，機櫃已在 CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、Nebius 運行（https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm）。供應方式：12/10 黃仁勳向眾議院情報委員會表示，計畫對「區域雲端業者」改以 Nvidia 保有所有權的整機系統供應 Vera Rubin，並以 Fleet Intelligence 驗證 GPU 身分與位置、定期實地檢查；適用範圍與租賃條件尚未公布（https://www.techtarget.com/news/nvidia-to-retain-ownership-of-ai-systems-sold-to-regional-cloud-providers/877117/）",
       "src": "https://blogs.nvidia.com/blog/gtc-2026-news/"
     },
     {
