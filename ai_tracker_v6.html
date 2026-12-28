@@ -1126,7 +1126,7 @@ function nvLinkifyText(s){
     if(tail) p = p.slice(0, -tail.length);
     let label = p;
     try{ label = new URL(p).hostname; }catch(e){ /* 非標準網址就顯示原字串 */ }
-    return `<a href="${_arcEsc(p)}" target="_blank" rel="noopener">${_arcEsc(label)}</a>${_arcEsc(tail)}`;
+    return `<a href="${_arcEsc(p)}" target="_blank" rel="noopener noreferrer">${_arcEsc(label)}</a>${_arcEsc(tail)}`;
   }).join('');
 }
 function nvAllianceCard(a){
