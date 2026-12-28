@@ -328,6 +328,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .gloss-picker-opt{padding:6px 12px;font-size:12.5px;cursor:pointer;border-radius:5px;color:var(--text2);}
 .gloss-picker-opt:hover{background:var(--card2);}
 .gloss-card{position:relative;}
+.gloss-card.picker-open{z-index:50;}
 .gloss-cat-delete{margin-left:8px;font-size:11px;color:var(--muted2);cursor:pointer;padding:1px 5px;border-radius:4px;border:1px solid var(--border);}
 .gloss-cat-delete:hover{color:#884040;border-color:#884040;background:rgba(136,64,64,.07);}
 .gloss-add-row{display:flex;align-items:center;gap:8px;margin-bottom:18px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;}
@@ -752,7 +753,7 @@ const GLOSS_CATS = [
     terms:[
       {term:"HBM",full:"High Bandwidth Memory　高頻寬記憶體",def:"一種堆疊式 DRAM，透過矽穿孔（TSV）垂直連接多層記憶體晶片，提供遠超傳統 GDDR 的資料傳輸頻寬。目前主流為 HBM3E，下一代為 HBM4。三大供應商：SK Hynix（62%）、三星、Micron。",why:"📌 GPU 每秒需搬移數 TB 資料，HBM 是算力的「血管」，供應不足直接限制 GPU 出貨量。"},
       {term:"CoWoS",full:"Chip-on-Wafer-on-Substrate　晶片堆疊封裝",def:"TSMC 的先進封裝技術，將 GPU 邏輯晶片與 HBM 堆疊並排放在矽中介層上，實現 TB/s 等級頻寬。分為 CoWoS-S（矽中介層）與 CoWoS-L（LSI 橋接，用於超大晶片）兩種版本。",why:"📌 沒有 CoWoS，GPU + HBM 無法組成 AI 加速器。這是目前 AI 硬體最核心的生產瓶頸。"},
-      {term:"Reticle Limit",full:"光刻極限",def:"光刻機單次曝光能印製的最大晶片面積（約 858mm²）。NVIDIA Blackwell 系列晶片已超過此限制，迫使 TSMC 改用 CoWoS-L 技術拼接多個 chiplet。",why:"📌 說明為何 AI 晶片不能無限做大，也解釋了封裝技術從配角變主角的原因。"},
+      {term:"Reticle Limit",full:"光罩尺寸極限",def:"曝光機單次曝光能印製的最大晶片面積（約 858mm²）。NVIDIA Blackwell 系列晶片已超過此限制，迫使 TSMC 改用 CoWoS-L 技術拼接多個 chiplet。",why:"📌 說明為何 AI 晶片不能無限做大，也解釋了封裝技術從配角變主角的原因。"},
       {term:"TSV",full:"Through-Silicon Via　矽穿孔",def:"垂直穿透矽晶片的金屬導電通道，讓多層堆疊的記憶體晶片能彼此高速傳輸資料。HBM 的核心製造技術之一，也是 HBM 製造複雜度遠高於傳統 DRAM 的主因。",why:"📌 TSV 的製造良率和可靠性直接影響 HBM 產量，也是為何 HBM 每 GB 需消耗 3 倍 DDR5 晶圓的根本原因。"},
       {term:"CapEx",full:"Capital Expenditure　資本支出",def:"企業用於購置或升級固定資產（如伺服器、資料中心、GPU）的支出，區別於日常營運費用（Opex）。",why:"📌 {{CAPEX_TOTAL}}這是產業仍在擴張而非收縮的最強有力證據。"},
     ]
@@ -761,7 +762,7 @@ const GLOSS_CATS = [
     label:'AI Technique（AI 技術）',
     terms:[
       {term:"Agentic AI",full:"代理型人工智慧",def:"能自主規劃、決策並執行多步驟任務的 AI 系統，不需要人類逐步下達指令。與傳統 AI 助理（被動回應）最大差異在於「主動行動」與「自我糾錯」能力。",why:"📌 Agentic AI 是 AI 從「回答問題」到「完成工作」的轉型關鍵，也是 AI 能否真正替代人類工序的核心判斷維度。"},
-      {term:"Physical AI",full:"實體人工智慧",def:"AI 與機器人、自動駕駛等物理系統的結合。使用 VLA 模型讓機器人理解環境並做出適當動作，不再依賴預設規則。NVIDIA 的 Cosmos 平台透過合成數據訓練並部署此類系統。",why:"📌 Physical AI 代表 AI 從數字世界滲透到製造業、物流、汽車等實體經濟，是 AI 創造真實 GDP 的重要賽道。"},
+      {term:"Physical AI",full:"實體人工智慧",def:"AI 與機器人、自動駕駛等物理系統的結合。使用 VLA 模型讓機器人理解環境並做出適當動作，不再依賴預設規則。NVIDIA 的 Cosmos 平台透過合成資料訓練並部署此類系統。",why:"📌 Physical AI 代表 AI 從數字世界滲透到製造業、物流、汽車等實體經濟，是 AI 創造真實 GDP 的重要賽道。"},
       {term:"VLA 模型",full:"Vision-Language-Action Model　視覺語言動作模型",def:"能同時處理視覺輸入（攝影機畫面）、語言指令，並直接輸出機器人動作指令的多模態 AI 模型。NVIDIA Alpamayo 是代表性案例，專為自動駕駛設計。",why:"📌 VLA 是讓機器人從「執行規則」進化為「理解意圖」的關鍵技術，也是 Physical AI 落地的核心。"},
     ]
   }
@@ -2449,11 +2450,15 @@ function saveCatOverride(term, catKey) {
 }
 function togglePicker(id) {
   document.querySelectorAll('.gloss-cat-picker.open').forEach(p=>{ if(p.id!==id) p.classList.remove('open'); });
-  document.getElementById(id).classList.toggle('open');
+  const pk = document.getElementById(id);
+  pk.classList.toggle('open');
+  // 下拉開啟時整張卡提高層級，避免被後面的卡片蓋住
+  document.querySelectorAll('.gloss-card.picker-open').forEach(c=>{ if(!c.contains(pk) || !pk.classList.contains('open')) c.classList.remove('picker-open'); });
+  if (pk.classList.contains('open')) pk.closest('.gloss-card')?.classList.add('picker-open');
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('.gloss-card') && !e.target.closest('.gloss-add-row'))
-    document.querySelectorAll('.gloss-cat-picker.open').forEach(p=>p.classList.remove('open'));
+    { document.querySelectorAll('.gloss-cat-picker.open').forEach(p=>p.classList.remove('open')); document.querySelectorAll('.gloss-card.picker-open').forEach(c=>c.classList.remove('picker-open')); }
   // ↻ 刷新按鈕 — 事件委派（取代 inline onclick，確保觸發）
   const rb = e.target.closest('[data-regen]');
   if (rb) { e.stopPropagation(); regenerateUserTerm(rb.dataset.regen, rb); }
@@ -2532,8 +2537,9 @@ function renderGlossary(hist) {
   const sections = [...allCatData.filter(c => c.terms.length > 0)];
   if (uncategorized.length) sections.push({key:'_new', label:'新增術語 New Terms', terms: uncategorized, _extra:true});
 
-  function cardHtml(g) {
-    const ckey = (_own(overrides, g.term) && overrides[g.term]) || g.category || '';
+  function cardHtml(g, secKey) {
+    // 標籤一律取「卡片實際所在大分類」；基礎術語無 category 欄位，舊版用 override||g.category 會顯示成「分類」或與所在區不符
+    const ckey = (secKey && secKey !== '_new') ? secKey : ((_own(overrides, g.term) && overrides[g.term]) || g.category || '');
     const clabel = catDefs.find(c=>c.key===ckey)?.label || '分類';
     const pid = 'gp_' + (_pidSeq++);
     const safeTermAttr = _arcEsc(g.term);
@@ -2549,7 +2555,7 @@ function renderGlossary(hist) {
       <div class="gloss-cat-row">
         <div class="gloss-term">${_arcEsc(g.term)}${g._new?'<span class="new-badge">NEW</span>':''}${g._user?`<span class="user-badge" onclick="${_arcEsc('deleteUserTerm('+jsTermArg+')')}">自添 ✕</span>`:''}</div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <div style="position:relative;display:inline-block;z-index:1;">
+          <div style="position:relative;display:inline-block;">
             <span class="gloss-cat-badge" onclick="togglePicker('${pid}')">${_arcEsc(clabel)} ▾</span>
             <div class="gloss-cat-picker" id="${pid}">${opts}</div>
           </div>
@@ -2596,7 +2602,7 @@ function renderGlossary(hist) {
         ? `<span class="gloss-cat-delete" onclick="deleteCustomCat(${_arcEsc(JSON.stringify(String(sec.label)))})" title="刪除此分類">✕</span>` : '';
       return `
         <div class="gloss-cat-header">${_arcEsc(sec.label)}（${sec.terms.length}）${deleteBtn}</div>
-        <div class="gloss-grid">${sec.terms.map(cardHtml).join('')}</div>`;
+        <div class="gloss-grid">${sec.terms.map(t => cardHtml(t, sec.key)).join('')}</div>`;
     }).join('') +
     (uncategorized.length === 0 && sections.every(s=>s.terms.length>0) ? '' : '');
 }

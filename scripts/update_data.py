@@ -2591,6 +2591,7 @@ RULES:
 - glossary_new: required, 1-3 terms from today's news that readers may not know
 {SOURCE_FIDELITY_RULES}{person_name_rule_text()}
 {HEADLINE_ONLY_RULES}{DESC_ONLY_RULES}- All titles, body, impact, insight in Traditional Chinese (zh-TW)
+- glossary_new 的 term/full/def/why 一律繁體中文與台灣用語，禁用中國大陸用語：晶片（非芯片）、奈米（非納米）、資料（非數據，除非原文專指 data 的量化指標）、軟體（非軟件）、硬體（非硬件）、資訊（非信息）、網路（非網絡）、伺服器（非服務器）、記憶體（非內存）、頻寬（非帶寬）、品質（非質量）、預設（非默認）
 - weekly_summary: {weekly_rule}
 {no_repeat_str}
 {notes_ctx}{cross_block}"""
