@@ -1110,9 +1110,9 @@ function nvCaseCard(item, statusCls, statusText){
     ${item.timeline ? `<div class="nv-case-time">🕐 ${_arcEsc(item.timeline)}</div>` : ''}
     ${item.role_type ? `<div class="nv-case-scope">🧩 ${_arcEsc(item.role_type)}</div>` : ''}
     ${item.focus ? `<div class="nv-case-time">🎯 佈局重點：${_arcEsc(item.focus)}</div>` : ''}
-    ${statusText ? `<div class="nv-case-status ${statusCls}">${_arcEsc(statusText)}</div>` : ''}
-    ${item.note ? `<div class="nv-case-status warn">${_arcEsc(item.note)}</div>` : ''}
-    <div class="nv-case-desc">${_arcEsc(item.desc)}</div>
+    ${statusText ? `<div class="nv-case-status ${statusCls}">${nvLinkifyText(statusText)}</div>` : ''}
+    ${item.note ? `<div class="nv-case-status warn">${nvLinkifyText(item.note)}</div>` : ''}
+    <div class="nv-case-desc">${nvLinkifyText(item.desc)}</div>
     ${nvSrcLink(item.src)}
   </div>`;
 }
@@ -1122,9 +1122,11 @@ function nvCaseCard(item, statusCls, statusText){
 function nvLinkifyText(s){
   return String(s||'').split(/(https?:\/\/[^\s；，、。（）()<>"']+)/i).map((p,i)=>{
     if(i%2===0) return _arcEsc(p);
+    const tail = (p.match(/[.,;:!?]+$/)||[''])[0];
+    if(tail) p = p.slice(0, -tail.length);
     let label = p;
     try{ label = new URL(p).hostname; }catch(e){ /* 非標準網址就顯示原字串 */ }
-    return `<a href="${_arcEsc(p)}" target="_blank" rel="noopener">${_arcEsc(label)}</a>`;
+    return `<a href="${_arcEsc(p)}" target="_blank" rel="noopener">${_arcEsc(label)}</a>${_arcEsc(tail)}`;
   }).join('');
 }
 function nvAllianceCard(a){
