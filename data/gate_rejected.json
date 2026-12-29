@@ -3,56 +3,6 @@
  "days": 4,
  "records": [
   {
-   "date": "2026-12-26",
-   "url": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft",
-   "title": "Copilot users must sign in to its new app by Dec. 31 – or else, warns Microsoft - ZDNET",
-   "card_title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
-   "gate": "remove_repeated_stories",
-   "reason": "removed",
-   "level": 2,
-   "length": 1194
-  },
-  {
-   "date": "2026-12-26",
-   "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
-   "title": "Trump will sign sweeping export controls bill despite reservations - NBC News",
-   "card_title": "川普將簽署新晶片出口管制法案 影響美國 AI 晶片供應鏈",
-   "gate": "remove_cross_item_url_duplicates",
-   "reason": "removed",
-   "level": 2,
-   "length": 1269
-  },
-  {
-   "date": "2026-12-26",
-   "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
-   "title": "Nvidia AI chips hit glut in the wake of fresh US government restrictions",
-   "card_title": "美國新限制致 Nvidia AI 晶片供過於求　經銷商庫存激增",
-   "gate": "dedup_and_freshness_check",
-   "reason": "兩篇皆在說美國近期通過的晶片出口管制法案對 Nvidia AI 晶片的市場衝擊，屬同一事件",
-   "level": 2,
-   "length": 2782
-  },
-  {
-   "date": "2026-12-26",
-   "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report",
-   "title": "Megaspeed to face criminal charges in Singapore - report",
-   "card_title": "Megaspeed 因非法向中國供應 Nvidia GPU 於新加坡面臨刑事指控",
-   "gate": "title_echo_gate",
-   "reason": "內文只重講標題，沒有額外資訊",
-   "level": 1,
-   "length": 125
-  },
-  {
-   "date": "2026-12-26",
-   "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update",
-   "title": "I tried Google Home’s big December update – now Gemini gets to the point - ZDNET",
-   "card_title": "Google Home 12 月更新強化 Gemini for Home",
-   "gate": "title_echo_gate",
-   "reason": "內文只重講標題，沒有額外資訊",
-   "level": 2,
-   "length": 1275
-  },
-  {
    "date": "2026-12-27",
    "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
    "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
@@ -101,6 +51,16 @@
    "reason": "內文只重講標題，沒有額外資訊",
    "level": 0,
    "length": 134
+  },
+  {
+   "date": "2026-12-30",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+   "title": "Claude’s office suite is a logical step toward workplace slopification",
+   "card_title": "Claude 推出內嵌式文件協作套件",
+   "gate": "llm_fact_check",
+   "reason": "drop：原文僅為作者評論，未提及 Anthropic 在 The Verge 報導或正式推出名為 Claude Docs 的內嵌式文件協作套件，卡片內容缺乏原文支撐，無法僅靠原文修正。",
+   "level": 2,
+   "length": 1386
   }
  ]
 }

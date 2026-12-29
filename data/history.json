@@ -1,5 +1,141 @@
 [
   {
+    "date": "2026-12-30",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Moore Threads 公布 100,000 顆 GPU 叢集設計，採用本土供應鏈",
+        "layer": "capacity",
+        "body": "Moore Threads 於 12 月 29 日揭露其 S6000 GPU 及可擴展至 100,000 顆 GPU 的叢集規劃。該方案全部使用中國本地供應鏈，以因應美國對 Nvidia 產品的出口管制。Moore Threads 表示新產品尚未產生營收，仍處於開發階段。",
+        "impact": "此舉將提升中國本土晶圓代工與 OSAT 的需求，短期內可能使相關廠商產能利用率上升 (↑)。",
+        "rating": "core",
+        "insight": "投資本土晶圓代工與 OSAT 可受惠於中國 AI 叢集需求的快速擴張。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261229VL218/moore-threads-design-gpu-revenue-training.html",
+        "chain": [
+          {
+            "label": "Moore Threads GPU 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "本土供應鏈需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "美國 AI 供應鏈已轉移至台灣、墨西哥與東南亞",
+        "layer": "geography",
+        "body": "根據美國人口普查局於 12 月 8 日公布、涵蓋至十月的貿易資料，顯示美國 AI 硬體主要來自台灣、墨西哥與東南亞，而非中國。",
+        "impact": "美國 AI 硬體供應來源由中國轉移至台灣、墨西哥與東南亞，導致上游晶圓代工與組裝產能需求 ↑，下游美國 AI 企業的零件取得成本與交期可能 ↓，同時相關區域的物流與測試服務需求亦會相應提升。",
+        "rating": "opp",
+        "insight": "投資人可關注台灣、墨西哥及東南亞的晶圓代工與組裝廠商，因其受惠於美國 AI 硬體需求的重新配置。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261229VL208/usa-chips-supply-chain-asia-mexico-taiwan.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "新加坡起訴 Megaspeed 國際共謀轉移 576 台 Nvidia 伺服器",
+        "layer": "policy & regulation",
+        "body": "新加坡檢方指控雲端服務供應商 Megaspeed International 與 Aperia International 合謀，將 576 台內含 Nvidia 晶片的伺服器轉移至 Superphi。此案揭露 AI 硬體在國際供應鏈中的追蹤漏洞。檢方稱此行為涉及違法運輸先進 AI 硬體。",
+        "impact": "下游雲端服務業者為避免法律風險，可能減少採購未經驗證的 Nvidia 伺服器，導致 Nvidia 伺服器需求短期 ↓。",
+        "rating": "opp",
+        "insight": "投資者應關注 AI 硬體出口合規風險，相關供應鏈公司可能因審查升級而出現成本波動。",
+        "source_label": "Datacenter Knowledge",
+        "source": "https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case",
+        "chain": [
+          {
+            "label": "Megaspeed 伺服器出貨↓",
+            "type": "down"
+          },
+          {
+            "label": "Nvidia 供應鏈風險↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "川普警告晶片出口法案或使台灣攻擊不可避免",
+        "layer": "policy & regulation",
+        "body": "據 TechCrunch 報導，前總統川普向共和黨議員傳遞訊息，稱新提案的晶片出口管制可能導致台海衝突升級至第三次世界大戰。此警告暗示美國的晶片出口限制將影響全球半導體供應鏈布局。",
+        "impact": "若美國實施更嚴格的晶片出口管制，可能迫使台灣的半導體廠商尋求其他市場或供應鏈夥伴，導致出口量 ↓；同時全球半導體供應鏈布局可能因政治風險 ↑ 而出現重新配置，供應不確定性增加。",
+        "rating": "opp",
+        "insight": "需留意美國晶片出口政策變動對台灣半導體產業的影響，因其可能改變產業鏈的風險與機會分布。",
+        "source_label": "TechCrunch",
+        "source": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "今日無相關應用新聞",
+        "layer": "",
+        "body": "今日無相關應用新聞。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "GPU叢集",
+        "full": "Graphics Processing Unit 叢集",
+        "def": "將大量 GPU 組合成一個大型運算平台，用於高效能 AI 訓練與推論。",
+        "why": "叢集規模直接影響對晶圓、記憶體與封測服務的需求量。",
+        "category": "hardware"
+      },
+      {
+        "term": "出口管制",
+        "full": "出口管制政策",
+        "def": "政府對特定技術或產品的跨境銷售設定限制，以保護國家安全或外交利益。",
+        "why": "出口管制會迫使企業改變供應鏈布局，影響上下游產能分配。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI供應鏈地理重組",
+        "full": "人工智慧硬體供應鏈的地理重組",
+        "def": "因政策或市場因素，AI 相關硬體的採購與製造從原有地區轉移至其他區域。",
+        "why": "重組會改變各區域的產能需求與投資方向，影響長期產業結構。",
+        "category": "role"
+      },
+      {
+        "term": "伺服器",
+        "full": "伺服器（Server）",
+        "def": "提供計算、儲存與網路服務的硬體設備，常用於資料中心與雲端運算平台。",
+        "why": "本日新聞涉及 576 台內含 Nvidia 晶片的伺服器轉移，顯示 AI 硬體在供應鏈中的重要性。",
+        "category": "hardware"
+      },
+      {
+        "term": "元資料",
+        "full": "元資料（Metadata）",
+        "def": "描述資料特性的資訊，如檔案建立時間、使用者設定或系統配置等。",
+        "why": "Anthropic 被指收集使用者元資料，說明 AI 軟體在資料隱私方面的風險。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "AI 晶片",
+        "full": "AI 晶片（AI Chip）",
+        "def": "專為人工智慧運算優化的晶片，具備高效能矩陣運算單元與低功耗特性。",
+        "why": "TSMC 被視為 AI 晶片關鍵製造商，供應鏈變動直接影響 AI 應用的硬體基礎。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "Claude Docs",
+        "full": "Claude Docs（Claude 文件套件）",
+        "def": "Anthropic 於 2024 年推出的 AI 整合文件編輯與協作平台，使用者可在 Claude 聊天介面內直接建立、編輯與分享文件。",
+        "why": "此產品將 AI 對話與辦公自動化結合，可能改變企業文件處理流程，影響雲端運算與硬體需求。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-29",
     "is_sunday": false,
     "hw": [
@@ -881,209 +1017,6 @@
         "full": "結合可穿戴硬體與持續雲端 AI 服務的裝置",
         "def": "一種佩戴於頸部的裝置，透過雲端 AI 提供個人化對話與資訊服務，通常包含微處理器、電池與無線通訊模組。",
         "why": "高價位的 AI 可穿戴產品將推動高階硬體供應鏈的需求。",
-        "category": "hardware"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-23",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "三星取得Cubixel全息檢測系統 用於HBM量產線",
-        "layer": "hw",
-        "body": "三星電子已收到與韓國設備製造商Cubixel共同開發的全息檢測系統。該系統採用飛行式掃描全息技術（FSH），將部署於HBM封裝的量產線。此設備旨在提升高頻寬記憶體（HBM）封裝的良率與檢測精度。",
-        "impact": "三星在HBM封裝量產線導入Cubixel的全息檢測系統，預計可提升檢測精度與良率，進而↑上游晶圓供應商的出貨需求，同時↓下游客戶因良率提升而降低不良品返修成本。",
-        "rating": "opp",
-        "insight": "全息檢測系統將加速HBM產能擴張，提升供應鏈穩定性。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261222VL229/samsung-inspection-hbm-equipment-production.html",
-        "chain": [
-          {
-            "label": "Samsung HBM 檢測良率↑",
-            "type": "up"
-          },
-          {
-            "label": "Cubixel 全息檢測系統部署↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "Intel獲中國雲巨頭約220億美元AI GPU訂單",
-        "layer": "hw",
-        "body": "據報導，Intel在Crescent Island平台上獲得來自阿里巴巴、字節跳動與騰訊等中國雲服務商的AI加速器訂單，總金額最高可達220億美元。這些訂單涉及超過兩百萬顆AI GPU。Intel將在該平台提供自家製造的AI晶片。",
-        "impact": "Intel獲得中國雲服務商的大量AI GPU訂單，若訂單如報導所示落實，將↑對AI晶片製造的產能需求，帶動上游晶圓與封裝廠的出貨，同時↓中國雲服務商對外購GPU的依賴度。",
-        "rating": "core",
-        "insight": "大額AI GPU訂單將推動Intel在先進製程的產能擴張，改變中國AI硬體供應格局。",
-        "source_label": "Tom's Hardware",
-        "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
-        "chain": [
-          {
-            "label": "Intel AI GPU 訂單額↑",
-            "type": "up"
-          },
-          {
-            "label": "Alibaba AI 計算需求↑",
-            "type": "up"
-          },
-          {
-            "label": "ByteDance AI 服務擴張↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "美國國會通過法案加嚴先進晶片與智慧技術對華出口管制",
-        "layer": "hw",
-        "body": "美國國會已通過廣泛立法，進一步收緊對先進晶片與人工智慧技術的出口管制，針對包括 Nvidia、東京電子與 ASML 等公司，因擔憂中國仍取得 Nvidia 最先進產品而加強限制。",
-        "impact": "美國加嚴先進晶片與AI技術出口管制，若對Nvidia、東京電子與ASML等公司實施限制，可能↓這些公司的對華出貨量，進而↑中國本土或替代供應鏈的研發與採購需求。",
-        "rating": "core",
-        "insight": "投資人應留意 Nvidia 受限的中國市場銷售可能拖累相關設備供應商與代工廠的需求。",
-        "source_label": "asia.nikkei.com",
-        "source": "https://asia.nikkei.com/politics/international-relations/us-congress-passes-sweeping-controls-on-chip-exports-to-china",
-        "chain": [
-          {
-            "label": "Nvidia 晶片出口↓",
-            "type": "down"
-          },
-          {
-            "label": "東京電子 設備需求↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "意大利監管機構調查Google與Microsoft訂閱條款變更",
-        "layer": "policy",
-        "body": "意大利競爭管理局（AGCM）本週宣布正調查Google的Gemini AI服務與Microsoft的Xbox Game Pass訂閱，懷疑兩家公司在變更使用量限制與計算方式時未充分告知消費者，且未提供取消或維持原條款的選項。Google於5月的I/O大會說明，使用量將依使用者請求所需的計算資源而非提交的提示數量計算，且使用上限每五小時刷新，直至達到每週上限；Microsoft則因在Xbox Cloud Gaming上設定計時器而受檢視。",
-        "impact": "若調查導致服務條款須調整，可能降低企業與消費者對雲端AI運算與雲端遊戲的需求，進而使相關資料中心與GPU供應鏈需求下降，預期硬體採購量↓。",
-        "rating": "core",
-        "insight": "投資者應關注雲端AI與雲端遊戲相關硬體供應鏈的需求變化，因監管壓力可能抑制成長。",
-        "source_label": "The Register",
-        "source": "https://www.theregister.com/saas/2026/12/22/italy-probes-google-and-microsoft-over-moving-subscription-goalposts/5318161",
-        "chain": [
-          {
-            "label": "Google Gemini 計算資源需求↓",
-            "type": "down"
-          },
-          {
-            "label": "Microsoft Xbox Cloud Gaming 需求↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "自訂AI晶片預計2027年首次超越AI GPU銷量",
-        "layer": "ai_technique",
-        "body": "報告指出，預計2027年自訂AI晶片的銷量將首次超過AI GPU，Google的TPU與Nvidia的HBM供應將共同占全球HBM供應的71.9%。此趨勢顯示大型平台正加速自研AI晶片以降低對第三方GPU的依賴。",
-        "impact": "報告預測2027年自訂AI晶片銷量將首次超過AI GPU，若趨勢持續，將↑大型平台對自研晶片的需求，↓對Nvidia GPU的依賴，同時↑相關晶圓與HBM供應鏈的出貨量。",
-        "rating": "core",
-        "insight": "自訂AI晶片的崛起將重新分配HBM市場份額，利好供應商同時挑戰傳統GPU廠商。",
-        "source_label": "Tom's Hardware",
-        "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/google-tpus-will-close-in-on-nvidias-hbm-share-for-ai-accelerators-next-year-report-claims-the-two-companies-will-consume-71-9-percent-of-global-hbm-supply-in-2027",
-        "chain": [
-          {
-            "label": "Google TPU 市占率↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia HBM 需求↑",
-            "type": "up"
-          },
-          {
-            "label": "自訂 AI 晶片 銷量預測↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "app": [
-      {
-        "title": "Meta 推出 Muse Network 讓個人 AI 代理人互相協作",
-        "layer": "AI 服務",
-        "body": "Meta 推出 Muse Network，讓使用者的個人 AI 代理人共同工作",
-        "impact": "Meta推出Muse Network讓個人AI代理人協作，若平台獲得廣泛使用，可能↑對AI運算資源與相關雲端服務的需求，進而↑上游算力供應商的出貨，同時↓傳統單一AI服務提供者的市場佔有率。",
-        "rating": "opp",
-        "insight": "Meta 的跨代理協作功能將推動社交 AI 服務的商業化，提升對雲端算力的需求。",
-        "source_label": "Engadget",
-        "source": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
-        "chain": [
-          {
-            "label": "Meta Muse Network 代理人互動↑",
-            "type": "up"
-          },
-          {
-            "label": "使用者協作效率↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "AI 代理人協助打擊詐騙 可同時管理上萬名受害者",
-        "layer": "安全防護",
-        "body": "詐騙防治者使用 AI 代理人來打擊線上詐騙",
-        "impact": "AI 代理人協助詐騙防治者自動化篩選與回應，可提升受害者支援效率，預期上游的客服與技術資源需求會 ↓，而下游受害者獲得即時協助的機會會 ↑，有助於減少詐騙案件的擴散。",
-        "rating": "opp",
-        "insight": "AI 代理人在詐騙防護的規模化應用將顯著拉高算力與雲端資源需求。",
-        "source_label": "AP News",
-        "source": "https://apnews.com/projects/ai-scam-personas/",
-        "chain": [
-          {
-            "label": "AI 代理人 詐騙攔截效率↑",
-            "type": "up"
-          },
-          {
-            "label": "受害者管理規模↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "Crescent Island",
-        "full": "Intel AI 加速器平台",
-        "def": "Intel 針對人工智慧工作負載推出的硬體平台，整合自家製造的AI晶片與軟體堆疊。",
-        "why": "平台獲得大額中國雲端訂單，顯示其在全球AI硬體市場的競爭力。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI晶片出口管制",
-        "full": "美國限制先進AI晶片出口的法規",
-        "def": "美國新通過的法規要求晶片製造商追蹤並限制最先進AI晶片的出口，以防止技術流向受限制國家。",
-        "why": "此規範將改變全球AI晶片供應鏈，迫使受影響國家尋找替代供應或自行研發。",
-        "category": "policy"
-      },
-      {
-        "term": "自訂AI晶片",
-        "full": "由大型平台自行設計的人工智慧加速器",
-        "def": "如Google的TPU等，由平台公司自行開發的AI專用晶片，旨在提升效能並降低對第三方GPU的依賴。",
-        "why": "自訂晶片的崛起將重新分配市場份額，影響HBM需求與傳統GPU供應商的競爭力。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Muse Network",
-        "full": "Meta 的跨代理人協作平台",
-        "def": "一項讓使用者的個人 AI 代理人能與受信任對象的代理人互相溝通、共同完成任務的服務。",
-        "why": "提升社交 AI 的實用性與使用者黏著度。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI 代理人",
-        "full": "人工智慧驅動的自動化程式",
-        "def": "可在不間斷的情況下執行特定任務，如詐騙偵測或資訊搜尋，並可大量複製以擴大作業規模。",
-        "why": "在安全防護與客服等領域提供高效、低成本的自動化解決方案。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Edge AI",
-        "full": "在終端設備上執行的人工智慧運算",
-        "def": "將 AI 推理與分析直接部署於醫療影像設備、監測裝置等邊緣硬體，減少雲端傳輸延遲。",
-        "why": "支援即時醫療診斷與遠端監測，推動相關硬體與晶片需求。",
         "category": "hardware"
       }
     ],
