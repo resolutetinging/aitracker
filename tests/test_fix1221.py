@@ -202,8 +202,11 @@ class TestGateRejected(unittest.TestCase):
 
     def test_repo_initial_file_valid(self):
         p = os.path.join(HERE, '..', 'data', 'gate_rejected.json')
+        # 12-29：上線後排程每晚會寫入紀錄，改驗「格式有效」（records 為陣列且每筆通過 _gr_valid），不再要求為空
         with open(p, encoding='utf-8') as f:
-            self.assertEqual(json.load(f)['records'], [])
+            recs = json.load(f)['records']
+        self.assertIsInstance(recs, list)
+        self.assertTrue(all(ud._gr_valid(r) for r in recs))
 
     def test_workflow_commits_new_file(self):
         p = os.path.join(HERE, '..', '.github', 'workflows', 'daily-update.yml')

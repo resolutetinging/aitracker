@@ -161,6 +161,30 @@ if os.environ.get('COMPARE_GATE', '').strip() == '0':
 TITLE_ECHO_GATE = True
 if os.environ.get('TITLE_ECHO_GATE', '').strip() == '0':
     TITLE_ECHO_GATE = False
+# 12-29 標題複述「依原文重寫」TITLE_ECHO_REWRITE：被 title_echo 判刪、但素材是全文（level 2）且素材全文（含標題與描述）>= 800 字的卡，
+#    先依原文重寫 body 一次（每卡最多 1 次、每晚最多 TE_REWRITE_MAX 張），重寫後須再過 title_echo 與數字／實體／未來日期閘門
+#    才保留（impact／insight 仍空的 core／opp 卡交給後面的 analysis_fill）；素材全文（含標題與描述）短於 800 字、失敗、查核未過、仍複述 → 照舊刪除。
+#    由來：12-23 BBC（素材 1243 字）、12-26 ZDNet（1275 字）素材充足卻被誤刪（card_audit_1229）。
+#    回復：環境變數 TITLE_ECHO_REWRITE=0（完全回到舊行為）。
+TITLE_ECHO_REWRITE = os.environ.get('TITLE_ECHO_REWRITE', '').strip() != '0'
+TE_REWRITE_MIN_CHARS = 800
+# 12-29 M1：重寫計數與紀錄存模組層級（整晚累積），post_gate_retry 還原 RUN_STATS 快照時不會被吃掉；
+#    每次 drop_title_echo_cards 結束與補抓輪還原後，都把它掛回 RUN_STATS['title_echo_gate']['rewrite']。
+_TE_RW = {}
+def _te_rw_reset():
+    _TE_RW.clear()
+    _TE_RW.update({'tried': 0, 'saved': 0, 'failed': 0, 'skipped_cap': 0, 'fact_checked': 0, 'fact_rejected': 0,
+                   'saved_titles': [], 'fail_reasons': []})
+_te_rw_reset()
+def _te_rw_attach():
+    """把整晚累積的重寫紀錄掛回 RUN_STATS（補抓輪還原快照後呼叫）；本晚完全沒用到重寫就不掛。"""
+    try:
+        if _TE_RW.get('tried') or _TE_RW.get('skipped_cap'):
+            RUN_STATS.setdefault('title_echo_gate', {'runs': 0, 'removed': 0, 'items': []})['rewrite'] = _TE_RW
+    except Exception:
+        pass
+TE_REWRITE_MAX = 4
+TE_REWRITE_SRC_CAP = 3500       # 送進 prompt 的原文字數上限（TPM 保護）
 # 12-07 補寫分析 ANALYSIS_FILL（流程最後、背景補充之前）：每張上線的 core／opp 卡「供應鏈影響分析 impact」
 #    與「注意方向 insight」是硬需求。被 11-16 起的防造假清空規則（headline_only／desc_only／LLM 查核／模板清除）
 #    清掉欄位的卡，整批請 LLM 只根據卡片自己的 title＋body 補寫；程式閘門不合格、漏答、Groq 失敗 → 該卡移除。
@@ -1881,6 +1905,106 @@ def filter_recent(snippets, recent_titles, recent_urls=None):
     return filtered
 
 
+# ── 12-23 半導體影響選卡 階段 0／1（規劃書 aitracker-semi-impact-plan-1221.md）──────────────
+# SIS＝純程式關鍵字規則（scripts/semi_impact.py），不呼叫 LLM、不讀 impact／insight。
+# SEMI_SCORE_LOG（預設開）：候選、送出條目、最終卡的分級計數＋明細寫進 run_stats.semi_impact，只記錄不影響選材。
+# SEMI_PRESELECT（預設關，DRY_RUN 驗收後才改開）：route_snippets 之後、enrich_with_full_text 之前，
+#   依 SIS 重排 hw／corp 桶（A→B→讓位→C，同級維持原順序；原本的分層／來源分級成為同級內次序），
+#   讓全文名額與裝箱先給 A；加歸屬規則（供給／技術／出口管制歸 hw，需求／產業結構歸 corp）。app 桶不動。
+#   只排序、不刪除：C 排最後，預算有剩照樣會送。關閉時 buckets 原樣不動，輸出與改動前相同。
+# 回復：SEMI_PRESELECT=0；SEMI_SCORE_LOG=0 連記錄都關。任何例外都退回原排序，不中斷管線。
+SEMI_SCORE_LOG = os.environ.get('SEMI_SCORE_LOG', '').strip() != '0'
+SEMI_PRESELECT = os.environ.get('SEMI_PRESELECT', '').strip() == '1'
+SEMI_DETAIL_MAX = 20
+try:
+    import semi_impact as _semi
+except Exception as _semi_err:  # 模組缺失時兩個開關都視為關閉
+    print(f"  ⚠ semi_impact 載入失敗，半導體影響記錄／重排停用：{_semi_err}")
+    _semi = None
+
+
+def _semi_stats():
+    return RUN_STATS.setdefault('semi_impact', {'version': 'sis-v0', 'preselect': bool(SEMI_PRESELECT)})
+
+
+def semi_log_entries(stage, cat, entries):
+    """記錄某一段（candidates／sent）某分類的條目分級計數；sent 的 hw／corp 另記明細。純記錄。"""
+    if not (SEMI_SCORE_LOG and _semi):
+        return
+    try:
+        st = _semi_stats()
+        cnt = {'A': 0, 'B': 0, 'C': 0}
+        # 明細只記 sent 的 hw／corp（重排只作用在這兩桶），每分類前 SEMI_DETAIL_MAX 筆
+        det = (st.setdefault('sent_detail', {}).setdefault(cat, [])
+               if stage == 'sent' and cat in ('hw', 'corp') else None)
+        for e in entries or []:
+            s, b, main = _semi.grade(_semi.candidate_text(e))
+            cnt[b] += 1
+            if det is not None and len(det) < SEMI_DETAIL_MAX:
+                det.append({'band': b, 'score': s, 'type': main, 'title': _entry_title(e)[:90]})
+        st.setdefault(stage, {})[cat] = cnt
+    except Exception as e:
+        print(f"  ⚠ semi_impact 記錄失敗（{stage}/{cat}，不影響資料生成）：{e}")
+
+
+def semi_log_final(data):
+    """最終卡（title＋body）分級計數＋前 SEMI_DETAIL_MAX 筆明細；佔位卡不計、noise 計入但另標。純記錄。"""
+    if not (SEMI_SCORE_LOG and _semi):
+        return
+    try:
+        st = _semi_stats()
+        fin, det = {}, []
+        for sec in ('hw', 'corp', 'app'):
+            cnt = {'A': 0, 'B': 0, 'C': 0, 'noise': 0}
+            for it in data.get(sec, []) or []:
+                if not isinstance(it, dict) or _is_placeholder(it):
+                    continue
+                s, b, main = _semi.grade(_semi.card_text(it))
+                if it.get('rating') == 'noise':
+                    cnt['noise'] += 1
+                else:
+                    cnt[b] += 1
+                if len(det) < SEMI_DETAIL_MAX:
+                    det.append({'cat': sec, 'rating': it.get('rating'), 'band': b, 'score': s, 'type': main,
+                                'title': (it.get('title') or '')[:60]})
+            fin[sec] = cnt
+        st['final'] = fin
+        st['final_detail'] = det
+    except Exception as e:
+        print(f"  ⚠ semi_impact 記錄失敗（final，不影響資料生成）：{e}")
+
+
+def _trust_of(url):
+    """12-29 ①：來源網域可信度（True／False／None）。直接用 deepen_thin_cards 的 _source_authoritative，
+    選材排序、補抓過濾與補深刪卡是同一把尺；例外回 None（無法判定）。"""
+    try:
+        return _source_authoritative(url)
+    except Exception:
+        return None
+
+
+def rank_by_semi_impact(buckets, base_order=None, stage='pre'):
+    """SEMI_PRESELECT 開啟時依 SIS 重排 hw／corp 桶（見上方註解）；關閉或失敗時原樣回傳同一個物件。
+    12-29（使用者同意）：①先依來源可信度分組（可信 → 無法判定 → 不可信，_trust_of 與補深同一把尺）；
+    ③SIS 只對 hw 當硬排序，corp 組內 SIS 排序與原排序交錯（保留原排序名額）。
+    stage：'pre'＝全文抓取前（決定全文名額）、'post'＝全文抓取後（全文條目改用標題＋內文開頭評分）。"""
+    if not (SEMI_PRESELECT and _semi):
+        return buckets
+    try:
+        new, rst = _semi.rank_buckets(buckets, cats=('hw', 'corp'), trust=_trust_of,
+                                      hard_cats=('hw',), base_order=base_order)
+        if SEMI_SCORE_LOG:
+            st = _semi_stats()
+            if stage == 'pre':
+                st['yielded'] = rst.get('yielded', {})
+            st.setdefault('trust', {})[stage] = rst.get('trust', {})
+        print(f"  → 半導體影響重排 hw／corp（{stage}；讓位 {rst.get('yielded', {})}；可信度 {rst.get('trust', {})}）")
+        return new
+    except Exception as e:
+        print(f"  ⚠ 半導體影響重排失敗（維持原排序）：{e}")
+        return buckets
+
+
 def fetch_news(recent_titles=None, recent_urls=None):
     """回傳 {'hw':str,'corp':str,'app':str} 三分類各自的新聞素材文字（一分類一次 LLM 呼叫架構）。
     每篇文章先分流到 hw/corp/app 桶（可同時進多桶），全文抓取名額三分類輪流分配，
@@ -1914,6 +2038,16 @@ def fetch_news(recent_titles=None, recent_urls=None):
         print(f"  ⚠ 漏斗統計收集失敗（fetch_news/after_dedup，不影響資料生成）：{e}")
     # 分類分流：一篇文章可同時進多桶，三桶都沒命中的進素材最少的桶
     buckets = route_snippets(unique)
+    # 12-23：半導體影響分級記錄（SEMI_SCORE_LOG）與重排（SEMI_PRESELECT，預設關＝原樣）
+    for _c in ('hw', 'corp', 'app'):
+        semi_log_entries('candidates', _c, buckets.get(_c, []))
+    _base_order = None
+    if SEMI_PRESELECT and _semi:
+        try:  # 12-29：記下路由後的原排序，全文抓取後第二次重排時 corp 的「原排序名額」以此為準
+            _base_order = {c: _semi.order_index(buckets.get(c, [])) for c in ('hw', 'corp')}
+        except Exception:
+            _base_order = None
+    buckets = rank_by_semi_impact(buckets)
     # 對高信號候選抓取完整內文取代薄摘要，三分類輪流分配名額（不再先到先贏）
     try:
         buckets = enrich_with_full_text(buckets, max_fetch=12)
@@ -1926,6 +2060,10 @@ def fetch_news(recent_titles=None, recent_urls=None):
             buckets = filter_gate_rejected(buckets, load_gate_rejected())
         except Exception as e:
             print(f"  ⚠ 閘門黑名單過濾失敗（略過，不過濾）：{e}")
+    # 12-29：全文抓取後再排一次（全文條目改用標題＋內文開頭評分、GN 解碼後網域可判定）；
+    # base_order 只在 hw／corp 各自生效，任何例外維持原順序
+    if SEMI_PRESELECT and _semi:
+        buckets = rank_by_semi_impact(buckets, base_order=_base_order, stage='post')
     return {cat: "\n\n".join(buckets[cat]) for cat in ['hw', 'corp', 'app']}
 
 
@@ -2330,28 +2468,41 @@ def _fit_news_context(news_context, category, budget, sent_out=None):
     def _fits(e):
         return total + len(e) + (2 if chosen else 0) <= budget
 
-    for e in entries:
-        if _FULLTEXT_ENTRY_PAT.search(e):
-            t = _trim_fulltext_entry(e, full_chars)
-            if full_used + len(t) <= full_cap and _fits(t):
+    # 12-29 ①：SEMI_PRESELECT 開啟時 hw／corp 依來源可信度分組裝箱（可信 → 無法判定 → 不可信），
+    # 組內沿用原本「全文 → 摘要 → 延後的全文」三段；不可信的全文不再因「全文優先」排到可信摘要前面。
+    # 關閉時只有一組＝舊行為。可信度用 _trust_of（與 deepen_thin_cards 同一把尺）。
+    if SEMI_PRESELECT and _semi and category in ('hw', 'corp'):
+        _grp = {0: [], 1: [], 2: []}
+        for e in entries:
+            _ok = _trust_of(_entry_url(e))
+            _grp[0 if _ok is True else (2 if _ok is False else 1)].append(e)
+        groups = [_grp[0], _grp[1], _grp[2]]
+    else:
+        groups = [entries]
+    for g_entries in groups:
+        deferred = []
+        for e in g_entries:
+            if _FULLTEXT_ENTRY_PAT.search(e):
+                t = _trim_fulltext_entry(e, full_chars)
+                if full_used + len(t) <= full_cap and _fits(t):
+                    total += len(t) + (2 if chosen else 0)
+                    full_used += len(t)
+                    chosen.append((t, True))
+                    chosen_orig.append(e)
+                else:
+                    deferred.append((t, e))
+        for e in g_entries:
+            if _FULLTEXT_ENTRY_PAT.search(e):
+                continue
+            if _fits(e):
+                total += len(e) + (2 if chosen else 0)
+                chosen.append((e, False))
+                chosen_orig.append(e)
+        for t, e in deferred:
+            if _fits(t):
                 total += len(t) + (2 if chosen else 0)
-                full_used += len(t)
                 chosen.append((t, True))
                 chosen_orig.append(e)
-            else:
-                deferred.append((t, e))
-    for e in entries:
-        if _FULLTEXT_ENTRY_PAT.search(e):
-            continue
-        if _fits(e):
-            total += len(e) + (2 if chosen else 0)
-            chosen.append((e, False))
-            chosen_orig.append(e)
-    for t, e in deferred:
-        if _fits(t):
-            total += len(t) + (2 if chosen else 0)
-            chosen.append((t, True))
-            chosen_orig.append(e)
     if sent_out is not None:
         sent_out.extend(chosen_orig)
     text = '\n\n'.join(e for e, _ in chosen)
@@ -2420,6 +2571,224 @@ def retry_bucket_if_empty(cat, result, news_context, recent_titles, avoid_items=
                 RUN_STATS.setdefault('news_context', {})[cat] = saved
         except Exception:
             pass
+
+
+# ── 12-29 ②④：閘門後補抓、送出候選／LLM 回傳記錄（使用者 12-29 同意；規劃見 semi_card_drop_1229 調查）──
+# POST_GATE_RETRY（預設開）：補抓從「LLM 剛回傳、閘門前、只 hw／app」改到「所有生成後閘門跑完之後、三桶都適用（含 corp）」。
+#   觸發：某桶最終沒有 core／opp 真卡（只剩佔位卡或 noise）。候選：該桶第一批沒送出、網址不是今天任何卡的來源、
+#   且 _trust_of＝True（與補深刪卡同一把尺）；依 ① 排序（hw SIS 硬排序、corp 保留原排序名額、app 原順序）。
+#   補上的卡走 run_generation_gates 全部閘門；每桶每晚最多 1 次；任何失敗保留原結果、記 run_stats.retry，不拋例外。
+#   回復：POST_GATE_RETRY=0（回到舊的閘門前補抓 retry_bucket_if_empty）。
+POST_GATE_RETRY = os.environ.get('POST_GATE_RETRY', '').strip() != '0'
+POST_RETRY_CATEGORIES = ('hw', 'corp', 'app')
+POST_RETRY_MIN_TRUSTED = 2       # 可信剩餘候選少於此數就不補抓（不值得一次 Groq 呼叫）
+POST_RETRY_GAP_SEC = 65          # 補抓呼叫前的等待（沿用各分類呼叫之間 65 秒慣例，避免同一分鐘 TPM 疊加）
+# ④ 記錄上限（run_stats 每晚一筆、保留 14 筆；每晚新增約 3×(15×110＋8×90) ≈ 7KB 以內）
+SENT_LOG_MAX = 15                # 各桶送出候選最多記幾則
+SENT_LOG_TITLE = 70              # 標題截短字數
+LLM_TITLE_LOG_MAX = 8            # 各桶 LLM 回傳（閘門前）最多記幾則
+LLM_TITLE_LOG_TITLE = 60
+
+
+def _entry_url(entry):
+    m = re.search(r'SOURCE_URL:(\S+)', entry or '')
+    return m.group(1) if m else ''
+
+
+def _entry_host(url):
+    """記錄用網域：Google News 轉址有記到 <source url> 就用它（標 gn:），否則 _host_of。"""
+    try:
+        if url and is_gnews_url(url):
+            h = _GN_SRC_HOST.get(_norm_url(url))
+            return ('gn:' + h) if h else 'news.google.com'
+        return _host_of(url) or ''
+    except Exception:
+        return ''
+
+
+def _trust_code(url):
+    ok = _trust_of(url)
+    return 'T' if ok is True else ('U' if ok is False else '?')
+
+
+def log_sent_candidates(cat, entries, key='sent_candidates'):
+    """④ 送出候選：總數、可信度計數、前 SENT_LOG_MAX 則的標題＋網域＋可信度（純記錄，失敗不影響生成）。"""
+    try:
+        cnt = {'T': 0, 'U': 0, '?': 0}
+        items = []
+        for e in entries or []:
+            u = _entry_url(e)
+            tc = _trust_code(u)
+            cnt[tc] += 1
+            if len(items) < SENT_LOG_MAX:
+                items.append({'t': _entry_title(e)[:SENT_LOG_TITLE], 'd': _entry_host(u)[:40], 'a': tc})
+        rec = {'n': len(entries or []), 'trust': cnt, 'items': items}
+        RUN_STATS.setdefault(key, {})[cat] = rec
+        return rec
+    except Exception as e:
+        print(f"  ⚠ 送出候選記錄失敗（{cat}，不影響資料生成）：{e}")
+        return None
+
+
+def log_llm_titles(cat, items, key='llm_titles'):
+    """④ LLM 回傳（閘門前）：前 LLM_TITLE_LOG_MAX 則的標題＋評級＋來源網域（純記錄）。"""
+    try:
+        out = []
+        for it in items or []:
+            if not isinstance(it, dict) or len(out) >= LLM_TITLE_LOG_MAX:
+                continue
+            u = it.get('source') if isinstance(it.get('source'), str) else ''
+            out.append({'t': str(it.get('title') or '')[:LLM_TITLE_LOG_TITLE], 'r': it.get('rating'),
+                        'd': _entry_host(u)[:40] if u.startswith('http') else ''})
+        RUN_STATS.setdefault(key, {})[cat] = out
+        return out
+    except Exception as e:
+        print(f"  ⚠ LLM 回傳標題記錄失敗（{cat}，不影響資料生成）：{e}")
+        return None
+
+
+def _has_core_opp(items):
+    """補抓觸發判準：有 core／opp 的真實卡（非佔位、有來源）。只剩佔位卡或 noise 卡＝沒有。"""
+    return any(isinstance(it, dict) and not _is_placeholder(it) and (it.get('source') or '').strip()
+               and it.get('rating') in ('core', 'opp') for it in (items or []))
+
+
+def post_retry_candidates(cat, news_context, sent, data):
+    """補抓候選：該桶第一批沒送出、網址不是今天任何卡的來源、可信網域（_trust_of＝True），依 ① 排序。"""
+    sent_set = set(sent or [])
+    used = set()
+    for sec in ('hw', 'corp', 'app'):
+        for it in data.get(sec) or []:
+            if isinstance(it, dict) and isinstance(it.get('source'), str) and it['source'].strip():
+                used.add(_norm_url(it['source'].strip()))
+    # 今天第一輪被閘門整卡刪掉的卡所用網址也排除（已知會被擋，再補抓只是白花 Groq 呼叫）
+    for ev in (RUN_STATS.get('gate_removed') or []):
+        try:
+            if isinstance(ev, dict) and ev.get('action') == 'removed' and isinstance(ev.get('url'), str) and ev['url'].strip():
+                used.add(_norm_url(ev['url'].strip()))
+        except Exception:
+            pass
+    out = []
+    for e in (news_context or '').split('\n\n'):
+        if not e.strip() or e in sent_set:
+            continue
+        u = _entry_url(e)
+        if not u or _norm_url(u) in used:
+            continue
+        if _trust_of(u) is not True:
+            continue
+        out.append(e)
+    if _semi and cat in ('hw', 'corp'):
+        try:
+            out = _semi.rank_entries(out, cat, trust=_trust_of, hard=(cat == 'hw'))
+        except Exception as e:
+            print(f"  ⚠ 補抓候選排序失敗（維持原順序）：{e}")
+    return out
+
+
+def post_gate_retry(data, news_by_cat, sent_by_cat, recent_titles, recent_items, history):
+    """② 閘門後補抓（見上方 POST_GATE_RETRY 註解）。直接改 data；回傳 {cat: 統計}。永不拋例外。"""
+    out = {}
+    for cat in POST_RETRY_CATEGORIES:
+        st = {'mode': 'post_gate', 'tried': False, 'reason': '', 'trusted_remaining': 0, 'sent': 0,
+              'items': 0, 'kept': 0, 'used': False, 'error': '', 'sent_titles': [], 'gate_removed': 0}
+        out[cat] = st
+        snapshot = None
+        try:
+            if _has_core_opp(data.get(cat)):
+                st['reason'] = 'has_core_opp'
+                continue
+            cands = post_retry_candidates(cat, news_by_cat.get(cat), sent_by_cat.get(cat), data)
+            st['trusted_remaining'] = len(cands)
+            if len(cands) < POST_RETRY_MIN_TRUSTED:
+                st['reason'] = 'too_few_trusted'
+                print(f"  → {cat} 閘門後無 core／opp 卡，但可信剩餘候選只有 {len(cands)} 則，不補抓")
+                continue
+            st['tried'] = True
+            print(f"  → {cat} 閘門後無 core／opp 卡，用可信剩餘候選 {len(cands)} 則補抓一批（等 {POST_RETRY_GAP_SEC} 秒避開 TPM）...")
+            time.sleep(POST_RETRY_GAP_SEC)
+            snapshot = copy.deepcopy(RUN_STATS)
+            sent2 = []
+            prompt = make_prompt('\n\n'.join(cands), cat, recent_titles,
+                                 avoid_items=(data.get('hw') if cat != 'hw' else None), sent_out=sent2)
+            st['sent'] = len(sent2)
+            st['sent_titles'] = [{'t': _entry_title(e)[:SENT_LOG_TITLE], 'd': _entry_host(_entry_url(e))[:40]}
+                                 for e in sent2[:SENT_LOG_MAX]]
+            r2 = call_groq(prompt)
+            new_items = [it for it in ((r2 or {}).get(cat) or []) if isinstance(it, dict)]
+            st['items'] = len(new_items)
+            st['llm_titles'] = [{'t': str(it.get('title') or '')[:LLM_TITLE_LOG_TITLE], 'r': it.get('rating')}
+                                for it in new_items[:LLM_TITLE_LOG_MAX]]
+            if not _has_core_opp(new_items):
+                st['reason'] = 'llm_no_core_opp'
+                print(f"  → {cat} 補抓 LLM 無 core／opp 卡，保留原結果")
+                continue
+            # 補上的卡同樣過全部閘門：只放本桶新卡；今天其他桶的卡併入「已報導」清單供去重比對
+            today = [{'title': (it.get('title') or '').strip(), 'body': (it.get('body') or '')[:200]}
+                     for sec in ('hw', 'corp', 'app') for it in (data.get(sec) or [])
+                     if isinstance(it, dict) and not _is_placeholder(it) and (it.get('title') or '').strip()]
+            sub = {'date': data.get('date'), 'is_sunday': data.get('is_sunday'),
+                   'hw': [], 'corp': [], 'app': [], 'glossary_new': [], 'weekly_summary': None}
+            sub[cat] = new_items
+            _ORIG_SOURCES.update({id(it): (it.get('source') if isinstance(it.get('source'), str) else '')
+                                  for it in new_items})
+            gl0 = len(RUN_STATS.get('gate_removed') or [])
+            run_generation_gates(sub, news_by_cat, list(recent_titles or []) + [t['title'] for t in today],
+                                 list(recent_items or []) + today, history)
+            removed = [dict(ev, retry=True) for ev in (RUN_STATS.get('gate_removed') or [])[gl0:]]
+            st['gate_removed'] = len(removed)
+            # 只把通過閘門的 core／opp 卡放進去（noise 卡不得排在既有真卡前）
+            kept = [it for it in (sub.get(cat) or [])
+                    if isinstance(it, dict) and not _is_placeholder(it) and (it.get('source') or '').strip()
+                    and it.get('rating') in ('core', 'opp')]
+            # 與今天其他卡同網址的再擋一次（跨桶同網址閘門只看到本桶）
+            used = {_norm_url(it.get('source') or '') for sec in ('hw', 'corp', 'app')
+                    for it in (data.get(sec) or []) if isinstance(it, dict) and (it.get('source') or '').strip()}
+            kept = [it for it in kept if _norm_url(it.get('source') or '') not in used]
+            # 還原第一輪的 RUN_STATS（補抓那輪的閘門統計不覆蓋第一輪），補抓閘門紀錄標 retry 後附加；
+            # Groq token 總數保留補抓那輪的增量（TPM 試算用）
+            tok_delta = (RUN_STATS.get('llm_tokens_total') or 0) - (snapshot.get('llm_tokens_total') or 0)
+            st['tokens'] = tok_delta
+            RUN_STATS.clear()
+            RUN_STATS.update(snapshot)
+            snapshot = None
+            _te_rw_attach()
+            if tok_delta > 0:
+                RUN_STATS['llm_tokens_total'] = (RUN_STATS.get('llm_tokens_total') or 0) + tok_delta
+            log = RUN_STATS.setdefault('gate_removed', [])
+            for ev in removed:
+                if len(log) < GATE_LOG_MAX:
+                    log.append(ev)
+            st['kept'] = sum(1 for it in kept if it.get('rating') in ('core', 'opp'))
+            if st['kept'] == 0:
+                st['reason'] = 'gates_removed_all'
+                print(f"  → {cat} 補抓的卡沒有通過閘門，保留原結果")
+                continue
+            old_real = [it for it in (data.get(cat) or []) if isinstance(it, dict) and not _is_placeholder(it)]
+            data[cat] = kept + old_real
+            st['used'] = True
+            st['reason'] = 'used'
+            print(f"  → {cat} 補抓成功：{st['kept']} 張 core／opp 卡通過閘門")
+        except Exception as e:
+            st['error'] = f"{type(e).__name__}: {e}"[:200]
+            print(f"  ⚠ {cat} 閘門後補抓失敗，保留原結果（不影響 pipeline）：{e}")
+        finally:
+            if snapshot is not None:  # 中途結束（LLM 無卡／例外）：還原第一輪統計，保留 token 增量
+                try:
+                    tok_delta = (RUN_STATS.get('llm_tokens_total') or 0) - (snapshot.get('llm_tokens_total') or 0)
+                    st['tokens'] = tok_delta
+                    RUN_STATS.clear()
+                    RUN_STATS.update(snapshot)
+                    _te_rw_attach()
+                    if tok_delta > 0:
+                        RUN_STATS['llm_tokens_total'] = (RUN_STATS.get('llm_tokens_total') or 0) + tok_delta
+                except Exception:
+                    pass
+            try:
+                RUN_STATS.setdefault('retry', {})[cat] = st
+            except Exception:
+                pass
+    return out
 
 
 def build_cross_bucket_block(avoid_items):
@@ -2569,7 +2938,7 @@ TARGET CATEGORY (generate items for THIS category only):
 - {category_desc}
 
 OUTPUT FORMAT:
-{{"date":"{DATE_STR}","is_sunday":{str(IS_SUNDAY).lower()},"{category}":[ITEMS],"glossary_new":[{{"term":"","full":"","def":"2-3 sentences","why":"why it matters","category":"semiconductor|ai_technique|hardware|role"}}],"weekly_summary":{weekly_val}}}
+{{"date":"{DATE_STR}","is_sunday":{str(IS_SUNDAY).lower()},"{category}":[ITEMS],"glossary_new":[{{"term":"","full":"","def":"2-3 sentences","why":"why it matters","category":"semiconductor|ai_technique|hardware|role|policy|finance"}}],"weekly_summary":{weekly_val}}}
 
 Each ITEM: {{"title":"Traditional Chinese title","layer":"sublayer","body":"1 to 3 sentences, ALL about the SAME single news event. Write ONLY as many sentences as the source material actually supports with a distinct fact — every sentence must contain at least one specific number, date, or named entity from the source AND must state a fact NOT already stated in a previous sentence. HARD MINIMUM BAR: the total body must be at least 60 Traditional Chinese characters long AND must contain at least 1 distinct concrete fact (pick one: specific numbers/quantities, technical specs, monetary amounts, timelines/dates, or place names/locations) PLUS at least 1 clearly named entity (a specific company, institution, or product name) — a sentence with neither a concrete fact nor a named entity (pure vague restatement of the headline) is NOT acceptable and must not be treated as done. A single honest, fact-dense sentence is ALWAYS better than 3 sentences where sentences 2-3 restate sentence 1 in different words or add generic unsourced reasoning (e.g. speculation about competitors, job creation, timelines like 'will launch soon', or vague ambition/expansion framing) — that kind of padding gets the whole item rejected as noise, so never do it. If the source material genuinely cannot support 60 characters with 1 concrete fact and 1 named entity, do NOT pad with generic reasoning to reach the length — rate the item noise instead.","impact":"2-3 sentences in zh-TW tracing the upstream/downstream ripple effects on the SUPPLY CHAIN. Structure: (1) direct effect on the closest supply chain tier (e.g. TSMC capacity, HBM ASP, OSAT utilization); (2) second-order effect on the next tier; (3) if applicable, end-market or competitor implication. Every claim must be traceable to the news source — do NOT just rephrase the body. NEVER say '可能會影響X' without stating the direction (↑/↓) and mechanism. NEVER mention stock prices.","rating":"core|opp|noise","insight":"1-sentence investor takeaway","source_label":"source name","source":"use SOURCE_URL value or empty string"}}
 
@@ -5912,10 +6281,76 @@ def body_echoes_title(item):
     tg = {t[i:i + 2] for i in range(len(t) - 1)}
     return bool(bg) and len(bg & tg) / len(bg) >= 0.6 and len(b) <= len(t) * 1.3
 
-def drop_title_echo_cards(data):
-    """body 只是重講標題、且 impact／insight 皆空的卡 → 移除；分類空了補佔位卡。"""
+_TE_REWRITE_SYS = ('你是供應鏈新聞編輯，輸出只能是 JSON 物件。只能使用使用者提供的原文中的事實，'
+                   '不得加入原文沒有的公司、數字、日期、地名。全程繁體中文（台灣用語）。')
+
+def _te_rewrite_prompt(item, mat):
+    return (
+        "以下卡片的 body 只是把標題重講一遍，沒有資訊量。請只根據下方「原文」重寫 body。\n"
+        f"title：{item.get('title', '')}\n"
+        f"原文（可能是英文，請轉述成繁體中文）：\n{(mat.get('text') or '')[:TE_REWRITE_SRC_CAP]}\n\n"
+        "硬性規則：\n"
+        "1. body 為繁體中文 2–3 句、40–300 字，寫出標題以外的具體事實（誰做了什麼、數字、時間、原因或背景），不得只是改寫標題。\n"
+        "2. 只能使用原文出現的事實；不得加入原文沒有的公司、產品型號、數字、日期、地名；英文公司或產品名拼法須與原文相同。\n"
+        "3. 不得提股價、股票、目標價；不得把推論寫成已發生的事實；不得寫未來日期當成已發生。\n"
+        "4. 只輸出一個 JSON：{\"body\":\"...\"}。")
+
+def _te_rewrite_one(item, mat):
+    """依原文重寫 body 一次；回傳新 body（通過基本檢查）。任何失敗丟例外（呼叫端視同刪除）。"""
+    _groq_wait_window()   # 距同次執行內上一個 Groq 請求 >= GROQ_WINDOW_GAP 秒（本次第一個呼叫則不等）
+    res = _af_call(_te_rewrite_prompt(item, mat), 1200, sys_msg=_TE_REWRITE_SYS)
+    body = res.get('body') if isinstance(res, dict) else None
+    if not isinstance(body, str) or not body.strip():
+        raise ValueError('回應缺 body')
+    body = body.strip()
+    if not (40 <= len(body) <= 300):
+        raise ValueError(f'body 長度 {len(body)} 不在 40–300')
+    if _not_chinese(body):
+        raise ValueError('body 未翻成中文')
+    if _AF_STOCK_PAT.search(body):
+        raise ValueError('body 提到股價／股票')
+    for pat in FORBIDDEN_PATS:
+        if pat.search(body):
+            raise ValueError('body 命中禁句')
+    return body
+
+def _te_rewrite_survives(item, news_by_cat):
+    """重寫後的卡再過 title_echo 判定與數字／實體／未來日期閘門（各自對只含這張卡的暫存 data 執行，
+    被移除或 body 被刪光＝不通過）。回傳 (ok, reason)。"""
+    if body_echoes_title(item):
+        return False, '重寫後 body 仍只重講標題'
+    mini = {'hw': [item], 'corp': [], 'app': []}
+    gates = [('numeric_gate', numeric_gate)]
+    if ENTITY_GATE:
+        gates.append(('entity_gate', entity_gate))
+    if FUTURE_DATE_GATE:
+        gates.append(('future_date_gate', future_date_gate))
+    for name, fn in gates:
+        fn(mini, news_by_cat)
+        if not mini['hw'] or mini['hw'][0] is not item or _is_placeholder(mini['hw'][0]):
+            return False, f'重寫後被 {name} 移除'
+    if not (item.get('body') or '').strip():
+        return False, '重寫後 body 被閘門刪光'
+    if body_echoes_title(item):
+        return False, '重寫後經閘門刪句仍只重講標題'
+    return True, ''
+
+def drop_title_echo_cards(data, news_by_cat=None):
+    """body 只是重講標題、且 impact／insight 皆空的卡 → 移除；分類空了補佔位卡。
+    12-29：news_by_cat 有給、素材為全文且 >= TE_REWRITE_MIN_CHARS 字的卡，先依原文重寫 body 一次，過閘門才保留。"""
     stats = RUN_STATS.setdefault('title_echo_gate', {'runs': 0, 'removed': 0, 'items': []})
     stats['runs'] += 1
+    rw = None
+    idx = None
+    rescued = []   # [(sec, item)]：重寫並過閘門、待 LLM 查核的卡
+    if TITLE_ECHO_REWRITE and news_by_cat and LLM_FACT_CHECK:   # 沒有查核就不重寫（重寫後的內容必須過查核）
+        rw = _TE_RW
+        stats['rewrite'] = rw
+        try:
+            idx = _fa_index_materials(news_by_cat)
+        except Exception as e:
+            print(f"  ⚠ 標題複述重寫：素材索引失敗（本次不重寫）：{e}")
+            idx = None
     for sec in ('hw', 'corp', 'app'):
         removals = []
         for item in data.get(sec, []) or []:
@@ -5924,6 +6359,33 @@ def drop_title_echo_cards(data):
             if (item.get('impact') or '').strip() or (item.get('insight') or '').strip():
                 continue
             if body_echoes_title(item):
+                if idx is not None and rw is not None:
+                    try:
+                        mat = _material_for(item, idx)
+                        if (mat and mat.get('full') and len(mat.get('text') or '') >= TE_REWRITE_MIN_CHARS
+                                and (item.get('source') or '').strip()):
+                            if rw['tried'] >= TE_REWRITE_MAX:
+                                rw['skipped_cap'] += 1
+                            else:
+                                rw['tried'] += 1
+                                old_body = item.get('body')
+                                ok, why = False, ''
+                                try:
+                                    item['body'] = _te_rewrite_one(item, mat)
+                                    ok, why = _te_rewrite_survives(item, news_by_cat)
+                                except Exception as e:
+                                    why = f'{type(e).__name__}: {e}'[:100]
+                                if ok:
+                                    rescued.append((sec, item))   # 先不算救回，待查核 ok 才算
+                                    print(f"  ✓ 標題複述[{sec}] 依原文重寫通過程式閘門，待 LLM 查核：{(item.get('title') or '')[:40]}")
+                                    continue
+                                item['body'] = old_body   # 失敗：還原後照舊刪除
+                                rw['failed'] += 1
+                                if len(rw['fail_reasons']) < 10:
+                                    rw['fail_reasons'].append({'t': (item.get('title') or '')[:30], 'why': why[:100]})
+                                print(f"  ✗ 標題複述[{sec}] 重寫失敗（照舊刪除）：{why[:80]}")
+                    except Exception as e:
+                        print(f"  ⚠ 標題複述重寫單張失敗（照舊刪除）：{e}")
                 removals.append(item)
                 _gate_reason_set('title_echo_gate', item.get('title'), '內文只重講標題，沒有額外資訊')
                 if len(stats['items']) < 30:
@@ -5934,7 +6396,57 @@ def drop_title_echo_cards(data):
             data[sec] = [it for it in data.get(sec, []) if not any(it is r for r in removals)]
             if not data[sec]:
                 data[sec] = [make_placeholder_item(sec)]
+    if rescued:
+        _te_rewrite_fact_check(data, rescued, news_by_cat, rw, stats)
+    if rw is not None:
+        _te_rw_attach()
     return stats
+
+def _te_rewrite_fact_check(data, rescued, news_by_cat, rw, stats):
+    """12-29 M2：重寫救回的卡依原分區組成暫存資料，重用既有 llm_fact_check 逐則對照原文；
+    只保留判 ok 的卡，fix／drop／漏答／呼叫失敗／預算略過一律刪除。呼叫前後保存並還原整晚查核統計與 fix 清單。"""
+    global _FC_OK_IDS
+    mini = {'hw': [], 'corp': [], 'app': []}
+    for sec, it in rescued:
+        mini[sec].append(it)
+    saved_stats = RUN_STATS.get('llm_fact_check')
+    fixed_n = len(_FACT_CHECK_FIXED)
+    ok_ids = set()
+    fc = None
+    _FC_OK_IDS = ok_ids
+    try:
+        fc = llm_fact_check(mini, news_by_cat)
+    except Exception as e:
+        print(f"  ⚠ 標題複述重寫後查核失敗（救回的卡全數刪除）：{str(e)[:100]}")
+    finally:
+        _FC_OK_IDS = None
+        if saved_stats is not None:
+            RUN_STATS['llm_fact_check'] = saved_stats
+        else:
+            RUN_STATS.pop('llm_fact_check', None)
+        del _FACT_CHECK_FIXED[fixed_n:]
+    rw['fact_checked'] += len(rescued)
+    for sec, it in rescued:
+        title = (it.get('title') or '')[:40]
+        if id(it) in ok_ids:
+            rw['saved'] += 1
+            if len(rw['saved_titles']) < 10:
+                rw['saved_titles'].append(title)
+            print(f"  ✓ 標題複述[{sec}] 依原文重寫救回（查核 ok）：{title}")
+            continue
+        rw['fact_rejected'] += 1
+        rw['failed'] += 1
+        if len(rw['fail_reasons']) < 10:
+            rw['fail_reasons'].append({'t': title[:30], 'why': '重寫後 LLM 查核未判 ok（修正／刪除／漏答／呼叫失敗）'})
+        print(f"  ✗ 標題複述[{sec}] 重寫後查核未通過（刪除）：{title}")
+        data[sec] = [x for x in data.get(sec, []) if x is not it]
+        if not data[sec]:
+            data[sec] = [make_placeholder_item(sec)]
+        stats['removed'] += 1
+        _gate_reason_set('title_echo_gate', it.get('title'), '重寫後 LLM 查核未通過')
+        if len(stats['items']) < 30:
+            stats['items'].append({'sec': sec, 'title': title, 'headline_only': bool(it.get('headline_only')),
+                                   'fact_check_rejected': True})
 
 # ── 12-07 補寫分析（ANALYSIS_FILL）──────────────────────────────────────────
 AF_CHUNK = 6            # 每次 Groq 呼叫最多幾張卡（TPM 8K 保護；日常 3–6 張＝一次呼叫）
@@ -6028,10 +6540,10 @@ def _af_check_text(field, text, src):
             return f'{field} 命中禁句'
     return None
 
-def _af_call(prompt, max_tokens):
+def _af_call(prompt, max_tokens, sys_msg=None):
     """單次 Groq 呼叫；finish_reason=length 或 JSON 壞一律丟例外（不取殘句）。"""
     client = Groq(api_key=os.environ['GROQ_API_KEY'])
-    sys_msg = ('你是供應鏈分析編輯，輸出只能是 JSON 物件。只能使用使用者提供的卡片 title 與 body 中的事實，'
+    sys_msg = sys_msg or ('你是供應鏈分析編輯，輸出只能是 JSON 物件。只能使用使用者提供的卡片 title 與 body 中的事實，'
                '不得加入新公司、新數字、新日期、新地名。全程繁體中文（台灣用語）。')
     models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
     response = None
@@ -6342,6 +6854,8 @@ def _fact_check_batches(entries, header_tokens):
         batches.append((cur, cur_tok))
     return batches, skipped
 
+_FC_OK_IDS = None   # 12-29 M2：非 None 時，apply_fact_check_results 把判 ok 的卡 id 記進來（標題複述重寫後查核用）
+
 def apply_fact_check_results(batch, results, stats):
     """batch：[(n, item, text)]，n 為批內編號 1..k；results：LLM 回傳 list。以編號對應，回傳要移除的 item 清單。
     漏答者保留原樣並計入 stats['missing']；無效編號略過。容錯：批內編號一個都對不上、但回傳筆數
@@ -6371,6 +6885,8 @@ def apply_fact_check_results(batch, results, stats):
             rec['verdict'] = 'missing'
         elif verdict == 'ok':
             stats['ok'] += 1
+            if _FC_OK_IDS is not None:
+                _FC_OK_IDS.add(id(item))
         elif verdict == 'drop':
             stats['dropped'] += 1
             removals.append(item)
@@ -7561,173 +8077,10 @@ def push_notion(data):
     except Exception as e:
         print(f"  → Notion 錯誤：{e}")
 
-def write_dry_run_result(data, news_by_cat=None, note=''):
-    """DRY_RUN：把當日 data、RUN_STATS、每則條目的原文素材寫到 DRY_RUN_DIR/result_YYYYMMDD_HHMM.json。
-    失敗只印警告。回傳寫入路徑或 None。"""
-    try:
-        idx = _fa_index_materials(news_by_cat or {})
-        per_item = []
-        for sec in ('hw', 'corp', 'app'):
-            for it in (data or {}).get(sec, []) or []:
-                if not isinstance(it, dict):
-                    continue
-                mat = _material_for(it, idx)
-                per_item.append({'section': sec, 'title': it.get('title'), 'rating': it.get('rating'),
-                                 'source': it.get('source'), 'headline_only': bool(it.get('headline_only')),
-                                 'desc_only': bool(it.get('desc_only')), 'material': mat})
-        out = {'note': note, 'generated_at': datetime.now(TW).isoformat(), 'data': data,
-               'run_stats': RUN_STATS, 'item_materials': per_item, 'news_by_cat': news_by_cat}
-        os.makedirs(DRY_RUN_DIR, exist_ok=True)
-        path = os.path.join(DRY_RUN_DIR, 'result_' + datetime.now(TW).strftime('%Y%m%d_%H%M') + '.json')
-        with open(path, 'w', encoding='utf-8') as f:
-            json.dump(out, f, ensure_ascii=False, indent=2, default=str)
-        print(f"  → DRY_RUN 結果已寫入 {path}")
-        return path
-    except Exception as e:
-        print(f"  ⚠ DRY_RUN 結果寫入失敗：{e}")
-        return None
-
-# ══════════════════════════════════════════════════════════════════
-#  MAIN
-# ══════════════════════════════════════════════════════════════════
-if __name__ == '__main__':
-    print(f"🚀 開始更新 AI Tracker（{DATE_STR}）...")
-
-    print("📋 筆記 Gist 快照備份...")
-    snapshot_notes_backup()
-
-    history = load_history()
-
-    # ── 冪等保護：今日已有高品質資料，直接沿用（加 --force 強制重跑）──
-    existing_today = next((h for h in history if h.get('date') == DATE_STR), None)
-    if existing_today and not FORCE_REGEN and not DRY_RUN:
-        all_items = existing_today.get('hw',[]) + existing_today.get('corp',[]) + existing_today.get('app',[])
-        core_count = sum(1 for i in all_items if i.get('rating') == 'core')
-        if core_count >= 2:
-            print(f"  → 今日已有資料（{core_count} CORE），直接沿用既有內容寄送")
-            print(f"  → 如需強制重新生成請加 --force 參數")
-            print("📧 發送 Email（沿用）...")
-            send_email(existing_today)
-            print("📝 推送 Notion（沿用）...")
-            push_notion(existing_today)
-            print("✅ 完成！")
-            sys.exit(0)
-
-    recent_titles = get_recent_titles(history, days=3)
-    recent_urls = get_recent_urls(history, days=3)
-    recent_items = get_recent_items(history, days=3)
-    print(f"  → 近三日標題 {len(recent_titles)} 條、來源網址 {len(recent_urls)} 條（NO-REPEAT 用）")
-
-    print("📰 抓取新聞（含近日預過濾、分類分流）...")
-    news_by_cat = fetch_news(recent_titles, recent_urls)  # {'hw':str,'corp':str,'app':str}
-    news_combined = "\n\n".join(news_by_cat[c] for c in ['hw', 'corp', 'app'])
-    total = len(news_combined.splitlines())
-    print(f"  → 合計 {total} 行新聞摘要")
-
-    hs_count = count_high_signal(news_combined)
-    print(f"  → 高信號素材 {hs_count} 條（門檻：3）")
-    if hs_count < 3 and not FORCE_REGEN:
-        print("  → 素材不足，跳過 LLM 生成，存為空日（零捏造模式）")
-        data = make_empty_day()
-        history = upsert(history, data)
-        save_history(history)
-        print(f"  → data/history.json 已更新（空日）")
-        try:
-            RUN_STATS['llm_items'] = {'hw': 0, 'corp': 0, 'app': 0}
-            RUN_STATS['llm_failed'] = {'hw': False, 'corp': False, 'app': False}
-            RUN_STATS['llm_ratings'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
-            RUN_STATS['final'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
-            RUN_STATS['placeholders'] = 0
-            save_run_stats(RUN_STATS)
-            print("  → data/run_stats.json 已更新（空日）")
-        except Exception as e:
-            print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
-        if DRY_RUN:
-            write_dry_run_result(data, news_by_cat, note='empty_day')
-        print("✅ 完成（空日）")
-        sys.exit(0)
-
-    # ── 一分類一次 LLM 呼叫，避開 Groq 免費額度 6000 TPM/分鐘 限流 ──
-    # 每次呼叫間隔 65 秒；單一分類失敗（例外/限流）時 fallback 為空清單，
-    # 不影響其他分類、不整體失敗（會自然走佔位卡邏輯）。
-    print("🤖 呼叫 Groq API（hw→corp→app，一分類一次）...")
-    data = {
-        'date': DATE_STR, 'is_sunday': IS_SUNDAY,
-        'hw': [], 'corp': [], 'app': [],
-        'glossary_new': [], 'weekly_summary': None,
-    }
-    weekly_parts = []
-    categories = ['hw', 'corp', 'app']
-    for i, cat in enumerate(categories):
-        try:
-            _funnel_sent = []  # 11-25：只收集實際送出的條目供 source_funnel 記錄，不改變送出內容
-            result = call_groq(make_prompt(news_by_cat[cat], cat, recent_titles, avoid_items=data.get('hw'),
-                                           sent_out=_funnel_sent))
-            try:
-                for _e in _funnel_sent:
-                    _funnel_add('sent', _snippet_source_key(_e))
-                if cat == 'corp' and CORP_LAYER_BALANCE:
-                    _sl = {}
-                    for _e in _funnel_sent:
-                        _k = _corp_layer(_e)
-                        _sl[_k] = _sl.get(_k, 0) + 1
-                    RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
-            except Exception as _fe:
-                print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
-            result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
-                                                      avoid_items=data.get('hw'))
-            RUN_STATS.setdefault('retry', {})[cat] = _retry_st
-            data[cat] = result.get(cat, [])
-            data['glossary_new'].extend(result.get('glossary_new') or [])
-            if IS_SUNDAY and result.get('weekly_summary'):
-                # 11-16：LLM 雙重跳脫的字面 \\n 轉成真換行
-                _wp = normalize_weekly_part(result['weekly_summary'])
-                if _wp:
-                    weekly_parts.append(_wp)
-            print(f"  → {cat} 完成，{len(data[cat])} 則")
-            try:
-                # 原始回傳數：在任何閘門之前記（含 LLM 自己給的佔位卡）
-                RUN_STATS['llm_items'][cat] = len(data[cat])
-                RUN_STATS['llm_failed'][cat] = False
-                RUN_STATS.setdefault('llm_usage', {})[cat] = _GROQ_STATE.get('last_usage')
-            except Exception as e:
-                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e}")
-        except Exception as e:
-            print(f"  ⚠ {cat} 分類呼叫失敗，fallback 為空清單（不影響其他分類）：{e}")
-            data[cat] = []
-            try:
-                RUN_STATS['llm_items'][cat] = 0
-                RUN_STATS['llm_failed'][cat] = True
-            except Exception as e2:
-                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e2}")
-        if i < len(categories) - 1:
-            print("  → 避開 TPM 限流，休息 65 秒...")
-            time.sleep(65)
-
-    if IS_SUNDAY and weekly_parts:
-        data['weekly_summary'] = '\n'.join(weekly_parts)
-
-    # glossary_new 三次呼叫各自產生，依 term 去重（大小寫不分）；
-    # 另排除 html 靜態詞彙表與 history 既有 glossary_new 已收錄的詞（事後過濾，不動 prompt）
-    data['glossary_new'] = filter_new_glossary(data['glossary_new'], history, exclude_date=data.get('date'))
-
-    print(f"  → 硬體 {len(data.get('hw',[]))} / 巨頭 {len(data.get('corp',[]))} / 應用 {len(data.get('app',[]))} 則")
-
-    # 閘門管線執行前先採集 LLM 剛生成時的評級分佈，與稍後的 final 對照，
-    # 用來分辨「模型自己判冷」vs「被閘門翻冷」（凍結期調參歸因用）
-    try:
-        llm_ratings = {}
-        for section in ['hw', 'corp', 'app']:
-            tally = {'core': 0, 'opp': 0, 'noise': 0}
-            for item in data.get(section, []):
-                rating = item.get('rating')
-                if rating in tally:
-                    tally[rating] += 1
-            llm_ratings[section] = tally
-        RUN_STATS['llm_ratings'] = llm_ratings
-    except Exception as e:
-        print(f"  ⚠ 漏斗統計收集失敗（llm_ratings，不影響資料生成）：{e}")
-
+def run_generation_gates(data, news_by_cat, recent_titles, recent_items, history):
+    """12-29：生成後閘門管線（原本寫在 main 內，內容與順序不變，抽成函式讓閘門後補抓的卡也走同一套）。
+    依序：HEADLINE_ONLY → validate_sources → 補深／權威性 → 新鮮度 → DESC_ONLY → 數字閘門 → 品質管線 →
+    語意去重 → 查核 → 實體／未來日期 → scrub → 標題複述 → 補寫分析 → 背景補充。"""
     print("🏷 HEADLINE_ONLY 卡片（core 上限 opp）...")
     try:
         _run_gate('enforce_headline_only', enforce_headline_only, data, news_by_cat)
@@ -7845,7 +8198,7 @@ if __name__ == '__main__':
     if TITLE_ECHO_GATE:
         print("🪞 標題複述閘門（body 只重講標題的卡移除）...")
         try:
-            _run_gate('title_echo_gate', drop_title_echo_cards, data)
+            _run_gate('title_echo_gate', drop_title_echo_cards, data, news_by_cat)
         except Exception as e:
             print(f"  ⚠ 標題複述閘門失敗（略過，不影響資料生成）：{e}")
     # 12-07：補寫分析放在所有清空／閘門之後（其後只有背景補充、薄卡排序、週報數字檢查，皆不清 impact／insight）
@@ -7867,6 +8220,187 @@ if __name__ == '__main__':
             _run_gate('context_enrich', enrich_context, data, news_by_cat, history)
         except Exception as e:
             print(f"  ⚠ 背景補充失敗（略過，不影響資料生成）：{e}")
+
+
+def write_dry_run_result(data, news_by_cat=None, note=''):
+    """DRY_RUN：把當日 data、RUN_STATS、每則條目的原文素材寫到 DRY_RUN_DIR/result_YYYYMMDD_HHMM.json。
+    失敗只印警告。回傳寫入路徑或 None。"""
+    try:
+        idx = _fa_index_materials(news_by_cat or {})
+        per_item = []
+        for sec in ('hw', 'corp', 'app'):
+            for it in (data or {}).get(sec, []) or []:
+                if not isinstance(it, dict):
+                    continue
+                mat = _material_for(it, idx)
+                per_item.append({'section': sec, 'title': it.get('title'), 'rating': it.get('rating'),
+                                 'source': it.get('source'), 'headline_only': bool(it.get('headline_only')),
+                                 'desc_only': bool(it.get('desc_only')), 'material': mat})
+        out = {'note': note, 'generated_at': datetime.now(TW).isoformat(), 'data': data,
+               'run_stats': RUN_STATS, 'item_materials': per_item, 'news_by_cat': news_by_cat}
+        os.makedirs(DRY_RUN_DIR, exist_ok=True)
+        path = os.path.join(DRY_RUN_DIR, 'result_' + datetime.now(TW).strftime('%Y%m%d_%H%M') + '.json')
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=2, default=str)
+        print(f"  → DRY_RUN 結果已寫入 {path}")
+        return path
+    except Exception as e:
+        print(f"  ⚠ DRY_RUN 結果寫入失敗：{e}")
+        return None
+
+# ══════════════════════════════════════════════════════════════════
+#  MAIN
+# ══════════════════════════════════════════════════════════════════
+if __name__ == '__main__':
+    print(f"🚀 開始更新 AI Tracker（{DATE_STR}）...")
+
+    print("📋 筆記 Gist 快照備份...")
+    snapshot_notes_backup()
+
+    history = load_history()
+
+    # ── 冪等保護：今日已有高品質資料，直接沿用（加 --force 強制重跑）──
+    existing_today = next((h for h in history if h.get('date') == DATE_STR), None)
+    if existing_today and not FORCE_REGEN and not DRY_RUN:
+        all_items = existing_today.get('hw',[]) + existing_today.get('corp',[]) + existing_today.get('app',[])
+        core_count = sum(1 for i in all_items if i.get('rating') == 'core')
+        if core_count >= 2:
+            print(f"  → 今日已有資料（{core_count} CORE），直接沿用既有內容寄送")
+            print(f"  → 如需強制重新生成請加 --force 參數")
+            print("📧 發送 Email（沿用）...")
+            send_email(existing_today)
+            print("📝 推送 Notion（沿用）...")
+            push_notion(existing_today)
+            print("✅ 完成！")
+            sys.exit(0)
+
+    recent_titles = get_recent_titles(history, days=3)
+    recent_urls = get_recent_urls(history, days=3)
+    recent_items = get_recent_items(history, days=3)
+    print(f"  → 近三日標題 {len(recent_titles)} 條、來源網址 {len(recent_urls)} 條（NO-REPEAT 用）")
+
+    print("📰 抓取新聞（含近日預過濾、分類分流）...")
+    news_by_cat = fetch_news(recent_titles, recent_urls)  # {'hw':str,'corp':str,'app':str}
+    news_combined = "\n\n".join(news_by_cat[c] for c in ['hw', 'corp', 'app'])
+    total = len(news_combined.splitlines())
+    print(f"  → 合計 {total} 行新聞摘要")
+
+    hs_count = count_high_signal(news_combined)
+    print(f"  → 高信號素材 {hs_count} 條（門檻：3）")
+    if hs_count < 3 and not FORCE_REGEN:
+        print("  → 素材不足，跳過 LLM 生成，存為空日（零捏造模式）")
+        data = make_empty_day()
+        history = upsert(history, data)
+        save_history(history)
+        print(f"  → data/history.json 已更新（空日）")
+        try:
+            RUN_STATS['llm_items'] = {'hw': 0, 'corp': 0, 'app': 0}
+            RUN_STATS['llm_failed'] = {'hw': False, 'corp': False, 'app': False}
+            RUN_STATS['llm_ratings'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
+            RUN_STATS['final'] = {c: {'core': 0, 'opp': 0, 'noise': 0} for c in ('hw', 'corp', 'app')}
+            RUN_STATS['placeholders'] = 0
+            save_run_stats(RUN_STATS)
+            if not DRY_RUN:  # 12-29 ⑤：DRY_RUN 不寫檔，save_run_stats 已印「DRY_RUN：不寫」
+                print("  → data/run_stats.json 已更新（空日）")
+        except Exception as e:
+            print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
+        if DRY_RUN:
+            write_dry_run_result(data, news_by_cat, note='empty_day')
+        print("✅ 完成（空日）")
+        sys.exit(0)
+
+    # ── 一分類一次 LLM 呼叫，避開 Groq 免費額度 6000 TPM/分鐘 限流 ──
+    # 每次呼叫間隔 65 秒；單一分類失敗（例外/限流）時 fallback 為空清單，
+    # 不影響其他分類、不整體失敗（會自然走佔位卡邏輯）。
+    print("🤖 呼叫 Groq API（hw→corp→app，一分類一次）...")
+    data = {
+        'date': DATE_STR, 'is_sunday': IS_SUNDAY,
+        'hw': [], 'corp': [], 'app': [],
+        'glossary_new': [], 'weekly_summary': None,
+    }
+    weekly_parts = []
+    categories = ['hw', 'corp', 'app']
+    sent_by_cat = {}  # 12-29：各桶第一批實際送出的原始條目（閘門後補抓排除用）
+    for i, cat in enumerate(categories):
+        try:
+            _funnel_sent = []  # 11-25：只收集實際送出的條目供 source_funnel 記錄，不改變送出內容
+            result = call_groq(make_prompt(news_by_cat[cat], cat, recent_titles, avoid_items=data.get('hw'),
+                                           sent_out=_funnel_sent))
+            try:
+                for _e in _funnel_sent:
+                    _funnel_add('sent', _snippet_source_key(_e))
+                if cat == 'corp' and CORP_LAYER_BALANCE:
+                    _sl = {}
+                    for _e in _funnel_sent:
+                        _k = _corp_layer(_e)
+                        _sl[_k] = _sl.get(_k, 0) + 1
+                    RUN_STATS.setdefault('corp_layers', {})['sent'] = _sl
+            except Exception as _fe:
+                print(f"  ⚠ source_funnel(sent) 記錄失敗（不影響資料生成）：{_fe}")
+            semi_log_entries('sent', cat, _funnel_sent)  # 12-23：送出條目分級（純記錄）
+            sent_by_cat[cat] = list(_funnel_sent)
+            log_sent_candidates(cat, _funnel_sent)  # 12-29 ④：送出候選標題＋網域（純記錄）
+            log_llm_titles(cat, (result or {}).get(cat))  # 12-29 ④：LLM 回傳（閘門前）標題（純記錄）
+            if not POST_GATE_RETRY:
+                # 舊行為（POST_GATE_RETRY=0 回復）：LLM 剛回傳、閘門之前補抓 hw／app
+                result, _retry_st = retry_bucket_if_empty(cat, result, news_by_cat[cat], recent_titles,
+                                                          avoid_items=data.get('hw'))
+                RUN_STATS.setdefault('retry', {})[cat] = _retry_st
+            data[cat] = result.get(cat, [])
+            data['glossary_new'].extend(result.get('glossary_new') or [])
+            if IS_SUNDAY and result.get('weekly_summary'):
+                # 11-16：LLM 雙重跳脫的字面 \\n 轉成真換行
+                _wp = normalize_weekly_part(result['weekly_summary'])
+                if _wp:
+                    weekly_parts.append(_wp)
+            print(f"  → {cat} 完成，{len(data[cat])} 則")
+            try:
+                # 原始回傳數：在任何閘門之前記（含 LLM 自己給的佔位卡）
+                RUN_STATS['llm_items'][cat] = len(data[cat])
+                RUN_STATS['llm_failed'][cat] = False
+                RUN_STATS.setdefault('llm_usage', {})[cat] = _GROQ_STATE.get('last_usage')
+            except Exception as e:
+                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e}")
+        except Exception as e:
+            print(f"  ⚠ {cat} 分類呼叫失敗，fallback 為空清單（不影響其他分類）：{e}")
+            data[cat] = []
+            try:
+                RUN_STATS['llm_items'][cat] = 0
+                RUN_STATS['llm_failed'][cat] = True
+            except Exception as e2:
+                print(f"  ⚠ 漏斗統計收集失敗（LLM/{cat}，不影響資料生成）：{e2}")
+        if i < len(categories) - 1:
+            print("  → 避開 TPM 限流，休息 65 秒...")
+            time.sleep(65)
+
+    if IS_SUNDAY and weekly_parts:
+        data['weekly_summary'] = '\n'.join(weekly_parts)
+
+    # glossary_new 三次呼叫各自產生，依 term 去重（大小寫不分）；
+    # 另排除 html 靜態詞彙表與 history 既有 glossary_new 已收錄的詞（事後過濾，不動 prompt）
+    data['glossary_new'] = filter_new_glossary(data['glossary_new'], history, exclude_date=data.get('date'))
+
+    print(f"  → 硬體 {len(data.get('hw',[]))} / 巨頭 {len(data.get('corp',[]))} / 應用 {len(data.get('app',[]))} 則")
+
+    # 閘門管線執行前先採集 LLM 剛生成時的評級分佈，與稍後的 final 對照，
+    # 用來分辨「模型自己判冷」vs「被閘門翻冷」（凍結期調參歸因用）
+    try:
+        llm_ratings = {}
+        for section in ['hw', 'corp', 'app']:
+            tally = {'core': 0, 'opp': 0, 'noise': 0}
+            for item in data.get(section, []):
+                rating = item.get('rating')
+                if rating in tally:
+                    tally[rating] += 1
+            llm_ratings[section] = tally
+        RUN_STATS['llm_ratings'] = llm_ratings
+    except Exception as e:
+        print(f"  ⚠ 漏斗統計收集失敗（llm_ratings，不影響資料生成）：{e}")
+
+    run_generation_gates(data, news_by_cat, recent_titles, recent_items, history)
+    # 12-29 ②：閘門後補抓（所有生成後閘門跑完、某桶沒有 core／opp 真卡時，只取可信網域候選補一批，同樣過全部閘門）
+    if POST_GATE_RETRY:
+        post_gate_retry(data, news_by_cat, sent_by_cat, recent_titles, recent_items, history)
     # 11-30 D：各區塊內「僅摘要」卡排最後（隨補深擴大開關；DEEPEN_MAX_CARDS=0 時不排序）
     if _deepen_expanded():
         try:
@@ -7904,13 +8438,17 @@ if __name__ == '__main__':
             final[section] = tally
         RUN_STATS['final'] = final
         RUN_STATS['placeholders'] = placeholders
+        semi_log_final(data)  # 12-23：最終卡分級（純記錄）
         # 12-21：閘門短期黑名單寫檔（GATE_REJECT_FILTER=0 或 DRY_RUN 不寫）；失敗不影響主流程
         try:
             update_gate_rejected(news_by_cat)
         except Exception as _gre:
             print(f"  ⚠ 閘門黑名單寫入失敗（不影響資料生成）：{_gre}")
         save_run_stats(RUN_STATS)
-        print("  → data/run_stats.json 已更新")
+        if DRY_RUN:  # 12-29 ⑤：DRY_RUN 沒寫檔，本次統計只在 dryrun/result_*.json 的 run_stats
+            print("  → DRY_RUN：run_stats 未寫入 data/，見 dryrun/result_*.json 的 run_stats")
+        else:
+            print("  → data/run_stats.json 已更新")
     except Exception as e:
         print(f"  ⚠ run_stats 寫入失敗（不影響主流程）：{e}")
 
