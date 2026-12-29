@@ -4,12 +4,12 @@
     "is_sunday": false,
     "hw": [
       {
-        "title": "SK Hynix 率先量產 8 高 32GB HBM4E 記憶體",
+        "title": "SK Hynix 率先量產 8 層堆疊 32GB HBM4E 記憶體",
         "layer": "capacity",
-        "body": "SK hynix 已完成 HBM4E 開發並於 8 高 32 GB 版本提前量產，單針速率超過 16 Gbps、功耗效率較 HBM4 提升逾 20%，採用 10 nm 1c 第六代製程與 Advanced MR‑MUF 封裝技術。",
-        "impact": "HBM4E 量產 ↑ 記憶體供應，因功耗效率提升逾 20% 及單針速率 >16 Gbps，預計有助於高效能運算與 AI 加速器的上游晶圓需求，同時下游伺服器與資料中心廠商可降低能源成本。",
+        "body": "SK hynix 已完成 HBM4E 開發並於 8 層堆疊 32 GB 版本提前量產，每腳位傳輸速率超過 16 Gbps、功耗效率較 HBM4 提升逾 20%，採用第六代 10 奈米級（1c）製程與 Advanced MR‑MUF 封裝技術。",
+        "impact": "HBM4E 量產 ↑ 記憶體供應：8 層堆疊讓同樣數量的 DRAM 晶粒可產出約多 50% 的堆疊，緩解供應吃緊，且每腳位速率 >16 Gbps、功耗效率提升逾 20%。首批產出供客戶驗證，尚未公布量產時程。",
         "rating": "core",
-        "insight": "投資者可關注 SK hynix HBM4E 產能擴張對 Nvidia AI 加速器需求的正向提振。",
+        "insight": "可關注 Nvidia 下一代 Rubin Ultra（預計 2027 下半年）是否採用 8 層堆疊 HBM4E，實際出貨量取決於該平台時程。",
         "source_label": "Tom's Hardware",
         "source": "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply",
         "chain": [
@@ -90,7 +90,7 @@
       {
         "term": "HBM4E",
         "full": "高帶寬記憶體第 4 代增強版",
-        "def": "HBM4E 為 SK Hynix 推出的 8 高 32GB 記憶體堆疊，使用較少的 DRAM 晶片以提升產能與良率，主要供應 AI 晶片的高頻寬需求。",
+        "def": "HBM4E 為 SK Hynix 推出的 8 層堆疊 32GB 記憶體，以較少的 DRAM 晶粒讓同樣晶粒數可產出更多堆疊，主要供應 AI 晶片的高頻寬需求。",
         "why": "提前量產可緩解 AI 晶片對高階記憶體的供應緊張，影響整體 AI 硬體供應鏈。",
         "category": "semiconductor"
       },
