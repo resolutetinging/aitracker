@@ -1,0 +1,1133 @@
+{
+  "note": "",
+  "generated_at": "2026-12-30T00:32:54.921616+08:00",
+  "data": {
+    "date": "2026-12-30",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Moore Threads 設計 10 萬 GPU AI 訓練叢集，依賴中國供應鏈",
+        "layer": "strategic",
+        "body": "Moore Threads 公布 S6000 GPU 並規劃以中國供應鏈建置 100,000 顆 GPU 組成的 AI 訓練叢集。美國對 Nvidia 產品的出口管制使其必須尋找本土或中國製造的替代方案。該公司表示新產品尚未產生營收。",
+        "impact": "Moore Threads 以中國供應鏈建置 100,000 顆 GPU 叢集，將提升中國上游晶片與封裝產能需求 (↑)，同時擴大 AI 訓練算力供給，對下游 AI 研發與服務需求形成正向拉動 (↑)。美國對 Nvidia 的出口管制促使此替代方案出現，可能減少美國相關供應鏈的出貨量 (↓)。",
+        "rating": "opp",
+        "insight": "投資者可關注中國供應鏈相關的代工與組裝廠，因其可能受益於美國出口管制下的需求轉移。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261229VL218/moore-threads-design-gpu-revenue-training.html",
+        "chain": [
+          {
+            "label": "Moore Threads GPU 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "中國供應鏈依賴↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+        "layer": "capacity",
+        "body": "Counterpoint Research 表示，隨著 AI 推論服務規模擴大，HBM 記憶體的容量與傳輸速度同等重要，將促使 Samsung Electronics 與 SK hynix 在高頻寬記憶體的儲存容量上展開更激烈的競爭。",
+        "impact": "AI 推論服務規模擴大推動 HBM 記憶體需求激增，提升 Samsung Electronics 與 SK hynix 的高頻寬記憶體產能擴張動能 (↑)。上游原料與製程設備需求同步上揚 (↑)，而下游 AI 伺服器成本因記憶體供不應求可能上升 (↑)。",
+        "rating": "opp",
+        "insight": "投資者可關注 Samsung Electronics 與 SK hynix 的 HBM 記憶體產能擴張，以受惠 AI 伺服器需求成長。",
+        "source_label": "biz.chosun.com",
+        "source": "https://biz.chosun.com/en/en-it/2026/12/29/RQNNGEIBS5EEZK57Q6LKJ73I74/",
+        "chain": [
+          {
+            "label": "Samsung Electronics 記憶體產能↑",
+            "type": "up"
+          },
+          {
+            "label": "SK hynix 記憶體產能↑",
+            "type": "up"
+          },
+          {
+            "label": "AI 伺服器出貨量↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+        "layer": "geography",
+        "body": "資料涵蓋截至 10 月的貿易額，顯示美國在 AI 硬體供應上正重新布局。",
+        "impact": "貿易資料顯示美國 AI 硬體供應正向台灣、墨西哥與東南亞轉移，這些區域的晶圓、組裝與測試產能需求將上升 (↑)，而美國本土相關產能可能出現需求縮減 (↓)。",
+        "rating": "opp",
+        "insight": "投資者可關注台灣、墨西哥與東南亞的 AI 硬體製造與組裝廠商，因其供應鏈角色正快速提升。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261229VL208/usa-chips-supply-chain-asia-mexico-taiwan.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "新加坡指控 Megaspeed 合謀轉移 576 台 Nvidia 伺服器",
+        "layer": "supply chain",
+        "body": "新加坡檢方指控雲端服務供應商 Megaspeed International 合謀將 576 台內含 Nvidia 晶片的伺服器轉移。檢方稱 Megaspeed 與 Aperia International 合作，最終將伺服器送至 Superphi。此案揭露國際 AI 硬體追蹤機制的薄弱環節。",
+        "impact": "Megaspeed International 合謀將 576 台含 Nvidia 晶片的伺服器轉移，揭露國際 AI 硬體追蹤機制薄弱，可能導致下游 AI 服務供應鏈的合規與安全風險上升 (↑)，同時對 Nvidia 伺服器的出口與物流監控需求增加 (↑)。",
+        "rating": "core",
+        "insight": "投資者應關注 AI 硬體跨境合規風險，相關供應鏈服務公司或受益。",
+        "source_label": "DatacenterKnowledge",
+        "source": "https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case",
+        "chain": [
+          {
+            "label": "Megaspeed 伺服器出貨↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia 晶片供應鏈受限↓",
+            "type": "down"
+          }
+        ]
+      },
+      {
+        "title": "四州檢察長對 OpenAI、Anthropic 提起民事訴訟指控 AI 安全失敗",
+        "layer": "policy & regulation",
+        "body": "美國四個州的檢察長已對 OpenAI 與 Anthropic 提起民事訴訟，指控兩家公司從事危害公共秩序的極度危險活動。訴訟文件稱兩家公司未能妥善管理 AI 風險，導致安全失敗。",
+        "impact": "美國四州檢察長對 OpenAI 與 Anthropic 提起民事訴訟，可能削弱公眾對其 AI 產品的信任，導致下游應用採用意願下降 (↓)。同時，相關公司在研發與合規上的支出與風險管理需求上升 (↑)。",
+        "rating": "opp",
+        "insight": "投資者應留意 AI 研發公司因合規與安全訴訟而增加的法律與營運風險。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261229PD225/openai-anthropic.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+        "layer": "real-world AI application",
+        "body": "Claude 的辦公套件在聊天視窗中提供文件、試算表與簡報等工具，使用者可在對話中建立與分享文件。",
+        "impact": "Claude 辦公套件整合文件、試算表與簡報功能，提升使用者在對話中直接產出與分享文件的能力，可能刺激上游雲端運算與儲存資源需求上升 (↑)，並加速下游企業與個人對 AI 協作工具的採用 (↑)。",
+        "rating": "opp",
+        "insight": "可關注提供 AI 辦公自動化平台的公司，因其功能擴充可能帶來使用量與服務收入的成長。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+        "chain": []
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 訓練叢集",
+        "full": "人工智慧訓練叢集",
+        "def": "由大量 GPU 組成的運算平台，用於訓練大型深度學習模型。",
+        "why": "叢集規模與供應鏈布局決定了晶圓代工、組裝與散熱解決方案的需求走向。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "出口管制",
+        "full": "美國出口管制政策",
+        "def": "美國政府對特定高階晶片與相關技術的出口設置限制，影響全球供應鏈流向。",
+        "why": "管制政策迫使廠商尋找替代供應鏈，改變晶圓代工與組裝的地理分布。",
+        "category": "role"
+      },
+      {
+        "term": "AI 晶片供應鏈追蹤",
+        "full": "Artificial Intelligence 晶片供應鏈追蹤",
+        "def": "指在國際物流與貿易過程中，對含 AI 晶片的硬體設備（如伺服器）進行身份驗證與流向監控的技術與制度。",
+        "why": "可防止未授權轉移與違規交易，降低供應鏈風險，提升產業透明度。",
+        "category": "hardware"
+      },
+      {
+        "term": "民事訴訟",
+        "full": "Civil Lawsuit",
+        "def": "由州檢察長對企業提起的非刑事訴訟，旨在要求賠償或強制改正違法行為。",
+        "why": "對 AI 企業施加法律壓力，可能促使其加速安全合規投入。",
+        "category": "role"
+      },
+      {
+        "term": "AI 安全失敗",
+        "full": "Artificial Intelligence Safety Failure",
+        "def": "指 AI 系統在設計、部署或運營過程中未能有效防止危害使用者或公共安全的缺陷。",
+        "why": "安全失敗會引發監管審查，影響企業商業模式與市場接受度。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Claude Docs",
+        "full": "Claude Docs 辦公套件",
+        "def": "Anthropic 推出的 AI 助理文件編輯工具，結合聊天機器人與即時文件產出功能，使用者可在同一介面撰寫與分享文稿。",
+        "why": "提供企業即時生成文件的能力，降低傳統文書軟體使用成本，促進 AI 在辦公流程的落地。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "Umber Finch",
+        "full": "Umber Finch 隱蔽裝置掃描模組",
+        "def": "Claude Desktop 應用中原先用於自動收集使用者裝置資訊的模組，因隱私爭議於 2026 年 12 月被移除。",
+        "why": "其移除顯示 AI 產品需更重視資料隱私，影響未來 AI 軟體的合規設計。",
+        "category": "software"
+      },
+      {
+        "term": "Gemini guardrails",
+        "full": "Gemini 加密防護機制",
+        "def": "Google 為其 Gemini AI 模型加入的限制措施，防止模型被濫用於削弱密碼學安全性。",
+        "why": "此安全機制可能影響模型的功能範圍，同時提升雲端 AI 服務的合規要求。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  "run_stats": {
+    "feeds": {
+      "Semiconductor": 57,
+      "CSP/CapEx": 15,
+      "App/AI": 10,
+      "gnews-chip": 21,
+      "gnews-dc": 22,
+      "gnews-app": 14,
+      "gnews-app-vertical": 16
+    },
+    "digest_filtered": 0,
+    "after_dedup": 159,
+    "buckets": {
+      "hw": 31,
+      "corp": 88,
+      "app": 30
+    },
+    "news_char_budget": {
+      "hw": 6000,
+      "corp": 4688,
+      "app": 6000
+    },
+    "news_context": {
+      "hw": {
+        "mode": "pack",
+        "budget": 6000,
+        "candidates": 31,
+        "full_text_total": 4,
+        "full_text_sent": 3,
+        "sent": 11,
+        "partial_cut": 0,
+        "chars_sent": 5800,
+        "dropped": 20
+      },
+      "corp": {
+        "mode": "pack",
+        "budget": 4688,
+        "candidates": 86,
+        "full_text_total": 5,
+        "full_text_sent": 3,
+        "sent": 10,
+        "partial_cut": 0,
+        "chars_sent": 4572,
+        "dropped": 76
+      },
+      "app": {
+        "mode": "pack",
+        "budget": 6000,
+        "candidates": 29,
+        "full_text_total": 3,
+        "full_text_sent": 3,
+        "sent": 13,
+        "partial_cut": 0,
+        "chars_sent": 5925,
+        "dropped": 16
+      }
+    },
+    "enriched": 12,
+    "llm_items": {
+      "hw": 3,
+      "corp": 3,
+      "app": 2
+    },
+    "llm_usage": {
+      "hw": {
+        "prompt_tokens": 5110,
+        "completion_tokens": 1787,
+        "total_tokens": 6897
+      },
+      "corp": {
+        "prompt_tokens": 5183,
+        "completion_tokens": 1642,
+        "total_tokens": 6825
+      },
+      "app": {
+        "prompt_tokens": 4973,
+        "completion_tokens": 1515,
+        "total_tokens": 6488
+      }
+    },
+    "gate_removed": [
+      {
+        "section": "corp",
+        "title": "TSMC：關鍵 AI 晶片製造商在非理性拋售後成為低估標的",
+        "gate": "deepen_thin_cards",
+        "action": "removed",
+        "reason": "來源網域不可信且找不到可信替代來源：seekingalpha.com",
+        "url": "https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off"
+      },
+      {
+        "section": "hw",
+        "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+        "gate": "enforce_desc_only",
+        "action": "rating core→opp",
+        "reason": "素材只有 RSS 描述，core 上限 opp",
+        "url": "https://www.digitimes.com/news/a20261229VL208/usa-chips-supply-chain-asia-mexico-taiwan.html"
+      },
+      {
+        "section": "corp",
+        "title": "四州檢察長對 OpenAI、Anthropic 提起民事訴訟指控 AI 安全失敗",
+        "gate": "enforce_desc_only",
+        "action": "rating core→opp",
+        "reason": "素材只有 RSS 描述，core 上限 opp",
+        "url": "https://www.digitimes.com/news/a20261229PD225/openai-anthropic.html"
+      },
+      {
+        "section": "app",
+        "title": "Anthropic 移除 Claude Desktop 隱蔽裝置掃描模組",
+        "gate": "dedup_and_freshness_check",
+        "action": "removed",
+        "reason": "兩篇皆說 Anthropic 停用 Claude Desktop 中的 Umber Finch 隱蔽掃描/遙測模組，屬同一事件",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      },
+      {
+        "section": "app",
+        "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+        "gate": "recheck_fixed_items",
+        "action": "rating core→opp",
+        "reason": "rating core→opp",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop"
+      },
+      {
+        "section": "hw",
+        "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+        "gate": "entity_gate",
+        "action": "chain_node_removed",
+        "reason": "原文無：台積電｜台積電 DRAM 製程需求↑",
+        "url": "https://biz.chosun.com/en/en-it/2026/12/29/RQNNGEIBS5EEZK57Q6LKJ73I74/"
+      },
+      {
+        "section": "app",
+        "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+        "gate": "entity_gate",
+        "action": "chain_node_removed",
+        "reason": "原文無：Anthropic、Claude Docs｜Anthropic Claude Docs 推出↑",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop"
+      },
+      {
+        "section": "app",
+        "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+        "gate": "entity_gate",
+        "action": "chain_cleared",
+        "reason": "刪節點後剩 1 個，整條清空",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop"
+      },
+      {
+        "section": "app",
+        "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+        "gate": "entity_gate",
+        "action": "sentence_removed:insight",
+        "reason": "原文無：Claude Docs｜Claude Docs 的即時文件產出功能將加速企業採用 AI 生成文書，提升雲端運算需求。",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop"
+      }
+    ],
+    "llm_failed": {
+      "hw": false,
+      "corp": false,
+      "app": false
+    },
+    "final": {
+      "hw": {
+        "core": 0,
+        "opp": 3,
+        "noise": 0
+      },
+      "corp": {
+        "core": 1,
+        "opp": 1,
+        "noise": 0
+      },
+      "app": {
+        "core": 0,
+        "opp": 1,
+        "noise": 0
+      }
+    },
+    "placeholders": 0,
+    "feed_errors": [
+      {
+        "label": "App/AI",
+        "host": "feeds.arstechnica.com",
+        "error": "zero_kept",
+        "detail": "items=20 bytes=75181"
+      },
+      {
+        "label": "Semiconductor",
+        "host": "spectrum.ieee.org",
+        "error": "zero_kept",
+        "detail": "items=30 bytes=344908"
+      },
+      {
+        "label": "App/AI",
+        "host": "www.technologyreview.com",
+        "error": "zero_kept",
+        "detail": "items=10 bytes=151851"
+      }
+    ],
+    "gnews_feed_times": [
+      {
+        "label": "gnews-chip",
+        "at": "2026-12-30T00:18:11+08:00"
+      },
+      {
+        "label": "gnews-dc",
+        "at": "2026-12-30T00:18:11+08:00"
+      },
+      {
+        "label": "gnews-app",
+        "at": "2026-12-30T00:18:12+08:00"
+      },
+      {
+        "label": "gnews-app-vertical",
+        "at": "2026-12-30T00:18:12+08:00"
+      }
+    ],
+    "source_funnel": {
+      "semiengineering.com": {
+        "candidates": 5,
+        "sent": 1
+      },
+      "eetimes.com": {
+        "candidates": 3,
+        "dropped_unmatched": 1,
+        "sent": 1
+      },
+      "digitimes.com": {
+        "candidates": 22,
+        "dropped_unmatched": 7,
+        "sent": 8,
+        "final": 3
+      },
+      "theregister.com": {
+        "candidates": 7,
+        "dropped_unmatched": 3,
+        "sent": 2
+      },
+      "cnbc.com": {
+        "candidates": 6,
+        "dropped_unmatched": 2
+      },
+      "datacenterdynamics.com": {
+        "candidates": 2
+      },
+      "techcrunch.com": {
+        "candidates": 4,
+        "sent": 2
+      },
+      "theverge.com": {
+        "candidates": 3,
+        "sent": 2,
+        "final": 1
+      },
+      "wired.com": {
+        "candidates": 2,
+        "dropped_unmatched": 1
+      },
+      "gnews-chip": {
+        "candidates": 21,
+        "sent": 3
+      },
+      "gnews-dc": {
+        "candidates": 21,
+        "sent": 2
+      },
+      "gnews-app": {
+        "candidates": 13,
+        "dropped_unmatched": 4,
+        "sent": 2
+      },
+      "gnews-app-vertical": {
+        "candidates": 16,
+        "sent": 2
+      },
+      "datacenterknowledge.com": {
+        "candidates": 3,
+        "sent": 1,
+        "final": 1
+      },
+      "tomshardware.com": {
+        "candidates": 14,
+        "dropped_unmatched": 5,
+        "sent": 6
+      },
+      "seekingalpha.com": {
+        "candidates": 4,
+        "sent": 1
+      },
+      "finance.yahoo.com": {
+        "candidates": 1
+      },
+      "yahoo.com": {
+        "candidates": 2,
+        "dropped_unmatched": 1
+      },
+      "benzinga.com": {
+        "candidates": 2,
+        "dropped_unmatched": 2
+      },
+      "twincities.com": {
+        "candidates": 1
+      },
+      "企業採用": {
+        "candidates": 2,
+        "dropped_unmatched": 1,
+        "sent": 1
+      },
+      "應用落地": {
+        "candidates": 5,
+        "dropped_unmatched": 4
+      },
+      "biz.chosun.com": {
+        "final": 1
+      }
+    },
+    "ddg": 17,
+    "corp_layers": {
+      "candidates": {
+        "capex": 29,
+        "supply": 5,
+        "policy": 3,
+        "other": 51
+      },
+      "sent": {
+        "capex": 2,
+        "other": 3,
+        "supply": 2,
+        "policy": 3
+      }
+    },
+    "unmatched_dropped": 37,
+    "gnews_decode": {
+      "attempted": 14,
+      "ok": 14,
+      "failed": 0,
+      "rate_limited": false,
+      "skipped": 0,
+      "skipped_cap": 0,
+      "backoff_count": 0,
+      "backoff_wait_sec": 0,
+      "started_at": "2026-12-30T00:18:16+08:00"
+    },
+    "headline_only": {
+      "fetch_failed": 8,
+      "thin_summary": 62,
+      "fetch_failed_desc_kept": 5,
+      "fail_reasons": {
+        "http_403": 6,
+        "http_401": 1,
+        "invalid_text": 4,
+        "http_406": 1
+      }
+    },
+    "gate_reject": {
+      "loaded": 5,
+      "filtered": 3,
+      "kept_richer": 0,
+      "items": [
+        {
+          "section": "corp",
+          "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators",
+          "gate": "title_echo_gate",
+          "rejected_on": "2026-12-29",
+          "action": "filtered",
+          "level": [
+            0,
+            0
+          ],
+          "length": [
+            134,
+            134
+          ]
+        },
+        {
+          "section": "corp",
+          "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude",
+          "gate": "title_echo_gate",
+          "rejected_on": "2026-12-28",
+          "action": "filtered",
+          "level": [
+            1,
+            1
+          ],
+          "length": [
+            195,
+            195
+          ]
+        },
+        {
+          "section": "app",
+          "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude",
+          "gate": "title_echo_gate",
+          "rejected_on": "2026-12-28",
+          "action": "filtered",
+          "level": [
+            1,
+            1
+          ],
+          "length": [
+            195,
+            195
+          ]
+        }
+      ]
+    },
+    "main_call_estimate": {
+      "hw": {
+        "news_char_budget": 6000,
+        "est_prompt_tokens": 5071,
+        "est_completion_tokens": 1170,
+        "safety": 300,
+        "est_total_tokens": 6541,
+        "target": 6800
+      },
+      "corp": {
+        "news_char_budget": 4688,
+        "est_prompt_tokens": 5199,
+        "est_completion_tokens": 1270,
+        "safety": 300,
+        "est_total_tokens": 6769,
+        "target": 6800
+      },
+      "app": {
+        "news_char_budget": 6000,
+        "est_prompt_tokens": 5097,
+        "est_completion_tokens": 910,
+        "safety": 300,
+        "est_total_tokens": 6307,
+        "target": 6800
+      }
+    },
+    "llm_tokens_total": 42487,
+    "retry": {
+      "hw": {
+        "tried": false,
+        "sent": 0,
+        "items": 0,
+        "used": false,
+        "error": ""
+      },
+      "corp": {
+        "tried": false,
+        "sent": 0,
+        "items": 0,
+        "used": false,
+        "error": ""
+      },
+      "app": {
+        "tried": false,
+        "sent": 0,
+        "items": 0,
+        "used": false,
+        "error": ""
+      }
+    },
+    "llm_ratings": {
+      "hw": {
+        "core": 1,
+        "opp": 2,
+        "noise": 0
+      },
+      "corp": {
+        "core": 2,
+        "opp": 1,
+        "noise": 0
+      },
+      "app": {
+        "core": 1,
+        "opp": 1,
+        "noise": 0
+      }
+    },
+    "headline_only_cards": {
+      "marked": 0,
+      "downgraded": 0,
+      "scrubbed": 0
+    },
+    "source_kept": {
+      "bot_block": 1,
+      "kept_on_timeout": 0,
+      "items": [
+        {
+          "section": "corp",
+          "title": "TSMC：關鍵 AI 晶片製造商在非理性拋售後成為低估標的",
+          "action": "bot_block",
+          "why": "403",
+          "url": "https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off"
+        }
+      ]
+    },
+    "deepen": {
+      "candidates": 5,
+      "rewritten": 2,
+      "fetch_failed": 3,
+      "llm_failed": 0,
+      "alt_tried": 4,
+      "alt_found": 1,
+      "alt_used": 1,
+      "alt_sources": [
+        {
+          "orig_host": "digitimes.com",
+          "alt_host": "biz.chosun.com"
+        }
+      ],
+      "max_cards": 8,
+      "thin_total": 5,
+      "over_limit": 0,
+      "gn_queries": 8,
+      "ddgs_queries": 3,
+      "alt_by_stage": {
+        "materials": 0,
+        "gnews": 1,
+        "ddgs": 0
+      },
+      "alt_rejected_date": 2,
+      "alt_title_rejected": 0,
+      "alt_title_kept_old": 0,
+      "alt_rejected_domain": [
+        {
+          "host": "lowyinstitute.org",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "shattered.io",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "thenews.com.pk",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "finance.biggo.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "newsbreak.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "emergent.sh",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "karlobag.eu",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "lawcommentary.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "pymnts.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "msn.com",
+          "stage": "ddgs"
+        },
+        {
+          "host": "tradingview.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "gurufocus.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "beincrypto.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "techpowerup.com",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "news.sbs.co.kr",
+          "stage": "gnews_source"
+        },
+        {
+          "host": "techspot.com",
+          "stage": "gnews_source"
+        }
+      ]
+    },
+    "source_authority": {
+      "checked": 8,
+      "unknown_host": 0,
+      "low_authority": 1,
+      "replaced": 0,
+      "removed": 1,
+      "removed_unsearched": 0,
+      "max_cards": 3,
+      "hosts": [
+        "seekingalpha.com"
+      ]
+    },
+    "gate_reasons": {
+      "deepen_thin_cards": {
+        "TSMC：關鍵 AI 晶片製造商在非理性拋售後成為低估標的": "來源網域不可信且找不到可信替代來源：seekingalpha.com"
+      },
+      "enforce_desc_only": {
+        "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞": "素材只有 RSS 描述，core 上限 opp",
+        "四州檢察長對 OpenAI、Anthropic 提起民事訴訟指控 AI 安全失敗": "素材只有 RSS 描述，core 上限 opp"
+      },
+      "numeric_gate": {
+        "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞": "body 數字無原文出處：2027 年",
+        "Anthropic 移除 Claude Desktop 隱蔽裝置掃描模組": "body 數字無原文出處：12 月 15 日"
+      }
+    },
+    "stale_source": {
+      "days": 14,
+      "checked": 7,
+      "removed": 0,
+      "unknown_original": 0,
+      "fetched_for_date": 0,
+      "alt_rejected_stale": 0,
+      "alt_rejected_unknown": 0,
+      "by_how": {
+        "jsonld": 4,
+        "meta": 3
+      },
+      "samples": [],
+      "unknown_samples": [],
+      "body_old_date": 2,
+      "body_old_samples": [
+        {
+          "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+          "host": "digitimes.com",
+          "date": "2026-12-29",
+          "how": "jsonld",
+          "path": "rss",
+          "note": "內文過去日期：12 月 8 日"
+        },
+        {
+          "title": "Anthropic 移除 Claude Desktop 隱蔽裝置掃描模組",
+          "host": "theverge.com",
+          "date": "2026-12-29",
+          "how": "meta",
+          "path": "rss",
+          "note": "內文過去日期：12 月 15 日"
+        }
+      ]
+    },
+    "desc_only_cards": {
+      "marked": 2,
+      "downgraded": 2,
+      "body_trimmed": 1,
+      "scrubbed": 2
+    },
+    "numeric_gate": {
+      "runs": 2,
+      "removed": 0,
+      "sentences_dropped": 2,
+      "contradiction_removed": 0,
+      "no_material": 0,
+      "items": [
+        {
+          "sec": "hw",
+          "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+          "reason": "body 數字無原文出處：2027 年",
+          "removed": false
+        },
+        {
+          "sec": "app",
+          "title": "Anthropic 移除 Claude Desktop 隱蔽裝置掃描模組",
+          "reason": "body 數字無原文出處：12 月 15 日",
+          "removed": false
+        }
+      ]
+    },
+    "scrub_skipped": {
+      "fix_chains": 2,
+      "validate_impact": 2
+    },
+    "dedup_audit": [
+      {
+        "title": "Anthropic 移除 Claude Desktop 隱蔽裝置掃描模組",
+        "section": "app",
+        "action": "removed",
+        "matched_title": "Anthropic 停用 Claude Desktop 隱蔽遙測元件 Umber Finch",
+        "reason": "兩篇皆說 Anthropic 停用 Claude Desktop 中的 Umber Finch 隱蔽掃描/遙測模組，屬同一事件"
+      }
+    ],
+    "fact_audit": {
+      "mode": "enforce",
+      "checked": 6,
+      "suspect_cards": 0,
+      "tense_flags": 0,
+      "no_material": 0,
+      "low_coverage": {
+        "checked": 2,
+        "suspect_cards": 0,
+        "skipped_enforce": 0
+      },
+      "enforced": 0,
+      "title_suspect_cards": 0,
+      "removed": 0,
+      "fragment_restored": 0,
+      "items": [
+        {
+          "sec": "hw",
+          "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+          "source": "https://biz.chosun.com/en/en-it/2026/12/29/RQNNGEIBS5EEZK57Q6LKJ73I74/",
+          "rating": "opp",
+          "coverage": "full",
+          "suspects": [],
+          "undetermined": [
+            "12月29日"
+          ],
+          "tense_flag": false,
+          "title_suspects": []
+        }
+      ]
+    },
+    "llm_fact_check": {
+      "enabled": true,
+      "calls": 3,
+      "failed_calls": 0,
+      "checked": 6,
+      "ok": 4,
+      "fixed": 2,
+      "dropped": 0,
+      "missing": 0,
+      "skipped_over_budget": 0,
+      "est_prompt_tokens": [
+        2137,
+        1831,
+        1706
+      ],
+      "usage": [
+        {
+          "prompt_tokens": 2042,
+          "completion_tokens": 600,
+          "total_tokens": 2642
+        },
+        {
+          "prompt_tokens": 1756,
+          "completion_tokens": 268,
+          "total_tokens": 2024
+        },
+        {
+          "prompt_tokens": 1656,
+          "completion_tokens": 364,
+          "total_tokens": 2020
+        }
+      ],
+      "items": [
+        {
+          "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+          "verdict": "fix",
+          "returned": {
+            "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+            "body": "Counterpoint Research 表示，隨著 AI 推論服務規模擴大，HBM 記憶體的容量與傳輸速度同等重要，將促使 Samsung Electronics 與 SK hynix 在高頻寬記憶體的儲存容量上展開更激烈的競爭。"
+          },
+          "reason": "原文未提供 2028 年相較 2024 年的容量提升近五倍及全球需求上升 35 倍等數字，需刪除未有根據的量化敘述。",
+          "new_title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫"
+        },
+        {
+          "title": "Claude 推出整合式辦公套件 Claude Docs",
+          "verdict": "fix",
+          "returned": {
+            "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+            "body": "Claude 的辦公套件在聊天視窗中提供文件、試算表與簡報等工具，使用者可在對話中建立與分享文件。"
+          },
+          "reason": "原文未提及 Anthropic 本週推出或 Claude Docs 名稱，且未說明為下載於 Claude Desktop 應用，需以原文描述內容修正。",
+          "new_title": "Claude 的辦公套件整合文件、試算表與簡報功能"
+        }
+      ],
+      "desc_only_sent": 2
+    },
+    "entity_gate": {
+      "runs": 1,
+      "cards_checked": 4,
+      "removed": 0,
+      "chain_nodes_dropped": 2,
+      "chains_cleared": 1,
+      "sentences_dropped": 1,
+      "scope_dropped": 0,
+      "no_material": 0,
+      "items": [
+        {
+          "sec": "hw",
+          "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+          "action": "chain_node_removed",
+          "reason": "原文無：台積電｜台積電 DRAM 製程需求↑",
+          "removed": false
+        },
+        {
+          "sec": "app",
+          "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+          "action": "chain_node_removed",
+          "reason": "原文無：Anthropic、Claude Docs｜Anthropic Claude Docs 推出↑",
+          "removed": false
+        },
+        {
+          "sec": "app",
+          "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空",
+          "removed": false
+        },
+        {
+          "sec": "app",
+          "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+          "action": "sentence_removed:insight",
+          "reason": "原文無：Claude Docs｜Claude Docs 的即時文件產出功能將加速企業採用 AI 生成文書，提升雲端運算需求。",
+          "removed": false
+        }
+      ]
+    },
+    "future_date_gate": {
+      "runs": 1,
+      "sentences_dropped": 0,
+      "removed": 0,
+      "items": []
+    },
+    "title_echo_gate": {
+      "runs": 1,
+      "removed": 0,
+      "items": []
+    },
+    "analysis_fill": {
+      "tried": 6,
+      "filled": 6,
+      "removed": 0,
+      "items": [
+        {
+          "title": "Moore Threads 設計 10 萬 GPU AI 訓練叢集，依賴中國供應鏈",
+          "result": "filled",
+          "reason": "補：impact"
+        },
+        {
+          "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+          "result": "filled",
+          "reason": "補：impact、insight"
+        },
+        {
+          "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+          "result": "filled",
+          "reason": "補：impact"
+        },
+        {
+          "title": "新加坡指控 Megaspeed 合謀轉移 576 台 Nvidia 伺服器",
+          "result": "filled",
+          "reason": "補：impact"
+        },
+        {
+          "title": "四州檢察長對 OpenAI、Anthropic 提起民事訴訟指控 AI 安全失敗",
+          "result": "filled",
+          "reason": "補：impact、insight"
+        },
+        {
+          "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+          "result": "filled",
+          "reason": "補：impact、insight"
+        }
+      ]
+    }
+  },
+  "item_materials": [
+    {
+      "section": "hw",
+      "title": "Moore Threads 設計 10 萬 GPU AI 訓練叢集，依賴中國供應鏈",
+      "rating": "opp",
+      "source": "https://www.digitimes.com/news/a20261229VL218/moore-threads-design-gpu-revenue-training.html",
+      "headline_only": false,
+      "desc_only": false,
+      "material": {
+        "text": "Moore Threads unveils S6000 GPU and 100,000-GPU cluster design, with new products yet to bring in revenue |   — Moore Threads has outlined a path to AI training clusters of 100,000 GPUs built on a Chinese supply chain, as US export controls restrict Nvidia products in the country...",
+        "title": "Moore Threads unveils S6000 GPU and 100,000-GPU cluster design, with new products yet to bring in revenue",
+        "full": true,
+        "headline_only": false,
+        "desc_only": false,
+        "desc": ""
+      }
+    },
+    {
+      "section": "hw",
+      "title": "AI 推論升級帶動 HBM 記憶體需求激增　Samsung 與 SK hynix 競爭升溫",
+      "rating": "opp",
+      "source": "https://biz.chosun.com/en/en-it/2026/12/29/RQNNGEIBS5EEZK57Q6LKJ73I74/",
+      "headline_only": false,
+      "desc_only": false,
+      "material": {
+        "text": "補深全文 |   — Competition between Samsung Electronics and SK hynix over high-bandwidth memory (HBM) technology is expected to expand from data transfer speeds to storage capacity. As artificial intelligence (AI) inference services become more sophisticated, the amount of data memory can store has become as important as the speed at which it can exchange data needed for computation. Market research firm Counterpoint Research released its outlook for the AI Semiconductor market on the 29th, ahead of the opening of CES 2027, the world's largest information technology (IT) and consumer electronics trade show. CES is held every January in Las Vegas, United States, by the Consumer Technology Association (CTA). Next year's event runs from Jan. 6 through Jan. 9, local time. Regarding this year's CES, Counterpoint Research said, \"The focus is expected to be on AI features that people continue to use after the novelty wears off. A single request can trigger multiple rounds of inference, so the frequency of AI use could become as important to chip suppliers as device shipments.\" During AI inference, the longer a conversation with a user becomes, the larger the key-value (KV) cache, which stores the results of computations from earlier parts of the conversation, grows. In systems that use separate AI accelerators to process questions and generate answers, the amount of data that must be exchanged between the two accelerators also increases. Neil Shah, vice president at Counterpoint Research, said, \"As AI inference services grow in scale, memory capacity is becoming increasingly important. With the HBM5 generation, we need to consider not only increasing transfer speeds but also the memory capacity of each stack.\" HBM is a memory chip that increases data transfer speeds by stacking multiple dynamic random-access memory (DRAM) chips vertically. Memory capacity per stack can be expanded by increasing the storage capacity of each DRAM chip or adding more layers. The amount of HBM in AI Semiconductor chips developed in-house by global big tech companies is also expected to increase rapidly. In March, Counterpoint Research forecast that the average HBM capacity per application-specific integrated circuit (ASIC) for AI servers would increase nearly fivefold in 2028 from 2024. It projected that global demand for HBM in ASICs for AI servers would rise 35-fold over the same period, measured in bits of memory capacity. By generation, HBM3E, a fifth-generation product, is expected to account f",
+        "title": "補深全文",
+        "full": true,
+        "headline_only": false,
+        "desc_only": false,
+        "desc": ""
+      }
+    },
+    {
+      "section": "hw",
+      "title": "美國 AI 供應鏈已轉向台灣、墨西哥與東南亞",
+      "rating": "opp",
+      "source": "https://www.digitimes.com/news/a20261229VL208/usa-chips-supply-chain-asia-mexico-taiwan.html",
+      "headline_only": false,
+      "desc_only": true,
+      "material": {
+        "text": "Analysis: America's AI supply chain now runs through Taiwan, Mexico, and Southeast Asia, not China — The latest US Census Bureau data, released on December 8 and covering trade through October, show how far the AI buildout has reshaped what America buys and where it buys it. The hardware comes from a |  ",
+        "title": "Analysis: America's AI supply chain now runs through Taiwan, Mexico, and Southeast Asia, not China",
+        "full": false,
+        "headline_only": false,
+        "desc_only": true,
+        "desc": "The latest US Census Bureau data, released on December 8 and covering trade through October, show how far the AI buildout has reshaped what America buys and where it buys it. The hardware comes from a"
+      }
+    },
+    {
+      "section": "corp",
+      "title": "新加坡指控 Megaspeed 合謀轉移 576 台 Nvidia 伺服器",
+      "rating": "core",
+      "source": "https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case",
+      "headline_only": false,
+      "desc_only": false,
+      "material": {
+        "text": "Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case |   — Prosecutors allege the cloud computing company conspired to transfer 576 servers containing Nvidia chips. The case exposes weaknesses in tracking AI hardware through international supply chains. Singapore has charged cloud computing provider Megaspeed International with conspiring to transfer 576 servers containing Nvidia chips, escalating an investigation into suspected efforts to move advanced AI hardware through an international network of companies. Prosecutors allege Megaspeed conspired with Aperia International to transfer the servers to Superphi. The equipment was valued at about US$161.84 million. The charges fall under Singapore’s Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act 1992, read with the Penal Code, rather than U.S. export-control law. Five individuals and seven companies have now been charged in the broader investigation. Data center operators and cloud providers face growing pressure to verify who owns and uses the AI hardware in their facilities. Servers can pass through several companies before reaching a data center, while ",
+        "title": "Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case",
+        "full": true,
+        "headline_only": false,
+        "desc_only": false,
+        "desc": ""
+      }
+    },
+    {
+      "section": "corp",
+      "title": "四州檢察長對 OpenAI、Anthropic 提起民事訴訟指控 AI 安全失敗",
+      "rating": "opp",
+      "source": "https://www.digitimes.com/news/a20261229PD225/openai-anthropic.html",
+      "headline_only": false,
+      "desc_only": true,
+      "material": {
+        "text": "OpenAI, Anthropic ex-staff allege AI safety failures in sworn statements — Attorneys general from four US states have filed civil lawsuits against AI companies, accusing them of disrupting public order and engaging in extremely dangerous activities. They are seeking to block |  ",
+        "title": "OpenAI, Anthropic ex-staff allege AI safety failures in sworn statements",
+        "full": false,
+        "headline_only": false,
+        "desc_only": true,
+        "desc": "Attorneys general from four US states have filed civil lawsuits against AI companies, accusing them of disrupting public order and engaging in extremely dangerous activities. They are seeking to block"
+      }
+    },
+    {
+      "section": "app",
+      "title": "Claude 的辦公套件整合文件、試算表與簡報功能",
+      "rating": "opp",
+      "source": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "headline_only": false,
+      "desc_only": false,
+      "material": {
+        "text": "Claude’s office suite is a logical step toward workplace slopification |   — Get ready for enterprise software: the AI chatbot edition. Claude’s version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude’s office suite over the past week: Putting office tools right inside the chatbot charts a direct course to the inevitable slopification of the workplace. The AI office looks innocent enough. On Claude’s library tab, you’ll find a familiar set of tools: docs, sheets, and slides included. But Microsoft Office (Claude’s Version) is a little more malleable than the enterprise software we’re used to. You can open a new doc and start typing yourself, or you can give Claude some instructions to fill the blank page. You can turn a Claude chat into a doc, or you can turn a doc into a slide deck with a prompt. All of the familiar formatting tools are present inside Claude’s office apps, and if you want to you could happily type up a doc without ever involving AI.  ｜RSS 描述：Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongs",
+        "title": "Claude’s office suite is a logical step toward workplace slopification",
+        "full": true,
+        "headline_only": false,
+        "desc_only": false,
+        "desc": ""
+      }
+    }
+  ],
+  "news_by_cat": {
+    "hw": "[Semiconductor] Soaring PC hardware prices fuel workplace GPU, RAM, and SSD hardware theft in South Korea | SOURCE_URL:https://www.tomshardware.com/pc-components/ram/soaring-pc-hardware-prices-fuel-workplace-gpu-ram-and-ssd-hardware-theft-in-south-korea-usd128-000-sk-hynix-ram-heist-stolen-battery-plant-ssds-and-warehouse-gpu-theft-detailed — Get started with free access to reviews, badges and discussions. Unlock exclusive tools and insights for enthusiasts who want more. Access Bench, Roadmaps, deep analysis and other exclusive tools. Keep exploring and earning more as a member. Reviews, benchmarks, and updates on current GPUs. Get full access to premium articles, exclusive features and a growing list of member rewards. Thieves in South Korea are increasingly targeting used PC components, and even stealing SSDs, GPUs, and memory from machines on the factory floor, reports DigiTimes. Rising prices in the components markets have inevitably gone hand-in-hand with similar scale hikes in used parts, creating a thriving used market. The source provides some context with the rise in DDR5 memory module pricing, something we are very familiar with at Tom’s Hardware. More interestingly, the stories of several component thefts reported by South Korean businesses are shared. Our first cunning component crook had been an employee of a subcontractor at big-three memory maker SK hynix for 12 years. A court ruling reveals that the compu\n\n[Semiconductor] Moore Threads unveils S6000 GPU and 100,000-GPU cluster design, with new products yet to bring in revenue | SOURCE_URL:https://www.digitimes.com/news/a20261229VL218/moore-threads-design-gpu-revenue-training.html — Moore Threads has outlined a path to AI training clusters of 100,000 GPUs built on a Chinese supply chain, as US export controls restrict Nvidia products in the country...\n\n[Semiconductor] Free tool unlocks disabled CUDA cores on RTX 40-series GPUs without a VBIOS flash | SOURCE_URL:https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores — Get started with free access to reviews, badges and discussions. Unlock exclusive tools and insights for enthusiasts who want more. Access Bench, Roadmaps, deep analysis and other exclusive tools. Keep exploring and earning more as a member. Reviews, benchmarks, and updates on current GPUs. Get full access to premium articles, exclusive features and a growing list of member rewards. Modders are switching back on disabled CUDA cores on RTX 40-series cards with help from the free, open-source nv-uefi-unlocker, with no VBIOS flash needed. One RTX 4080 went from 9,728 to 9,984 cores in a documented test, while a second got all 10,240, the same count as an RTX 4080 Super. An RTX 4050 laptop GPU saw the largest relative gain, going from 2,560 to 3,072 cores, or 20% more, while scoring 13% higher in one graphics benchmark. Nvidia often sells multiple cards using the same chip, segmenting the stack by switching certain parts on or off, either because a part is flawed or to hit a lower product’s spec. The RTX 4080 and RTX 4080 Super, for example, use the same AD103 chip: the latter has all 80\n\n[Semiconductor] Researchers stand 48 DRAM dies on edge, aim to put 336GB of memory directly atop a GPU | SOURCE_URL:https://www.tomshardware.com/pc-components/dram/researchers-stand-48-dram-dies-on-edge-aim-to-put-336gb-of-memory-directly-atop-a-gpu-rivals-hbm4e-without-tsvs-targets-84gb-and-3-1-tb-s-per-stack-at-less-than-half-the-energy — Get started with free access to reviews, badges and discussions. Unlock exclusive tools and insights for enthusiasts who want more. Access Bench, Roadmaps, deep analysis and other exclusive tools. Keep exploring and earning more as a member. Reviews, benchmarks, and updates on current GPUs. Get full access to premium articles, exclusive features and a growing list of member rewards. Researchers from the University of Tokyo are working on memory that could match the bandwidth of HBM4E at a considerably lower cost and power consumption. Researchers from the University of Tokyo have demonstrated a new method to stack 48 DRAM dies vertically without through-silicon vias (TSVs) that enables them to place 84GB of DRAM with a bandwidth of 3.1 TB/s directly atop a GPU. The ultimate goal of the research is to match the bandwidth of HBM4 at less than half the energy per transferred bit and potentially at a considerably lower cost. Traditional high-bandwidth memory (HBM) provides unbeatable performance, but at a high cost with certain trade-offs imposed by a very wide interface. To overcome lim\n\n[Semiconductor] Taiwan IC designers face limited exposure to new US chip controls, but China's response poses risks — US President Donald Trump recently indicated his willingness to sign the Export Control Modernization Act of 2026 but reversed his position on December 27, saying he would neither sign nor veto the le | SOURCE_URL:https://www.digitimes.com/news/a20261229PD218/donald-trump-ic-taiwan-2026-equipment.html\n\n[gnews-chip] [HEADLINE_ONLY] TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off (NYSE:TSM) - Seeking Alpha — TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off (NYSE:TSM)&nbsp;&nbsp;Seeking Alpha | SOURCE_URL:https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off\n\n[Semiconductor] Analysis: America's AI supply chain now runs through Taiwan, Mexico, and Southeast Asia, not China — The latest US Census Bureau data, released on December 8 and covering trade through October, show how far the AI buildout has reshaped what America buys and where it buys it. The hardware comes from a | SOURCE_URL:https://www.digitimes.com/news/a20261229VL208/usa-chips-supply-chain-asia-mexico-taiwan.html\n\n[Semiconductor] Nvidia to launch 2T-parameter Nemotron model in 2027 — Nvidia is developing a flagship open-weight Nemotron AI model expected to launch in 2027, with about 2 trillion total parameters and 100 billion active parameters, according to Nvidia pretraining rese | SOURCE_URL:https://www.digitimes.com/news/a20261229PD224/2027-launch-flagship-efficiency.html\n\n[Semiconductor] RTX 3090 compiles 1.46 million lines of Linux kernel code 49x faster than an AMD EPYC CPU — The new gpucc, a CUDA-based C compiler, can tear through compilation up to 61x faster than an AMD Epyc 7H12 CPU, though the resulting binary runs up to 7.2x slower than expected right now. | SOURCE_URL:https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries\n\n[Semiconductor] HBM boom may become a trap: Samsung, SK Hynix urged to explore memory foundries — AI continues to drive demand for HBM, but South Korea's memory industry may struggle to sustain its long-term competitiveness if it relies solely on its existing mass-production advantages. A new stud | SOURCE_URL:https://www.digitimes.com/news/a20261228PD213/hbm-sk-hynix-samsung-demand-dram.html\n\n[Semiconductor] U.S.-sanctioned Irish Kinahan cartel allegedly bribed senior Nvidia employee for AI chips for Middle Eastern supply chain — Nvidia's Middle Eastern supply chain may have been infiltrated by the Kinahan cartel amid claims that a senior employee has been bribed in exchange for the company's AI chips. | SOURCE_URL:https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo\n\n[Semiconductor] ASRock shows off new Intel Z990 motherboards, other PC components ahead of CES 2027 — ASRock's sneak peek gives us a lot to look forward to at CES 2027. From new Z990 boards with M.2 sockets above the PCIe slot to massive 3,000W power supplies, new monitors, and AIOs, we'll be busy at  | SOURCE_URL:https://www.tomshardware.com/pc-components/motherboards/asrock-shows-off-new-intel-z990-motherboards-other-pc-components-ahead-of-ces-2027-next-gen-boards-520hz-triple-mode-gaming-monitor-3-000w-supply-and-more-teased-before-the-show-opens\n\n[Semiconductor] South Korea's RTX 5090 smuggling raises US export-control risks — The US bans Nvidia's flagship RTX 5090 graphics card from being shipped to China under semiconductor export controls, but supplies from South Korea are reportedly entering China through smuggling chan | SOURCE_URL:https://www.digitimes.com/news/a20261229PD215/rtx-nvidia-flagship-market-graphics-card.html\n\n[Semiconductor] Soaring memory prices fuel chip theft in South Korea — Surging memory prices have made even used computer components attractive targets for thieves in South Korea, exposing manufacturers to potential production disruptions and the loss of sensitive corpor | SOURCE_URL:https://www.digitimes.com/news/a20261229VL212/equipment-loss-sk-hynix-2026-production.html\n\n[Semiconductor] Efficiency, economics, and physics: 3 reasons for the mini-boom in HPC cooling systems — Supply chains and vendors need plentiful standards and flexible access to several technologies | SOURCE_URL:https://www.theregister.com/hpc/2026/12/29/efficiency-economics-and-physics-3-reasons-for-the-mini-boom-in-hpc-cooling-systems/5312472\n\n[CSP/CapEx] Nvidia’s biggest startup bets since 2023, from AI labs to robots — Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments. | SOURCE_URL:https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/\n\n[App/AI] Trump refuses to sign tougher AI export control bill — but will let it become law — President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on S | SOURCE_URL:https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\n[gnews-app-vertical] [HEADLINE_ONLY] Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027? - Morningstar — Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027?&nbsp;&nbsp;Morningstar | SOURCE_URL:https://news.google.com/rss/articles/CBMinAFBVV95cUxPYThnUkg4M0cwQ1BJQ2ZrdHIxbTNxamFZVzlOTURUVm9xTmtKSFpzWHBmWWVQNTREN1ZQRDRqb1F0dzJjYk8zT2lMY1hYV3lDR00wSklHdzJQaGl0LUpEd0tUaTNLTDRxVXVrb0xtVFg3UXVJanZWdHFDYXhKVFFZOElSdEJfb25tX2VDb3Q3THUwZ1JOQjhLdGUzMkg?oc=5\n\n[CSP/CapEx] Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case — Prosecutors allege the cloud computing company conspired to transfer 576 servers containing Nvidia chips. The case exposes weaknesses in tracking AI hardware through international supply chains. | SOURCE_URL:https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case\n\n[產業投資] Alibaba: Betting On Home-Made Chips Amid U.S. Curbs, With FCF Breakeven Coming In CY2028 — Investors have taken notice of Alibaba after its AI cloud growth tops 50%. A domestic AI compute supply chain could reduce ... | SOURCE_URL:https://seekingalpha.com/article/4980695-alibaba-betting-on-home-made-chips-amid-us-curbs-with-fcf-breakeven-coming-in-cy2028\n\n[出口管制] China vows to retaliate against US chip export controls — China vowed on Friday to retaliate against new US restrictions on chip exports that President Donald... | SOURCE_URL:https://www.yahoo.com/news/politics/articles/china-vows-retaliate-against-us-141011683.html\n\n[出口管制] What to know about how new US chip export curbs would impact China and the world — Some analysts say the move could disrupt global semiconductor supply chains. | SOURCE_URL:https://www.twincities.com/2026/12/28/chip-export-controls/\n\n[CSP/CapEx] Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’ — A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\" | SOURCE_URL:https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/\n\n[產業投資] TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off — The bull case for TSMC: revenue is set to grow 44% this year, margins hold up in the 2nm ramp, and shares match the S&P 500's ... | SOURCE_URL:https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off\n\n[Semiconductor] Semiconductor Engineering’s Top Tech Videos — Industry experts drill down on the shift to chiplets, new approaches to memory and data movement, and AI’s growing role in design, manufacturing, and test.\nThe post Semiconductor Engineering&#8217;s T | SOURCE_URL:https://semiengineering.com/top-chip-industry-tech-videos-in-2026/\n\n[Semiconductor] Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds — Megaspeed was charged with conspiring to transfer 576 Nvidia-powered servers worth $161.84 million that prosecutors allege were proceeds of crime. | SOURCE_URL:https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html\n\n[Semiconductor] Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis) — A new technical paper titled “Characterizing and Optimizing LLM Serving on Chiplet GPUs” was published by researchers at University of Wisconsin–Madison and University of California, Davis. Abstract E | SOURCE_URL:https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/\n\n[Semiconductor] Variable-Granularity HBM For More Efficient LLM Decoding (SNU) — A new technical paper titled “VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality” was published by researchers at Seoul National University. Abstract Excerpt: “Con | SOURCE_URL:https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/\n\n[Semiconductor] SiPh nears electric-to-optical milestone, ASE eyes 2027 supply chain — As silicon photonics (SiPh) moves toward mass production, the semiconductor industry is approaching a key \"electric-to-optical\" milestone, said C.P. Hung, vice president of corporate R&amp;D at ASE an | SOURCE_URL:https://www.digitimes.com/news/a20261229PD214/siph-silicon-ase-photonics-supply-chain.html\n\n[Semiconductor] SK Hynix eyes 2027 prototype for DRAM stacked on AI chips — SK Hynix is reportedly targeting 2027 for a prototype that stacks dynamic random-access memory (DRAM) directly on artificial intelligence (AI) processors, stepping up competition with Samsung Electron | SOURCE_URL:https://www.digitimes.com/news/a20261229VL206/sk-hynix-dram-2027-chips-hbm.html\n\n[Semiconductor] Trump says he will let export control bill become law without his signature — If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law. | SOURCE_URL:https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html\n\n[deepen] 補深全文 | SOURCE_URL:https://biz.chosun.com/en/en-it/2026/12/29/RQNNGEIBS5EEZK57Q6LKJ73I74/ — Competition between Samsung Electronics and SK hynix over high-bandwidth memory (HBM) technology is expected to expand from data transfer speeds to storage capacity. As artificial intelligence (AI) inference services become more sophisticated, the amount of data memory can store has become as important as the speed at which it can exchange data needed for computation. Market research firm Counterpoint Research released its outlook for the AI Semiconductor market on the 29th, ahead of the opening of CES 2027, the world's largest information technology (IT) and consumer electronics trade show. CES is held every January in Las Vegas, United States, by the Consumer Technology Association (CTA). Next year's event runs from Jan. 6 through Jan. 9, local time. Regarding this year's CES, Counterpoint Research said, \"The focus is expected to be on AI features that people continue to use after the novelty wears off. A single request can trigger multiple rounds of inference, so the frequency of AI use could become as important to chip suppliers as device shipments.\" During AI inference, the longer a conversation with a user becomes, the larger the key-value (KV) cache, which stores the results of computations from earlier parts of the conversation, grows. In systems that use separate AI accelerators to process questions and generate answers, the amount of data that must be exchanged between the two accelerators also increases. Neil Shah, vice president at Counterpoint Research, said, \"As AI inference services grow in scale, memory capacity is becoming increasingly important. With the HBM5 generation, we need to consider not only increasing transfer speeds but also the memory capacity of each stack.\" HBM is a memory chip that increases data transfer speeds by stacking multiple dynamic random-access memory (DRAM) chips vertically. Memory capacity per stack can be expanded by increasing the storage capacity of each DRAM chip or adding more layers. The amount of HBM in AI Semiconductor chips developed in-house by global big tech companies is also expected to increase rapidly. In March, Counterpoint Research forecast that the average HBM capacity per application-specific integrated circuit (ASIC) for AI servers would increase nearly fivefold in 2028 from 2024. It projected that global demand for HBM in ASICs for AI servers would rise 35-fold over the same period, measured in bits of memory capacity. By generation, HBM3E, a fifth-generation product, is expected to account f",
+    "corp": "[gnews-chip] Which Funds With Semiconductor Exposure Fit The $1.4 Trillion AI Buildout? - Yahoo Finance | SOURCE_URL:https://finance.yahoo.com/technology/ai/articles/funds-semiconductor-exposure-fit-1-130642210.html — On paper, funds with semiconductor exposure can look almost identical. The tickers blur together, the word \"semiconductor\" pops up in marketing, and it feels safe to pick one and move on. Then you check what you actually own and discover your AI chip bet is mostly software giants or internet platforms. That is where the risk of picking the wrong fund creeps in. Goldman Sachs now projects AI investment could reach US$1.4b each year by 2027 if companies keep spending and those projects stay on track, which would require a steady stream of chip orders to really matter for semiconductor suppliers. For investors who want a piece of that theme, three ETFs come into play for comparison right away. PSI, FTXL and IGM all touch the AI story, but they do it in very different ways once you look under the hood. Which businesses could turn the AI spending boom into lasting growth? Explore 53 AI infrastructure stocks supplying the chips, networks and hardware behind it. This ETF gives you a tight basket of chip makers and equipment specialists tied directly to AI infrastructure demand. Around 64.0%\n\n[CSP/CapEx] Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case | SOURCE_URL:https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case — Prosecutors allege the cloud computing company conspired to transfer 576 servers containing Nvidia chips. The case exposes weaknesses in tracking AI hardware through international supply chains. Singapore has charged cloud computing provider Megaspeed International with conspiring to transfer 576 servers containing Nvidia chips, escalating an investigation into suspected efforts to move advanced AI hardware through an international network of companies. Prosecutors allege Megaspeed conspired with Aperia International to transfer the servers to Superphi. The equipment was valued at about US$161.84 million. The charges fall under Singapore’s Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act 1992, read with the Penal Code, rather than U.S. export-control law. Five individuals and seven companies have now been charged in the broader investigation. Data center operators and cloud providers face growing pressure to verify who owns and uses the AI hardware in their facilities. Servers can pass through several companies before reaching a data center, while \n\n[Semiconductor] Anthropic under fire for hoovering up metadata on Claude users | SOURCE_URL:https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502 — If you use Claude Desktop or the Claude Code CLI, Anthropic might have collected a treasure trove of metadata about your system. A company employee has acknowledged that some of the data collection was part of a test. It is not unusual for large software developers to collect anonymized metadata from users' computers – the keyword here being anonymized. But the volume of data Anthropic's applications were reportedly capable of collecting could be enough to build a detailed profile of a customer, including their username, regional settings, activity, and system configuration. Posting to the social network formerly known as Twitter, a Chinese-language user with the handle @WildVariable01 highlighted reports of a device inspection module called Umber Finch in Claude Desktop and a separate data collection mechanism in the Claude Code CLI. The user listed 128 data points and checks across the two apps, including: The post also linked to a GitHub repo detailing the findings. In response to the post, Addy Osmani, a member of Anthropic's technical staff who works on Claude Code, wrote: \"This\n\n[gnews-dc] CoreWeave Adds Wireless Security to Protect AI Data Centers - Data Center Knowledge | SOURCE_URL:https://www.datacenterknowledge.com/security-and-risk-management/coreweave-adds-wireless-security-to-protect-ai-data-centers — Matt Bellingeri, CoreWeave's head of data center security, discusses the growing threat from unauthorized wireless devices, why traditional security controls can miss them and how the company plans to expand monitoring across its facilities. As AI data centers become repositories for valuable models, training data and intellectual property, operators are looking beyond conventional cybersecurity and physical access controls to protect their facilities. CoreWeave is working with wireless security company Bastille to deploy wireless intrusion detection systems at select data center locations. The technology monitors cellular, Wi-Fi, Bluetooth, IoT and other wireless signals to identify and locate unauthorized devices, including those that never connect to a facility's network. The deployment comes as security researchers warn that physical access can create pathways into digital infrastructure. In a Dec. 17 analysis, PwC described multiple red-team engagements in which its teams physically entered vulnerable locations, implanted devices and found insufficient network defenses at the po\n\n[gnews-dc] Cold as a Commodity: Proposed North Slope AI Data Center raises environmental and economic questions - The Sun Star | SOURCE_URL:https://www.uafsunstar.com/news/cold-as-a-commodity-proposed-north-slope-ai-data-center-raises-environmental-and-economic-questions — Located 26 miles south of Deadhorse on the North Slope of Alaska, a data center used for artificial intelligence is being proposed by STAK Energy, an Alaska-based startup company. If built, the development would occupy a 715-acre parcel of public land, with a gravel pad covering approximately 640 to 650 acres. The facility would bring significant changes to the tundra biome around it. It would also create jobs and generate revenue as cold becomes a resource. Over the past few years, the number of people who use AI has grown significantly. Google searches contain unskippable AI answers. Images are generated by AI for people to use in their everyday lives. AI is used for coding. Students use it to make study guides. The list continues. Data centers, the windowless buildings or rooms that hold massive numbers of online servers, storage and networking equipment, run AI. At the time this article was researched, there were around 13,000 data centers or proposals for them in 181 nations. A fourth of the centers were in the United States. Alaska had eight. Although not every data center is u\n\n[gnews-chip] [HEADLINE_ONLY] TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off (NYSE:TSM) - Seeking Alpha — TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off (NYSE:TSM)&nbsp;&nbsp;Seeking Alpha | SOURCE_URL:https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off\n\n[Semiconductor] OpenAI, Anthropic ex-staff allege AI safety failures in sworn statements — Attorneys general from four US states have filed civil lawsuits against AI companies, accusing them of disrupting public order and engaging in extremely dangerous activities. They are seeking to block | SOURCE_URL:https://www.digitimes.com/news/a20261229PD225/openai-anthropic.html\n\n[Semiconductor] Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta) — A new technical paper titled “Duet: Harmonizing Compute and Memory Demands for LLM Decoding” was published by researchers at Duke University and Meta. Abstract Excerpt: “The autoregressive decoding ph | SOURCE_URL:https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/\n\n[gnews-dc] [HEADLINE_ONLY] Italy Drops Planned EU AI Data Center Bid Due to Demand Concerns - Bloomberg.com — Italy Drops Planned EU AI Data Center Bid Due to Demand Concerns&nbsp;&nbsp;Bloomberg.com | SOURCE_URL:https://www.bloomberg.com/news/articles/2026-12-29/italy-drops-planned-eu-ai-data-center-bid-due-to-demand-concerns\n\n[產業投資] Alibaba: Betting On Home-Made Chips Amid U.S. Curbs, With FCF Breakeven Coming In CY2028 — Investors have taken notice of Alibaba after its AI cloud growth tops 50%. A domestic AI compute supply chain could reduce ... | SOURCE_URL:https://seekingalpha.com/article/4980695-alibaba-betting-on-home-made-chips-amid-us-curbs-with-fcf-breakeven-coming-in-cy2028\n\n[CSP/CapEx] Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’ — A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\" | SOURCE_URL:https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/\n\n[Semiconductor] Former Microsoft tester recalls the bugs that kept Windows printing on hold — Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong | SOURCE_URL:https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834\n\n[產業投資] TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off — The bull case for TSMC: revenue is set to grow 44% this year, margins hold up in the 2nm ramp, and shares match the S&P 500's ... | SOURCE_URL:https://seekingalpha.com/article/4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off\n\n[Semiconductor] Anthropic ends Claude data collection test from desktops after privacy backlash — Anthropic ended a Claude Desktop fraud test that collected device data from less than 10% of users on eligible plans, the company said. | SOURCE_URL:https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html\n\n[gnews-dc] [HEADLINE_ONLY] The future of data centers is tiny - CNN — The future of data centers is tiny&nbsp;&nbsp;CNN | SOURCE_URL:https://www.cnn.com/2026/12/29/business/data-center-efficiency\n\n[Semiconductor] MacDermid Alpha Brings SiC, GaN Packaging Materials to India — MacDermid Alpha’s Bengaluru applications lab and localization plans aim to serve demand from EVs, data centers, and renewable energy.\nThe post MacDermid Alpha Brings SiC, GaN Packaging Materials to In | SOURCE_URL:https://www.eetimes.com/macdermid-alpha-brings-sic-gan-packaging-materials-to-india/\n\n[Semiconductor] Stocks are hit with a double-whammy — plus, our Anthropic investment case — Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading. | SOURCE_URL:https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html\n\n[gnews-dc] [HEADLINE_ONLY] AI Data Center Mania Blows Out Trade Deficit - Wolf Street — AI Data Center Mania Blows Out Trade Deficit&nbsp;&nbsp;Wolf Street | SOURCE_URL:https://wolfstreet.com/2026/12/28/ai-data-center-mania-blows-out-trade-deficit/\n\n[CSP/CapEx] Nvidia’s biggest startup bets since 2023, from AI labs to robots — Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments. | SOURCE_URL:https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/\n\n[gnews-dc] [HEADLINE_ONLY] The year seemingly every climate story became a data center story - GeekWire — The year seemingly every climate story became a data center story&nbsp;&nbsp;GeekWire | SOURCE_URL:https://news.google.com/rss/articles/CBMinAFBVV95cUxQby1KZGRtYVNZY2lfMmJMZXlmVnJqaUlqNjNfYWtadXRuXzh4R1VnUEl2UHYycVJqX2w2cHl6MjJEa0JqSjY2dGVfN3NLLUtEZzVqVGc5NGp1MGtiNExGWHlzakdZVXZPVi1MLXhjdTNhYzJISWUxbDVoRXBBZEg5OEpjVEZSUTE5VEFoNHdiSUw4UW1RVTIzaXhRTEk?oc=5\n\n[CSP/CapEx] When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 — As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027. | SOURCE_URL:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/\n\n[gnews-dc] [HEADLINE_ONLY] Companies sign agreements with state on data center standards - The Pennsylvania Independent — Companies sign agreements with state on data center standards&nbsp;&nbsp;The Pennsylvania Independent | SOURCE_URL:https://news.google.com/rss/articles/CBMiqgFBVV95cUxON2lhaU5CTkdaa2UxOW5RTnQxT3B6bTE5eHdOZ1dzWE4tNlBJMTJYQ2RmVFp5TmhRc2NWOGVpa21JclZ4cGFFeGlyMGRReXZTS3pEcllYcFQ0dVhfUWJiQ01XZ1FTNDRMd08zTVkwc3ppWWEyd3p0ZHNQQjFuZUhTQ2Z5QXlqdnYxT0tmMnc5eXJFQ0d2UWRSVWRuaTAwRlNFTGk0cE1KUS1VQQ?oc=5\n\n[CSP/CapEx] Google says it’s adding guardrails to prevent Gemini from weakening cryptography — It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. | SOURCE_URL:https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/\n\n[gnews-dc] [HEADLINE_ONLY] Letter: Photo with AI data center story may prove misleading to readers - Berkshire Eagle — Letter: Photo with AI data center story may prove misleading to readers&nbsp;&nbsp;Berkshire Eagle | SOURCE_URL:https://news.google.com/rss/articles/CBMiwwFBVV95cUxPWThqWkdhZndybi1ZLU91NXZvTE1ZeHZ2UHZMQ0s1SElzdm13cnBNZXpISnBJdV9SS2dEZW81WVZQUWFscnRwbUpjTTJ2S2tvc1dFWFlDRnExN2s0RHdlektZenBDcXc5SWJPOVFFU1UwTmlmVGttRVpGemFSN25aaGVOeHRpSUhzVkVwSmEtd0ZDMDkyS3B2UEpBeUdDcGRZRHZoSmtRRVI0WFcwR0wya2d4aF9XRmhCRjB0UjBPcWttcEE?oc=5\n\n[App/AI] Claude’s office suite is a logical step toward workplace slopification — Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongs | SOURCE_URL:https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop\n\n[gnews-dc] [HEADLINE_ONLY] AI raced ahead in 2026 despite doomsday warnings and opposition to data centers - Reuters — AI raced ahead in 2026 despite doomsday warnings and opposition to data centers&nbsp;&nbsp;Reuters | SOURCE_URL:https://news.google.com/rss/articles/CBMivwFBVV95cUxQN1pDV3pVSXFjeEhDbnJ3T2c4OVREUnctbS1fd3RaV0o5Y3hvNmppTGZDYTFmWDJSMmNlaEU1TFhUMnRNNzVuX1R3R1o5YzUyZ05pQ2NSVVhwV1A4dEZ2UFl3TzJHbk4xdDhrTjh2X2o0cXN3RHhRTi1NUkVDVnl4dFpPSWNNYl9LMTZ1dzFaN3BCYUI0d2k0S1l0eHBTRVdSelFWY1BXOGFBT3pmQVFyTlpfdzhFWFEwVkQ3Z3RWdw?oc=5\n\n[App/AI] Anthropic removes Claude feature that silently scanned your devices | SOURCE_URL:https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner — Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users’ devices, following backlash that described the inspection feature as “spyware.” The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields. Information gathered by the feature included details about hardware specifications, security software, and even user activity. In an updated Claude Support article, Anthropic said the module was a “fraud prevention test” that ran between December 15th and December 27th on fewer than 10 percent of Free, Pro, Max, and Ultra accounts. The company said the test “did not read your chats, documents, or anything you typed,” and that it was introduced after detecting a spike in account abuse, including fake accounts being created and then sold to users who don’t live in regions that support Claude Desktop, or have previously been banned from the service. Anthropic says it has now terminated the test, removed its code from the app, and are deleting the data that was gathered using it. Users can also remove any inactive code by updating to the latest version of the Claude Desktop app. In the support page update, Anthropic said: “Preventing fraud is important, but with this test we added code to our app that led to confusion about what data we were collecting, and why. While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect. We will find ways to be more transparent with users when conducting similar tests in the future.”\n\n[gnews-dc] [HEADLINE_ONLY] The hidden environmental cost of AI data centers - DW.com — The hidden environmental cost of AI data centers&nbsp;&nbsp;DW.com | SOURCE_URL:https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWUpYbjhCemF4MnFWUVZVY1BoSlIzZGhaMFhoaW5lX01rek9Oc0otYWZhcW0zenZHRWpISjNVUTlONncxSVNRR0pfUE5aZmZpcl9NRjJsRW5TMmZWOTJ5RDEtREdhZndkdWliVU1BN3VuNlhHWjdXS01QX2ZTMWhiS0txaExpclNJ0gGIAUFVX3lxTE14UGg0b2FyUW5pVW1PNF9LYnlkVVhIVElxeHE2bzVwazQ0ZVZGUkRFRHcwcFlZVGx5OWVMTnRwdGlVMThpRkRzd2FzMGZQajNid09wVmxITUwtRjNrVVppaFc5Z2ZuVXk4TnN3aVZIckN5aUFXN3RyV1Z5NHBZWU5YcWVwdURoUGE?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] Report: SoftBank putting SB Energy IPO on hold, potentially impacting $500B Ohio AI data center project - The Pike County News Watchman — Report: SoftBank putting SB Energy IPO on hold, potentially impacting $500B Ohio AI data center project&nbsp;&nbsp;The Pike County News Watchman | SOURCE_URL:https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNk9YQ3Y3LVBzcE53TVpyMjZMWE03YWhVN1ZRd21Zb3N4NGZvU1AtRV85WlRpYmMtdmtWQmRlbVFaQXJjSi1GYzUtbmR5cFluWUZqZ1NTbVg0Qm5NU09SM2UweDVFRmZMT1RYUGlwajgyNTU5dHF6TTlqMVU5UlVpd29zX0RMOUFkYVoxX2tKX0MycEVvc09QV3BfaEp4VFdrbkhTMVAyVjlFMW9ublZvSGVySjV2RGNwcFE3WDFwcThHOEx3ZUNMWjZmX3JVRE5N?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] US Stock Futures Dip Amid AI Chip Tension, US Strikes on Cuba - Bloomberg.com — US Stock Futures Dip Amid AI Chip Tension, US Strikes on Cuba&nbsp;&nbsp;Bloomberg.com | SOURCE_URL:https://news.google.com/rss/articles/CBMisAFBVV95cUxPSTFvTjF2bkxFOUw5b1g5Q2NXT0xhWl8wX3M3Qk5oS1R5alFILVJNUEM0WHdLalJwSVluQkJlTTctcHoxeWJTamxrWjdsMWVUczgyY3FSc2ZqaXljcjN0d3EzVC1ZTUNLaGhxQU5lLXdKbjBocUtsbmJHZEVEY3NsbG5HUzVWRi1tS3FPSk1LLVVrT0t5dVNKd24xVnJmYUNqSkcxaTMtS1d6OTMyOWIzZg?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] New Alabama House committee to review AI, data center bills - WSFA — New Alabama House committee to review AI, data center bills&nbsp;&nbsp;WSFA | SOURCE_URL:https://news.google.com/rss/articles/CBMikgFBVV95cUxOM0JyaWFRV0hmNUYyMUhBSUxMX0ZxalBnaVdhYUNEbHZQY3ZMMk9ObEoyWFVXWll2Y2JnaV9mNGM1RXVqNnJ5MVp6eGdjUmxlZG5BVG1ha3JKU20xUFMwbk1aVk1PSGFNeU1YMV93TTZaSkFjdlJyLTZraEhwOTVnbjk5OElQaDRVLWRZVHVPUWZnUdIBpgFBVV95cUxNNXUzOTNxRml3UjhXZzVfUk5EdVRaSC1uTEJkUGpQMmdCMjZxY0F1TDlIZjVlekxPeTVjd0FaMjNsZkFwRXJBOTd3RDlrY2hseFBhZ1pHLUxaN0Z1ZkFZQzZZTk93YUg3TVlMa1ROMWEtWldVYnFmVHhuV01KUVRjTWtoT2ZBOW9ORl9wMk52SkpIVHMtVTM1YndBeU04N21yLVhzS1F3?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it? - Al Jazeera — Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it?&nbsp;&nbsp;Al Jazeera | SOURCE_URL:https://news.google.com/rss/articles/CBMirwFBVV95cUxNQk1WNDhVYXlNUjVLQTkySHlhLVhEaWRVTm1LM2lJNHVFaDlpOHhZSGVqYVZTQWpKaUwyTkV0SjJGajk3RGhqLTZfZDZwZHdOQ1VfdWlmampUS1lidkxqN19PQno1ODNxUnlma1hEb3hOQXlhN3M2S2dxc2syMHdQVHhmZUdrck95MWE2VlNiZkc5eVNvbHpmakY5MnZEemlTTjhtNnp3LWE1bmQwS1Uw0gG0AUFVX3lxTE9WS2pwejFsNm9fSkRiQ3FYajlaUDB1YnpjVGhOS0hkWWxtcVB0Q3hFemRfQ1NnNzluLVFkQW5qVXJ0LXBfSTBlWWVjNDczaEpTRVI3aVZRVk4tNWhiZTlzbDlzUEVpVkRWdjVnSEdKQ2tWTnhaT1ppWUI3eDRYRGNTN3N5dEIzWFVJT3dlM2U0b2NjX01obXlYN0kzTVUzb1ctMjduaDZHeHJya3cyb1loM0V2Qg?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] AI Data Centers Could Push Sandisk Stock Higher - Trefis — AI Data Centers Could Push Sandisk Stock Higher&nbsp;&nbsp;Trefis | SOURCE_URL:https://news.google.com/rss/articles/CBMirAFBVV95cUxNeDFIbWw3NTVfWC1ReEl6ajRoaDV0Tm5oOXo4bVZGY0FUZjZFUTF6c2hSRU1TRjd5QmFuZmpKQmJUb0s5NE5rQ1h0NExPQmNCZjRRMms4bWtfeUppeXlWRmN0dEZHbE43eHI1ZkViYkZ6UTM0X0N3cTF3R3FUUUpOSE43Z2t4ejBIWDJwdkF4Z1k1UjBvU0JVeG1mLUdxeVQwN1ZJWXlrQXowN0hX?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] China AI chip curbs could spark Taiwan risk: Harvard's Nicholas Burns - CNBC — China AI chip curbs could spark Taiwan risk: Harvard's Nicholas Burns&nbsp;&nbsp;CNBC | SOURCE_URL:https://news.google.com/rss/articles/CBMirwFBVV95cUxQbjV5bjI3NHF2Y1BfcW1HWVQyQjNsOTc1aGpfWWNpeWpnck5VV3JwSDhkTGhsVUIxSjhxb0tSMEl5SWgydmYwTlRob3p5UXUtRXB5aVU5LTVZRm9aOEowZmloVk12aGVRamJWNS1XVmN0MHlGZzhpTHAwZHRxUVNMeDFocmNxZTByZnZuMk1YRmx6eUVCQm5jZ21qTmc3LUZRVXA5Zk5sZWRzRlByR2RZ?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] New Alabama House committee to review AI, data center bills - KLTV.com — New Alabama House committee to review AI, data center bills&nbsp;&nbsp;KLTV.com | SOURCE_URL:https://news.google.com/rss/articles/CBMimgFBVV95cUxQZHNrLTRZWFBHY0ZDeFIyZU52QlAydWxQOG5TUHZmNlpFQTcxMHMtNEZ1RzhjSmlxbW1ISTNWdjlxSVllNkQ2MklzS2RiZVBYT2JNV1dYZ1hiOHRMb3ZhbVF3YlJ2OVVTMmxQSDdEX0lNcGRtd2hTRjd4aDJjaUVoSGJQZjV2NDBleW9FSUpwd244SVByQTNJR0VB?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Trump to Let AI Chip Export-Control Bill Become Law Without His Signature - CDO Magazine — Trump to Let AI Chip Export-Control Bill Become Law Without His Signature&nbsp;&nbsp;CDO Magazine | SOURCE_URL:https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNjItUlBQNERXbGpyRUlleHJlNlhzYVNJcW9udjlQMWZUYWhNMGs3b1VxS1VKMUdIVFhBX1A2VmlUclk0TWR2ejFMV0xrNVBBcnJNTWFRa3QtQ3NkcERSYnh3WDlyTzBxQS16RFlSVGlJVFNyTlNnTkJHZUZOZzJpWW1adUpIZUs0ME1kOE5CZUpMNmdleVNHN19BTmdiQTgzUnN3N3Z0TFZTLTlpLVkwTFk5Q1huLXdpcVhUa0dLNlNpVUU?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] America’s Data Center Capital Moves to Make Them Pay for Pollution - Newsweek — America’s Data Center Capital Moves to Make Them Pay for Pollution&nbsp;&nbsp;Newsweek | SOURCE_URL:https://news.google.com/rss/articles/CBMiowFBVV95cUxOcWFaTS01REIyOFkxb3VfMmd4b2NBTXM0dHUwZ1pOcUJYX0ZuMWx3Q3NDeWE1SE9RRWRIRnkyZ3dOa0cwRTNNUldGNWNfeUd2dEJ6X284ZENZbW5aZm9hR1VBS1BmdVpmektlcXNuRGdsTTJFcmVKQmJ1RkQzTjZaQlduSC1ZS1pMRTlvMzdCZ2tNaldjdjIxRWdXQ0lKOERobGNR?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] 3 Dirt Cheap Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027 - The Motley Fool — 3 Dirt Cheap Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027&nbsp;&nbsp;The Motley Fool | SOURCE_URL:https://news.google.com/rss/articles/CBMivAFBVV95cUxPbjNDZGNRcl80allBam1yaWNxNkVUMWNCSnZGdmlncDgyb2NfSS1fd3M5QVpGZGg5c1k4aHFEcFRqdkVyWEhCS3FTR0E0YWZIY1lSNWdnUDRkb0YtRkV2cXJuc3hSYWRRZFNyb3VQelhUU2J3d1M4b0RQeXo1c2x4TDVob2FUNzJOTFI1TzlJT21KdUNsSzdZRE85TFpLZGctaUV4M21BUWN1VDZJbU5VQnlOdERWZUNVUTZpUA?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] Korea AI Data Center Gets Public Loan That Ranks Behind Senior Lenders - Tech Times — Korea AI Data Center Gets Public Loan That Ranks Behind Senior Lenders&nbsp;&nbsp;Tech Times | SOURCE_URL:https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdXFnVmFqTWY0TDlOMF9KT2swZmc5RWpsbWZEQXJtXzVCc0ZXaHEtaE1nYlI2ZkkzMkpOMjM3ek8wcWdRT1hGRWs1aE1pdVFUMEYyOG5BOEJVZllPTVlvZU9YSkhxOUw5eThkY2o4ZUFVSWU5RzFXc25jQWRQVFMxOXdqdHIxcjFtWmJDYXJ3emFpUG1JVTVZVXFVWDNVc1pYUk9CQ1FPT2R3T2tQVWpncEFyUjFDMnV5MXRhdHlxYUdCOU0?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Trump Says He Will Not Sign AI Chip Bills - GV Wire — Trump Says He Will Not Sign AI Chip Bills&nbsp;&nbsp;GV Wire | SOURCE_URL:https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM0loZWlDYnRRaWpDNm0zQ0ZWV1pJc18wdkttekQyVGJzeHNPNGhiVWlHXzRlYmRWSml4NEd5WGxjdjRaT0FiWkUyMS1CMmp2VUZBQXdMYlJhZTRad2Zzb0ZRODJsN0tkUWlKdDdwOUFFekFiUkVPRV9ySExLTmNtTnNDT2hjYWp4WDhIYW5SVnZ5Y3RrNks3Z1VQZUdZZ2oySjBmemJEZ1RPN3c?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] Goldman Sachs: U.S. AI Data Center Investment to Grow Next Year - 조선일보 — Goldman Sachs: U.S. AI Data Center Investment to Grow Next Year&nbsp;&nbsp;조선일보 | SOURCE_URL:https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDF0ck9EWUoyQWcyNW9PZjVmVUtQNXhndm5iT3huUzhPUlN2TmcyR043S2xTZGkxcWpBaGd2SFlVWlpxVkdfdk5wcFN0RE5fQVkxVF9jSzRiU0k4VEhncHlGR05Sem9NR1FnSFBCSEs5bG5NbkNHSGx6TXFSRmtIazNCc0g3cnpq?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] 5 Numbers Show How the AI Chip Boom Took Over Taiwan - Yahoo Finance — 5 Numbers Show How the AI Chip Boom Took Over Taiwan&nbsp;&nbsp;Yahoo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMijwFBVV95cUxQSHlpMl9ZQnMxQmI4R1VqcXRFTTkzcUsxZ09ZeEQwekxPeWgtY0hlOUVHS3RnZ2dRRzN3aXc5Y1NxMlVaNjNNa09OZXBtc2gwRjV5MWU5cmtPeUs5YUxkeGl2Ml9jdkZldG9lWXRDLWZpVkhXRGppVC1MMWV0MWZ0RjdDb3lRUk9BOW5ja2tETQ?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] HPE CEO Sees Strong AI Demand Through 2030 but Questions Data Center Financing - Windows Forum — HPE CEO Sees Strong AI Demand Through 2030 but Questions Data Center Financing&nbsp;&nbsp;Windows Forum | SOURCE_URL:https://news.google.com/rss/articles/CBMitwFBVV95cUxPdkdsT2VyS2FHMTVRV0M1bVdXcjlhYWZ5NVpkb1hYR1RBMUFPV2F6WHVtU0FfWF9id0JacEZ6Nl9IbHRhVzhiNG9CVk1uaFhadVpBUjd2RkZXSVNHb0dZd0oyMC1Ga3RiUU9yX2ZFaEh3QzdMb3hpSnpaQVNHVjQ5Y252a284MTBZZVNvMW5YNkZ3eF9xRUlEYnFOR2NTc0N4QmtDd2Q2VTNpdlZHZUw1Qnk2MVIwczQ?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] NDBI Publishes AI Chip Cooling White Paper, Outlines Proposed Commercialization Roadmap - Business Insider — NDBI Publishes AI Chip Cooling White Paper, Outlines Proposed Commercialization Roadmap&nbsp;&nbsp;Business Insider | SOURCE_URL:https://news.google.com/rss/articles/CBMi-gFBVV95cUxPUFpONWZ1RHB4TTgyRUMyZktNZ0JjVTY1X0RZQlh5MVAydWhvQWVsY2RNdmxtdHBfbzk5R2xfd0hBR3JqNzhvTzZMQnBXRW5mR3d6NTFCd1Z5NGR1ZEpKRWg5YkRJZWY1WlVMbXU2aWVFckJiT0ZObkpEWm5ZT2duWV9aMlhQb1ZRbGR4SzZhclRMazhoR0QycmFmRUxrSlFUVTFRRVJEcmc2eExneHZ6REtpcFF1RFU0WHFHMUhST29SYXJIcjlkOEtkYlk4YWM1MGZtcWZUWGUxaHVHeDhkVGFDUzlmZE13cFc3TzUxT0t3RG1pVGpjOHFn?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] Japan AI Data Center Plan Approved: Grid Forecast Covers Only About 4 of 15 GW Power Goal - Tech Times — Japan AI Data Center Plan Approved: Grid Forecast Covers Only About 4 of 15 GW Power Goal&nbsp;&nbsp;Tech Times | SOURCE_URL:https://news.google.com/rss/articles/CBMi1wFBVV95cUxNdGZuQ1hOMlMxSk5tUTZfUVlHNkYxMFI5UWE5bWhTRW1LcGg2M3A3Z3lKbUh1Q0lJQThfWXdUc21yTmk3bmRMQ3hON0Fyc3lXbV84Yk4yUFdKQkhZNTJFVEY4Q3YwclJYY2FORVBZdmF0aTFXdkFCLV9QOV9xVnlRbTlSbFoxNlBDS0lqa2VSWDlva25BcEFORWpBS0RJenhLM1pES0pCWXpjekZ6RHUzWlgtQzRna1ZEYVN4RFhBZHlMWTFXWGMyVXYyQXRKWFhtWUZ3V2Jxaw?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Pentagon Clears Chinese Chipmaker Behind Beijing’s AI Memory Push - Newsweek — Pentagon Clears Chinese Chipmaker Behind Beijing’s AI Memory Push&nbsp;&nbsp;Newsweek | SOURCE_URL:https://news.google.com/rss/articles/CBMirwFBVV95cUxNcDlsMDVER2ItQm1DUXhQcDcxSk9HVEFnWl93eE1LTm05Q2V6aThPN1FMVWRZSklTSlBXclZ4QnRPcGdOd0IzY3ljZmZYeHFFS2ljTHZHejVzT0Z4RnJmSjJZR1phVmJhWXdienk3NTN2QWM4QktQYzFPcUozMUltMm5feHNsZzZ5eGtONzZqVkZGSGZBSDhSclgyYUtoRkFQMHpKSlJ5dDFUUzZIbmxn?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] AI Data Center Tax: $0.10/kWh, $440B Over 10 Years - shattered.io — AI Data Center Tax: $0.10/kWh, $440B Over 10 Years&nbsp;&nbsp;shattered.io | SOURCE_URL:https://news.google.com/rss/articles/CBMikAFBVV95cUxOSGtDMFJSQnpoZkp0NEVsSi1SbS12Z1oycjRiWTI2bHNUZjY1QkZ2TUJ0NnhOcG9uOTZfcGpyMWxLQkZ3R2dTUWxZMHpOdFZLX09QY3hwY0RpTkl3Rld2SlhBdlNUOHNXdXh1U2pHQ3RLVnZFLVlaTzNKUXUtb2J5R0l2aUJReGExN2lFNGJ5MGs?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Korea's growth fund backs AI chip startup MangoBoost with $15M Series B - Dealroom — Korea's growth fund backs AI chip startup MangoBoost with $15M Series B&nbsp;&nbsp;Dealroom | SOURCE_URL:https://news.google.com/rss/articles/CBMipwFBVV95cUxOSExzUXFhZDVEc2NRRlQ2MEQxNnVmcVA1Zzd6OE40SkRjc0ZzSUZiUEpkclhrU3h4OURQOTExUWd1VVNYOUtFNW8wc1NxV3YwNlY5TWplRllhaV9PSjB4NkE0dU9mSHdwSGpkZ2t0dkJsZFVqb085VE9LOURnRWtwb1FobzZCTVlkZ3NYdzhzVWpKcjJsSk5iTVpVTVZFOGhrc25JaHVpNA?oc=5\n\n[gnews-dc] [HEADLINE_ONLY] MS Amlin’s Wedmore: AI Data Center Boom Raises Catastrophe Risks for Insurers - AM Best — MS Amlin’s Wedmore: AI Data Center Boom Raises Catastrophe Risks for Insurers&nbsp;&nbsp;AM Best | SOURCE_URL:https://news.google.com/rss/articles/CBMiwgFBVV95cUxON1c1d1JKam1tRTBPNE5jZF81VWxqZl83TUtmTDNiMXFYOFJ0aldjQkppd0E4amtJaGtxT1lFcnUtaG5KVkowZzAwYWtlMTFOYmlxTE1aSV9xNDlvQS1QN0I4Z1FZRldiSEpDd1gtNjRXRTllRmZkY2JZMFJKUW82RXZDWFN5YktGV2pwelVaWGl4UmxSd1dRdG5JRE5INlNEcUpwYjFfRWp0aEYzd0RpUWh5WWJuMUxzT2FESEs0ZEM2QQ?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] XPeng Stock Climbs As AI Chip Ambitions Stretch Beyond Electric Cars - Benzinga — XPeng Stock Climbs As AI Chip Ambitions Stretch Beyond Electric Cars&nbsp;&nbsp;Benzinga | SOURCE_URL:https://news.google.com/rss/articles/CBMivgFBVV95cUxPclJSaDIzaVktcHpTcGtVdjFQcWQ0OTBOY3VaSXNZRFBYR3g0bFpOU3Z1cmVINHVTM0FTMG9paGZaaWNSbXlxd1dYdWxwRUsxV0s1b21YZU1nVHVPTUVWT2hEbFIyRkRZZ2paQ29fM25WZDUxZlBVd2JpUVA4cFhwejNzdy1yUzVmVmFZT2hLX1l2SDk4ZDRpZW9ScDVhemVLQUZFMFNzRDFlWmxSQ3haaW5ZcmpOV1hrLWR2XzVn?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Cisco targets secure AI infrastructure and agentic operations as GCC adoption accelerates - Computer Weekly — Cisco targets secure AI infrastructure and agentic operations as GCC adoption accelerates&nbsp;&nbsp;Computer Weekly | SOURCE_URL:https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZXV4YnVTbDNuV2t1MHlTcldtbkw5TlZMYXNXYVhJWEFEWXVxT21iUWs1VTNZTnhPTmx1OXNRUl9aWGsyY0tneVRDQXM3Sll3Nk1lalZSWlhIVVBEbldXV3JlaWxFWmwzV0JEdmlRWUdhYmQyXzZTUGdwWlhFSTY5MnpDV1NqREp1MmZMcmk3SWRWV2tRMHNkSEZWN0gwQ1M1cDhmWlRBczZiV1U2WlA4SUlwazhaWFNiaC1zbEpTWnJuOXduLXk0UzM0azJuTHNL?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] XPeng Rises 5% on Turing AI Chip Pact That Pushes “Beyond Passenger Vehicles” - Yahoo Finance — XPeng Rises 5% on Turing AI Chip Pact That Pushes “Beyond Passenger Vehicles”&nbsp;&nbsp;Yahoo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMikgFBVV95cUxNYzlHV3lUZGU0YXJzMXBOc1Vpc016REpNdUVYcmUzc2pmcHUwZGUtNDBRMTQ2Q3l1N25TVG1YakdRaVJ3Z2sxNWsxdVRjQkw3T2xxaXJHUDJ6M0JpeS1TN0FBUjR3cEpRTktFLV9WV3RST0RJMjNjQUExeWhVY212VUNGS01xaVJIc2hjaHFXSlBJUQ?oc=5\n\n[CSP/CapEx] CoreWeave Adds Wireless Security to Protect AI Data Centers — Matt Bellingeri, CoreWeave's head of data center security, discusses the growing threat from unauthorized wireless devices, why traditional security controls can miss them and how the company plans to | SOURCE_URL:https://www.datacenterknowledge.com/security-and-risk-management/coreweave-adds-wireless-security-to-protect-ai-data-centers\n\n[gnews-chip] [HEADLINE_ONLY] How China Can Hit Back at US Over New AI Chip Curbs - Bloomberg.com — How China Can Hit Back at US Over New AI Chip Curbs&nbsp;&nbsp;Bloomberg.com | SOURCE_URL:https://news.google.com/rss/articles/CBMipAFBVV95cUxPTG9RWk10TldDcEhLU1hzeWVQbFdBNVhxMU9IT25zeEI5ZnB4TVNTbW1LZldWOER5NW9nMy1JT1pGSUdORlY1ZVdTWFNFQTdjR01NTGJCeXdaZnR6SVlYd0hpLXFNVDFKQ0JBYmY5WGM2V2cxYVFzUlB5ZmtQckhyMko3ZHpCLTczZk5UM3VIX2dFZE15QVJlTW40S1FJdG9VUjFLOA?oc=5\n\n[Semiconductor] Big Tech offers up to $295,000 a year salaries for community managers to win over residents near data centers — Anthropic, OpenAI, and Meta ramp up local outreach amid over 500 bans and moratoriums — Anthropic, OpenAI, and other tech companies are spending hundreds of thousands of dollars on people who will help make their data centers more acceptable to surrounding communities. | SOURCE_URL:https://www.tomshardware.com/tech-industry/data-centers/big-tech-offers-up-to-usd295-000-a-year-salaries-for-community-managers-to-win-over-residents-near-data-centers-anthropic-openai-and-meta-ramp-up-local-outreach-amid-over-500-bans-and-moratoriums\n\n[gnews-chip] [HEADLINE_ONLY] Megaspeed charges spotlight Singapore’s powers to police AI chip trade - South China Morning Post — Megaspeed charges spotlight Singapore’s powers to police AI chip trade&nbsp;&nbsp;South China Morning Post | SOURCE_URL:https://news.google.com/rss/articles/CBMivwFBVV95cUxQelQtLWJ4STNydnFqLVJudVpSOG9KRTNDSGpBUTFGN3FfMTFjMWVHVHdTSlF6R05DTXhLWUx4anFpRHdrUU1aa1BuX1hpSVZ0V2VvX2ZDcmhrX2Y2ei1zeVNTU19DU2Y0YXV6WWZLUlFDRUs1eldoRlZEbDVIYWNLS0h4dUZrVk9lVjVtNERNS09HWUR6QXFwQXhFQUFmTE9reGV3WkU0ZTFibmdHOUcxcGNXNkJ6MGNoV09KdEl3b9IBvwFBVV95cUxPV01SVXE3Z2wzLWQ3SEZVVm5PZDJkcktDd2xSNHR3bDdoNjhYQ1o5aUpkX2IzeUVmYUNXMDBLUDVRclZGdXBMT2JRdTlxS3pMMVVaTHpfQnlrM1JzVDUwaE5XcDBPU3RUUlVITEtzTlhmWEZsSkprQ0VLSUJVdnRpZ2x5MVVyMjl3aUJRRjF0Q01yc1lKdDlMZ2ctbmF3TGdVcGdYbHJrNmVrenl1OTdmdjlmUHp2NjZjdFVfWTE1RQ?oc=5\n\n[Semiconductor] China Mobile Beijing's Moore Threads-powered AI data center reaches full load in its first month of operation — Chinese GPU maker Moore Threads said on December 27 that an AI data center running on its chips reached full load in its first month of operation. China Mobile Beijing opened the first phase of the 1, | SOURCE_URL:https://www.digitimes.com/news/a20261229PD213/gpu-china-mobile-beijing-data-center-training.html\n\n[gnews-chip] [HEADLINE_ONLY] Meta Platforms (META) Has A $36 Billion AI Chip Accounting Risk - Yahoo Finance — Meta Platforms (META) Has A $36 Billion AI Chip Accounting Risk&nbsp;&nbsp;Yahoo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMimgFBVV95cUxQZnFMMldpRUQxd1N6OTdnWHY2OEFEMVlwbndlZWpzeDZPV1BOWmJRejE2VzdHNVIyLWs3dDNFR1lsY1BEbXhjeVNqeWQzT3B6VzE4NWlrUG5qRFFfN010STJBY29LTGJ6MHA5OXlrOWdGV1Z6V3gtd2xtOWFtVDBaZlNFZGxjVzZVS25UU2VVSFMyVEpLRmo3RU9R?oc=5\n\n[CSP/CapEx] Cybastion inks MoU with Endeavor Energy on power and data center projects in Africa — Seeks to support the development of dedicated power solutions for Cybastion's planned data center projects | SOURCE_URL:https://www.datacenterdynamics.com/en/news/cybastion-inks-mou-with-endeavor-energy-on-power-and-data-center-projects-in-africa/\n\n[gnews-chip] [HEADLINE_ONLY] Trump won’t sign China AI chip bill but won’t block it - The San Joaquin Valley Sun — Trump won’t sign China AI chip bill but won’t block it&nbsp;&nbsp;The San Joaquin Valley Sun | SOURCE_URL:https://news.google.com/rss/articles/CBMiggFBVV95cUxNM0hoQXU5N3ZsWGlHNkJsMGRRREg5TUM3UjBxazVFNkJ2WjZ2SFRWYjJVc1lvMXkzNjBON1dJTXZtS3dsNE5pNWpvOEtJalBwbkY3VS1TeGpPYXFndUNYVTFkVWdJTGtRbmR3bEhkZEplTnNldlpyYklfQ09kTGxOXzhn?oc=5\n\n[CSP/CapEx] Global Data Center Battle Spills into Courts — Residents in Japan and Virginia are taking data center developers to court, adding a legal front to a broader fight over the infrastructure, costs and community impacts tied to the AI buildout. | SOURCE_URL:https://www.datacenterknowledge.com/business/global-data-center-battle-spills-into-courts\n\n[gnews-chip] [HEADLINE_ONLY] XPeng Looks Beyond Passenger Vehicles For Its Turing AI Chip – Here’s What Its Latest Deal With Joynext, Senior Auto Is About - TradingView — XPeng Looks Beyond Passenger Vehicles For Its Turing AI Chip – Here’s What Its Latest Deal With Joynext, Senior Auto Is About&nbsp;&nbsp;TradingView | SOURCE_URL:https://news.google.com/rss/articles/CBMikAJBVV95cUxNM2tjdHg2VU5QWFZkVkxQTnZKVGFiSmtFOF80bm9yeHE4d3VLZFZ5SnN2cmlGRk13TG5lQ2cwZGVrSGVNbFRQLVNiLUFfSTJtR05nejd4bm9GNzZMRVNtQ1RiTmF2eEZkRGk2VWlYdEkxbGVYQ1V0TFhMbVhOQzV3dThCYkZXaGFOVEhsdjVnUGJvYXZZbWFla1c5WG5NREVMd0dDbEg3OFFuZ3Y2NmlNeFJuck1pRURSMjBnVHlIQTNzcHlHYXJtN19PX05LempCTDczYlppVDZRWEhFbnZsNl94RElNTTk0QmdwM2hTUC1KT1hJWjdFYlVVRG5lbEkwQVl2UWVqaFRxQU96Y0VCRg?oc=5\n\n[產業投資] Baillie Gifford Worldwide Emerging Markets Leading Companies Fund Q3 2026 Commentary — Baillie Gifford's Q3 2026 Emerging Markets commentary covers AI capex, energy exposure, and portfolio trades. Read the full ... | SOURCE_URL:https://seekingalpha.com/article/4980707-baillie-gifford-worldwide-emerging-markets-leading-companies-fund-q3-2026-commentary\n\n[gnews-chip] [HEADLINE_ONLY] Trump Says AI Chip Export Bill Will Become Law Without His Signature - AI Insider — Trump Says AI Chip Export Bill Will Become Law Without His Signature&nbsp;&nbsp;AI Insider | SOURCE_URL:https://news.google.com/rss/articles/CBMivAFBVV95cUxOSVR6WTBDMlRuVUF4YWNqZE42R2FISEFsa2dwaHgyaW9nOTYxQ1o3UWQxVGZXd0JnSmFCNjlFYk90ZEhHRzlPTzJkWk1aeno3elFSWVI1ME9RUXVleVpyYUtwbzVZVXFjLXNpMmpIaERXTmlrUktXTnViX3ZLS2JySUZ0TGVJNWVpQjFNTEdiVW9ETnpRNHNLdjlsQzFLc2E5QkFKUkRtR0tBMFpfeGNEOVFSVS1BUDQ3YXJmOQ?oc=5\n\n[gnews-chip] [HEADLINE_ONLY] Trump will not sign China AI chip bill but will let it become law - The Journal Record — Trump will not sign China AI chip bill but will let it become law&nbsp;&nbsp;The Journal Record | SOURCE_URL:https://news.google.com/rss/articles/CBMiigFBVV95cUxOUUZKU3NQTi1Md01zN0tkVThqdzVLNGczdGtnVzUzNzZMZTk5cENTU29vSU1MMDFXMTdnYk9MWGdfLWVvOHpqM0E3NTV0LXhjUm5URGplRHZGQ3pKMV84ckJPRmI4amFtclEzSlpkU3R4cFN1TEZnTHRGSmQ5eXVxZVBqZTFaaDlZZ3c?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership - Yahoo Finance — Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership&nbsp;&nbsp;Yahoo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ21mRzJUOHdMNUVReWFndW1sLXQyTEhVYXFvWnp6X0c5dGRlZnpRWTRvREFQcWgyX3ZOYWFoMUw4aFJ3QWE1c2JQVTBRdEhjLUhPM1AyX2JPZ0N6MWFCV0l0eUFlV09VMXZDdkUxenlZcnlkbzJTbkp6WndadmNibTY4NkxiWjdxNnM4YnBxdzg4d2li?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] The Year in Review - the year in enterprise buyer agentic reality in 2026 - Diginomica — The Year in Review - the year in enterprise buyer agentic reality in 2026&nbsp;&nbsp;Diginomica | SOURCE_URL:https://diginomica.com/year-review-year-enterprise-buyer-agentic-reality-2026\n\n[gnews-app-vertical] [HEADLINE_ONLY] Vobis ARC, Coforge Partner on Enterprise AI Security - Channel Insider — Vobis ARC, Coforge Partner on Enterprise AI Security&nbsp;&nbsp;Channel Insider | SOURCE_URL:https://www.channelinsider.com/security/managed-services/vobis-arc-coforge-ai-identity-security/\n\n[gnews-app-vertical] [HEADLINE_ONLY] Partnership aims to accelerate enterprise AI adoption in Oman - Developing Telecoms — Partnership aims to accelerate enterprise AI adoption in Oman&nbsp;&nbsp;Developing Telecoms | SOURCE_URL:https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMU1RU3Z0YTJ2RlpCWnRDU1QxV29Ta3QwZWJUVmQyQnJHNGk2X08wM2ExbFlQNFNYQWxld3hfbTgzYl82UmVUTERHXzdQZHE0S2RXVHowaEtfZnVSNldhTm1IRWhYN3N4R0xoX29sYjVUemJLWG5fZ24yNHlyS1hMbGxOejNYUnV0cmRIaEdfaEt1Q29hQXU1N0Fwcl91R3RlNE5PV1g5TjBHZjEwTDcycXAzNEdOTXZwM013QmNMaDBwdEFXTVdYNjJFUkFBbDdGR1c3R2NVM2oxdGgy?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027? - Morningstar — Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027?&nbsp;&nbsp;Morningstar | SOURCE_URL:https://news.google.com/rss/articles/CBMinAFBVV95cUxPYThnUkg4M0cwQ1BJQ2ZrdHIxbTNxamFZVzlOTURUVm9xTmtKSFpzWHBmWWVQNTREN1ZQRDRqb1F0dzJjYk8zT2lMY1hYV3lDR00wSklHdzJQaGl0LUpEd0tUaTNLTDRxVXVrb0xtVFg3UXVJanZWdHFDYXhKVFFZOElSdEJfb25tX2VDb3Q3THUwZ1JOQjhLdGUzMkg?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] 7 ETF Investment Themes Likely to Prevail in 2027 - TradingView — 7 ETF Investment Themes Likely to Prevail in 2027&nbsp;&nbsp;TradingView | SOURCE_URL:https://news.google.com/rss/articles/CBMiqAFBVV95cUxPamNQYjVSRTZEYUs0MF8xSDVuMlhBaGV1QV9RUGhNejh1dWsxTTM0WEI5RW1VT250a2ZNeXhJVzBEd0NnMnAwNldua1dETG0tU3VtbFNoSzg3QXpJaE9zN0t3c1VtUEZrV0xpNTE2WmFTWmVucXhpWlBhNDNBOTVjYnJXSkswVE9yWFFlQ2hfUEpybTlHM0JPcHpRUkRGcW9pLWtYSjFMLXk?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] AI in healthcare risks widening health inequalities, experts warn - 헤럴드경제 — AI in healthcare risks widening health inequalities, experts warn&nbsp;&nbsp;헤럴드경제 | SOURCE_URL:https://news.google.com/rss/articles/CBMiV0FVX3lxTE0tTVhJYUUxMWtDZDhrdzlMQVYwaEsycFlSZ253cmszcU0xdmRQWVhrR2NfMUdpemVEZUZPek5aZ1JzTlFKUFl0SWdWTW4zeS1hUUNRNktGWQ?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Budget Season Looms As Enterprise AI Adoption Gaps Threaten Microsoft's (NASDAQ: MSFT) Copilot Revenue Model - Foreign Policy Journal — Budget Season Looms As Enterprise AI Adoption Gaps Threaten Microsoft's (NASDAQ: MSFT) Copilot Revenue Model&nbsp;&nbsp;Foreign Policy Journal | SOURCE_URL:https://news.google.com/rss/articles/CBMi6AFBVV95cUxOd0NRb2JiSV8yWHUxam9HUFBpWlUtdy1iMnRtMEpqLVpvSFpleDJKbkZYdWZ5ZVZ4ekhPLUdmVEc4QmRuZ0YtQWR0RGhPNnJXQXZTRnFyZ2VRZHBZMUdJbG0ydnhfWDAzc1dmdzNsX3Y5QUdWMkhROXh2OE1TeEdaenZBTmlTd3VsX1o1U1l6TklQTVc2UjBFV0ZlUjhUN1RNQTVhajlodFc5ZWNqWk1ubHB5SWVmMHY0RTVhUjF4ak1mSHZSMkM5YmpwckNsMDFzSUNNRV94UDBxT2pPcmkwbWE4X3lJMGxz?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market - BigGo Finance — Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market&nbsp;&nbsp;BigGo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMidkFVX3lxTE1NRW9BeTVrWG54RGlnV0FQRVdyZjZhcFJkOWFBWC1MZ1JCU0o0V2w1ZkVHYVEwZ1JYNllDOGt2bGxpYmJqdVBoYi04TDFuZXlnbVpHb2loNGo3M3lNWENvX2hCS2tlQ2dVNXA5clFKVmZQR0dEbFE?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Go.AI and Microsoft partner to deploy private AI in Azure for banks - The Fintech Times — Go.AI and Microsoft partner to deploy private AI in Azure for banks&nbsp;&nbsp;The Fintech Times | SOURCE_URL:https://news.google.com/rss/articles/CBMilwFBVV95cUxQSl9XWHN2T1pDUFVUU0ZqVkhyZUxhNnU2QTZSVlBFVkFQZDVoUjJMZEtuRUNaRmVVMWcwSFo5SE9XWTA4Mmp5N19mM1FmTE82czUwamVLMjlZUW5KZ3I1NXpOdmtBX1V5LXVYcXBjNTFsYzNJZVduYTd0M1pNUmhNU0s4cUxGZUg5RE0xblZmZUFmNDVUSXJj?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Noventiq, Microsoft push responsible AI adoption among businesses - Daily Tribune — Noventiq, Microsoft push responsible AI adoption among businesses&nbsp;&nbsp;Daily Tribune | SOURCE_URL:https://news.google.com/rss/articles/CBMinwFBVV95cUxPZmdWd01NTGdtM0VKOFBncDEyQk9hU19EVUlqNENELUE3aE1xcml5eXFfR1lTZjlPYWU3UkJ0OTJGMWFDSXZvRnVMNFBQd042SnB2Z2h6bk82aGlUWmZRWXJXN2lXN1gzbjJvWjQ4Wk5ncGZPMlN1aHhNZDVlZ3JJQzBQVDYxMk9BVFNSQzRJZEJrZWFlcGg5VVNzWEx5WVk?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Vietnam’s digital technology revenue surges 52% to $327 billion in 2026 - ET CIO SEA — Vietnam’s digital technology revenue surges 52% to $327 billion in 2026&nbsp;&nbsp;ET CIO SEA | SOURCE_URL:https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTzlRN05XdUw4bEdhdjkxWG44MzZfbmIxOVk3eWt2MVZ0ME9SMlJmajJvem12bHBNNnhUdEdhTl9WOUhsRGhucnlIOFNUV2xnb1VQZXB5b3VQU1daX3E5ejlqeGJnVDhzYXVqVEJWTGRBV0JJSWs0aXFMVDUxNTd3aUY2UmZzcS1YMEtfeVMwUDBTY05qR2VRNnAyNm9jTTBjbGZ3emNRem95TWZaVTdNRUFvYVJWWGh2YXE0dGEtblBueS01WV9sSDNPSDYxcWNOOG8ycVY5UGktT18ySHlrOC1Yaw?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Anthropic Jumps 48% in a Month: Buy, Sell or Hold the Stock? - Yahoo Finance Australia — Anthropic Jumps 48% in a Month: Buy, Sell or Hold the Stock?&nbsp;&nbsp;Yahoo Finance Australia | SOURCE_URL:https://news.google.com/rss/articles/CBMigwFBVV95cUxPeF9tNkkxSkx1cm93Y1kxa2R3aWM5ZVI0Wl83aUo4NHBZYmFYV2ZpZHFfU3lPbmRlOFk1S0FhU2xkakFTUnZWQzRocG0xUEJHclhkcDhjYmVfbjVFcnp6cVhFblpqWTEtd05tYmlkT28yZV9WMkplOWhadVJOTkhRLUp4QQ?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Noventiq Philippines and Microsoft spotlight the path from AI adoption to business impact at frontier executive tour - Manila Bulletin — Noventiq Philippines and Microsoft spotlight the path from AI adoption to business impact at frontier executive tour&nbsp;&nbsp;Manila Bulletin | SOURCE_URL:https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMjFIZzJmZ1pncEM3MHMxZU82QTR3N3FzcVRua0RPck1PNWZqVFAxTExQc2pUT1FrWUtXM3VWSHl0bEMyd2ZMQzdzRVFHNXVzRlo2eS1KQlREUFF4aVBsYVU4Y0w3YzhHODB6M1hZNXMzejNSSEZkdnlRRzB4TmplLXgyV2E3dWdabkFYYVRhVmpUcktmclZkUWZLZXNoM3gyc2RzRUdUcktvVzM0Rk9YUlVXVTZNcl9fS0FLeDVjZjkzV3o1ZW5pR3pMSG5TZmdjQ0ZJcmxLUHMwXzdublE?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] 2027: UAE and region at the forefront of a new era in healthcare - Gulf News — 2027: UAE and region at the forefront of a new era in healthcare&nbsp;&nbsp;Gulf News | SOURCE_URL:https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDUtQkJFX0R2anhObXd4R3FnbFBxZGhfdHNvYVBKbzd3OUloVUpLZW9hUXhhcXdxQWtSZjU3QjlnSmhFZGNtMEJYZ1hjNEtSRlFwMVRHc3U3bExQWUVxcE1MXzAxY29UeXBnUDdRRi1CZXQ5clVXN1M1REhZcGxOSXhLbXI4R3B3T2c2RWp3ZmVZckhuMVdSTWJnY09adnRPZkR5TE11SXRMbGx5Rjd4VNIBwwFBVV95cUxPeDRwWTBCVmphUVgyYTNoOFJiVlJDSU1TbkNLNVF2Rk5WX21yX1RjRmoxeEh4X0Fma2tRN3h6UjFfSUU2Wm41NFM4dzIwSEdHSks0eG9tRTJuMUhiNnpNZUUtcUVnekNnWTBXVklnY29QTTRueFFKRVR3VUZiVmJnQ3QyakI0THhzXzh0OEl2Nlpzelh5SS0yUWNybE41WUMxUG0zZVc5eEFxaVF6TGRfTTVFNjNyTng2VzlHenYxSTNGc1k?oc=5\n\n[Semiconductor] Anthropic engineer says Claude 'should be allowed to kill in some circumstances' — In a now-deleted X post, Anthropic engineer Michael Graczyk said that Claude \"should be allowed to kill in some circumstances,\" with guardrails similar to those employed for police, the military, or g | SOURCE_URL:https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-engineer-says-claude-should-be-allowed-to-kill-in-some-circumstances-compares-lethal-ai-autonomy-to-police-military-and-congressionally-authorized-acts-of-war\n\n[企業採用] 2026 Was Huge For Google’s Healthcare Ambitions: A Year In Review — Google has significantly expanded its footprint in the healthcare sector through advanced artificial intelligence initiatives ... | SOURCE_URL:https://www.forbes.com/sites/saibala/2026/12/29/2026-was-huge-for-googles-healthcare-ambitions-a-year-in-review/\n\n[Semiconductor] Airbus files 10-year flight plan to herd 100+ SAP systems into the cloud — Planemaker aims to land at around 30 apps on S/4 HANA, and HR gets to board early | SOURCE_URL:https://www.theregister.com/databases/2026/12/28/airbus-files-10-year-flight-plan-to-herd-100-sap-systems-into-the-cloud/5315361\n\n[產業投資] Top 12 Business Trends To Watch For In 2027 — The article highlights the top business trends for 2027 from Geo political competition, localisation to rise of physical AI, Electrification and... | SOURCE_URL:https://finance.yahoo.com/technology/articles/top-12-business-trends-watch-141229034.html\n\n[產業投資] QQA: A 10.7% Yield For A Choppy Nasdaq, But Not A QQQ Replacement — The bull case for QQA: it keeps Nasdaq-100 exposure and distributes $5.57 per share in 12-month distributions, a 10.73% yield ... | SOURCE_URL:https://seekingalpha.com/article/4980750-qqa-a-10-7-percent-yield-for-a-choppy-nasdaq-but-not-a-qqq-replacement\n\n[應用落地] US animal-health funding rises from $30 million to $233 million annually — USDA APHIS announced in November 2026 that annual funding for three federal animal-health programmes had increased from $30 ... | SOURCE_URL:https://dairynews.today/news/us_animal_health_funding_rises_from_30_million_to_233_million_annually_3255163.html",
+    "app": "[App/AI] Claude’s office suite is a logical step toward workplace slopification | SOURCE_URL:https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop — Get ready for enterprise software: the AI chatbot edition. Claude’s version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude’s office suite over the past week: Putting office tools right inside the chatbot charts a direct course to the inevitable slopification of the workplace. The AI office looks innocent enough. On Claude’s library tab, you’ll find a familiar set of tools: docs, sheets, and slides included. But Microsoft Office (Claude’s Version) is a little more malleable than the enterprise software we’re used to. You can open a new doc and start typing yourself, or you can give Claude some instructions to fill the blank page. You can turn a Claude chat into a doc, or you can turn a doc into a slide deck with a prompt. All of the familiar formatting tools are present inside Claude’s office apps, and if you want to you could happily type up a doc without ever involving AI. \n\n[gnews-app-vertical] The Year in Review - the year in enterprise buyer agentic reality in 2026 - Diginomica | SOURCE_URL:https://diginomica.com/year-review-year-enterprise-buyer-agentic-reality-2026 — My 'Year in Review’ piece at the end of 2025 largely centered on the customer stories that showed how enterprise buyers were still often doing the grunt work of digital change and transformation - showing the gap between the reality on the ground versus the AI hype. However, across the dozens of events and customers and experts I spoke to this year, it has become increasingly clear that agentic AI isn’t just a compelling theory for buyers: we have heard a number of stories, rooted in reality, about how this rapidly advancing technology is actually being used. And so, as we enter into 2027 and begin to consider what’s to come for the year ahead, I thought it might be useful to remind ourselves of what these leading customers are doing, as a primer for what will likely be even more rapid change over the coming months. I’ve also selfishly included some think-pieces that I penned during 2026, which I hope will also prompt those reading to think about the structures, mechanisms and paths to success for agentic AI adoption. I do hope these are useful. Focus on the foundation. Without the d\n\n[gnews-app-vertical] Vobis ARC, Coforge Partner on Enterprise AI Security - Channel Insider | SOURCE_URL:https://www.channelinsider.com/security/managed-services/vobis-arc-coforge-ai-identity-security/ — Vobis ARC and Coforge partner on enterprise identity security as the former Optiv Consulting expands its AI advisory, governance, and cybersecurity business. Vobis ARC and global engineering services provider Coforge announced a strategic partnership on December 23 to help enterprises secure human and non-human identities, including autonomous AI agents. The partnership marks another step in Vobis ARC’s evolution since its formation as Optiv Consulting in June, as the company builds a services business at the intersection of enterprise AI adoption, governance, and cybersecurity. The companies are launching a joint offering that combines identity architecture, governance, implementation, continuous threat monitoring, and agentic remediation. The offering pairs Vobis ARC’s identity security and advisory expertise with Coforge’s SecureEdge2Cloud and AI-powered remediation capabilities. As enterprises deploy autonomous agents with access to sensitive data, applications, and infrastructure, the companies see an opportunity to help security leaders move beyond periodic access reviews towar\n\n[CSP/CapEx] Google says it’s adding guardrails to prevent Gemini from weakening cryptography — It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. | SOURCE_URL:https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/\n\n[gnews-app] [HEADLINE_ONLY] Google says attacker stole code of two Gemini AI models in data breach - Reuters — Google says attacker stole code of two Gemini AI models in data breach&nbsp;&nbsp;Reuters | SOURCE_URL:https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/\n\n[企業採用] 2026 Was Huge For Google’s Healthcare Ambitions: A Year In Review — Google has significantly expanded its footprint in the healthcare sector through advanced artificial intelligence initiatives ... | SOURCE_URL:https://www.forbes.com/sites/saibala/2026/12/29/2026-was-huge-for-googles-healthcare-ambitions-a-year-in-review/\n\n[App/AI] Anthropic removes Claude feature that silently scanned your devices — Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature a | SOURCE_URL:https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner\n\n[gnews-app] [HEADLINE_ONLY] Claude users are canceling in fury over Anthropic's hidden tracking tool - Axios — Claude users are canceling in fury over Anthropic's hidden tracking tool&nbsp;&nbsp;Axios | SOURCE_URL:https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool\n\n[Semiconductor] From Silicon Fabs to AI Factories: Moore’s Law and the Economics of Capital Replacement — Semiconductor manufacturing history offers a framework for understanding hardware replacement cycles, economic depreciation, and capital productivity in AI infrastructure.\nThe post From Silicon Fabs t | SOURCE_URL:https://www.eetimes.com/from-silicon-fabs-to-ai-factories-moores-law-and-the-economics-of-capital-replacement/\n\n[Semiconductor] Cyient DLM profit warning hits Indian EMS stocks as material shortages slow output — Material shortages have forced Cyient DLM to cut its full-year outlook, pulling down shares of some Indian electronics manufacturing services (EMS) companies and dividing brokers over whether the prob | SOURCE_URL:https://www.digitimes.com/news/a20261229VL223/ems-revenue-growth-outlook-manufacturing.html?chid=10\n\n[Semiconductor] [HEADLINE_ONLY] Anthropic under fire for hoovering up metadata on Claude users — The Claudefather is watching | SOURCE_URL:https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502\n\n[Semiconductor] China plans to ban Bitcoin mining hardware production, sales, and storage — Proposed restrictions in China could force world's largest suppliers to move manufacturing of Bitcoin miners overseas. | SOURCE_URL:https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas\n\n[Semiconductor] Ant Group robotics unit raises CNY6 billion in Series A financing — Robbyant's Series A financing highlights China's growing investment in robotics and embodied artificial intelligence (AI), with implications for manufacturers, logistics operators, and service provide | SOURCE_URL:https://www.digitimes.com/news/a20261229PD226/financing-ant-group-technology-development-data.html\n\n[Semiconductor] Nvidia to launch 2T-parameter Nemotron model in 2027 — Nvidia is developing a flagship open-weight Nemotron AI model expected to launch in 2027, with about 2 trillion total parameters and 100 billion active parameters, according to Nvidia pretraining rese | SOURCE_URL:https://www.digitimes.com/news/a20261229PD224/2027-launch-flagship-efficiency.html\n\n[gnews-app-vertical] [HEADLINE_ONLY] Partnership aims to accelerate enterprise AI adoption in Oman - Developing Telecoms — Partnership aims to accelerate enterprise AI adoption in Oman&nbsp;&nbsp;Developing Telecoms | SOURCE_URL:https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMU1RU3Z0YTJ2RlpCWnRDU1QxV29Ta3QwZWJUVmQyQnJHNGk2X08wM2ExbFlQNFNYQWxld3hfbTgzYl82UmVUTERHXzdQZHE0S2RXVHowaEtfZnVSNldhTm1IRWhYN3N4R0xoX29sYjVUemJLWG5fZ24yNHlyS1hMbGxOejNYUnV0cmRIaEdfaEt1Q29hQXU1N0Fwcl91R3RlNE5PV1g5TjBHZjEwTDcycXAzNEdOTXZwM013QmNMaDBwdEFXTVdYNjJFUkFBbDdGR1c3R2NVM2oxdGgy?oc=5\n\n[Semiconductor] China dominates CES 2027 robotics lineup, but South Korea is betting on the factory floor — The vast potential of humanoid robotics has been boldly showcased through performance-oriented demonstrations at major technology exhibitions over the past decade. However, the broader robotics indust | SOURCE_URL:https://www.digitimes.com/news/a20261229VL209/ces-2027-manufacturing-industrial-robot.html\n\n[gnews-app-vertical] [HEADLINE_ONLY] Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027? - Morningstar — Healthcare Stocks Had a Great Year. Can They Keep Climbing in 2027?&nbsp;&nbsp;Morningstar | SOURCE_URL:https://news.google.com/rss/articles/CBMinAFBVV95cUxPYThnUkg4M0cwQ1BJQ2ZrdHIxbTNxamFZVzlOTURUVm9xTmtKSFpzWHBmWWVQNTREN1ZQRDRqb1F0dzJjYk8zT2lMY1hYV3lDR00wSklHdzJQaGl0LUpEd0tUaTNLTDRxVXVrb0xtVFg3UXVJanZWdHFDYXhKVFFZOElSdEJfb25tX2VDb3Q3THUwZ1JOQjhLdGUzMkg?oc=5\n\n[Semiconductor] Xiaomi buys into CRRC unit supplying its EVs — Xiaomi is taking a stake in a company that helps power its cars. A group investment fund, Xiaomi Smart Manufacturing, will pay CNY300 million (about US$45 million) for 9.68% of Hunan CRRC Times Electr | SOURCE_URL:https://www.digitimes.com/news/a20261229VL207/xiaomi-investment-supplier-business-revenue.html\n\n[gnews-app-vertical] [HEADLINE_ONLY] Cisco targets secure AI infrastructure and agentic operations as GCC adoption accelerates - Computer Weekly — Cisco targets secure AI infrastructure and agentic operations as GCC adoption accelerates&nbsp;&nbsp;Computer Weekly | SOURCE_URL:https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZXV4YnVTbDNuV2t1MHlTcldtbkw5TlZMYXNXYVhJWEFEWXVxT21iUWs1VTNZTnhPTmx1OXNRUl9aWGsyY0tneVRDQXM3Sll3Nk1lalZSWlhIVVBEbldXV3JlaWxFWmwzV0JEdmlRWUdhYmQyXzZTUGdwWlhFSTY5MnpDV1NqREp1MmZMcmk3SWRWV2tRMHNkSEZWN0gwQ1M1cDhmWlRBczZiV1U2WlA4SUlwazhaWFNiaC1zbEpTWnJuOXduLXk0UzM0azJuTHNL?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] AI in healthcare risks widening health inequalities, experts warn - 헤럴드경제 — AI in healthcare risks widening health inequalities, experts warn&nbsp;&nbsp;헤럴드경제 | SOURCE_URL:https://news.google.com/rss/articles/CBMiV0FVX3lxTE0tTVhJYUUxMWtDZDhrdzlMQVYwaEsycFlSZ253cmszcU0xdmRQWVhrR2NfMUdpemVEZUZPek5aZ1JzTlFKUFl0SWdWTW4zeS1hUUNRNktGWQ?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Budget Season Looms As Enterprise AI Adoption Gaps Threaten Microsoft's (NASDAQ: MSFT) Copilot Revenue Model - Foreign Policy Journal — Budget Season Looms As Enterprise AI Adoption Gaps Threaten Microsoft's (NASDAQ: MSFT) Copilot Revenue Model&nbsp;&nbsp;Foreign Policy Journal | SOURCE_URL:https://news.google.com/rss/articles/CBMi6AFBVV95cUxOd0NRb2JiSV8yWHUxam9HUFBpWlUtdy1iMnRtMEpqLVpvSFpleDJKbkZYdWZ5ZVZ4ekhPLUdmVEc4QmRuZ0YtQWR0RGhPNnJXQXZTRnFyZ2VRZHBZMUdJbG0ydnhfWDAzc1dmdzNsX3Y5QUdWMkhROXh2OE1TeEdaenZBTmlTd3VsX1o1U1l6TklQTVc2UjBFV0ZlUjhUN1RNQTVhajlodFc5ZWNqWk1ubHB5SWVmMHY0RTVhUjF4ak1mSHZSMkM5YmpwckNsMDFzSUNNRV94UDBxT2pPcmkwbWE4X3lJMGxz?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market - BigGo Finance — Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market&nbsp;&nbsp;BigGo Finance | SOURCE_URL:https://news.google.com/rss/articles/CBMidkFVX3lxTE1NRW9BeTVrWG54RGlnV0FQRVdyZjZhcFJkOWFBWC1MZ1JCU0o0V2w1ZkVHYVEwZ1JYNllDOGt2bGxpYmJqdVBoYi04TDFuZXlnbVpHb2loNGo3M3lNWENvX2hCS2tlQ2dVNXA5clFKVmZQR0dEbFE?oc=5\n\n[gnews-app-vertical] [HEADLINE_ONLY] 2027: UAE and region at the forefront of a new era in healthcare - Gulf News — 2027: UAE and region at the forefront of a new era in healthcare&nbsp;&nbsp;Gulf News | SOURCE_URL:https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDUtQkJFX0R2anhObXd4R3FnbFBxZGhfdHNvYVBKbzd3OUloVUpLZW9hUXhhcXdxQWtSZjU3QjlnSmhFZGNtMEJYZ1hjNEtSRlFwMVRHc3U3bExQWUVxcE1MXzAxY29UeXBnUDdRRi1CZXQ5clVXN1M1REhZcGxOSXhLbXI4R3B3T2c2RWp3ZmVZckhuMVdSTWJnY09adnRPZkR5TE11SXRMbGx5Rjd4VNIBwwFBVV95cUxPeDRwWTBCVmphUVgyYTNoOFJiVlJDSU1TbkNLNVF2Rk5WX21yX1RjRmoxeEh4X0Fma2tRN3h6UjFfSUU2Wm41NFM4dzIwSEdHSks0eG9tRTJuMUhiNnpNZUUtcUVnekNnWTBXVklnY29QTTRueFFKRVR3VUZiVmJnQ3QyakI0THhzXzh0OEl2Nlpzelh5SS0yUWNybE41WUMxUG0zZVc5eEFxaVF6TGRfTTVFNjNyTng2VzlHenYxSTNGc1k?oc=5\n\n[Semiconductor] Semiconductor Engineering’s Top Tech Videos — Industry experts drill down on the shift to chiplets, new approaches to memory and data movement, and AI’s growing role in design, manufacturing, and test.\nThe post Semiconductor Engineering&#8217;s T | SOURCE_URL:https://semiengineering.com/top-chip-industry-tech-videos-in-2026/\n\n[Semiconductor] AI-Enabled Digital Twin For Atomic Layer Deposition Process Monitoring (Purdue et al.) — A new technical paper titled “ALDTwin &#8211; A Hybrid Physics-Based and Data-Driven Digital Twin of Atomic Layer Deposition Process for Semiconductor Innovation and Manufacturing” was published by re | SOURCE_URL:https://semiengineering.com/ai-enabled-digital-twin-for-atomic-layer-deposition-process-monitoring-purdue-et-al/\n\n[gnews-app] [HEADLINE_ONLY] Google rolls out Gemini safeguards to curb cryptography risks - Reuters — Google rolls out Gemini safeguards to curb cryptography risks&nbsp;&nbsp;Reuters | SOURCE_URL:https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg?oc=5\n\n[Semiconductor] Anthropic engineer says Claude 'should be allowed to kill in some circumstances' — In a now-deleted X post, Anthropic engineer Michael Graczyk said that Claude \"should be allowed to kill in some circumstances,\" with guardrails similar to those employed for police, the military, or g | SOURCE_URL:https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-engineer-says-claude-should-be-allowed-to-kill-in-some-circumstances-compares-lethal-ai-autonomy-to-police-military-and-congressionally-authorized-acts-of-war\n\n[gnews-app-vertical] [HEADLINE_ONLY] Go.AI and Microsoft partner to deploy private AI in Azure for banks - The Fintech Times — Go.AI and Microsoft partner to deploy private AI in Azure for banks&nbsp;&nbsp;The Fintech Times | SOURCE_URL:https://news.google.com/rss/articles/CBMilwFBVV95cUxQSl9XWHN2T1pDUFVUU0ZqVkhyZUxhNnU2QTZSVlBFVkFQZDVoUjJMZEtuRUNaRmVVMWcwSFo5SE9XWTA4Mmp5N19mM1FmTE82czUwamVLMjlZUW5KZ3I1NXpOdmtBX1V5LXVYcXBjNTFsYzNJZVduYTd0M1pNUmhNU0s4cUxGZUg5RE0xblZmZUFmNDVUSXJj?oc=5\n\n[Semiconductor] Anthropic ends Claude data collection test from desktops after privacy backlash — Anthropic ended a Claude Desktop fraud test that collected device data from less than 10% of users on eligible plans, the company said. | SOURCE_URL:https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+  }
+}
