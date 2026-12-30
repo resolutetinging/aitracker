@@ -2,6 +2,747 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 69,
+        "CSP/CapEx": 25,
+        "App/AI": 17,
+        "gnews-chip": 24,
+        "gnews-dc": 24,
+        "gnews-app": 25,
+        "gnews-app-vertical": 18
+      },
+      "digest_filtered": 0,
+      "after_dedup": 191,
+      "buckets": {
+        "hw": 45,
+        "corp": 104,
+        "app": 38
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4417,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 45,
+          "full_text_total": 5,
+          "full_text_sent": 4,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5864,
+          "dropped": 33
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4417,
+          "candidates": 102,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 8,
+          "partial_cut": 0,
+          "chars_sent": 4180,
+          "dropped": 94
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 37,
+          "full_text_total": 2,
+          "full_text_sent": 2,
+          "sent": 14,
+          "partial_cut": 0,
+          "chars_sent": 5920,
+          "dropped": 23
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 4,
+        "corp": 3,
+        "app": 1
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5097,
+          "completion_tokens": 1909,
+          "total_tokens": 7006
+        },
+        "corp": {
+          "prompt_tokens": 5175,
+          "completion_tokens": 1803,
+          "total_tokens": 6978
+        },
+        "app": {
+          "prompt_tokens": 5610,
+          "completion_tokens": 314,
+          "total_tokens": 5924
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "Google 目標 2027 年 AI 晶片產量與 Nvidia 持平",
+          "gate": "validate_sources",
+          "action": "source_cleared",
+          "reason": "source_cleared",
+          "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027"
+        },
+        {
+          "section": "hw",
+          "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2"
+        },
+        {
+          "section": "hw",
+          "title": "SK Hynix 於永仁投資 3213 億韓元建第二座晶圓廠",
+          "gate": "numeric_gate",
+          "action": "removed",
+          "reason": "標題數字無原文出處：3213 億",
+          "url": "https://www.digitimes.com/news/a20261230VL219/sk-hynix-fab-infrastructure-production-investment.html"
+        },
+        {
+          "section": "hw",
+          "title": "Google 目標 2027 年 AI 晶片產量與 Nvidia 持平",
+          "gate": "downgrade_unsourced",
+          "action": "rating opp→noise",
+          "reason": "rating opp→noise",
+          "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027"
+        },
+        {
+          "section": "hw",
+          "title": "Google 目標 2027 年 AI 晶片產量與 Nvidia 持平",
+          "gate": "drop_stale_placeholders",
+          "action": "removed",
+          "reason": "removed",
+          "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027"
+        },
+        {
+          "section": "corp",
+          "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：Moore Threads MTT｜Moore Threads MTT S6000 計算效能↑",
+          "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect/"
+        },
+        {
+          "section": "corp",
+          "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+          "gate": "entity_gate",
+          "action": "chain_cleared",
+          "reason": "刪節點後剩 1 個，整條清空",
+          "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect/"
+        },
+        {
+          "section": "corp",
+          "title": "Broadcom 同意 為 Oracle 提供最高 157 億美元 OpenAI 晶片融資",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：台積電｜台積電 晶圓產能↑",
+          "url": "https://www.digitimes.com/news/a20261230VL214/broadcom-oracle-openai-chips-financing.html"
+        },
+        {
+          "section": "hw",
+          "title": "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術",
+          "gate": "title_echo_gate",
+          "action": "removed",
+          "reason": "內文只重講標題，沒有額外資訊",
+          "url": "https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 3,
+          "opp": 0,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "placeholders": 1,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75182"
+        },
+        {
+          "label": "Semiconductor",
+          "host": "spectrum.ieee.org",
+          "error": "zero_kept",
+          "detail": "items=30 bytes=353135"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2026-12-31T00:00:59+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2026-12-31T00:01:00+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2026-12-31T00:01:00+08:00"
+        },
+        {
+          "label": "gnews-app-vertical",
+          "at": "2026-12-31T00:01:01+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 6,
+          "dropped_unmatched": 1,
+          "sent": 1
+        },
+        "eetimes.com": {
+          "candidates": 6,
+          "dropped_unmatched": 4
+        },
+        "digitimes.com": {
+          "candidates": 21,
+          "dropped_unmatched": 7,
+          "sent": 7,
+          "final": 3
+        },
+        "theregister.com": {
+          "candidates": 11,
+          "dropped_unmatched": 6
+        },
+        "cnbc.com": {
+          "candidates": 9,
+          "dropped_unmatched": 2
+        },
+        "datacenterdynamics.com": {
+          "candidates": 4
+        },
+        "techcrunch.com": {
+          "candidates": 7,
+          "sent": 3
+        },
+        "theverge.com": {
+          "candidates": 7,
+          "sent": 4
+        },
+        "wired.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "gnews-chip": {
+          "candidates": 23,
+          "sent": 8
+        },
+        "gnews-dc": {
+          "candidates": 24
+        },
+        "gnews-app": {
+          "candidates": 21,
+          "dropped_unmatched": 6,
+          "sent": 5
+        },
+        "gnews-app-vertical": {
+          "candidates": 17
+        },
+        "technologyreview.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "datacenterknowledge.com": {
+          "candidates": 2
+        },
+        "tomshardware.com": {
+          "candidates": 14,
+          "dropped_unmatched": 3,
+          "sent": 4
+        },
+        "seekingalpha.com": {
+          "candidates": 1
+        },
+        "bloomberg.com": {
+          "candidates": 1
+        },
+        "247wallst.com": {
+          "candidates": 1
+        },
+        "unite.ai": {
+          "candidates": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1
+        },
+        "yahoo.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 4,
+          "sent": 1
+        },
+        "應用落地": {
+          "candidates": 2,
+          "dropped_unmatched": 1,
+          "sent": 1
+        },
+        "fortune.com": {
+          "final": 1
+        }
+      },
+      "ddg": 17,
+      "corp_layers": {
+        "candidates": {
+          "capex": 33,
+          "supply": 5,
+          "policy": 4,
+          "other": 62
+        },
+        "sent": {
+          "policy": 2,
+          "other": 3,
+          "capex": 2,
+          "supply": 1
+        }
+      },
+      "unmatched_dropped": 43,
+      "gnews_decode": {
+        "attempted": 14,
+        "ok": 14,
+        "failed": 0,
+        "rate_limited": false,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 0,
+        "backoff_wait_sec": 0,
+        "started_at": "2026-12-31T00:01:04+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 9,
+        "thin_summary": 78,
+        "fetch_failed_desc_kept": 3,
+        "fail_reasons": {
+          "http_401": 3,
+          "http_403": 5,
+          "invalid_text": 3
+        }
+      },
+      "gate_reject": {
+        "loaded": 5,
+        "filtered": 3,
+        "kept_richer": 0,
+        "items": [
+          {
+            "section": "corp",
+            "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators",
+            "gate": "title_echo_gate",
+            "rejected_on": "2026-12-29",
+            "action": "filtered",
+            "level": [
+              0,
+              0
+            ],
+            "length": [
+              134,
+              134
+            ]
+          },
+          {
+            "section": "corp",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+            "gate": "llm_fact_check",
+            "rejected_on": "2026-12-30",
+            "action": "filtered",
+            "level": [
+              2,
+              1
+            ],
+            "length": [
+              1386,
+              277
+            ]
+          },
+          {
+            "section": "app",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+            "gate": "llm_fact_check",
+            "rejected_on": "2026-12-30",
+            "action": "filtered",
+            "level": [
+              2,
+              1
+            ],
+            "length": [
+              1386,
+              277
+            ]
+          }
+        ],
+        "recorded": 2,
+        "record_skipped": 1
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5060,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6530,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4417,
+          "est_prompt_tokens": 5150,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6720,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5035,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6245,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 41696,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": true,
+          "sent": 12,
+          "items": 1,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 2,
+          "opp": 2,
+          "noise": 0
+        },
+        "corp": {
+          "core": 3,
+          "opp": 0,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 0,
+          "noise": 1
+        }
+      },
+      "headline_only_cards": {
+        "marked": 0,
+        "downgraded": 0,
+        "scrubbed": 0
+      },
+      "deepen": {
+        "candidates": 2,
+        "rewritten": 1,
+        "fetch_failed": 1,
+        "llm_failed": 0,
+        "alt_tried": 1,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 2,
+        "over_limit": 0,
+        "gn_queries": 2,
+        "ddgs_queries": 1,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 1,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "finance.biggo.com",
+            "stage": "gnews_source"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 6,
+        "unknown_host": 0,
+        "low_authority": 0,
+        "replaced": 0,
+        "removed": 0,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": []
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 7,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 0,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "jsonld": 5,
+          "meta": 2
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "gate_reasons": {
+        "enforce_desc_only": {
+          "TSMC 2027 年將領先高階運算晶片封裝市場": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "numeric_gate": {
+          "SK Hynix 於永仁投資 3213 億韓元建第二座晶圓廠": "標題數字無原文出處：3213 億",
+          "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案": "body 數字無原文出處：2027 年 1 月 1 日"
+        },
+        "llm_fact_check": {
+          "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術": "fix 無修正內容：正文包含未在 RSS 描述中出現的熱通量等資訊，需刪除超出描述的內容。"
+        },
+        "title_echo_gate": {
+          "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術": "內文只重講標題，沒有額外資訊"
+        }
+      },
+      "desc_only_cards": {
+        "marked": 1,
+        "downgraded": 1,
+        "body_trimmed": 1,
+        "scrubbed": 1
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 1,
+        "sentences_dropped": 1,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "SK Hynix 於永仁投資 3213 億韓元建第二座晶圓廠",
+            "reason": "標題數字無原文出處：3213 億",
+            "removed": true
+          },
+          {
+            "sec": "corp",
+            "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+            "reason": "body 數字無原文出處：2027 年 1 月 1 日",
+            "removed": false
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 1,
+        "validate_impact": 1
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 5,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 1,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 2,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+            "source": "https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2",
+            "rating": "opp",
+            "coverage": "low_coverage",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "TSMC 2027"
+            ]
+          },
+          {
+            "sec": "hw",
+            "title": "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術",
+            "source": "https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots",
+            "rating": "opp",
+            "coverage": "full",
+            "suspects": [],
+            "undetermined": [],
+            "tense_flag": false,
+            "title_suspects": [
+              "Broadcom 3000W"
+            ]
+          }
+        ]
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 2,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 3,
+        "fixed": 1,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1908,
+          2119
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1895,
+            "completion_tokens": 947,
+            "total_tokens": 2842
+          },
+          {
+            "prompt_tokens": 2015,
+            "completion_tokens": 299,
+            "total_tokens": 2314
+          }
+        ],
+        "items": [
+          {
+            "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+            "verdict": "fix",
+            "returned": {
+              "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+              "body": "此報告檢視 2027 年 CoWoS 及類似封裝市場的供需因素，涵蓋高階雲端 AI 加速器與伺服器 CPU 的封裝，並指出 ASE 與 Amkor 正在擴增產能。"
+            },
+            "reason": "原文僅提供 RSS 描述，正文加入未在描述中出現的細節，需修正為僅含描述資訊。",
+            "new_title": "TSMC 2027 年將領先高階運算晶片封裝市場"
+          },
+          {
+            "title": "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術",
+            "verdict": "fix_not_chinese",
+            "returned": {
+              "title": "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術",
+              "body": "Broadcom 即將推出功耗 3,000 瓦的 AI 晶片封裝，採用 Frore Systems 的多段式 LiquidJet 冷板，以冷卻 6,000 平方毫米的堆疊硅與 12 片 HBM 堆疊。"
+            },
+            "reason": "正文包含未在 RSS 描述中出現的熱通量等資訊，需刪除超出描述的內容。",
+            "action": "general_scrub"
+          }
+        ],
+        "desc_only_sent": 1,
+        "fix_not_chinese": 1,
+        "fix_no_content": 1
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 4,
+        "removed": 0,
+        "chain_nodes_dropped": 2,
+        "chains_cleared": 1,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+            "action": "chain_node_removed",
+            "reason": "原文無：Moore Threads MTT｜Moore Threads MTT S6000 計算效能↑",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+            "action": "chain_cleared",
+            "reason": "刪節點後剩 1 個，整條清空",
+            "removed": false
+          },
+          {
+            "sec": "corp",
+            "title": "Broadcom 同意 為 Oracle 提供最高 157 億美元 OpenAI 晶片融資",
+            "action": "chain_node_removed",
+            "reason": "原文無：台積電｜台積電 晶圓產能↑",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 1,
+        "items": [
+          {
+            "sec": "hw",
+            "title": "Broadcom 3,000W AI 晶片封裝將使用 Frore Systems 冷板技術",
+            "headline_only": false
+          }
+        ]
+      },
+      "analysis_fill": {
+        "tried": 2,
+        "filled": 2,
+        "removed": 0,
+        "items": [
+          {
+            "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+            "result": "filled",
+            "reason": "補：impact"
+          }
+        ]
+      },
+      "date": "2026-12-31",
+      "generated_at": "2026-12-31T00:14:44.888543+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 57,
         "CSP/CapEx": 14,
         "App/AI": 9,
@@ -10066,593 +10807,6 @@
       },
       "date": "2026-12-18",
       "generated_at": "2026-12-18T00:14:50.077397+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 57,
-        "CSP/CapEx": 48,
-        "App/AI": 24,
-        "gnews-chip": 24,
-        "gnews-dc": 25,
-        "gnews-app": 19
-      },
-      "digest_filtered": 1,
-      "after_dedup": 186,
-      "buckets": {
-        "hw": 34,
-        "corp": 139,
-        "app": 10
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 5292,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 34,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 11,
-          "partial_cut": 0,
-          "chars_sent": 5757,
-          "dropped": 23
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 5292,
-          "candidates": 139,
-          "full_text_total": 5,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5139,
-          "dropped": 127
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 10,
-          "full_text_total": 4,
-          "full_text_sent": 4,
-          "sent": 10,
-          "partial_cut": 0,
-          "chars_sent": 4883,
-          "dropped": 0
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 2,
-        "corp": 4,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4942,
-          "completion_tokens": 1431,
-          "total_tokens": 6373
-        },
-        "corp": {
-          "prompt_tokens": 5216,
-          "completion_tokens": 2136,
-          "total_tokens": 7352
-        },
-        "app": {
-          "prompt_tokens": 4801,
-          "completion_tokens": 586,
-          "total_tokens": 5387
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "hw",
-          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared",
-          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
-        },
-        {
-          "section": "hw",
-          "title": "SpaceX 與 Broadcom 合作於台積電打造 AI 晶片，預計 2028 年中量產",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：aiweekly.co",
-          "url": "https://aiweekly.co/alerts/spacex-enlists-broadcom-for-ai-chip-at-tsmc-eyeing-mid-2028"
-        },
-        {
-          "section": "corp",
-          "title": "SpaceX 與 Broadcom 合作開發 AI 晶片，預計 2028 年中量產",
-          "gate": "deepen_thin_cards",
-          "action": "removed",
-          "reason": "來源網域不可信且找不到可信替代來源：aiweekly.co",
-          "url": "https://aiweekly.co/alerts/spacex-enlists-broadcom-for-ai-chip-at-tsmc-eyeing-mid-2028"
-        },
-        {
-          "section": "hw",
-          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp",
-          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
-        },
-        {
-          "section": "corp",
-          "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp",
-          "url": "https://www.datacenterdynamics.com/en/news/anthropic-signs-15-year-lease-for-macaquire-data-center-in-sydney-australia/"
-        },
-        {
-          "section": "hw",
-          "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise",
-          "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        },
-        "corp": {
-          "core": 1,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.digitimes.com",
-          "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 226, column 49; head=<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"ht"
-        },
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=75501"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-17T09:47:28+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-17T09:47:28+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-17T09:47:29+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 5,
-          "dropped_unmatched": 2
-        },
-        "eetimes.com": {
-          "candidates": 4,
-          "dropped_unmatched": 2,
-          "sent": 2
-        },
-        "theregister.com": {
-          "candidates": 11,
-          "dropped_unmatched": 1,
-          "sent": 3
-        },
-        "cnbc.com": {
-          "candidates": 17,
-          "dropped_unmatched": 4,
-          "sent": 3,
-          "final": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 14,
-          "sent": 6,
-          "final": 2
-        },
-        "techcrunch.com": {
-          "candidates": 11
-        },
-        "theverge.com": {
-          "candidates": 8,
-          "dropped_unmatched": 1
-        },
-        "gnews-chip": {
-          "candidates": 24,
-          "sent": 5
-        },
-        "gnews-dc": {
-          "candidates": 25,
-          "sent": 2
-        },
-        "gnews-app": {
-          "candidates": 19,
-          "sent": 5
-        },
-        "spectrum.ieee.org": {
-          "candidates": 4,
-          "dropped_unmatched": 4
-        },
-        "technologyreview.com": {
-          "candidates": 4,
-          "dropped_unmatched": 3
-        },
-        "datacenterknowledge.com": {
-          "candidates": 6
-        },
-        "tomshardware.com": {
-          "candidates": 17,
-          "dropped_unmatched": 3,
-          "sent": 6
-        },
-        "investinglive.com": {
-          "candidates": 1
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "inkl.com": {
-          "candidates": 1
-        },
-        "markets.businessinsider.com": {
-          "candidates": 1
-        },
-        "askfuzz.ai": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "discoveryalert.com": {
-          "candidates": 1
-        },
-        "ainvest.com": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "finance.yahoo.com": {
-          "candidates": 1
-        },
-        "tradingkey.com": {
-          "candidates": 1
-        },
-        "企業採用": {
-          "candidates": 5,
-          "dropped_unmatched": 3
-        },
-        "應用落地": {
-          "candidates": 3,
-          "dropped_unmatched": 3
-        }
-      },
-      "ddg": 18,
-      "corp_layers": {
-        "candidates": {
-          "capex": 41,
-          "supply": 10,
-          "policy": 12,
-          "other": 76
-        },
-        "sent": {
-          "capex": 4,
-          "supply": 4,
-          "policy": 2,
-          "other": 2
-        }
-      },
-      "unmatched_dropped": 27,
-      "gnews_decode": {
-        "attempted": 12,
-        "ok": 12,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-17T09:47:33+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 1,
-        "thin_summary": 64,
-        "fetch_failed_desc_kept": 0,
-        "fail_reasons": {
-          "http_403": 1
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4957,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6427,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 5292,
-          "est_prompt_tokens": 5194,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6764,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4744,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 5954,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 31838,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 0,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "headline_only_cards": {
-        "marked": 0,
-        "downgraded": 0,
-        "scrubbed": 0
-      },
-      "deepen": {
-        "candidates": 5,
-        "rewritten": 1,
-        "fetch_failed": 2,
-        "llm_failed": 0,
-        "alt_tried": 4,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": [],
-        "max_cards": 8,
-        "thin_total": 3,
-        "over_limit": 0,
-        "gn_queries": 3,
-        "ddgs_queries": 4,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 0,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 0,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "finance.biggo.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "fourweekmba.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "briefs.co",
-            "stage": "ddgs"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 5,
-        "unknown_host": 0,
-        "low_authority": 2,
-        "replaced": 0,
-        "removed": 2,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": [
-          "aiweekly.co",
-          "aiweekly.co"
-        ]
-      },
-      "gate_reasons": {
-        "deepen_thin_cards": {
-          "SpaceX 與 Broadcom 合作於台積電打造 AI 晶片，預計 2028 年中量產": "來源網域不可信且找不到可信替代來源：aiweekly.co",
-          "SpaceX 與 Broadcom 合作開發 AI 晶片，預計 2028 年中量產": "來源網域不可信且找不到可信替代來源：aiweekly.co"
-        },
-        "enforce_desc_only": {
-          "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能": "素材只有 RSS 描述，core 上限 opp",
-          "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶": "素材只有 RSS 描述，core 上限 opp"
-        }
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 4,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 3,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "feed": 3,
-          "url": 1
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 0,
-        "body_old_samples": []
-      },
-      "desc_only_cards": {
-        "marked": 3,
-        "downgraded": 2,
-        "body_trimmed": 0,
-        "scrubbed": 3
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 0,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "scrub_skipped": {
-        "fix_chains": 3,
-        "validate_impact": 2
-      },
-      "dedup_audit": [],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 3,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 2,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": []
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 2,
-        "failed_calls": 0,
-        "checked": 4,
-        "ok": 3,
-        "fixed": 1,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1378,
-          2049
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1413,
-            "completion_tokens": 320,
-            "total_tokens": 1733
-          },
-          {
-            "prompt_tokens": 1933,
-            "completion_tokens": 223,
-            "total_tokens": 2156
-          }
-        ],
-        "items": [
-          {
-            "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-            "verdict": "fix",
-            "returned": {
-              "title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能",
-              "body": "TSMC 的 226 億美元德州晶圓廠正推動美國晶圓製造更深入 AI 驅動的擴張，與 Samsung 及 SpaceX 同屬本土供應鏈布局。"
-            },
-            "reason": "BODY 包含未於 RSS 描述中出現的資訊，需僅保留描述內容，且限制為最多兩句。",
-            "new_title": "台積電斥資 226 億美元於德州建設新晶圓廠，擴大 AI 相關產能"
-          }
-        ],
-        "desc_only_sent": 3
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 1,
-        "removed": 0,
-        "chain_nodes_dropped": 0,
-        "chains_cleared": 0,
-        "sentences_dropped": 0,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": []
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 0,
-        "items": []
-      },
-      "analysis_fill": {
-        "tried": 2,
-        "filled": 2,
-        "removed": 0,
-        "items": [
-          {
-            "title": "Anthropic 簽署 15 年租約，成為澳洲悉尼 IC3 SuperWest 資料中心唯一租戶",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          },
-          {
-            "title": "美國能源部撥款 1910 萬美元支援 AI 驅動電網互聯技術研發",
-            "result": "filled",
-            "reason": "補：impact、insight"
-          }
-        ]
-      },
-      "date": "2026-12-17",
-      "generated_at": "2026-12-17T09:59:48.182923+08:00"
     }
   ]
 }

@@ -1,5 +1,116 @@
 [
   {
+    "date": "2026-12-31",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "TSMC 2027 年將領先高階運算晶片封裝市場",
+        "layer": "packaging",
+        "body": "此報告檢視 2027 年 CoWoS 及類似封裝市場的供需因素，涵蓋高階雲端 AI 加速器與伺服器 CPU 的封裝，並指出 ASE 與 Amkor 正在擴增產能。",
+        "impact": "TSMC 在 2027 年領先高階運算晶片封裝市場，將提升上游晶圓供應需求 (↑) 並帶動下游雲端 AI 加速器與伺服器 CPU 廠商的封裝需求 (↑)。同時 ASE 與 Amkor 擴增產能，可能緩解先前的封裝供給瓶頸，進一步支撐整體高階封裝生態。",
+        "rating": "opp",
+        "insight": "投資者可關注高階封裝技術供應鏈的布局與相關廠商的產能擴張。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Moore Threads 於北京發表 MTT S6000 AI 訓練晶片，主打完全國產替代方案",
+        "layer": "supply_chain",
+        "body": "Moore Threads 於 12 月 31 日（星期二）在北京開發者大會上正式亮相全新 AI 訓練晶片 MTT S6000。該晶片宣稱相較前代產品提供三倍 AI 計算效能，並定位為 Nvidia 的國產替代方案。",
+        "impact": "Moore Threads 推出的 MTT S6000 若能實現宣稱的三倍效能，可能提升本土 AI 訓練晶片的需求 (↑)，降低對 Nvidia 進口晶片的依賴，進而減少相關進口成本 (↓)。此亦會帶動先進製程與記憶體等上游材料需求上升 (↑)，而採用該晶片的 AI 服務商則可能減少對外購買 Nvidia 產品的支出 (↓)。",
+        "rating": "core",
+        "insight": "國產 AI 訓練晶片的推出將削弱 Nvidia 在中國市場的壟斷，為本土代工帶來新訂單。",
+        "source_label": "Fortune",
+        "source": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect/",
+        "chain": []
+      },
+      {
+        "title": "Google 預計 2027 年 AI 晶片產量與 Nvidia 持平",
+        "layer": "capex_infrastructure",
+        "body": "Google 表示其第八代 TPU 8i 加速器的產能將於 2027 年透過包括台積電在內的代工廠達到與 Nvidia 相當的規模。此舉伴隨 Google 將自家客製化處理器銷售給外部客戶的策略擴大。報導指出，Google 仍在持續擴充與代工夥伴的合作，以支撐日益增長的 AI 推論需求。",
+        "impact": "Google 需求的提升將直接帶動台積電等先進代工的晶圓出貨量上升。",
+        "rating": "core",
+        "insight": "Google 以自製 TPU 追趕 Nvidia，將為代工廠帶來顯著訂單，提升整體 AI 晶片供應鏈彈性。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261230VL216/google-nvidia-2027-ai-chip-production.html",
+        "chain": [
+          {
+            "label": "Google 第八代 TPU 8i 產能↑",
+            "type": "up"
+          },
+          {
+            "label": "TSMC AI 晶圓代工產能↑",
+            "type": "up"
+          },
+          {
+            "label": "外部客戶購買 Google 客製化處理器↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Broadcom 同意 為 Oracle 提供最高 157 億美元 OpenAI 晶片融資",
+        "layer": "capex_infrastructure",
+        "body": "Broadcom 傳出同意向 Oracle 提供最高 157 億美元的融資，以協助其購買 OpenAI 的客製化人工智慧晶片，此舉為首例為 ChatGPT 開發者自有處理器提供的資金支援。",
+        "impact": "此筆資金將提升 Oracle 對 OpenAI 晶片的採購規模。",
+        "rating": "core",
+        "insight": "投資者可關注與 OpenAI 客製化晶片相關的代工與材料供應鏈，因融資將提升其需求。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261230VL214/broadcom-oracle-openai-chips-financing.html",
+        "chain": [
+          {
+            "label": "OpenAI 晶片需求↑",
+            "type": "up"
+          },
+          {
+            "label": "Broadcom 金融服務↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "app": [
+      {
+        "title": "本日無相關app新聞",
+        "layer": "",
+        "body": "今日該分類無足夠具體新聞素材可供分析。",
+        "impact": "",
+        "rating": "noise",
+        "insight": "",
+        "source_label": "",
+        "source": ""
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "MTT S6000",
+        "full": "Moore Threads 全新 AI 訓練晶片",
+        "def": "Moore Threads 於 2026 年底推出的高效能 GPU，宣稱相較前代提供三倍 AI 計算效能，定位為國產替代 Nvidia 的解決方案。",
+        "why": "此晶片標誌中國在 AI 訓練硬體上逐步減少對美國供應鏈的依賴。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "TPU 8i",
+        "full": "Google 第八代 AI 推論加速器",
+        "def": "Google 研發的第八代張量處理單元，專為 AI 推論工作負載設計，預計於 2027 年產量與 Nvidia 持平。",
+        "why": "顯示 Google 在自製 AI 晶片領域的產能擴張，對代工廠與整體供應鏈產生重大影響。",
+        "category": "hardware"
+      },
+      {
+        "term": "OpenAI 客製化 AI 晶片",
+        "full": "OpenAI 為自家模型開發的專屬硬體加速器",
+        "def": "OpenAI 近年自行設計的 AI 加速器，旨在提升模型推論效能並降低對第三方 GPU 供應商的依賴。",
+        "why": "首次獲得大型融資支持，代表 AI 硬體自研正進入資本密集的擴張階段。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-30",
     "is_sunday": false,
     "hw": [
@@ -895,129 +1006,6 @@
         "def": "Microsoft 旗下的 AI 助手應用，整合於個人與企業工作流程中，提供文字、程式碼等生成服務。",
         "why": "統一平台可降低使用者學習成本，提升 AI 助手在企業數位化轉型中的滲透率。",
         "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-24",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "韓國晶片設備對華出口受美國限制，競爭者本土化加速",
-        "layer": "export_controls",
-        "body": "韓國半導體設備對中國的出口持續上升，但美國擬議的出口管制可能限制未來訂單與售後收入。Hanmi Semiconductor 於 2026 年在上海的 SEMICON China 展示其產品。",
-        "impact": "韓國設備供應商的對華出口量將下降（↓）。",
-        "rating": "opp",
-        "insight": "投資者應關注美國出口管制對韓國設備廠商營收的下行風險。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261223VL222/south-korea-equipment-exports-revenue-2026.html",
-        "chain": [
-          {
-            "label": "Hanmi Semiconductor 本土需求↑",
-            "type": "up"
-          },
-          {
-            "label": "韓國晶片設備對華出口受限↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Nvidia 考慮在阿爾巴尼亞建置資料中心",
-        "layer": "data_center_development",
-        "body": "Nvidia 本月率團隊拜訪阿爾巴尼亞的 Elbasan 與 Durrës，該國總理表示 Nvidia 正在評估在阿爾巴尼亞設立資料中心的可能性。",
-        "impact": "若 Nvidia 在阿爾巴尼亞落實資料中心，將提升當地電力與建築需求 (↑)，同時帶動上游 GPU、伺服器零組件的採購量 (↑)。下游則可能因本地化運算資源提升，促進當地雲端服務與 AI 應用的發展 (↑)。",
-        "rating": "opp",
-        "insight": "關注阿爾巴尼亞能源基礎建設與供應鏈能否配合 Nvidia 需求，可能形成區域性 AI 產業聚落。",
-        "source_label": "DataCenterDynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/nvidia-mulls-development-of-data-center-in-albania-countrys-prime-minister-says/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "corp": [
-      {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "app": [
-      {
-        "title": "Anthropic 釋出 Claude Opus 5.6 與 Claude Sonnet 5.6 並加入保守安全機制",
-        "layer": "app",
-        "body": "Anthropic 於本週一正式發布 Claude Opus 5.6 與 Claude Sonnet 5.6，兩款被稱為公司迄今最智慧的 AI 模型。公司同時宣布將 Claude 阻止用於預訓練新模型，並在生物與數學等高風險領域實施「保守」安全防護。",
-        "impact": "Anthropic 加入保守安全機制可能降低高風險領域的即時使用率 (↓)，但同時提升模型在敏感產業的合規性與信任度，進而促使相關企業增加採購意願 (↑)。",
-        "rating": "core",
-        "insight": "投資者應關注 AI 安全防護技術供應商的成長機會。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-        "chain": [
-          {
-            "label": "Anthropic Claude Opus 5.6 功能↑",
-            "type": "up"
-          },
-          {
-            "label": "Claude 安全防護限制新訓練↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Friend 推出 AI 項鍊服務 月費 999 美元",
-        "layer": "app",
-        "body": "Friend 近期將 AI 項鍊與軟體服務的月費提升至 999 美元，年費約 11,988 美元，較先前的 249 美元月費跳升逾 750 美元，硬體亦升級為 40 小時電池續航與更佳揚聲器辨識。",
-        "impact": "高額月費可能抑制新用戶採購意願，導致項鍊硬體需求下降，進一步影響電池與揚聲器模組供應商的出貨量↓，最終影響相關零組件供應鏈的營收。",
-        "rating": "opp",
-        "insight": "投資人應警惕此高價策略可能抑制市場需求，進而對供應鏈造成壓力。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
-        "chain": [
-          {
-            "label": "Friend AI pendant 電池供應商 ↓",
-            "type": "down"
-          },
-          {
-            "label": "Friend AI pendant 揚聲器模組供應商 ↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "MATCH Act",
-        "full": "Manufacturing and Advanced Technology Control for High‑Performance Computing Act",
-        "def": "美國於 2026 年通過的法案，針對高功率 AI 晶片實施出口限制，以防止先進計算技術被用於對美國構成安全威脅的用途。",
-        "why": "此法案直接影響 AI 晶片的全球供應鏈，限制美國公司向中國等敏感市場出口高階 GPU。",
-        "category": "policy"
-      },
-      {
-        "term": "Data Center Incentive",
-        "full": "Mississippi Data Center Incentive Program",
-        "def": "密西西比州提供的稅收優惠計畫，對獲認證的資料中心在計算設備與軟體上免除營業稅與使用稅。",
-        "why": "該計畫降低了大型資料中心的建設成本，吸引像 CoreWeave 這類 AI 計算服務商在當地投資。",
-        "category": "policy"
-      },
-      {
-        "term": "Claude Opus 5.6",
-        "full": "Anthropic 研發的高階大型語言模型",
-        "def": "Anthropic 於 2024 年推出的最新大型語言模型，具備更高的推理與安全控制能力。",
-        "why": "代表 AI 模型在安全與效能上的新標準，影響算力需求與安全技術市場。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI 項鍊",
-        "full": "結合可穿戴硬體與持續雲端 AI 服務的裝置",
-        "def": "一種佩戴於頸部的裝置，透過雲端 AI 提供個人化對話與資訊服務，通常包含微處理器、電池與無線通訊模組。",
-        "why": "高價位的 AI 可穿戴產品將推動高階硬體供應鏈的需求。",
-        "category": "hardware"
       }
     ],
     "weekly_summary": null
