@@ -1,5 +1,135 @@
 [
   {
+    "date": "2027-01-01",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Nvidia 投資最高 7 兆韓元（約 52 億美元）於 Samsung Electro‑Mechanics AI 晶片基板擴產",
+        "layer": "hw",
+        "body": "Samsung Electro‑Mechanics 宣布將獲得 Nvidia 最高 7 兆韓元（約 52 億美元）投資，用於擴建 AI 晶片基板產能。此筆資金將用於提升其多層陶瓷電容與基板製程，以滿足日益增長的 AI 伺服器需求。計畫預計在未來數年內完成，將直接支援 Nvidia 的 AI 伺服器產品線。",
+        "impact": null,
+        "rating": "noise",
+        "insight": "投資擴產將提升 Nvidia AI 伺服器供應鏈穩定性，受惠於基板供應增量。",
+        "source_label": "—",
+        "source": "",
+        "chain": [
+          {
+            "label": "Samsung Electro‑Mechanics AI 基板產能↑",
+            "type": "up"
+          },
+          {
+            "label": "Nvidia AI 伺服器需求↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "OpenAI 未排除自行興建晶圓廠以掌握 AI 晶片供應",
+        "layer": "supply_chain",
+        "body": "OpenAI 表示未排除自行興建半導體製造廠，以因應其持續擴大的自訂 AI 晶片計畫。此舉旨在提升對計算資源供應與成本的掌控。",
+        "impact": "若 OpenAI 自行興建晶圓廠，將提升對半導體製造設備與材料供應商的需求↑，同時因自備產能降低對外部晶圓代工的依賴，可能使下游 AI 服務的成本與供應穩定性↓。",
+        "rating": "core",
+        "insight": "OpenAI 自建晶圓廠將改變 AI 晶片供應鏈格局，降低對傳統代工的依賴。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL214/openai-plant-2026-cost-broadcom.html",
+        "chain": [
+          {
+            "label": "OpenAI 自建晶圓廠計畫↑",
+            "type": "up"
+          },
+          {
+            "label": "自訂 AI 晶片供應穩定↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "AWS 於 2027 年 1 月 7 日將 Nvidia B200 AI 晶片預留費率上調 10%",
+        "layer": "capex",
+        "body": "此為自該晶片上市以來的第五次價格上調。",
+        "impact": "AWS 將 Nvidia B200 AI 晶片的預留費率上調 10%，將使使用該晶片的雲端服務成本↑，可能抑制部分客戶的使用量，進而對 Nvidia 晶片的需求增長速率產生下行壓力↓。",
+        "rating": "opp",
+        "insight": "投資者應留意雲端服務成本上升對 AI 應用採用率的潛在抑制效應。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL220/aws-amazon-nvidia-2027-cost.html",
+        "thin_source": true,
+        "desc_only": true
+      },
+      {
+        "title": "SpaceX 與 Anthropic 之爭使高達 1205 億美元的 Nvidia GPU 合約受矚目",
+        "layer": "enterprise_contract",
+        "body": "SpaceX 使用 Anthropic 的 Grok 聊天機器人訓練模型，引發雙方關於 GPU 使用的爭議。相關合約最高金額可達 1205 億美元，涉及大量 Nvidia GPU 計算容量。",
+        "impact": "SpaceX 與 Anthropic 之爭涉及最高 1205 億美元的 Nvidia GPU 合約，若爭議持續可能導致 Nvidia GPU 需求↑，但同時也可能因合約談判或授權問題使 SpaceX 的 GPU 取得成本與供應不確定性↑，進而影響其 AI 訓練計畫的進度。",
+        "rating": "opp",
+        "insight": "大型 AI 訓練合約的爭議可能加劇 GPU 供應緊張，需關注相關供應鏈風險。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL203/anthropic-spacex-nvidia-capacity-tesla.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "SpaceX 以 Anthropic 模型蒸餾技術提升 Grok 聊天機器人",
+        "layer": "real-world AI application",
+        "body": "根據《紐約時報》報導，SpaceX 花費超過一年時間，使用 Anthropic 的大型語言模型對自家 Grok 聊天機器人進行蒸餾訓練。蒸餾做法是以一個模型的輸出作為另一個模型的訓練資料。Anthropic 及多家 AI 研究實驗室在未取得授權前，皆禁止客戶以此方式訓練競爭系統。",
+        "impact": "SpaceX 以 Anthropic 模型進行蒸餾訓練，提升 Grok 效能，可能增加對 Anthropic 授權模型與相關 AI 研發資源的需求↑，但因蒸餾降低直接計算需求，對 GPU 需求可能出現下降↓，同時若未取得授權而違規，亦可能帶來法律與供應鏈風險↑。",
+        "rating": "opp",
+        "insight": "企業在未取得授權的情況下使用競爭模型進行蒸餾，可能引發授權爭議並改變 AI 模型供應鏈的商業慣例。",
+        "source_label": "Engadget",
+        "source": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+        "chain": []
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 晶片基板",
+        "full": "人工智慧晶片基板",
+        "def": "用於支撐與連接 AI 晶片的多層陶瓷或矽基板，提供高頻寬與散熱能力，是 AI 伺服器的關鍵硬體元件。",
+        "why": "基板供應量直接影響 AI 伺服器的產能與成本，是供應鏈瓶頸之一。",
+        "category": "hardware"
+      },
+      {
+        "term": "多層陶瓷電容",
+        "full": "多層陶瓷電容 (MLCC)",
+        "def": "在高頻率與高功率應用中提供穩定電源供應的被動元件，廣泛用於 AI 晶片與伺服器主板。",
+        "why": "MLCC 是 AI 基板製程的關鍵材料，需求增長會牽動相關原料供應鏈。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "AI 基礎設施供應鏈",
+        "full": "人工智慧基礎設施供應鏈",
+        "def": "涵蓋從晶圓代工、封裝測試、基板製造到伺服器組裝的全流程，支撐 AI 訓練與推論工作負載。",
+        "why": "任何環節的產能變動都會波及上下游，影響整體 AI 服務的可用性與成本。",
+        "category": "hardware"
+      },
+      {
+        "term": "GPU 預留費率",
+        "full": "圖形處理器預留使用費率",
+        "def": "雲端服務提供商向客戶收取的，提前保留特定 GPU 型號（如 Nvidia B200）使用權的費用比例。",
+        "why": "費率變動直接影響 GPU 需求量與雲端算力成本，進而波及晶圓代工與供應鏈產能。",
+        "category": "hardware"
+      },
+      {
+        "term": "GPU 合約",
+        "full": "圖形處理器供應合約",
+        "def": "大型企業與 GPU 供應商簽訂的，規定長期供應大量 GPU 硬體與計算容量的合約。",
+        "why": "此類合約規模龐大，會驅動晶圓製造、封裝測試等上游產能，同時影響競爭對手的市場份額。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "蒸餾",
+        "full": "模型蒸餾（Model Distillation）",
+        "def": "將大型語言模型的輸出作為較小模型的訓練資料，以降低計算需求並提升推論速度。",
+        "why": "可讓企業在不建置完整大模型的情況下，快速部署具備相似效能的 AI 服務。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2026-12-31",
     "is_sunday": false,
     "hw": [
@@ -840,171 +970,6 @@
         "full": "Weimob AI Business Center",
         "def": "Weimob 在香港設立的提供 AI 工具與培訓的服務平台，針對中小企業的數位化需求。",
         "why": "透過集中資源加速企業導入 AI，帶動相關雲端與軟體供應鏈需求。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
-  },
-  {
-    "date": "2026-12-25",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "SK Hynix 加速挑選韓國探針卡供應商以因應 HBM 需求激增",
-        "layer": "supplier",
-        "body": "SK Hynix 正在加緊資格審核韓國本地的探針卡供應商，以支援高頻寬記憶體（HBM）產能。",
-        "impact": "此舉將直接提升 HBM 產線的探針卡供應穩定性（↑供應），降低單一供應商斷供風險，並帶動上游探針卡製造商的需求上升，促進相關材料與測試設備廠商的訂單增長（↑訂單）。",
-        "rating": "core",
-        "insight": "多元化探針卡供應有助於緩解 HBM 供應瓶頸，支撐 AI 晶片產能擴張。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261224VL225/sk-hynix-hbm-probe-card-demand-probe.html",
-        "chain": [
-          {
-            "label": "SK Hynix HBM 產能↑",
-            "type": "up"
-          },
-          {
-            "label": "FormFactor 探針卡供應↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "中國 2026 前 11 個月晶圓製造設備進口創 315 億美元新高",
-        "layer": "import",
-        "body": "根據 SemiAnalysis 的統計，2026 年前 11 個月中國進口半導體製造設備總值達到 315 億美元，創下歷史新高。此金額涵蓋光刻、沉積、測試等全套晶圓製程設備，顯示中國持續加大對先進製程的資本投入。",
-        "impact": "大量設備進口將提升中國本土晶圓廠的產能建設速度（↑產能），下游 AI 晶片設計公司將受益於更快的製程供應，縮短產品上市時間（↓上市時間），加劇全球晶圓代工競爭。",
-        "rating": "opp",
-        "insight": "中國設備進口激增將加速本土先進製程布局，重塑全球晶圓供應鏈格局。",
-        "source_label": "Tom's Hardware",
-        "source": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys",
-        "chain": [
-          {
-            "label": "中國晶圓製造設備進口↑",
-            "type": "up"
-          },
-          {
-            "label": "光刻機供應商出貨↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "台灣代工廠利用率突破 90% 促使 TSMC 與 UMC 提價",
-        "layer": "capacity",
-        "body": "2026 年度至今，台灣晶圓代工廠的產能利用率已超過 90%，主要受 AI 資料中心對先進與成熟製程以及先進封裝需求的推動。TSMC 與 UMC 因需求強勁宣布調升晶圓價格，以反映供需緊張的市場狀況。",
-        "impact": "高利用率直接導致晶圓價格上升（↑價格），提升代工廠的營收與毛利率（↑營收）。下游 AI 系統整合商則面臨成本上升壓力（↑成本），可能將部分費用轉嫁給終端客戶。",
-        "rating": "core",
-        "insight": "持續高利用率與提價將提升台灣代工的盈利空間，同時加劇下游 AI 產業的成本壓力。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261224PD225/tsmc-expansion-capacity-umc-taiwan.html",
-        "chain": [
-          {
-            "label": "TSMC 晶圓價格↑",
-            "type": "up"
-          },
-          {
-            "label": "UMC 晶圓價格↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "app": [
-      {
-        "title": "Anthropic OSS Scanner 協助開源專案自動修補程式漏洞",
-        "layer": "app",
-        "body": "Anthropic 表示，從十月到 12 月 15 日期間，OSS Scanner 已有 594 個開源專案加入，發送 85,077 份漏洞報告，其中 25%（約 21,337 份）已完成修補；在高或嚴重等級的 14%（約 12,253 份）報告中，已有 36% 完成修補。",
-        "impact": "OSS Scanner 的廣泛使用將提升開源安全供應鏈的防護能力，直接降低軟體原始碼供應商的安全風險 (↑安全性)。隨著更多開源套件採用此工具，安全測試服務商的需求將上升 (↑服務需求)。最終，企業在部署第三方軟體時的合規成本可能下降，提升整體資訊產業的競爭力 (↑市場接受度)。",
-        "rating": "core",
-        "insight": "AI 驗證與自動修補工具的商業化將加速軟體安全市場的成長。",
-        "source_label": "Wired",
-        "source": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
-        "chain": [
-          {
-            "label": "Anthropic OSS Scanner 漏洞修補效率↑",
-            "type": "up"
-          },
-          {
-            "label": "開源專案開發成本↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Microsoft 要求 Copilot 使用者於 12 月 31 日前更新應用程式",
-        "layer": "app",
-        "body": "Microsoft 宣布已完成合併兩個舊版 Copilot 應用程式的工作，並於 8 月首次提出合併計畫。若未更新，舊版應用將無法再存取服務。",
-        "impact": "企業客戶的內部部署與培訓需求也會因新版功能調整而增加（↑支援成本）。",
-        "rating": "opp",
-        "insight": "統一的 Copilot 應用將加速企業採用 AI 助手，提升 Microsoft 相關服務收入。",
-        "source_label": "ZDNET",
-        "source": "https://www.zdnet.com/innovation/copilot-users-new-app-deadline-microsoft/",
-        "chain": [
-          {
-            "label": "Microsoft Copilot 更新需求↑",
-            "type": "up"
-          },
-          {
-            "label": "未更新使用者服務中斷↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "探針卡",
-        "full": "Probe Card",
-        "def": "用於半導體測試階段的介面卡，將測試信號傳遞至晶圓上的每個測試點。",
-        "why": "HBM 產線的測試需求高，探針卡供應緊張會直接影響記憶體產能。",
-        "category": "hardware"
-      },
-      {
-        "term": "先進封裝",
-        "full": "Advanced Packaging",
-        "def": "將多顆晶片或記憶體堆疊、互連的技術，提升效能與密度。",
-        "why": "AI 資料中心需求推動先進封裝，直接拉高代工廠與封測廠的產能利用率。",
-        "category": "hardware"
-      },
-      {
-        "term": "矽光子",
-        "full": "Silicon Photonics",
-        "def": "利用矽基材製作光學元件的技術，可在資料中心內實現高速光學互連，降低傳統電氣傳輸的功耗與延遲。",
-        "why": "隨著 AI 訓練與推論對頻寬需求激增，矽光子成為提升資料中心效能的關鍵技術。",
-        "category": "hardware"
-      },
-      {
-        "term": "利用率",
-        "full": "Utilization Rate",
-        "def": "代工廠在一定期間內實際生產晶圓的比例，反映產能使用的緊張程度。",
-        "why": "利用率超過 90% 表示市場需求強勁，供應緊張會推高晶圓價格與上游材料需求。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "OSS Scanner",
-        "full": "Open‑Source Software Scanner",
-        "def": "Anthropic 提供的免費工具，可自動掃描開源程式碼中的安全缺陷並生成修補建議。",
-        "why": "有助於提升整體開源軟體供應鏈的安全性，降低企業因漏洞遭受攻擊的風險。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Copilot",
-        "full": "Microsoft Copilot",
-        "def": "Microsoft 旗下的 AI 助手應用，整合於個人與企業工作流程中，提供文字、程式碼等生成服務。",
-        "why": "統一平台可降低使用者學習成本，提升 AI 助手在企業數位化轉型中的滲透率。",
         "category": "ai_technique"
       }
     ],
