@@ -2,6 +2,733 @@
   "runs": [
     {
       "feeds": {
+        "Semiconductor": 66,
+        "CSP/CapEx": 21,
+        "App/AI": 13,
+        "gnews-chip": 18,
+        "gnews-dc": 22,
+        "gnews-app": 25,
+        "gnews-app-vertical": 12
+      },
+      "digest_filtered": 0,
+      "after_dedup": 169,
+      "buckets": {
+        "hw": 36,
+        "corp": 92,
+        "app": 40
+      },
+      "news_char_budget": {
+        "hw": 6000,
+        "corp": 4780,
+        "app": 6000
+      },
+      "news_context": {
+        "hw": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 36,
+          "full_text_total": 3,
+          "full_text_sent": 3,
+          "sent": 12,
+          "partial_cut": 0,
+          "chars_sent": 5822,
+          "dropped": 24
+        },
+        "corp": {
+          "mode": "pack",
+          "budget": 4780,
+          "candidates": 92,
+          "full_text_total": 5,
+          "full_text_sent": 3,
+          "sent": 11,
+          "partial_cut": 0,
+          "chars_sent": 4717,
+          "dropped": 81
+        },
+        "app": {
+          "mode": "pack",
+          "budget": 6000,
+          "candidates": 40,
+          "full_text_total": 4,
+          "full_text_sent": 4,
+          "sent": 13,
+          "partial_cut": 0,
+          "chars_sent": 5875,
+          "dropped": 27
+        }
+      },
+      "enriched": 12,
+      "llm_items": {
+        "hw": 2,
+        "corp": 2,
+        "app": 2
+      },
+      "llm_usage": {
+        "hw": {
+          "prompt_tokens": 5083,
+          "completion_tokens": 1338,
+          "total_tokens": 6421
+        },
+        "corp": {
+          "prompt_tokens": 5219,
+          "completion_tokens": 1612,
+          "total_tokens": 6831
+        },
+        "app": {
+          "prompt_tokens": 5106,
+          "completion_tokens": 1138,
+          "total_tokens": 6244
+        }
+      },
+      "gate_removed": [
+        {
+          "section": "hw",
+          "title": "Alphabet 目標於2027年產能與 Nvidia 持平",
+          "gate": "enforce_headline_only",
+          "action": "rating core→opp",
+          "reason": "素材只有標題，core 上限 opp",
+          "url": "https://primexbt.com/news/alphabet-expects-to-match-nvidias-ai-chip-production-capacity-in-2027-reuters-reports"
+        },
+        {
+          "section": "hw",
+          "title": "Alphabet 目標於2027年產能與 Nvidia 持平",
+          "gate": "deepen_thin_cards",
+          "action": "removed",
+          "reason": "來源網域不可信且找不到可信替代來源：primexbt.com",
+          "url": "https://primexbt.com/news/alphabet-expects-to-match-nvidias-ai-chip-production-capacity-in-2027-reuters-reports"
+        },
+        {
+          "section": "corp",
+          "title": "Apple 接受 Samsung 記憶體提價約 30%",
+          "gate": "enforce_desc_only",
+          "action": "rating core→opp",
+          "reason": "素材只有 RSS 描述，core 上限 opp",
+          "url": "https://www.digitimes.com/news/a20261231VL221/apple-samsung-price-dram-mobile-dram.html"
+        },
+        {
+          "section": "corp",
+          "title": "Meta 路易斯安那 AI 資料中心預計年耗電量為新奧爾良全市的三倍",
+          "gate": "entity_gate",
+          "action": "chain_node_removed",
+          "reason": "原文無：GE｜GE 燃氣渦輪機供應↑",
+          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
+        }
+      ],
+      "llm_failed": {
+        "hw": false,
+        "corp": false,
+        "app": false
+      },
+      "final": {
+        "hw": {
+          "core": 0,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        }
+      },
+      "placeholders": 0,
+      "feed_errors": [
+        {
+          "label": "App/AI",
+          "host": "feeds.arstechnica.com",
+          "error": "zero_kept",
+          "detail": "items=20 bytes=75182"
+        },
+        {
+          "label": "Semiconductor",
+          "host": "spectrum.ieee.org",
+          "error": "zero_kept",
+          "detail": "items=30 bytes=349631"
+        },
+        {
+          "label": "CSP/CapEx",
+          "host": "www.datacenterknowledge.com",
+          "error": "zero_kept",
+          "detail": "items=50 bytes=82112"
+        }
+      ],
+      "gnews_feed_times": [
+        {
+          "label": "gnews-chip",
+          "at": "2027-01-02T00:00:45+08:00"
+        },
+        {
+          "label": "gnews-dc",
+          "at": "2027-01-02T00:00:45+08:00"
+        },
+        {
+          "label": "gnews-app",
+          "at": "2027-01-02T00:00:46+08:00"
+        },
+        {
+          "label": "gnews-app-vertical",
+          "at": "2027-01-02T00:00:46+08:00"
+        }
+      ],
+      "source_funnel": {
+        "semiengineering.com": {
+          "candidates": 3,
+          "dropped_unmatched": 1,
+          "sent": 1
+        },
+        "eetimes.com": {
+          "candidates": 8,
+          "dropped_unmatched": 6,
+          "sent": 1,
+          "final": 1
+        },
+        "digitimes.com": {
+          "candidates": 19,
+          "dropped_unmatched": 8,
+          "sent": 6,
+          "final": 1
+        },
+        "theregister.com": {
+          "candidates": 10,
+          "dropped_unmatched": 5,
+          "sent": 2
+        },
+        "cnbc.com": {
+          "candidates": 9,
+          "dropped_unmatched": 1,
+          "sent": 1,
+          "final": 1
+        },
+        "datacenterdynamics.com": {
+          "candidates": 5,
+          "sent": 1
+        },
+        "techcrunch.com": {
+          "candidates": 6,
+          "sent": 3
+        },
+        "theverge.com": {
+          "candidates": 5,
+          "sent": 4,
+          "final": 1
+        },
+        "wired.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "gnews-chip": {
+          "candidates": 15,
+          "sent": 6
+        },
+        "gnews-dc": {
+          "candidates": 22,
+          "sent": 1
+        },
+        "gnews-app": {
+          "candidates": 21,
+          "dropped_unmatched": 7,
+          "sent": 4
+        },
+        "gnews-app-vertical": {
+          "candidates": 12
+        },
+        "technologyreview.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "tomshardware.com": {
+          "candidates": 15,
+          "dropped_unmatched": 2,
+          "sent": 3
+        },
+        "ainvest.com": {
+          "candidates": 2
+        },
+        "debuglies.com": {
+          "candidates": 1
+        },
+        "finance.yahoo.com": {
+          "candidates": 1
+        },
+        "bloomberg.com": {
+          "candidates": 1
+        },
+        "tekedia.com": {
+          "candidates": 1
+        },
+        "globaltimes.cn": {
+          "candidates": 1
+        },
+        "arabnews.pk": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "usnews.com": {
+          "candidates": 1,
+          "dropped_unmatched": 1
+        },
+        "企業採用": {
+          "candidates": 5,
+          "dropped_unmatched": 2,
+          "sent": 2
+        },
+        "應用落地": {
+          "candidates": 3,
+          "dropped_unmatched": 2,
+          "sent": 1
+        },
+        "engadget.com": {
+          "final": 1
+        }
+      },
+      "ddg": 20,
+      "corp_layers": {
+        "candidates": {
+          "capex": 25,
+          "supply": 7,
+          "policy": 5,
+          "other": 55
+        },
+        "sent": {
+          "other": 3,
+          "capex": 2,
+          "policy": 3,
+          "supply": 3
+        }
+      },
+      "unmatched_dropped": 41,
+      "gnews_decode": {
+        "attempted": 15,
+        "ok": 12,
+        "failed": 1,
+        "rate_limited": true,
+        "skipped": 0,
+        "skipped_cap": 0,
+        "backoff_count": 2,
+        "backoff_wait_sec": 105,
+        "started_at": "2027-01-02T00:00:49+08:00"
+      },
+      "headline_only": {
+        "fetch_failed": 5,
+        "thin_summary": 64,
+        "fetch_failed_desc_kept": 3,
+        "fail_reasons": {
+          "invalid_text": 3,
+          "http_401": 1,
+          "http_403": 2,
+          "error": 1
+        }
+      },
+      "gate_reject": {
+        "loaded": 3,
+        "filtered": 0,
+        "kept_richer": 0,
+        "items": [],
+        "recorded": 0,
+        "record_skipped": 1
+      },
+      "main_call_estimate": {
+        "hw": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5092,
+          "est_completion_tokens": 1170,
+          "safety": 300,
+          "est_total_tokens": 6562,
+          "target": 6800
+        },
+        "corp": {
+          "news_char_budget": 4780,
+          "est_prompt_tokens": 5214,
+          "est_completion_tokens": 1270,
+          "safety": 300,
+          "est_total_tokens": 6784,
+          "target": 6800
+        },
+        "app": {
+          "news_char_budget": 6000,
+          "est_prompt_tokens": 5107,
+          "est_completion_tokens": 910,
+          "safety": 300,
+          "est_total_tokens": 6317,
+          "target": 6800
+        }
+      },
+      "llm_tokens_total": 37327,
+      "retry": {
+        "hw": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "corp": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        },
+        "app": {
+          "tried": false,
+          "sent": 0,
+          "items": 0,
+          "used": false,
+          "error": ""
+        }
+      },
+      "llm_ratings": {
+        "hw": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "corp": {
+          "core": 1,
+          "opp": 1,
+          "noise": 0
+        },
+        "app": {
+          "core": 0,
+          "opp": 2,
+          "noise": 0
+        }
+      },
+      "gate_reasons": {
+        "enforce_headline_only": {
+          "Alphabet 目標於2027年產能與 Nvidia 持平": "素材只有標題，core 上限 opp"
+        },
+        "deepen_thin_cards": {
+          "Alphabet 目標於2027年產能與 Nvidia 持平": "來源網域不可信且找不到可信替代來源：primexbt.com"
+        },
+        "enforce_desc_only": {
+          "Apple 接受 Samsung 記憶體提價約 30%": "素材只有 RSS 描述，core 上限 opp"
+        },
+        "numeric_gate": {
+          "Anthropic 停止 Claude 桌面版裝置指紋測試以回應隱私抗議": "body 數字無原文出處：12 月 15 日、12 月 30 日"
+        }
+      },
+      "headline_only_cards": {
+        "marked": 1,
+        "downgraded": 1,
+        "body_trimmed": 1,
+        "scrubbed": 0
+      },
+      "source_kept": {
+        "bot_block": 0,
+        "kept_on_timeout": 1,
+        "items": [
+          {
+            "section": "hw",
+            "title": "Teradyne 在印度班加羅爾擴建測試與機器人中心",
+            "action": "kept_on_timeout",
+            "why": "timeout",
+            "url": "https://www.eetimes.com/teradyne-expands-in-bengaluru-targets-india-chip-testing-and-robotics-growth/"
+          }
+        ]
+      },
+      "deepen": {
+        "candidates": 4,
+        "rewritten": 1,
+        "fetch_failed": 2,
+        "llm_failed": 0,
+        "alt_tried": 3,
+        "alt_found": 0,
+        "alt_used": 0,
+        "alt_sources": [],
+        "max_cards": 8,
+        "thin_total": 4,
+        "over_limit": 0,
+        "gn_queries": 6,
+        "ddgs_queries": 3,
+        "alt_by_stage": {
+          "materials": 0,
+          "gnews": 0,
+          "ddgs": 0
+        },
+        "alt_rejected_date": 0,
+        "alt_title_rejected": 0,
+        "alt_title_kept_old": 0,
+        "alt_rejected_domain": [
+          {
+            "host": "thenextweb.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "finance.yahoo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "superpowerdaily.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "marketscreener.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "techtimes.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "mlq.ai",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tipranks.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "shiftdelete.net",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "gurufocus.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "sammyguru.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tradingview.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "cryptobriefing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "weex.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "androidheadlines.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "ithinkdiff.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "finance.biggo.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "tikr.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "investing.com",
+            "stage": "gnews_source"
+          },
+          {
+            "host": "seekingalpha.com",
+            "stage": "ddgs"
+          },
+          {
+            "host": "milligazete.com.tr",
+            "stage": "ddgs"
+          }
+        ]
+      },
+      "source_authority": {
+        "checked": 6,
+        "unknown_host": 0,
+        "low_authority": 1,
+        "replaced": 0,
+        "removed": 1,
+        "removed_unsearched": 0,
+        "max_cards": 3,
+        "hosts": [
+          "primexbt.com"
+        ]
+      },
+      "stale_source": {
+        "days": 14,
+        "checked": 5,
+        "removed": 0,
+        "unknown_original": 0,
+        "fetched_for_date": 1,
+        "alt_rejected_stale": 0,
+        "alt_rejected_unknown": 0,
+        "by_how": {
+          "feed": 1,
+          "jsonld": 1,
+          "meta": 2,
+          "url": 1
+        },
+        "samples": [],
+        "unknown_samples": [],
+        "body_old_date": 0,
+        "body_old_samples": []
+      },
+      "desc_only_cards": {
+        "marked": 2,
+        "downgraded": 1,
+        "body_trimmed": 0,
+        "scrubbed": 2
+      },
+      "numeric_gate": {
+        "runs": 2,
+        "removed": 0,
+        "sentences_dropped": 1,
+        "contradiction_removed": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "app",
+            "title": "Anthropic 停止 Claude 桌面版裝置指紋測試以回應隱私抗議",
+            "reason": "body 數字無原文出處：12 月 15 日、12 月 30 日",
+            "removed": false
+          }
+        ]
+      },
+      "scrub_skipped": {
+        "fix_chains": 2,
+        "validate_impact": 2
+      },
+      "dedup_audit": [],
+      "fact_audit": {
+        "mode": "enforce",
+        "checked": 5,
+        "suspect_cards": 0,
+        "tense_flags": 0,
+        "no_material": 0,
+        "low_coverage": {
+          "checked": 2,
+          "suspect_cards": 0,
+          "skipped_enforce": 0
+        },
+        "enforced": 0,
+        "title_suspect_cards": 0,
+        "removed": 0,
+        "fragment_restored": 0,
+        "items": []
+      },
+      "llm_fact_check": {
+        "enabled": true,
+        "calls": 3,
+        "failed_calls": 0,
+        "checked": 5,
+        "ok": 2,
+        "fixed": 3,
+        "dropped": 0,
+        "missing": 0,
+        "skipped_over_budget": 0,
+        "est_prompt_tokens": [
+          1395,
+          1950,
+          2125
+        ],
+        "usage": [
+          {
+            "prompt_tokens": 1439,
+            "completion_tokens": 244,
+            "total_tokens": 1683
+          },
+          {
+            "prompt_tokens": 1861,
+            "completion_tokens": 810,
+            "total_tokens": 2671
+          },
+          {
+            "prompt_tokens": 1969,
+            "completion_tokens": 424,
+            "total_tokens": 2393
+          }
+        ],
+        "items": [
+          {
+            "title": "Teradyne 在印度班加羅爾擴建測試與機器人中心",
+            "verdict": "fix",
+            "returned": {
+              "title": "Teradyne 在印度班加羅爾擴建測試與機器人中心",
+              "body": "Teradyne 在班加羅爾擴建測試與機器人中心，以開拓印度 OSAT、功率晶片與先進封裝的成長。"
+            },
+            "reason": "BODY 包含未在 RSS 描述中出現的資訊，需僅保留描述內容。",
+            "new_title": "Teradyne 在印度班加羅爾擴建測試與機器人中心"
+          },
+          {
+            "title": "Meta 路易斯安那 AI 資料中心年耗電量達新奧爾良全市三倍",
+            "verdict": "fix",
+            "returned": {
+              "title": "Meta 路易斯安那 AI 資料中心預計年耗電量為新奧爾良全市的三倍",
+              "body": "根據報導，Meta 位於路易斯安那州的新 AI 資料中心預計年耗電量為新奧爾良全市的三倍，當地公用事業 Entergy 原計畫興建三座燃氣發電廠以因應 270 億美元的項目需求；隨著規模擴大至 500 億美元，Entergy 現在預計興建十座燃氣發電廠，峰值電力需求將達新奧爾良的四倍。"
+            },
+            "reason": "標題將預期描述改為事實，需修正語氣；正文過長，需限制在兩句內且僅含原文資訊。",
+            "new_title": "Meta 路易斯安那 AI 資料中心預計年耗電量為新奧爾良全市的三倍"
+          },
+          {
+            "title": "個人 AI 助理擴散 引發隱私與金融風險關注",
+            "verdict": "fix",
+            "returned": {
+              "title": "在給予個人 AI 代理存取您的資料或金錢之前需要了解的事",
+              "body": "在給予個人 AI 代理存取您的資料或金錢之前需要了解的事"
+            },
+            "reason": "標題與內文均超出 RSS 描述所提供的資訊，需僅保留 RSS 描述內容",
+            "new_title": "在給予個人 AI 代理存取您的資料或金錢之前需要了解的事"
+          }
+        ],
+        "desc_only_sent": 2
+      },
+      "entity_gate": {
+        "runs": 1,
+        "cards_checked": 3,
+        "removed": 0,
+        "chain_nodes_dropped": 1,
+        "chains_cleared": 0,
+        "sentences_dropped": 0,
+        "scope_dropped": 0,
+        "no_material": 0,
+        "items": [
+          {
+            "sec": "corp",
+            "title": "Meta 路易斯安那 AI 資料中心預計年耗電量為新奧爾良全市的三倍",
+            "action": "chain_node_removed",
+            "reason": "原文無：GE｜GE 燃氣渦輪機供應↑",
+            "removed": false
+          }
+        ]
+      },
+      "future_date_gate": {
+        "runs": 1,
+        "sentences_dropped": 0,
+        "removed": 0,
+        "items": []
+      },
+      "title_echo_gate": {
+        "runs": 1,
+        "removed": 0,
+        "items": []
+      },
+      "analysis_fill": {
+        "tried": 2,
+        "filled": 2,
+        "removed": 0,
+        "items": [
+          {
+            "title": "Teradyne 在印度班加羅爾擴建測試與機器人中心",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          },
+          {
+            "title": "Apple 接受 Samsung 記憶體提價約 30%",
+            "result": "filled",
+            "reason": "補：impact、insight"
+          }
+        ]
+      },
+      "date": "2027-01-02",
+      "generated_at": "2027-01-02T00:16:12.930128+08:00"
+    },
+    {
+      "feeds": {
         "Semiconductor": 72,
         "CSP/CapEx": 23,
         "App/AI": 16,
@@ -9869,797 +10596,6 @@
       },
       "date": "2026-12-20",
       "generated_at": "2026-12-20T00:13:16.809341+08:00"
-    },
-    {
-      "feeds": {
-        "Semiconductor": 69,
-        "CSP/CapEx": 51,
-        "App/AI": 23,
-        "gnews-chip": 24,
-        "gnews-app": 22
-      },
-      "digest_filtered": 1,
-      "after_dedup": 172,
-      "buckets": {
-        "hw": 53,
-        "corp": 108,
-        "app": 19
-      },
-      "news_char_budget": {
-        "hw": 6000,
-        "corp": 4580,
-        "app": 6000
-      },
-      "news_context": {
-        "hw": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 53,
-          "full_text_total": 5,
-          "full_text_sent": 4,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5934,
-          "dropped": 41
-        },
-        "corp": {
-          "mode": "pack",
-          "budget": 4580,
-          "candidates": 108,
-          "full_text_total": 4,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 4422,
-          "dropped": 96
-        },
-        "app": {
-          "mode": "pack",
-          "budget": 6000,
-          "candidates": 19,
-          "full_text_total": 3,
-          "full_text_sent": 3,
-          "sent": 12,
-          "partial_cut": 0,
-          "chars_sent": 5688,
-          "dropped": 7
-        }
-      },
-      "enriched": 12,
-      "llm_items": {
-        "hw": 4,
-        "corp": 4,
-        "app": 1
-      },
-      "llm_usage": {
-        "hw": {
-          "prompt_tokens": 4946,
-          "completion_tokens": 2144,
-          "total_tokens": 7090
-        },
-        "corp": {
-          "prompt_tokens": 5188,
-          "completion_tokens": 2175,
-          "total_tokens": 7363
-        },
-        "app": {
-          "prompt_tokens": 4754,
-          "completion_tokens": 707,
-          "total_tokens": 5461
-        }
-      },
-      "gate_removed": [
-        {
-          "section": "corp",
-          "title": "Apple 與 Micron 簽署 LPDDR5X 記憶體供應協議",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared",
-          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
-        },
-        {
-          "section": "app",
-          "title": "DataMEDS AI 為 MD Healthcare 交易提供額外背景資訊",
-          "gate": "validate_sources",
-          "action": "source_cleared",
-          "reason": "source_cleared",
-          "url": "https://www.desmoinesregister.com/press-release/story/165400/datameds-ai-provides-additional-context-for-md-healthcare-transaction/"
-        },
-        {
-          "section": "hw",
-          "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp",
-          "url": "https://www.datacenterdynamics.com/en/news/limestone-overwatch-capital-to-deploy-gpus-at-plano-data-center/"
-        },
-        {
-          "section": "corp",
-          "title": "Apple 與 Micron 簽署 LPDDR5X 記憶體供應協議",
-          "gate": "enforce_desc_only",
-          "action": "rating core→opp",
-          "reason": "素材只有 RSS 描述，core 上限 opp",
-          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
-        },
-        {
-          "section": "corp",
-          "title": "Apple 與 Micron 簽署 LPDDR5X 記憶體供應協議",
-          "gate": "remove_repeated_stories",
-          "action": "removed",
-          "reason": "removed",
-          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
-        },
-        {
-          "section": "app",
-          "title": "DataMEDS AI 為 MD Healthcare 交易提供額外背景資訊",
-          "gate": "downgrade_unsourced",
-          "action": "rating opp→noise",
-          "reason": "rating opp→noise",
-          "url": "https://www.desmoinesregister.com/press-release/story/165400/datameds-ai-provides-additional-context-for-md-healthcare-transaction/"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
-          "gate": "downgrade_low_quality",
-          "action": "rating core→opp",
-          "reason": "rating core→opp",
-          "url": "https://www.digitimes.com/news/a20261218VL209/nvidia-revenue-business-rubin-data-center.html"
-        },
-        {
-          "section": "hw",
-          "title": "Nvidia 將以每 GPU 小時 5 美元租賃 AI 伺服器",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "兩篇皆說 Nvidia 改以租賃方式提供 AI 伺服器/硬體，屬同一次政策宣布",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
-        },
-        {
-          "section": "hw",
-          "title": "華為要求客戶自行提供 HBM 記憶體以因應 Nvidia 出貨暫停",
-          "gate": "dedup_and_freshness_check",
-          "action": "removed",
-          "reason": "都在說 Nvidia 暫停向中國出貨 AI 晶片，華為因此要求客戶自行提供 HBM，屬同一事件",
-          "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
-        },
-        {
-          "section": "corp",
-          "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-          "gate": "recheck_fixed_items",
-          "action": "rating core→opp",
-          "reason": "rating core→opp",
-          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
-        },
-        {
-          "section": "hw",
-          "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-          "gate": "entity_gate",
-          "action": "sentence_removed:impact",
-          "reason": "原文無：台積電｜Micron 取消與中國客戶的戰略記憶體合約，將減少其在中國市場的記憶體出貨量↓，上游 DRAM 製程供應商（如台積電）可能面臨需求下降。",
-          "url": "https://www.digitimes.com/news/a20261218VL225/micron-earnings-2027-demand-samsung.html"
-        },
-        {
-          "section": "hw",
-          "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-          "gate": "title_echo_gate",
-          "action": "removed",
-          "reason": "內文只重講標題，沒有額外資訊",
-          "url": "https://www.datacenterdynamics.com/en/news/limestone-overwatch-capital-to-deploy-gpus-at-plano-data-center/"
-        },
-        {
-          "section": "corp",
-          "title": "Google 在烏拉圭投資 8.5 億美元建設資料中心",
-          "gate": "title_echo_gate",
-          "action": "removed",
-          "reason": "內文只重講標題，沒有額外資訊",
-          "url": "https://www.datacenterdynamics.com/en/news/google-launches-850m-data-center-in-uruguay/"
-        },
-        {
-          "section": "app",
-          "title": "DataMEDS AI 為 MD Healthcare 交易提供額外背景資訊",
-          "gate": "title_echo_gate",
-          "action": "removed",
-          "reason": "內文只重講標題，沒有額外資訊",
-          "url": "https://www.desmoinesregister.com/press-release/story/165400/datameds-ai-provides-additional-context-for-md-healthcare-transaction/"
-        }
-      ],
-      "llm_failed": {
-        "hw": false,
-        "corp": false,
-        "app": false
-      },
-      "final": {
-        "hw": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        },
-        "corp": {
-          "core": 0,
-          "opp": 2,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 0,
-          "noise": 1
-        }
-      },
-      "placeholders": 1,
-      "feed_errors": [
-        {
-          "label": "Semiconductor",
-          "host": "www.theregister.com",
-          "error": "ParseError",
-          "detail": "not well-formed (invalid token): line 7, column 22; head=<!DOCTYPE html> <html>     <head>         <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">         <meta name=\"viewport\" content=\"width=devic"
-        },
-        {
-          "label": "App/AI",
-          "host": "feeds.arstechnica.com",
-          "error": "zero_kept",
-          "detail": "items=20 bytes=75501"
-        },
-        {
-          "label": "App/AI",
-          "host": "venturebeat.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "gnews-dc",
-          "host": "news.google.com",
-          "error": "HTTP 429",
-          "detail": "Too Many Requests"
-        },
-        {
-          "label": "Semiconductor",
-          "host": "spectrum.ieee.org",
-          "error": "zero_kept",
-          "detail": "items=30 bytes=335951"
-        }
-      ],
-      "gnews_feed_times": [
-        {
-          "label": "gnews-chip",
-          "at": "2026-12-19T00:01:07+08:00"
-        },
-        {
-          "label": "gnews-dc",
-          "at": "2026-12-19T00:01:08+08:00"
-        },
-        {
-          "label": "gnews-app",
-          "at": "2026-12-19T00:01:08+08:00"
-        }
-      ],
-      "source_funnel": {
-        "semiengineering.com": {
-          "candidates": 9,
-          "dropped_unmatched": 4
-        },
-        "eetimes.com": {
-          "candidates": 8,
-          "dropped_unmatched": 4,
-          "sent": 6
-        },
-        "digitimes.com": {
-          "candidates": 19,
-          "dropped_unmatched": 7,
-          "sent": 8,
-          "final": 2
-        },
-        "cnbc.com": {
-          "candidates": 18,
-          "dropped_unmatched": 4,
-          "sent": 2,
-          "final": 1
-        },
-        "datacenterdynamics.com": {
-          "candidates": 16,
-          "sent": 3
-        },
-        "techcrunch.com": {
-          "candidates": 13,
-          "sent": 2
-        },
-        "theverge.com": {
-          "candidates": 7,
-          "dropped_unmatched": 1
-        },
-        "gnews-chip": {
-          "candidates": 23,
-          "sent": 4
-        },
-        "gnews-app": {
-          "candidates": 22,
-          "sent": 7
-        },
-        "technologyreview.com": {
-          "candidates": 3
-        },
-        "datacenterknowledge.com": {
-          "candidates": 4
-        },
-        "tomshardware.com": {
-          "candidates": 15,
-          "dropped_unmatched": 3,
-          "sent": 3
-        },
-        "finance.yahoo.com": {
-          "candidates": 1
-        },
-        "investinglive.com": {
-          "candidates": 1
-        },
-        "seekingalpha.com": {
-          "candidates": 1
-        },
-        "inkl.com": {
-          "candidates": 1
-        },
-        "unite.ai": {
-          "candidates": 1
-        },
-        "ibtimes.com.au": {
-          "candidates": 1,
-          "dropped_unmatched": 1
-        },
-        "cryptobriefing.com": {
-          "candidates": 1
-        },
-        "lokmattimes.com": {
-          "candidates": 1
-        },
-        "thailand-business-news.com": {
-          "candidates": 1,
-          "sent": 1
-        },
-        "企業採用": {
-          "candidates": 3,
-          "dropped_unmatched": 1
-        },
-        "應用落地": {
-          "candidates": 3,
-          "dropped_unmatched": 3
-        }
-      },
-      "ddg": 16,
-      "corp_layers": {
-        "candidates": {
-          "capex": 27,
-          "supply": 12,
-          "policy": 9,
-          "other": 60
-        },
-        "sent": {
-          "other": 5,
-          "supply": 3,
-          "capex": 2,
-          "policy": 2
-        }
-      },
-      "unmatched_dropped": 28,
-      "gnews_decode": {
-        "attempted": 13,
-        "ok": 13,
-        "failed": 0,
-        "rate_limited": false,
-        "skipped": 0,
-        "skipped_cap": 0,
-        "backoff_count": 0,
-        "backoff_wait_sec": 0,
-        "started_at": "2026-12-19T00:01:11+08:00"
-      },
-      "headline_only": {
-        "fetch_failed": 10,
-        "thin_summary": 52,
-        "fetch_failed_desc_kept": 5,
-        "fail_reasons": {
-          "http_401": 1,
-          "http_403": 9,
-          "http_402": 1,
-          "error": 2
-        }
-      },
-      "main_call_estimate": {
-        "hw": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4996,
-          "est_completion_tokens": 1170,
-          "safety": 300,
-          "est_total_tokens": 6466,
-          "target": 6800
-        },
-        "corp": {
-          "news_char_budget": 4580,
-          "est_prompt_tokens": 5192,
-          "est_completion_tokens": 1270,
-          "safety": 300,
-          "est_total_tokens": 6762,
-          "target": 6800
-        },
-        "app": {
-          "news_char_budget": 6000,
-          "est_prompt_tokens": 4933,
-          "est_completion_tokens": 910,
-          "safety": 300,
-          "est_total_tokens": 6143,
-          "target": 6800
-        }
-      },
-      "llm_tokens_total": 36478,
-      "retry": {
-        "hw": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "corp": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        },
-        "app": {
-          "tried": false,
-          "sent": 0,
-          "items": 0,
-          "used": false,
-          "error": ""
-        }
-      },
-      "llm_ratings": {
-        "hw": {
-          "core": 2,
-          "opp": 2,
-          "noise": 0
-        },
-        "corp": {
-          "core": 3,
-          "opp": 1,
-          "noise": 0
-        },
-        "app": {
-          "core": 0,
-          "opp": 1,
-          "noise": 0
-        }
-      },
-      "headline_only_cards": {
-        "marked": 2,
-        "downgraded": 0,
-        "body_trimmed": 2,
-        "scrubbed": 2
-      },
-      "deepen": {
-        "candidates": 2,
-        "rewritten": 0,
-        "fetch_failed": 2,
-        "llm_failed": 0,
-        "alt_tried": 2,
-        "alt_found": 0,
-        "alt_used": 0,
-        "alt_sources": [],
-        "max_cards": 8,
-        "thin_total": 2,
-        "over_limit": 0,
-        "gn_queries": 4,
-        "ddgs_queries": 2,
-        "alt_by_stage": {
-          "materials": 0,
-          "gnews": 0,
-          "ddgs": 0
-        },
-        "alt_rejected_date": 0,
-        "alt_title_rejected": 0,
-        "alt_title_kept_old": 0,
-        "alt_rejected_domain": [
-          {
-            "host": "webull.com",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "w.media",
-            "stage": "gnews_source"
-          },
-          {
-            "host": "aibusiness.com",
-            "stage": "gnews_source"
-          }
-        ]
-      },
-      "source_authority": {
-        "checked": 7,
-        "unknown_host": 0,
-        "low_authority": 0,
-        "replaced": 0,
-        "removed": 0,
-        "removed_unsearched": 0,
-        "max_cards": 3,
-        "hosts": []
-      },
-      "stale_source": {
-        "days": 14,
-        "checked": 9,
-        "removed": 0,
-        "unknown_original": 0,
-        "fetched_for_date": 4,
-        "alt_rejected_stale": 0,
-        "alt_rejected_unknown": 0,
-        "by_how": {
-          "meta": 2,
-          "feed": 4,
-          "jsonld": 2,
-          "url": 1
-        },
-        "samples": [],
-        "unknown_samples": [],
-        "body_old_date": 1,
-        "body_old_samples": [
-          {
-            "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-            "host": "cnbc.com",
-            "date": "2026-12-18",
-            "how": "url",
-            "path": "rss",
-            "note": "內文過去日期：12 月 3 日"
-          }
-        ]
-      },
-      "gate_reasons": {
-        "enforce_desc_only": {
-          "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub": "素材只有 RSS 描述，core 上限 opp",
-          "Apple 與 Micron 簽署 LPDDR5X 記憶體供應協議": "素材只有 RSS 描述，core 上限 opp"
-        },
-        "numeric_gate": {
-          "Nvidia 將以每 GPU 小時 5 美元租賃 AI 伺服器": "body 數字無原文出處：3、8",
-          "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub": "body 數字無原文出處：2027 年"
-        },
-        "llm_fact_check": {
-          "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub": "fix 無修正內容：BODY 含有未在 RSS 描述中出現的資訊（支援 AI 工作負載），需刪除。"
-        },
-        "title_echo_gate": {
-          "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub": "內文只重講標題，沒有額外資訊",
-          "Google 在烏拉圭投資 8.5 億美元建設資料中心": "內文只重講標題，沒有額外資訊",
-          "DataMEDS AI 為 MD Healthcare 交易提供額外背景資訊": "內文只重講標題，沒有額外資訊"
-        }
-      },
-      "desc_only_cards": {
-        "marked": 2,
-        "downgraded": 2,
-        "body_trimmed": 0,
-        "scrubbed": 1
-      },
-      "numeric_gate": {
-        "runs": 2,
-        "removed": 0,
-        "sentences_dropped": 2,
-        "contradiction_removed": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Nvidia 將以每 GPU 小時 5 美元租賃 AI 伺服器",
-            "reason": "body 數字無原文出處：3、8",
-            "removed": false
-          },
-          {
-            "sec": "hw",
-            "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-            "reason": "body 數字無原文出處：2027 年",
-            "removed": false
-          }
-        ]
-      },
-      "scrub_skipped": {
-        "fix_chains": 3,
-        "validate_impact": 2
-      },
-      "dedup_audit": [
-        {
-          "title": "Nvidia 將以每 GPU 小時 5 美元租賃 AI 伺服器",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "Nvidia 轉為租賃模式供應雲端運算硬體",
-          "reason": "兩篇皆說 Nvidia 改以租賃方式提供 AI 伺服器/硬體，屬同一次政策宣布"
-        },
-        {
-          "title": "華為要求客戶自行提供 HBM 記憶體以因應 Nvidia 出貨暫停",
-          "section": "hw",
-          "action": "removed",
-          "matched_title": "Nvidia 暫停向中國出貨多款 AI 晶片",
-          "reason": "都在說 Nvidia 暫停向中國出貨 AI 晶片，華為因此要求客戶自行提供 HBM，屬同一事件"
-        }
-      ],
-      "fact_audit": {
-        "mode": "enforce",
-        "checked": 5,
-        "suspect_cards": 0,
-        "tense_flags": 0,
-        "no_material": 0,
-        "low_coverage": {
-          "checked": 2,
-          "suspect_cards": 0,
-          "skipped_enforce": 0
-        },
-        "enforced": 0,
-        "title_suspect_cards": 0,
-        "removed": 0,
-        "fragment_restored": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-            "source": "https://www.datacenterdynamics.com/en/news/limestone-overwatch-capital-to-deploy-gpus-at-plano-data-center/",
-            "rating": "opp",
-            "coverage": "low_coverage",
-            "suspects": [],
-            "undetermined": [
-              "8 兆"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          },
-          {
-            "sec": "hw",
-            "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-            "source": "https://www.digitimes.com/news/a20261218VL225/micron-earnings-2027-demand-samsung.html",
-            "rating": "opp",
-            "coverage": "full",
-            "suspects": [],
-            "undetermined": [
-              "2026年12月18日"
-            ],
-            "tense_flag": false,
-            "title_suspects": []
-          }
-        ]
-      },
-      "llm_fact_check": {
-        "enabled": true,
-        "calls": 3,
-        "failed_calls": 0,
-        "checked": 6,
-        "ok": 2,
-        "fixed": 3,
-        "dropped": 0,
-        "missing": 0,
-        "skipped_over_budget": 0,
-        "est_prompt_tokens": [
-          1545,
-          2010,
-          1307
-        ],
-        "usage": [
-          {
-            "prompt_tokens": 1523,
-            "completion_tokens": 807,
-            "total_tokens": 2330
-          },
-          {
-            "prompt_tokens": 1868,
-            "completion_tokens": 659,
-            "total_tokens": 2527
-          },
-          {
-            "prompt_tokens": 1309,
-            "completion_tokens": 100,
-            "total_tokens": 1409
-          }
-        ],
-        "items": [
-          {
-            "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-            "verdict": "fix_not_chinese",
-            "returned": {
-              "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rubin GPU",
-              "body": "Limestone 與 Overwatch Capital 在 Plano 資料中心部署 8MW 設備以容納 Nvidia Vera Rubin GPU。"
-            },
-            "reason": "BODY 含有未在 RSS 描述中出現的資訊（支援 AI 工作負載），需刪除。",
-            "action": "desc_scrub"
-          },
-          {
-            "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-            "verdict": "fix",
-            "returned": {
-              "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-              "body": "Micron Technology 表示沒有與中國客戶的戰略記憶體合約。"
-            },
-            "reason": "BODY 包含未在原始素材中提及的日期、續約情況及與 Samsung、SK Hynix 合約縮減的推論，需刪除。",
-            "new_title": "Micron 表示未與中國客戶簽署戰略記憶體合約"
-          },
-          {
-            "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
-            "verdict": "fix",
-            "returned": {
-              "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
-              "body": "Nvidia 正向美國以外的雲端服務商提議保留資料中心伺服器的所有權，並與雲端業者共享營收。此方案據 Bloomberg 報導。"
-            },
-            "reason": "移除未在原文中提及的目的說明",
-            "new_title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式"
-          },
-          {
-            "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-            "verdict": "fix",
-            "returned": {
-              "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-              "body": "Nvidia 正要求雲端供應商上報已知或疑似違反美國出口管制的情形，據 CNBC 取得的文件顯示。"
-            },
-            "reason": "僅保留 RSS 描述中的資訊，刪除未提及的細節",
-            "new_title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形"
-          }
-        ],
-        "desc_only_sent": 1,
-        "fix_not_chinese": 1,
-        "fix_no_content": 1
-      },
-      "entity_gate": {
-        "runs": 1,
-        "cards_checked": 3,
-        "removed": 0,
-        "chain_nodes_dropped": 0,
-        "chains_cleared": 0,
-        "sentences_dropped": 1,
-        "scope_dropped": 0,
-        "no_material": 0,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Micron 表示未與中國客戶簽署戰略記憶體合約",
-            "action": "sentence_removed:impact",
-            "reason": "原文無：台積電｜Micron 取消與中國客戶的戰略記憶體合約，將減少其在中國市場的記憶體出貨量↓，上游 DRAM 製程供應商（如台積電）可能面臨需求下降。",
-            "removed": false
-          }
-        ]
-      },
-      "future_date_gate": {
-        "runs": 1,
-        "sentences_dropped": 0,
-        "removed": 0,
-        "items": []
-      },
-      "title_echo_gate": {
-        "runs": 1,
-        "removed": 3,
-        "items": [
-          {
-            "sec": "hw",
-            "title": "Limestone 與 Overwatch Capital 在 Plano 部署 8MW Nvidia Vera Rub",
-            "headline_only": false
-          },
-          {
-            "sec": "corp",
-            "title": "Google 在烏拉圭投資 8.5 億美元建設資料中心",
-            "headline_only": true
-          },
-          {
-            "sec": "app",
-            "title": "DataMEDS AI 為 MD Healthcare 交易提供額外背景資訊",
-            "headline_only": true
-          }
-        ]
-      },
-      "analysis_fill": {
-        "tried": 2,
-        "filled": 2,
-        "removed": 0,
-        "items": [
-          {
-            "title": "Nvidia 提出海外 AI 伺服器所有權與營收分成模式",
-            "result": "filled",
-            "reason": "補：impact"
-          },
-          {
-            "title": "Nvidia 要求 AI 雲端供應商上報客戶違規情形",
-            "result": "filled",
-            "reason": "補：impact"
-          }
-        ]
-      },
-      "date": "2026-12-19",
-      "generated_at": "2026-12-19T00:13:44.537322+08:00"
     }
   ]
 }

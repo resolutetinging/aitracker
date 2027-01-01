@@ -1,5 +1,152 @@
 [
   {
+    "date": "2027-01-02",
+    "is_sunday": false,
+    "hw": [
+      {
+        "title": "Teradyne 在印度班加羅爾擴建測試與機器人中心",
+        "layer": "strategic_supplier",
+        "body": "Teradyne 在班加羅爾擴建測試與機器人中心，以開拓印度 OSAT、功率晶片與先進封裝的成長。",
+        "impact": "Teradyne 在班加羅爾擴建測試與機器人中心，可能提升其測試設備在印度 OSAT、功率晶片與先進封裝領域的供應量（↑），同時因測試能力提升，當地晶圓代工與封裝廠商的產能利用率或可提升（↑），但若競爭者同步擴產，則可能抑制價格上漲空間（↓）。",
+        "rating": "opp",
+        "insight": "投資人可關注測試設備供應商在印度的布局與成長機會。",
+        "source_label": "EE Times",
+        "source": "https://www.eetimes.com/teradyne-expands-in-bengaluru-targets-india-chip-testing-and-robotics-growth/",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "corp": [
+      {
+        "title": "Meta 路易斯安那 AI 資料中心預計年耗電量為新奧爾良全市的三倍",
+        "layer": "capex_infrastructure",
+        "body": "",
+        "impact": "燃氣發電設備供應商的訂單量將上升，帶動燃氣渦輪機與相關零組件的需求↑；建築與工程公司將獲得更多大型發電廠建設合約，施工活動增多↑；當地電力成本上升，可能影響住宅與商業用電需求，進而影響電力零售業者的營收↓。",
+        "rating": "opp",
+        "insight": "投資者應留意能源基礎建設擴張帶來的上游設備與建築供應鏈風險。",
+        "source_label": "The Verge",
+        "source": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+        "chain": [
+          {
+            "label": "Entergy 燃氣電廠建設↑",
+            "type": "up"
+          },
+          {
+            "label": "本地建築公司 施工需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Apple 接受 Samsung 記憶體提價約 30%",
+        "layer": "supply_chain",
+        "body": "根據市場研究公司 Sigmaintell 報導，Apple 已同意 Samsung Electronics 提升記憶體價格約 30%。此舉使得行動裝置 DRAM 合約價格預期回到兩位數的漲幅。",
+        "impact": "Apple 同意 Samsung 記憶體提價約 30%，預期使 Samsung DRAM 出貨單價上升（↑），同時提升 Apple 端的材料成本，可能對其毛利產生下行壓力（↓），而整體行動裝置 DRAM 合約價格回到兩位數漲幅，亦可能帶動其他記憶體供應商價格同步上揚（↑）。",
+        "rating": "opp",
+        "insight": "留意記憶體供應商因價格上調而帶來的營收提升與 Apple 成本壓力的變化。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL221/apple-samsung-price-dram-mobile-dram.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "在給予個人 AI 代理存取您的資料或金錢之前需要了解的事",
+        "layer": "app",
+        "body": "在給予個人 AI 代理存取您的資料或金錢之前需要了解的事",
+        "impact": "此類助理需大量運算資源，將提升雲端伺服器供應商的算力需求↑，進而刺激晶片供應商相關 GPU 需求↑；同時隱私爭議可能促使資料安全服務商需求↑，對資料中心安全解決方案形成正向拉動。",
+        "rating": "opp",
+        "insight": "投資者可關注提供安全防護與合規服務的供應鏈公司。",
+        "source_label": "CNBC",
+        "source": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+        "chain": [
+          {
+            "label": "Meta Muse 隱私爭議↑",
+            "type": "up"
+          },
+          {
+            "label": "個人 AI 助理 金融風險↑",
+            "type": "up"
+          },
+          {
+            "label": "大眾市場 AI 助理 需求↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Anthropic 停止 Claude 桌面版裝置指紋測試以回應隱私抗議",
+        "layer": "app",
+        "body": "Anthropic 在 Claude Desktop 應用程式中曾進行未公開的裝置指紋測試，收集 136 項資訊，包括機器唯一識別碼與 Windows 授權狀態。",
+        "impact": "測試停用減少了對硬體資訊的需求，可能降低相關晶片與感測器供應商的出貨量↓；同時提升了對隱私保護工具與合規服務的需求↑，使得安全軟體供應商受惠。",
+        "rating": "opp",
+        "insight": "關注提供隱私保護與合規解決方案的軟體公司將受益。",
+        "source_label": "Engadget",
+        "source": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
+        "chain": [
+          {
+            "label": "Anthropic Claude Desktop 裝置指紋收集↓",
+            "type": "down"
+          },
+          {
+            "label": "用戶隱私信任度↓",
+            "type": "down"
+          },
+          {
+            "label": "Anthropic 法規合規風險↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "交叉點記憶體",
+        "full": "Cross‑point memory",
+        "def": "一種以交叉點陣列結構實現的記憶體技術，可在成本與效能上介於 DRAM 與 NAND 之間。",
+        "why": "此技術若量產成功，可為 AI 推論提供更低成本的高速記憶體，影響記憶體供應鏈的需求結構。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "先進封裝",
+        "full": "Advanced packaging",
+        "def": "超出傳統封裝技術的高階封裝方式，如 2.5D/3D 堆疊、晶圓級封裝等，可提升晶片效能與密度。",
+        "why": "先進封裝需求上升會推動封裝廠商擴產，並影響上游材料與設備供應鏈。",
+        "category": "hardware"
+      },
+      {
+        "term": "記憶體",
+        "full": "記憶體（Memory）",
+        "def": "用於暫時儲存資料的晶片元件，常見於手機、電腦等裝置，以 DRAM、SRAM 等形式存在。",
+        "why": "記憶體價格波動直接影響終端產品成本與毛利，是供應鏈重要成本項目。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "資料中心",
+        "full": "資料中心（Data Center）",
+        "def": "集中放置大量伺服器與儲存設備的設施，用以提供雲端運算、儲存與網路服務。",
+        "why": "資料中心的能源需求與基礎建設規模是 AI 計算資源供應的關鍵，影響電力供應鏈與碳排放。",
+        "category": "hardware"
+      },
+      {
+        "term": "個人 AI 助理",
+        "full": "Personal AI Agent",
+        "def": "利用生成式 AI 為使用者提供日常工作與生活協助的軟體，能存取使用者的資料與指令。",
+        "why": "隨著此類產品普及，將驅動算力需求與資料安全服務的市場成長。",
+        "category": "ai_technique"
+      },
+      {
+        "term": "裝置指紋辨識",
+        "full": "Device Fingerprinting",
+        "def": "透過收集硬體與軟體特徵（如唯一識別碼、作業系統授權）來唯一識別使用者裝置的技術。",
+        "why": "此技術涉及大量資料收集，關聯隱私合規與安全防護需求。",
+        "category": "software"
+      }
+    ],
+    "weekly_summary": null
+  },
+  {
     "date": "2027-01-01",
     "is_sunday": false,
     "hw": [
@@ -835,144 +982,5 @@
       }
     ],
     "weekly_summary": "HW：Samsung 2026 年 HBM4 出貨加速、東南亞後段產能擴張，以及美國新出口管制法案共同重塑 AI 晶片供應鏈。\nCORP：本週美國AI晶片出口限制與Kioxia太空韌體研發分別牽動供應鏈上游代工與衛星記憶體需求。\n下週看點：關注美國出口管制法案的立法進度以及Kioxia是否公布具體韌體測試結果。\nAPP：本週 AI 服務免費化與安全風險成為焦點，企業需在擴展功能與保護內容之間取得平衡。\n用戶洞察：Meta 員工指出 AI 可能削減出版商流量，Google 釋出免費 Gemini Skills，AI 加速手機更新頻率。"
-  },
-  {
-    "date": "2026-12-26",
-    "is_sunday": false,
-    "hw": [
-      {
-        "title": "TSMC 第三季營收成長近兩倍　AI 基礎建設需求推升代工領先",
-        "layer": "capacity_commitment",
-        "body": "此期間 AI 相關晶片需求提升，使台積電的晶圓出貨量顯著上升。報導未提及具體出貨量，但強調營收增速為「近兩倍」。",
-        "impact": "AI 需求提升直接帶動台積電晶圓代工產能利用率↑。",
-        "rating": "opp",
-        "insight": "AI 需求持續推高代工產能，台積電將成為 AI 基礎建設供應鏈的關鍵瓶頸。",
-        "source_label": "DigiTimes",
-        "source": "https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html",
-        "chain": [
-          {
-            "label": "TSMC 晶圓出貨量↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 晶片需求↑",
-            "type": "up"
-          }
-        ]
-      },
-      {
-        "title": "川普將簽署新晶片出口管制法案　影響美國 AI 晶片供應鏈",
-        "layer": "export_control",
-        "body": "NBC News 報導，川普總統表示將簽署國會一致通過的全新晶片出口管制法案，並稱此法案可能帶來許多問題，但他不會使用否決權。",
-        "impact": "因美國將簽署全新晶片出口管制法案，預計對 AI 晶片的出口形成 ↑ 限制，導致海外 AI 廠商取得美國先進晶片的難度 ↑，進而使其下游應用如模型訓練與推論成本 ↑；同時美國本土晶片製造商的產能需求可能 ↑，供應鏈上游原料與設備需求亦可能 ↑。",
-        "rating": "core",
-        "insight": "美國晶片出口管制將重塑 AI 晶片供應鏈格局，促使非美供應商加速布局。",
-        "source_label": "NBC News",
-        "source": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
-        "chain": [
-          {
-            "label": "美國 AI 晶片出口限制↑",
-            "type": "down"
-          },
-          {
-            "label": "美國 AI 晶片供應鏈不確定性↑",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "今日無相關巨頭新聞",
-        "layer": "",
-        "body": "今日無相關巨頭新聞。",
-        "impact": "",
-        "rating": "noise",
-        "insight": "",
-        "source_label": "",
-        "source": ""
-      }
-    ],
-    "app": [
-      {
-        "title": "Rabbit R1 以 OS3 軟體升級重生",
-        "layer": "consumer",
-        "body": "Rabbit 於 2024 年推出的 R1 AI 裝置因效能不足被評為 3/10，現在以全新 OS3 作業系統進行軟體升級。OS3 被稱為「代理式作業系統」，此前已於 9 月在 macOS、Windows 與 Linux 平台上發布。",
-        "impact": "OS3 升級將刺激 Rabbit R1 的出貨需求。",
-        "rating": "opp",
-        "insight": "軟體升級有望提升 R1 銷量，帶動相關硬體供應鏈需求。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-        "chain": [
-          {
-            "label": "Rabbit R1 軟體升級後效能↑",
-            "type": "up"
-          },
-          {
-            "label": "OS3 代理式作業系統支援↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "AI 基礎建設",
-        "full": "Artificial Intelligence Infrastructure",
-        "def": "支撐 AI 訓練與推論的硬體與軟體資源，包括高效能 GPU、HBM 記憶體、資料中心伺服器等。",
-        "why": "AI 基礎建設需求直接驅動晶圓代工與先進封裝供應鏈的產能與投資決策。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "晶片出口管制",
-        "full": "Chip Export Controls",
-        "def": "政府對先進半導體產品的跨境銷售設定的限制，通常針對特定國家或用途。",
-        "why": "出口管制會改變供應鏈地理分布，影響上游代工與下游系統整合商的採購策略。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "供過於求",
-        "full": "Supply Glut",
-        "def": "市場上某類產品供應量超過需求，導致庫存累積與價格下跌。",
-        "why": "供過於求會壓縮供應鏈各層的毛利，並可能促使下游客戶加速採購。",
-        "category": "hardware"
-      },
-      {
-        "term": "自由現金流",
-        "full": "Free Cash Flow",
-        "def": "公司在扣除資本支出後可自由支配的現金，常用於評估企業的財務健康與投資能力。",
-        "why": "Oracle 自由現金流為負顯示資金壓力，影響其未來融資需求。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "資本支出提前",
-        "full": "Capital Expenditure Acceleration",
-        "def": "公司將原本計畫在未來期間的資本支出提前至當期，以加速建設或因市場需求變化。",
-        "why": "Oracle 於本季提前資本支出，導致自由現金流大幅下降。",
-        "category": "finance"
-      },
-      {
-        "term": "OS3",
-        "full": "Agentic Operating System",
-        "def": "一種針對 AI 代理設計的作業系統，提供跨平台的 AI 功能整合與管理。",
-        "why": "它讓 AI 裝置如 Rabbit R1 能在不同硬體上運行先進的代理技術，提升產品競爭力。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Gemini for Home",
-        "full": "Google Home 智慧助理的 Gemini 版本",
-        "def": "Google 為智慧家庭設備開發的 AI 語音助理，具備簡潔回應與視覺回饋功能。",
-        "why": "升級後可提升使用者互動體驗，促進智慧音箱與顯示器的銷售。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI 商務中心",
-        "full": "Weimob AI Business Center",
-        "def": "Weimob 在香港設立的提供 AI 工具與培訓的服務平台，針對中小企業的數位化需求。",
-        "why": "透過集中資源加速企業導入 AI，帶動相關雲端與軟體供應鏈需求。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": null
   }
 ]
