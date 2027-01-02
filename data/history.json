@@ -1,5 +1,104 @@
 [
   {
+    "date": "2027-01-03",
+    "is_sunday": true,
+    "hw": [
+      {
+        "title": "SK Hynix 推進交叉點記憶體密度提升，縮小 DRAM 與 NAND 成本差距",
+        "layer": "memory_technology",
+        "body": "SK Hynix 正在提升交叉點記憶體的密度，以期在成本與效能上介於 DRAM 與 NAND 之間。此技術被視為可協助資料中心降低 AI 推論成本的關鍵。文章指出，該公司正加速相關研發以因應 AI 推論市場需求。",
+        "impact": "交叉點記憶體密度提升可使其成本與效能介於 DRAM 與 NAND 之間，預期會降低資料中心對傳統 DRAM 的需求 (↓) 並提升對新型記憶體的採購量 (↑)。此舉亦可能減少 NAND 供應鏈的成本壓力 (↓)。",
+        "rating": "core",
+        "insight": "交叉點記憶體的密度提升或成為 AI 推論成本的下一波降價利器。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL229/sk-hynix-dram-nand-technology-cost.html",
+        "chain": [
+          {
+            "label": "SK Hynix 交叉點記憶體密度↑",
+            "type": "up"
+          },
+          {
+            "label": "資料中心 AI 推論成本↓",
+            "type": "down"
+          }
+        ]
+      }
+    ],
+    "corp": [
+      {
+        "title": "Intel 目標進軍中國 AI 晶片市場",
+        "layer": "capex & infrastructure",
+        "body": "Intel 正在評估進軍中國 AI 晶片市場的機會，預計若成功將在中國取得顯著業務，並可能與當地代工廠合作開發新產品。",
+        "impact": "若 Intel 成功進入中國 AI 晶片市場，將提升對本地代工廠的晶圓需求 (↑)，同時為中國 AI 應用廠商提供更多晶片供應，提升下游產業的成長動能 (↑)。",
+        "rating": "opp",
+        "insight": "投資者可關注 Intel 在中國 AI 晶片布局的進展，可能帶動相關供應鏈上游與下游的成長機會。",
+        "source_label": "Semiconductor",
+        "source": "https://semiengineering.com/chip-industry-two-weeks-in-review/",
+        "chain": [
+          {
+            "label": "Intel AI晶片 需求↑",
+            "type": "up"
+          },
+          {
+            "label": "AI應用公司 產品供應↑",
+            "type": "up"
+          }
+        ]
+      },
+      {
+        "title": "Nvidia 員工涉嫌受賄 確保亞太資料中心檢查通過",
+        "layer": "policy & regulation",
+        "body": "Nvidia 員工被指收受賄賂，據前 Supermicro 銷售總監在股東訴訟中稱，其負責檢查亞太區資料中心並為確保檢查通過而受賄。",
+        "impact": "員工受賄事件可能導致 Nvidia 在亞太資料中心供應鏈的合規風險上升 (↑)，進而影響客戶對其產品驗證與交付的信任度 (↓)。",
+        "rating": "opp",
+        "insight": "投資者應留意相關合規與聲譽風險，可能對供應鏈穩定性產生影響。",
+        "source_label": "Digitimes",
+        "source": "https://www.digitimes.com/news/a20261231VL224/nvidia-supermicro-data-sales-region.html",
+        "thin_source": true,
+        "desc_only": true
+      }
+    ],
+    "app": [
+      {
+        "title": "個人 AI 代理服務擴張：Meta 推出 Muse、Instinct 以提升生活與工作便利",
+        "layer": "real-world AI application advances",
+        "body": "Meta 近期推出名為 Muse 的個人 AI 代理，並以邀請制方式推出 Instinct，兩者皆旨在為消費者與員工提供高觸感的助理服務。新聞指出，過去個人或執行助理僅限於少數精英使用者，如今個人 AI 代理承諾提供相同等級的支援。Meta 表示，代理獲得的上下文與資料越多，便能越有效率地簡化使用者的日常與工作流程。",
+        "impact": "最終，企業客戶若採用此類 AI 代理，可降低人力成本↓，提升工作效率，對企業服務外包與 SaaS 市場產生正向衝擊。",
+        "rating": "opp",
+        "insight": "投資提供雲端算力與資料隱私解決方案的公司，可受益於個人 AI 代理的快速普及。",
+        "source_label": "CNBC",
+        "source": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+        "chain": [
+          {
+            "label": "Meta Muse 個人 AI 代理功能↑",
+            "type": "up"
+          },
+          {
+            "label": "企業員工工作效率↑",
+            "type": "up"
+          }
+        ]
+      }
+    ],
+    "glossary_new": [
+      {
+        "term": "AI 晶片短缺",
+        "full": "AI 晶片供應短缺",
+        "def": "因 AI 訓練與推論需求激增，導致晶圓、記憶體與封裝等關鍵元件供應不足的情況。",
+        "why": "短缺推高 HBM 市值，影響整個 AI 生態系統的成本與交付時程。",
+        "category": "semiconductor"
+      },
+      {
+        "term": "個人 AI 代理",
+        "full": "Personal AI Agent",
+        "def": "一種以人工智慧驅動的軟體助理，能在使用者授權下存取其資料與金錢，提供日常生活與工作上的自動化支援。",
+        "why": "隨著此類服務商業化，涉及大量資料處理與雲端運算，對相關硬體與隱私合規供應鏈產生顯著需求。",
+        "category": "ai_technique"
+      }
+    ],
+    "weekly_summary": "HW：美國晶片法生效限制中國取得先進 AI 晶片，SK Hynix 推進交叉點記憶體密度提升，HBM 市值預估至 2027 年達 2000 億美元。\nCORP：AI 記憶體供應持續緊張，Intel 佈局中國 AI 晶片市場顯示大型廠商加速布局。\n下週看點：關注美國對 AI 晶片出口管制的最新動向。\nAPP：個人 AI 代理服務如 Meta 的 Muse 與 Instinct 正快速擴張，提升使用者便利性。\n用戶洞察：使用者對於授權 AI 代理存取個人資料與金錢的隱私顧慮持續升高。"
+  },
+  {
     "date": "2027-01-02",
     "is_sunday": false,
     "hw": [
@@ -801,186 +900,5 @@
       }
     ],
     "weekly_summary": null
-  },
-  {
-    "date": "2026-12-27",
-    "is_sunday": true,
-    "hw": [
-      {
-        "title": "Samsung 2026 年 HBM4 出貨加速，縮小與 SK Hynix 的差距",
-        "layer": "HBM",
-        "body": "此舉顯示 Samsung 正加速其高階記憶體製程，以因應 AI 基礎建設的需求。",
-        "impact": "Samsung 加速 HBM4 出貨，使其高階記憶體供應 ↑，有助於緩解 AI 基礎建設對高頻寬記憶體的需求，進一步提升下游 AI 伺服器與加速卡的供應穩定性，同時也可能降低對 SK Hynix 的依賴度。",
-        "rating": "opp",
-        "insight": "HBM4 出貨加速將提升 Samsung 在 AI 記憶體市場的競爭力，並帶動上游晶圓代工與下游伺服器組裝需求。",
-        "source_label": "Digitimes",
-        "source": "https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html",
-        "chain": [
-          {
-            "label": "Samsung HBM4 出貨量↑",
-            "type": "up"
-          },
-          {
-            "label": "SK Hynix HBM4 市占↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "SK Hynix 計畫於2027年投入100億美元於外部AI與半導體基金",
-        "layer": "OSAT",
-        "body": "SK Hynix 預計於2027年以每季現金分期方式投入 100 億美元於外部管理的 AI 與半導體基金，旨在參與 AI 產業長期成長並提升投資報酬。作為高頻寬記憶體（HBM）最大供應商，該公司同時指出 DDR5 記憶體需求持續高漲。",
-        "impact": "DDR5 記憶體供應因需求持續高漲而保持緊張，可能影響伺服器與資料中心的組裝時程。",
-        "rating": "core",
-        "insight": "投資者可關注 SK Hynix 透過 AI 基金布局，可能提升其高頻寬記憶體營收前景。",
-        "source_label": "theregister.com",
-        "source": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
-        "chain": [
-          {
-            "label": "SK Hynix 記憶體產能↑",
-            "type": "up"
-          },
-          {
-            "label": "Nvidia GPU需求↑",
-            "type": "up"
-          },
-          {
-            "label": "DDR5 記憶體供應↓",
-            "type": "down"
-          }
-        ]
-      }
-    ],
-    "corp": [
-      {
-        "title": "Kioxia 研究低軌道衛星SSD宇宙輻射容錯韌體",
-        "layer": "supply chain",
-        "body": "日本記憶體晶片公司Kioxia正在研究針對低軌道衛星SSD的宇宙輻射容錯韌體，以保護衛星免受輻射損害。該公司指出此問題目前鮮少被討論，屬於尚未充分了解的領域。",
-        "impact": "Kioxia 針對低軌道衛星 SSD 研發宇宙輻射容錯韌體，若成功可提升衛星儲存可靠度 ↑，使下游衛星營運商的資料安全風險下降，同時在韌體成熟前可能抑制相關 SSD 的大規模採購需求 ↓。",
-        "rating": "opp",
-        "insight": "投資者可留意太空通訊與衛星儲存技術的長期發展機會。",
-        "source_label": "Data Center Dynamics",
-        "source": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
-        "thin_source": true,
-        "desc_only": true
-      }
-    ],
-    "app": [
-      {
-        "title": "Meta 員工承認 AI 回答可能削減出版商流量",
-        "layer": "app",
-        "body": "在未經修飾的訴訟文件中，Meta 員工承認其 AI 模型會「去中介化」網站，並將使用者流量從出版商連結轉移走。Entrepreneur 雜誌指稱 Meta 使用了 71.5 萬頁內容訓練 Llama 4，且內部測試顯示只有 0.24% 的回應會引用外部來源。此舉導致與 Llama 回答最相似的書籍銷售下降 60%。",
-        "impact": "出版商網站流量因 Meta AI 的回答設計而下降，直接削減了網站廣告與訂閱收入；書籍銷售因讀者改用 AI 取得資訊而下滑。",
-        "rating": "opp",
-        "insight": "投資者應警惲 AI 內容抽取對傳統出版供應鏈的負面衝擊，相關企業可能面臨營收下滑。",
-        "source_label": "The Verge",
-        "source": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-        "chain": [
-          {
-            "label": "Meta Llama 4 訓練資料↑",
-            "type": "up"
-          },
-          {
-            "label": "Entrepreneur 雜誌流量↓",
-            "type": "down"
-          },
-          {
-            "label": "書籍銷售↓",
-            "type": "down"
-          }
-        ]
-      },
-      {
-        "title": "Google 將 Gemini 的 Gems 轉為 Skills，所有使用者皆可免費使用",
-        "layer": "app",
-        "body": "Google 將 Gemini 內的 Gems 轉換為 Skills，且 Skills 會對所有 Gemini 使用者開放，無論是否付費。此變更取代了原先僅限付費使用者的 Gems，使用者可自行建立與匯入知識檔案，直接在 Gemini 介面上啟用自訂技能。",
-        "impact": "Google 將 Gemini 的 Gems 轉為免費 Skills，讓所有使用者皆可自行建立與匯入知識檔案，預計會 ↑ Gemini 平台的使用率與生態系擴張，進一步刺激上游算力與雲端服務需求，同時下游應用開發者可更快速部署客製化 AI 功能。",
-        "rating": "opp",
-        "insight": "投資者可關注 Google Cloud 及其 GPU 供應鏈的成長機會。",
-        "source_label": "Wired",
-        "source": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
-        "chain": []
-      },
-      {
-        "title": "AI 工具加速手機軟體缺陷發現，導致更新頻率提升",
-        "layer": "app",
-        "body": "Apple 於 6 月透露，AI 正加速發現手機作業系統漏洞，迫使 iPhone 必須縮短安全漏洞發現與更新之間的時間，改以單獨的安全性修補程式發布；同時 Google 亦在 9 月的 Android 更新中修補 180 項缺陷，且 Chrome 瀏覽器已將發佈週期從四週縮短至兩週，顯示 AI 正使手機軟體缺陷被更快找出與修補。",
-        "impact": "AI 加速手機作業系統漏洞偵測，使 iPhone 與 Android 的安全性修補程式發布頻率 ↑，下游手機使用者的安全風險下降，而上游軟體開發與測試流程則需更快迭代，以配合更頻繁的更新節奏。",
-        "rating": "opp",
-        "insight": "投資人可關注提供 AI 安全測試與漏洞修補服務的公司，因其需求因手機更新頻率提升而增長。",
-        "source_label": "Wired",
-        "source": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
-        "chain": [
-          {
-            "label": "Apple iOS 更新頻率↑",
-            "type": "up"
-          },
-          {
-            "label": "Google Android 更新頻率↑",
-            "type": "up"
-          },
-          {
-            "label": "測試設備供應商需求↑",
-            "type": "up"
-          },
-          {
-            "label": "AI 安全工具供應商需求↑",
-            "type": "up"
-          }
-        ]
-      }
-    ],
-    "glossary_new": [
-      {
-        "term": "HBM4",
-        "full": "High-Bandwidth Memory 第四代",
-        "def": "HBM4 為高頻寬記憶體的最新代，提供比前代更高的資料傳輸速率與能效，主要供應給 AI 加速器與高效能運算平台。",
-        "why": "AI 伺服器對記憶體頻寬需求持續提升，HBM4 成為關鍵瓶頸解決方案。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "export_control",
-        "full": "半導體出口管制",
-        "def": "指政府對先進晶片及相關製造設備的跨境出口設定限制，以防止技術流向特定國家或地區。",
-        "why": "出口管制直接影響晶片製造商的市場布局與供應鏈結構。",
-        "category": "policy"
-      },
-      {
-        "term": "半導體出口限制",
-        "full": "對特定國家或用途的半導體產品出口實施的法律或規範",
-        "def": "美國政府為防止先進AI晶片被用於軍事或競爭用途，限制向中國等國家出口相關技術與產品。此舉會改變全球晶片供應鏈的流向與需求結構。",
-        "why": "影響美國與中國之間的晶片貿易，重新塑造供應鏈上游代工與下游應用的市場格局。",
-        "category": "semiconductor"
-      },
-      {
-        "term": "宇宙輻射容錯韌體",
-        "full": "針對太空環境中高能輻射設計的容錯軟體",
-        "def": "在低軌道衛星的SSD中嵌入的韌體，能偵測並修復因宇宙輻射造成的資料錯誤，提升儲存可靠性。",
-        "why": "隨著衛星數據服務需求增加，可靠的儲存解決方案成為關鍵，該技術可為記憶體供應商開拓太空市場。",
-        "category": "hardware"
-      },
-      {
-        "term": "AI Gems",
-        "full": "Google Gemini 的 AI 功能模組",
-        "def": "在 Google Gemini 平台中提供特定 AI 能力的模組，可被整合為 Skills 供使用者直接呼叫。",
-        "why": "作為免費 Skills 推出後，可降低開發者使用門檻，擴大 Google AI 生態系。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "Skills",
-        "full": "Google Gemini 的可呼叫 AI 功能集合",
-        "def": "以即時呼叫方式提供的 AI 服務，使用者可在不付費的情況下使用。",
-        "why": "免費提供可促進大量應用開發，提升平台使用率。",
-        "category": "ai_technique"
-      },
-      {
-        "term": "AI agents",
-        "full": "具備自主決策與執行任務的人工智慧模型",
-        "def": "在 Meta 與 Anthropic 等公司中，用於自動生成回應或執行特定任務的模型。",
-        "why": "其行為直接影響內容流量與安全監控，關係到供應鏈上下游的流量分配與合規成本。",
-        "category": "ai_technique"
-      }
-    ],
-    "weekly_summary": "HW：Samsung 2026 年 HBM4 出貨加速、東南亞後段產能擴張，以及美國新出口管制法案共同重塑 AI 晶片供應鏈。\nCORP：本週美國AI晶片出口限制與Kioxia太空韌體研發分別牽動供應鏈上游代工與衛星記憶體需求。\n下週看點：關注美國出口管制法案的立法進度以及Kioxia是否公布具體韌體測試結果。\nAPP：本週 AI 服務免費化與安全風險成為焦點，企業需在擴展功能與保護內容之間取得平衡。\n用戶洞察：Meta 員工指出 AI 可能削減出版商流量，Google 釋出免費 Gemini Skills，AI 加速手機更新頻率。"
   }
 ]
